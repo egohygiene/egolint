@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-11-30T07:14:37Z"
+  updated_at: "2026-11-30T07:26:39Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -73,29 +73,32 @@ state:
   base:
     revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
     ref: refs/heads/main
-    verified_at: "2026-11-30T07:11:24Z"
+    verified_at: "2026-11-30T07:26:39Z"
   candidate:
     branch: fix/adr-markdown-references-92-20261130
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#121
+      url: https://github.com/egohygiene/egolint/pull/121
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: "2026-11-30T07:11:24Z"
+    observed_at: "2026-11-30T07:26:39Z"
     default_branch_revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: open
     notes:
-      Verified remote main remains dcd4fc2 and issue92 is open. Independent fix-preview PR120 is
-      open/draft at708b126b and has disjoint product source. Prior continuity described already-merged97
-      source. This candidate is unmerged; no release, authority promotion or adoption is inferred.
+      Verified maindcd4fc2e, issue92 open, draftPR121 atc6cef814 and parallel draftPR120 atcb9a077c
+      before this followup. Candidate and future combined state are unmerged; selected source tests do
+      not imply release, approval or adoption.
   parallel_changes:
     - provider: github
       id: egohygiene/egolint#120
       url: https://github.com/egohygiene/egolint/pull/120
 review:
   status: partial
-  reviewed_at: "2026-11-30T07:14:37Z"
+  reviewed_at: "2026-11-30T07:26:39Z"
   reviewed_by: Codex
   evidence:
     - command:
@@ -131,6 +134,16 @@ review:
         Pinned schema/formats, twelve sections/budgets and native semantic/exact-main comparison pass
         with only the expected proposed/unreleased continuity-input observe warning. Parallel PR120 is recorded;
         the native comparison qualifies this individual candidate, not the future combined state.
+    - command:
+        Trailing-blank YAML exact-location regression; final Rust checks and known-PR continuity
+        refresh
+      outcome: limited
+      observed_at: "2026-11-30T07:26:39Z"
+      notes:
+        New source-line edge reproduced60 versus61, then normal/trailing-blank header controls pass.
+        Final fmt/strict Clippy and292 tests across20 suites pass. Earlier evidence clocks remain unchanged.
+        Native/schema handoff checks retain only the expected unreleased-owner observe limit; future combined
+        PR120/121 state is separate.
   environment_limitations:
     - Native local Linux proof only; macOS/Windows and hosted workflows were not qualified.
     - No destination network fetch, human approval, policy activation, historical ADR backfill, release
@@ -168,12 +181,12 @@ main and PR state before review. Prior97 source is already merged; its old hando
 ## Current objective and success conditions
 
 Literal examples cannot satisfy live anatomy or create graph/index records. Real source retains
-exact headings, locations and supported references, with independent human authority checks.
+exact headings, locations and supported references, including trailing-blank YAML headers.
 
 ## State snapshot
 
 Base main is dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e. Issue92 is open; this candidate is unmerged.
-Its containing revision and pre-PR reference remain null. Independent preview PR120 is open/draft.
+Its containing revision stays null; draftPR121 and independent preview PR120 are open.
 
 ## Completed and material changes
 

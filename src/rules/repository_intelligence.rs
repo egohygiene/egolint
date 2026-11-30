@@ -2270,9 +2270,8 @@ fn split_front_matter(contents: &str) -> Option<(&str, &str, u32)> {
     let end = rest.find(delimiter)?;
     let front_matter = &rest[..end];
     let body = &rest[end + delimiter.len()..];
-    let body_line = u32::try_from(front_matter.lines().count())
-        .unwrap_or(u32::MAX)
-        .saturating_add(3);
+    // Count actual source newlines; str::lines omits a final empty YAML line.
+    let body_line = line_number(contents, contents.len() - body.len());
     Some((front_matter, body, body_line))
 }
 

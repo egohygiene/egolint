@@ -317,25 +317,32 @@ fn adr_anatomy_ignores_fenced_indented_inline_and_escaped_examples() {
 
 #[test]
 fn real_duplicate_sections_keep_exact_source_locations_after_literal_examples() {
-    let root = workspace(false);
-    edit(root.path(), ADR_PATH, |source| {
-        format!("{source}\nRésumé 🔍\n\n```markdown\n## Context\n```\n\n## Context\n")
-    });
-    let source = std::fs::read_to_string(root.path().join(ADR_PATH)).unwrap();
-    let expected_line = source.lines().count() as u64;
-    let report = assert_invalid(root.path(), "EGO-INTEL-ADR-METADATA-001", ADR_PATH);
-    let duplicate = report["diagnostics"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|item| {
-            item["message"]
-                .as_str()
-                .unwrap()
-                .contains("repeats required section Context")
-        })
-        .unwrap();
-    assert_eq!(duplicate["location"]["start_line"], expected_line);
+    for blank_before_delimiter in [false, true] {
+        let root = workspace(false);
+        edit(root.path(), ADR_PATH, |source| {
+            let source = if blank_before_delimiter {
+                source.replacen("\n---\n", "\n\n---\n", 1)
+            } else {
+                source.to_owned()
+            };
+            format!("{source}\nRésumé 🔍\n\n```markdown\n## Context\n```\n\n## Context\n")
+        });
+        let source = std::fs::read_to_string(root.path().join(ADR_PATH)).unwrap();
+        let expected_line = source.lines().count() as u64;
+        let report = assert_invalid(root.path(), "EGO-INTEL-ADR-METADATA-001", ADR_PATH);
+        let duplicate = report["diagnostics"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|item| {
+                item["message"]
+                    .as_str()
+                    .unwrap()
+                    .contains("repeats required section Context")
+            })
+            .unwrap();
+        assert_eq!(duplicate["location"]["start_line"], expected_line);
+    }
 }
 
 #[test]
