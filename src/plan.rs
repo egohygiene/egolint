@@ -491,9 +491,9 @@ fn hash_policy_inputs(
                         if reference.starts_with("/opt/egolint/") {
                             continue;
                         }
-                        let nested = workspace
-                            .join(path.parent().unwrap_or(Path::new("")))
-                            .join(reference);
+                        // MegaLinter and configuration validation resolve all
+                        // repository-local EXTENDS from the workspace root.
+                        let nested = workspace.join(reference);
                         let canonical =
                             nested
                                 .canonicalize()
