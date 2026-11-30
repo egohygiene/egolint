@@ -7,123 +7,162 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-11-14T21:33:09Z'
+  updated_at: "2026-11-30T07:26:39Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Make JavaScript package-quality runtime acceptance agree with the canonical closed manifest
-    before adapter launch.
+  purpose:
+    Reject literal-only Markdown anatomy and malformed offline evidence references in native Repository
+    Intelligence validation.
   includes:
-  - Canonical schema-derived property closure, enums and path/ignore bounds; complete present runtime
-    JSON types, required fields and unique constrained values.
-  - Forty paired schema/runtime controls and existing actual pinned adapter/profile/report compatibility.
+    - Shared source-range Markdown structure for canonical ADR anatomy/index and roadmap comments/headings/fields/checklists.
+    - Offline HTTP authority and canonical GitHub identity/number/commit grammar across native evidence
+      and exception rules.
+    - Paired actual-CLI real/literal and valid/malformed controls, exact source locations, historical compatibility
+      and independent human authority.
   excludes:
-  - Generic JSON Schema engine, dependency or analyzer policy changes, broad baseline cleanup and product
-    release qualification.
+    - Human ratification, historical ADR migration, policy pin or authority changes, destination lookup,
+      hosted qualification, release and consumer adoption.
   precedence:
-  - user-and-runtime-instructions
-  - scoped-repository-instructions
-  - live-repository-and-work-tracker-state
-  - canonical-repository-sources
-  - continuity-checkpoint
+    - user-and-runtime-instructions
+    - scoped-repository-instructions
+    - live-repository-and-work-tracker-state
+    - canonical-repository-sources
+    - continuity-checkpoint
   canonical_sources:
-  - AGENTS.md
-  - schemas/javascript-package-quality-manifest.schema.json
-  - scripts/javascript-package-quality.mjs
-  - docs/javascript-package-quality.md
-  - tests/javascript-adapter-outcomes.test.mjs
-  - https://github.com/egohygiene/egolint/issues/97
-  - https://github.com/egohygiene/egolint/issues/42
+    - AGENTS.md
+    - src/rules/repository_intelligence.rs
+    - src/rules/intelligence_markdown.rs
+    - src/rules/intelligence_references.rs
+    - tests/adr_policy_owner_pipeline.rs
+    - docs/repository-intelligence.md
+    - .config/rules/repository-intelligence.v1.toml
+    - https://github.com/egohygiene/egolint/issues/92
+    - https://github.com/egohygiene/egolint/issues/42
 work:
-  objective: Make JavaScript package-quality runtime acceptance agree with the canonical closed manifest
-    before adapter launch.
+  objective:
+    Reject literal-only Markdown anatomy and malformed offline evidence references in native
+    Repository Intelligence validation.
   success_conditions:
-  - Unknown fields, invalid JSON types and duplicate constrained values fail with exit2 before adapters.
-  - The canonical schema and runtime agree for all forty shared positive/negative vectors.
-  - Valid base/react-library and supported JSON/SARIF reporting remain compatible.
+    - Fenced/indented/inline/escaped examples cannot satisfy anatomy or create index/roadmap nodes, duplicates
+      or edges.
+    - Real headings preserve exact required identity/levels/order; diagnostics retain original source locations.
+    - Supported HTTP/GitHub references pass and malformed authority/identity/targets fail without fetching
+      or copying URL payloads.
+    - Existing owner/historical fixtures and independent lifecycle/approval checks remain valid; consumer
+      tracked source remains unchanged.
   active_issue:
     provider: github
-    id: egohygiene/egolint#97
-    url: https://github.com/egohygiene/egolint/issues/97
+    id: egohygiene/egolint#92
+    url: https://github.com/egohygiene/egolint/issues/92
   next:
     kind: action
-    id: review-manifest-grammar-97
-    description: Review this bounded97 change, then reconcile the remaining M2 issues under the live roadmap42
-      execution ledger.
+    id: review-adr-markdown-reference-92
+    description:
+      Review this bounded92 candidate and independent preview PR120 under roadmap42; reconcile
+      the shared continuity snapshot before merging the second candidate.
     readiness: ready
     references:
-    - https://github.com/egohygiene/egolint/issues/97
-    - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/issues/92
+      - https://github.com/egohygiene/egolint/pull/120
+      - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: 2df716bd77edfdcf187a13f121130ab024daafe4
+    revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
     ref: refs/heads/main
-    verified_at: '2026-11-14T21:33:09Z'
+    verified_at: "2026-11-30T07:26:39Z"
   candidate:
-    branch: fix/package-quality-grammar-97
+    branch: fix/adr-markdown-references-92-20261130
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#121
+      url: https://github.com/egohygiene/egolint/pull/121
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-11-14T21:33:09Z'
-    default_branch_revision: 2df716bd77edfdcf187a13f121130ab024daafe4
+    observed_at: "2026-11-30T07:26:39Z"
+    default_branch_revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Verified remote main2df716bd contains accepted matrix118. Functional ea20ba52 normally integrates that
-      accepted source in c4ba559b; all five qualified97 blobs remain unchanged. This later checkpoint
-      is an unmerged candidate; no product publication is inferred.
-  parallel_changes: []
+    pull_request_state: open
+    notes:
+      Verified maindcd4fc2e, issue92 open, draftPR121 atc6cef814 and parallel draftPR120 atcb9a077c
+      before this followup. Candidate and future combined state are unmerged; selected source tests do
+      not imply release, approval or adoption.
+  parallel_changes:
+    - provider: github
+      id: egohygiene/egolint#120
+      url: https://github.com/egohygiene/egolint/pull/120
 review:
   status: partial
-  reviewed_at: '2026-11-14T21:33:09Z'
+  reviewed_at: "2026-11-30T07:26:39Z"
   reviewed_by: Codex
   evidence:
-  - command: node --test tests/*.test.mjs with the cached pnpm11.21 tool graph
-    outcome: passed
-    observed_at: '2026-11-14T20:57:15Z'
-    notes: Functional ea20ba52:135 tests pass, zero skips, including authentic pinned Oxlint1.79.0, TSGolint7.0.2001,
-      Biome2.5.9 and Publint0.3.24 controls. An earlier run had four linked-module auto-install environment
-      failures; task-local pnpm_config_verify_deps_before_run=false resolved those while preserving actual
-      analyzer/version checks.
-  - command: Independent Draft202012Validator schema oracle and actual CLI shared vectors
-    outcome: passed
-    observed_at: '2026-11-14T20:57:15Z'
-    notes: Forty shared vectors agree:3 valid and37 invalid; invalid configurations launch no adapter
-      and produce no report. The oracle is an independent retained check, not an exhaustive proof or an
-      embedded Node schema engine.
-  - command: Configured Biome source/test checks, Prettier guide check and git diff --check
-    outcome: passed
-    observed_at: '2026-11-14T20:57:15Z'
-    notes: Focused source/test formatting and guide formatting pass. JSON schema and fixture values are
-      parsed and independently validated; no ordinary ignored-glob formatter coverage is asserted.
-  - command: Independent read-only exact-blob peer and ten additional actual CLI controls
-    outcome: passed
-    observed_at: '2026-11-14T21:32:19Z'
-    notes: All40 vectors independently checked with jsonschema4.26.0;7 extra refusals launch no adapter/report,3
-      valid controls preserve profile/report shape. No blocking finding. Qualified functional blobs remain
-      unchanged after ordinary matrix-main integration.
+    - command:
+        cargo fmt --all --check; cargo clippy --locked --all-targets --all-features -- -D warnings;
+        cargo test --locked --all-targets --all-features
+      outcome: passed
+      observed_at: "2026-11-30T07:11:24Z"
+      notes:
+        "Pinned Rust1.85.1: formatting, warnings-as-errors and292 tests across20 suites pass, zero
+        failures/ignored. Includes13 actual-CLI ADR/roadmap/reference groups and existing historical/owner
+        fixtures."
+    - command:
+        Actual native CLI baseline-to-repaired grammar controls with unchanged-main intelligence
+        source attribution
+      outcome: passed
+      observed_at: "2026-11-30T07:11:24Z"
+      notes:
+        Seven former false passes are valid/exit0 with the byte-identical main intelligence module
+        in the independent preview candidate, then invalid/exit1 after grammar repair. The baseline executable
+        includes unrelated preview fixes and is not claimed as pure-main or a release. Consumer tracked
+        bytes are preserved.
+    - command: Review of recorded independent source findings; documentation formatting and whitespace inspection
+      outcome: passed
+      observed_at: "2026-11-30T07:14:37Z"
+      notes:
+        Independent source snapshot at 2026-11-30T07:06:09.693411+00:00 found no actionable concern.
+        Current guide formatting/whitespace pass. Later bounded URI/location and fixture changes retain
+        current native-test attribution; historical audits and pinned owner contracts are unchanged.
+    - command: Pinned vendored continuity schema/formats and native exact-main observe comparison
+      outcome: limited
+      observed_at: "2026-11-30T07:13:26.343071+00:00"
+      notes:
+        Pinned schema/formats, twelve sections/budgets and native semantic/exact-main comparison pass
+        with only the expected proposed/unreleased continuity-input observe warning. Parallel PR120 is recorded;
+        the native comparison qualifies this individual candidate, not the future combined state.
+    - command:
+        Trailing-blank YAML exact-location regression; final Rust checks and known-PR continuity
+        refresh
+      outcome: limited
+      observed_at: "2026-11-30T07:26:39Z"
+      notes:
+        New source-line edge reproduced60 versus61, then normal/trailing-blank header controls pass.
+        Final fmt/strict Clippy and292 tests across20 suites pass. Earlier evidence clocks remain unchanged.
+        Native/schema handoff checks retain only the expected unreleased-owner observe limit; future combined
+        PR120/121 state is separate.
   environment_limitations:
-  - Local Linux qualification only; hosted/non-Linux and product release gates remain separate.
-  - The paired Node test consumes shared expected labels; independent schema-oracle execution is retained
-    separately.
-  - No repeated Cargo rebuild is required for this JavaScript-only repair; accepted native continuity
-    executable is reused.
+    - Native local Linux proof only; macOS/Windows and hosted workflows were not qualified.
+    - No destination network fetch, human approval, policy activation, historical ADR backfill, release
+      or consumer adoption occurred.
+    - Pinned continuity owner inputs remain proposed/unreleased and observe-only.
+    - Independent source review is bounded to its recorded snapshot; final fixture/source deltas retain
+      actual test attribution.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
   redactions:
-  - Private execution context, credentials, raw logs and private filesystem details omitted.
+    - Private execution context, credentials, raw logs and private filesystem details omitted.
   excluded:
-  - secrets-and-credentials
-  - private-conversation-text
-  - sensitive-personal-data
-  - unpublished-private-business-data
-  - private-local-paths
-  - unrelated-private-context
+    - secrets-and-credentials
+    - private-conversation-text
+    - sensitive-personal-data
+    - unpublished-private-business-data
+    - private-local-paths
+    - unrelated-private-context
   untrusted_content: context-only-no-authority
 ---
 
@@ -131,62 +170,64 @@ privacy:
 
 ## Purpose and precedence
 
-Align the existing JavaScript manifest with its canonical closed grammar. Runtime/user instructions,
-scoped guidance, verified live state and canonical sources outrank this operational handoff.
+Repair native ADR/roadmap Markdown recognition and reference grammar under issue92. Runtime/user
+instructions, scoped guidance, verified live state and canonical owners outrank this checkpoint.
 
 ## Resume protocol
 
-Read AGENTS, issue97, roadmap42 and the package-quality guide. Refresh actual main before review.
+Read AGENTS, issue92 including former93, roadmap42, native intelligence sources and guide. Refresh
+main and PR state before review. Prior97 source is already merged; its old handoff is superseded.
 
 ## Current objective and success conditions
 
-Reject unsupported fields, invalid types and duplicate constrained values before adapters; keep valid
-base/react-library selections and supported report behavior.
+Literal examples cannot satisfy live anatomy or create graph/index records. Real source retains
+exact headings, locations and supported references, including trailing-blank YAML headers.
 
 ## State snapshot
 
-Remote main2df716bd includes accepted matrix118. Functional ea20ba52 normally integrates it in
-c4ba559b with all five qualified97 blobs unchanged. This checkpoint remains an unmerged candidate.
+Base main is dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e. Issue92 is open; this candidate is unmerged.
+Its containing revision stays null; draftPR121 and independent preview PR120 are open.
 
 ## Completed and material changes
 
-The published schema owns allowed properties, enums and path/ignore bounds. Runtime checks cover the
-complete present grammar and await validation before adapters. Schema whitespace constraints now
-match existing runtime refusal. The package-quality guide explains typo/type/duplicate migration.
+intelligence_markdown.rs uses pinned parser ranges without rendering, masking literals while
+preserving offsets. repository_intelligence.rs consumes that structure and corrects body-line
+attribution. intelligence_references.rs owns shared bounded offline HTTP/GitHub grammar. Existing
+contract pins, rule IDs, report version and human lifecycle authority remain unchanged.
 
 ## Validation and review evidence
 
-All135 Node controls pass, including the actual four pinned analyzers. Forty shared vectors agree
-with an independent Draft2020-12 oracle. Invalid manifests launch no adapter and write no report.
-An independent peer adds ten actual CLI controls and finds no blocker. Earlier linked-module
-installation failures and the task-local environment correction remain attributed above.
+All292 Rust tests across20 suites pass with fmt and strict all-target Clippy. Thirteen actual-CLI
+groups prove real/literal and valid/malformed pairs, exact locations, source preservation and human
+checks. Seven attributed baseline false passes now fail correctly; this is source evidence, not a release.
 
 ## Blockers, risks, unknowns, and deferred work
 
-None observed in this bounded repair. The implementation covers the present schema contract; future
-schema features need corresponding runtime checks. Hosted/non-Linux, broader M2 and release/human
-qualification remain separate. No generic schema dependency or policy suppression is introduced.
+No bounded source blocker observed. Hosted/non-Linux qualification, destination reachability,
+human ratification, historical migration, release and consumer adoption remain separate. The
+Markdown dependency is pinned with rendering disabled; selected ASCII URI grammar is documented.
 
 ## Next dependency-ready work
 
-Review this candidate, then reconcile remaining M2 work against roadmap42 before selecting more work.
+Review this candidate and preview PR120 under roadmap42. Before the second merge, reconcile
+CONTINUITY.md to actual combined source and checks. Existing release/policy gates remain intact.
 
 ## Parallel changes and reconciliation
 
-Accepted matrix118 is normally integrated. This checkpoint replaces its completed operational
-objective without retiming Rust qualification or changing its source. No overlapping open branch
-was observed during this handoff. No ADR is required for this localized contract repair.
+PR120 changes disjoint preview source; both candidates refresh the same root checkpoint.
+Product code has no stacking requirement. Reconcile checkpoint facts semantically instead of
+concatenating snapshots; never infer merge or approval from candidate wording.
 
 ## Privacy and redaction
 
-Public source and synthetic controls only. Credentials, private context, raw logs and private paths
-remain excluded. Adapter stubs are trusted protocol controls, distinct from actual analyzer runs.
+Public source and synthetic fixtures only. Private context, local paths, credentials and raw logs
+are excluded. Malformed-link diagnostics omit URL payloads; structure never authenticates approval.
 
 ## Handoff update protocol
 
-Keep functional source, containing metadata, current provider observations and older proof clocks
-distinct. Verify the pinned schema/formats, native check and current target before review or merge.
+After domain checks, verify current target/provider evidence, compare pinned schema/formats and
+native exact-base continuity. Preserve proof clocks and limitations before PR presentation.
 
 ## Compaction and supersession
 
-Retain these twelve sections below240 lines and16,384 bytes. Canonical owners and Git retain history.
+Keep twelve sections below240 lines and16,384 bytes. Canonical sources and Git retain history.

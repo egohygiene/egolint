@@ -15,6 +15,10 @@ use crate::contracts::{
 };
 use crate::error::{EgolintError, Result};
 
+use super::intelligence_markdown::{self, MarkdownDocument};
+use super::intelligence_references::{
+    valid_github_commit_url, valid_github_number_url, valid_http_url, valid_issue_reference,
+};
 use super::{RepositoryEntryKind, RepositoryInventory};
 
 /// Stable tool identifier used by normalized findings and tool results.
@@ -1570,8 +1574,27 @@ impl RepositoryIntelligenceEvaluator<'_> {
                 ),
             )?;
         }
-        let heading = format!("# {}:", metadata.id);
-        if !body.lines().any(|line| line.starts_with(&heading)) {
+        self.validate_adr_anatomy(path, metadata, body, body_line, context)?;
+        self.validate_adr_lifecycle(path, metadata, context)?;
+        self.validate_adr_links(path, metadata, context)?;
+        Ok(())
+    }
+
+    fn validate_adr_anatomy(
+        &self,
+        path: &Path,
+        metadata: &AdrMetadata,
+        body: &str,
+        body_line: u32,
+        context: &mut EvaluationContext,
+    ) -> Result<()> {
+        let document = MarkdownDocument::new(body);
+        let headings = intelligence_markdown::headings(&document.visible);
+        let heading = format!("{}:", metadata.id);
+        if !headings
+            .iter()
+            .any(|(level, text, _)| *level == 1 && text.starts_with(&heading))
+        {
             self.emit(
                 context,
                 ADR_METADATA_RULE,
@@ -1584,8 +1607,11 @@ impl RepositoryIntelligenceEvaluator<'_> {
         }
         let mut prior = 0;
         for section in REQUIRED_ADR_SECTIONS {
-            let needle = format!("## {section}");
-            let Some(offset) = body.find(&needle) else {
+            let matching = headings
+                .iter()
+                .filter(|(level, text, _)| *level == 2 && *text == section)
+                .collect::<Vec<_>>();
+            let Some((_, _, offset)) = matching.first().copied() else {
                 self.emit(
                     context,
                     ADR_METADATA_RULE,
@@ -1594,21 +1620,30 @@ impl RepositoryIntelligenceEvaluator<'_> {
                 )?;
                 continue;
             };
-            if offset < prior {
+            if matching.len() > 1 {
                 self.emit(
                     context,
                     ADR_METADATA_RULE,
                     Some(location(
                         path,
-                        Some(body_line + line_number(body, offset) - 1),
+                        Some(body_line + line_number(body, matching[1].2) - 1),
+                    )),
+                    format!("ADR {} repeats required section {section}", metadata.id),
+                )?;
+            }
+            if *offset < prior {
+                self.emit(
+                    context,
+                    ADR_METADATA_RULE,
+                    Some(location(
+                        path,
+                        Some(body_line + line_number(body, *offset) - 1),
                     )),
                     format!("ADR {} required sections are out of order", metadata.id),
                 )?;
             }
-            prior = offset;
+            prior = *offset;
         }
-        self.validate_adr_lifecycle(path, metadata, context)?;
-        self.validate_adr_links(path, metadata, context)?;
         Ok(())
     }
 
@@ -1850,7 +1885,7 @@ impl RepositoryIntelligenceEvaluator<'_> {
             )?;
             return Ok(());
         };
-        let links = markdown_adr_links(contents);
+        let links = intelligence_markdown::adr_links(contents);
         let index_parent = path.parent().unwrap_or_else(|| Path::new(""));
         let records = context.adrs.values().cloned().collect::<Vec<_>>();
         for record in records {
@@ -2219,38 +2254,6 @@ impl RepositoryIntelligenceEvaluator<'_> {
     }
 }
 
-#[derive(Debug)]
-struct CommentBlock {
-    contents: String,
-    line: u32,
-    start: usize,
-    end: usize,
-}
-
-fn html_comment_blocks(contents: &str, name: &str) -> Vec<CommentBlock> {
-    let opening = format!("<!-- {name}");
-    let mut blocks = Vec::new();
-    let mut cursor = 0;
-    while let Some(relative_start) = contents[cursor..].find(&opening) {
-        let start = cursor + relative_start;
-        let body_start = start + opening.len();
-        let Some(relative_end) = contents[body_start..].find("-->") else {
-            break;
-        };
-        let end = body_start + relative_end + 3;
-        blocks.push(CommentBlock {
-            contents: contents[body_start..body_start + relative_end]
-                .trim()
-                .to_owned(),
-            line: line_number(contents, start),
-            start,
-            end,
-        });
-        cursor = end;
-    }
-    blocks
-}
-
 fn trim_ascii_whitespace(mut value: &[u8]) -> &[u8] {
     while value.first().is_some_and(u8::is_ascii_whitespace) {
         value = &value[1..];
@@ -2267,9 +2270,8 @@ fn split_front_matter(contents: &str) -> Option<(&str, &str, u32)> {
     let end = rest.find(delimiter)?;
     let front_matter = &rest[..end];
     let body = &rest[end + delimiter.len()..];
-    let body_line = u32::try_from(front_matter.lines().count())
-        .unwrap_or(u32::MAX)
-        .saturating_add(4);
+    // Count actual source newlines; str::lines omits a final empty YAML line.
+    let body_line = line_number(contents, contents.len() - body.len());
     Some((front_matter, body, body_line))
 }
 
@@ -2281,35 +2283,6 @@ fn unsafe_yaml_line(line: &str) -> bool {
         || trimmed.contains(": &")
         || trimmed.contains(": *")
         || trimmed.contains(": !")
-}
-
-fn markdown_adr_links(contents: &str) -> Vec<(String, String, u32)> {
-    let mut links = Vec::new();
-    for (index, line) in contents.lines().enumerate() {
-        let mut cursor = 0;
-        while let Some(relative) = line[cursor..].find("[ADR-") {
-            let start = cursor + relative + 1;
-            let Some(close_label_relative) = line[start..].find("](") else {
-                break;
-            };
-            let close_label = start + close_label_relative;
-            let target_start = close_label + 2;
-            let Some(close_target_relative) = line[target_start..].find(')') else {
-                break;
-            };
-            let close_target = target_start + close_target_relative;
-            let id = &line[start..close_label];
-            if valid_adr_id(id) {
-                links.push((
-                    id.to_owned(),
-                    line[target_start..close_target].to_owned(),
-                    u32::try_from(index).unwrap_or(u32::MAX).saturating_add(1),
-                ));
-            }
-            cursor = close_target.saturating_add(1);
-        }
-    }
-    links
 }
 
 fn graph_cycles(graph: &BTreeMap<String, Vec<String>>) -> Vec<Vec<String>> {
@@ -2375,7 +2348,7 @@ fn valid_repository(value: &str) -> bool {
             && repository.as_bytes()[0].is_ascii_alphanumeric())
 }
 
-fn valid_commit(value: &str) -> bool {
+pub(super) fn valid_commit(value: &str) -> bool {
     value.len() == 40
         && value
             .bytes()
@@ -2400,7 +2373,7 @@ fn padded_historical_decision_ref(value: &str) -> String {
     )
 }
 
-fn valid_adr_id(value: &str) -> bool {
+pub(super) fn valid_adr_id(value: &str) -> bool {
     let Some(number) = value.strip_prefix("ADR-") else {
         return false;
     };
@@ -2470,64 +2443,11 @@ fn valid_date(value: &str) -> bool {
     day > 0 && day <= maximum
 }
 
-fn valid_http_url(value: &str) -> bool {
-    (value.starts_with("https://") || value.starts_with("http://"))
-        && !value
-            .chars()
-            .any(|character| character.is_control() || character.is_whitespace())
-        && value
-            .split_once("://")
-            .is_some_and(|(_, rest)| rest.contains('.'))
-}
-
-fn valid_github_number_url(value: &str, segment: &str) -> bool {
-    let Some(rest) = value.strip_prefix("https://github.com/") else {
-        return false;
-    };
-    let Some((repository, number)) = rest.split_once(segment) else {
-        return false;
-    };
-    repository.split('/').count() == 2
-        && !repository.contains(char::is_whitespace)
-        && !number.is_empty()
-        && number.bytes().all(|byte| byte.is_ascii_digit())
-        && number != "0"
-}
-
-fn valid_github_commit_url(value: &str) -> bool {
-    let Some(rest) = value.strip_prefix("https://github.com/") else {
-        return false;
-    };
-    let Some((repository, revision)) = rest.split_once("/commit/") else {
-        return false;
-    };
-    repository.split('/').count() == 2 && valid_commit(revision)
-}
-
 fn valid_route(value: &str) -> bool {
     value.starts_with('/')
         && value.ends_with('/')
         && !value.contains("..")
         && !value.contains(char::is_whitespace)
-}
-
-fn valid_issue_reference(value: &serde_yaml::Value) -> bool {
-    match value {
-        serde_yaml::Value::Number(number) => number.as_u64().is_some_and(|number| number > 0),
-        serde_yaml::Value::String(reference) => {
-            valid_github_number_url(reference, "/issues/")
-                || reference
-                    .split_once('#')
-                    .is_some_and(|(repository, number)| {
-                        repository.split('/').count() == 2
-                            && !repository.is_empty()
-                            && !number.is_empty()
-                            && number.bytes().all(|byte| byte.is_ascii_digit())
-                            && number != "0"
-                    })
-        }
-        _ => false,
-    }
 }
 
 fn all_unique_nonempty(values: &[String]) -> bool {
@@ -2562,7 +2482,7 @@ fn validate_relative_path(path: &Path, name: &str) -> Result<()> {
     Ok(())
 }
 
-fn line_number(contents: &str, offset: usize) -> u32 {
+pub(super) fn line_number(contents: &str, offset: usize) -> u32 {
     u32::try_from(
         contents[..offset]
             .bytes()
@@ -3669,8 +3589,9 @@ impl RepositoryIntelligenceEvaluator<'_> {
             )?;
             return Ok(());
         };
-        self.validate_roadmap_manifest(path, contents, context)?;
-        let blocks = html_comment_blocks(contents, "roadmap-step");
+        let document = MarkdownDocument::new(contents);
+        self.validate_roadmap_manifest(path, contents, &document, context)?;
+        let blocks = document.comments("roadmap-step", contents);
         if blocks.is_empty() {
             self.emit(
                 context,
@@ -3696,8 +3617,16 @@ impl RepositoryIntelligenceEvaluator<'_> {
             let segment_end = blocks
                 .get(index + 1)
                 .map_or(contents.len(), |next| next.start);
-            let segment = &contents[block.end..segment_end];
-            let step = self.validate_roadmap_step(path, block.line, metadata, segment, context)?;
+            let segment = &document.visible[block.end..segment_end];
+            let source_segment = &contents[block.end..segment_end];
+            let step = self.validate_roadmap_step(
+                path,
+                block.line,
+                metadata,
+                segment,
+                source_segment,
+                context,
+            )?;
             let id = step.metadata.id.clone();
             if let Some(previous) = context.roadmap_steps.insert(id.clone(), step) {
                 self.emit(
@@ -3718,9 +3647,10 @@ impl RepositoryIntelligenceEvaluator<'_> {
         &self,
         path: &Path,
         contents: &str,
+        document: &MarkdownDocument,
         context: &mut EvaluationContext,
     ) -> Result<()> {
-        let blocks = html_comment_blocks(contents, "roadmap-manifest");
+        let blocks = document.comments("roadmap-manifest", contents);
         if blocks.len() != 1 {
             self.emit(
                 context,
@@ -3776,6 +3706,7 @@ impl RepositoryIntelligenceEvaluator<'_> {
         line: u32,
         metadata: RoadmapStepMetadata,
         segment: &str,
+        source_segment: &str,
         context: &mut EvaluationContext,
     ) -> Result<RoadmapStep> {
         if !valid_step_id(&metadata.id)
@@ -3795,14 +3726,12 @@ impl RepositoryIntelligenceEvaluator<'_> {
                 ),
             )?;
         }
-        let heading_matches = segment.lines().any(|candidate| {
-            let trimmed = candidate.trim_start();
-            let hashes = trimmed.bytes().take_while(|byte| *byte == b'#').count();
-            (3..=6).contains(&hashes)
-                && trimmed[hashes..]
-                    .trim_start()
-                    .starts_with(&format!("{} ", metadata.id))
-        });
+        let heading_matches =
+            intelligence_markdown::headings(segment)
+                .iter()
+                .any(|(level, text, _)| {
+                    (3..=6).contains(level) && text.starts_with(&format!("{} ", metadata.id))
+                });
         if !heading_matches {
             self.emit(
                 context,
@@ -3814,10 +3743,7 @@ impl RepositoryIntelligenceEvaluator<'_> {
                 ),
             )?;
         }
-        let outcome = segment
-            .lines()
-            .find_map(|candidate| candidate.strip_prefix("**Outcome:**"))
-            .map(str::trim);
+        let outcome = intelligence_markdown::field(source_segment, segment, "**Outcome:**");
         if outcome.is_none_or(str::is_empty) {
             self.emit(
                 context,
@@ -3837,7 +3763,9 @@ impl RepositoryIntelligenceEvaluator<'_> {
                 checklist_complete += 1;
             }
         }
-        if checklist_total == 0 || !segment.contains("**Exit criteria:**") {
+        if checklist_total == 0
+            || intelligence_markdown::field(source_segment, segment, "**Exit criteria:**").is_none()
+        {
             self.emit(
                 context,
                 ROADMAP_STRUCTURE_RULE,
@@ -3845,10 +3773,9 @@ impl RepositoryIntelligenceEvaluator<'_> {
                 format!("roadmap step {} needs checklist exit criteria", metadata.id),
             )?;
         }
-        if let Some(body_state) = segment
-            .lines()
-            .find_map(|candidate| candidate.strip_prefix("**State:**"))
-            .map(|state| state.trim().trim_matches('`'))
+        if let Some(body_state) =
+            intelligence_markdown::field(source_segment, segment, "**State:**")
+                .map(|state| state.trim_matches('`'))
         {
             if !body_state.eq_ignore_ascii_case(&metadata.status) {
                 self.emit(
