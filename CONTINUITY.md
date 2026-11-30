@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-11-30T07:05:55Z"
+  updated_at: "2026-11-30T07:22:54Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -63,34 +63,40 @@ work:
       overlapping continuity snapshots before any authorized merge.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/94
-      - https://github.com/egohygiene/egolint/issues/92
+      - https://github.com/egohygiene/egolint/pull/120
+      - https://github.com/egohygiene/egolint/pull/121
       - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
     revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
     ref: refs/heads/main
-    verified_at: "2026-11-30T07:05:55Z"
+    verified_at: "2026-11-30T07:22:54Z"
   candidate:
     branch: fix/isolated-preview-94-20261130
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#120
+      url: https://github.com/egohygiene/egolint/pull/120
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: "2026-11-30T07:05:55Z"
+    observed_at: "2026-11-30T07:22:54Z"
     default_branch_revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: open
     notes:
-      Remote main remains dcd4fc2, issue94 is open and prior97 is closed; no existing competing fix-preview
-      PR was observed before opening this candidate. Prior continuity described already-merged97 source.
-      This candidate is unmerged and does not imply publication.
-  parallel_changes: []
+      Verified main dcd4fc2, open issue94 and open draftPR120 at functional head708b126 before this
+      metadata-only followup. Independent draftPR121 was open at c6cef814 and remains under review/correction.
+      This checkpoint records actual review references; neither candidate is merged or published.
+  parallel_changes:
+    - provider: github
+      id: egohygiene/egolint#121
+      url: https://github.com/egohygiene/egolint/pull/121
 review:
   status: partial
-  reviewed_at: "2026-11-30T07:05:55Z"
+  reviewed_at: "2026-11-30T07:22:54Z"
   reviewed_by: Codex
   evidence:
     - command: cargo test --locked --test fix_pipeline; baseline and repaired actual CLI controls
@@ -124,6 +130,15 @@ review:
       notes:
         Pinned schema/formats and native structural/semantic/current-base checks pass with the expected
         proposed/unreleased owner-input observe warning. No released conformer qualification is claimed.
+    - command:
+        Live PR/main/issue readback; metadata-only pinned schema/formats, native continuity, budgets,
+        formatting and whitespace checks
+      outcome: limited
+      observed_at: "2026-11-30T07:22:54Z"
+      notes:
+        PR120 and parallelPR121 references are recorded. Product source/test/guide bytes remain identical
+        to functional708b126; original285-test and peer evidence clocks above are preserved. Native continuity
+        remains valid with only the expected proposed/unreleased-owner observe warning.
   environment_limitations:
     - Actual MegaLinter/container runtime was simulated; Docker/Podman engine integration is a separate
       qualification gate.
@@ -164,8 +179,9 @@ Construct exact trusted snapshots with Git executable modes and retain all exist
 
 ## State snapshot
 
-Base main is dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e. Issue94 is open and this independent candidate
-is unmerged. The containing candidate revision and pre-PR reference remain null.
+Base main is dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e. Issue94 and draftPR120 were open when observed;
+its functional head was708b126 before this metadata followup. The containing candidate revision
+remains null; the actual PR reference is recorded. No merge is inferred.
 
 ## Completed and material changes
 
@@ -179,7 +195,8 @@ snapshot behavior and tested platform boundaries.
 Both reported regressions failed on the original source and pass after repair. Current CLI controls
 cover default/custom configs, inherited policy, ordinary/nested/leading-dash executables, exact trees,
 unchanged raw index/content and hostile refusals. Exact completed project commands and counts are above.
-Independent source review found no actionable concern; this is local orchestration evidence.
+Independent source review found no actionable concern; this is local orchestration evidence. The
+metadata followup preserves those original proof clocks and changes no product source or test.
 
 ## Blockers, risks, unknowns, and deferred work
 
@@ -193,9 +210,9 @@ reconcile shared continuity prose to the actual resulting state instead of conca
 
 ## Parallel changes and reconciliation
 
-Issue92 is being repaired on an independent current-main branch; no parallel PR reference existed
-when observed. Product source is disjoint; both
-branches refresh root CONTINUITY.md, so whichever merges second needs semantic checkpoint reconciliation.
+Independent draftPR121 carries issue92 grammar work and was open at c6cef814 when observed; later
+corrections require fresh readback. Product source is disjoint, while both branches refresh root
+CONTINUITY.md. Whichever merges second needs semantic checkpoint reconciliation and combined-state checks.
 No ADR is required for this localized correctness repair; policy and release ownership are unchanged.
 
 ## Privacy and redaction
