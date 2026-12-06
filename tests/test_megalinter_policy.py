@@ -71,7 +71,7 @@ class MegaLinterPolicyTests(unittest.TestCase):
         dependency_debt = json.loads(
             megalinter_policy.PROFILE_SNAPSHOT_PATHS["dependency-debt"].read_text(encoding="utf-8")
         )
-        self.assertEqual(len(fast["selected"]), 12)
+        self.assertEqual(len(fast["selected"]), 13)
         self.assertFalse(fast["validate_all_codebase"])
         self.assertTrue(holistic["validate_all_codebase"])
         self.assertIn("REPOSITORY_BETTERLEAKS", fast["selected"])
@@ -190,7 +190,7 @@ class MegaLinterPolicyTests(unittest.TestCase):
         )
         self.assertEqual(
             self.matrix_by_id["PYTHON_RUFF_FORMAT"]["profiles"]["fast"],
-            "disabled_by_profile",
+            "selected",
         )
         self.assertEqual(
             self.matrix_by_id["PYTHON_RUFF_FORMAT"]["profiles"]["holistic"],

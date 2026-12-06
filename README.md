@@ -159,6 +159,7 @@ variables, and CLI options. User and local files are skipped when `CI` is truthy
 - [Architecture](docs/architecture.md)
 - [Identity Brand Kit](docs/identity.md)
 - [Configuration](docs/configuration.md)
+- [Canonical formatter ownership and editor parity](docs/formatter-ownership.md)
 - [Dogfooding and self-consumer proof](docs/dogfooding.md)
 - [Adaptive JSONSkooma capability](docs/json-skooma-evaluation.md)
 - [Versioned consumer integrations](integrations/README.md)

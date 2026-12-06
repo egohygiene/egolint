@@ -1,0 +1,653 @@
+{
+  "$schema": "../../schemas/formatter-ownership.schema.json",
+  "schema_version": 1,
+  "id": "egolint/formatter-ownership",
+  "version": "1.0.0",
+  "precedence": [
+    "excluded",
+    "package-profile",
+    "file-class",
+    "lint-only-or-unknown"
+  ],
+  "package_profile": {
+    "manifest": "egolint.javascript-package-quality.json",
+    "field": "package_path",
+    "formatter": "biome",
+    "scope": "validated manifest package_path; manifest ignore takes precedence"
+  },
+  "exclusions": [
+    {
+      "patterns": [
+        "**/.git/**",
+        "**/node_modules/**",
+        "**/.venv/**",
+        "**/venv/**",
+        "**/target/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/coverage/**",
+        "**/generated/**",
+        "**/.reports/**",
+        "**/__pycache__/**"
+      ],
+      "reason": "dependency, build, generated or report tree"
+    }
+  ],
+  "tools": {
+    "ruff": {
+      "extension": "charliermarsh.ruff",
+      "adapter": "stdin",
+      "argv": [
+        "ruff",
+        "format",
+        "--no-force-exclude",
+        "--no-respect-gitignore",
+        "--no-cache",
+        "--config",
+        "{policy}/.config/lint/python/ruff.toml",
+        "--stdin-filename",
+        "{path}",
+        "-"
+      ],
+      "version": "0.16.2",
+      "version_argv": ["ruff", "--version"],
+      "version_prefix": "ruff 0.16.2"
+    },
+    "biome": {
+      "extension": "biomejs.biome",
+      "adapter": "stdin",
+      "argv": [
+        "node",
+        "{policy}/node_modules/@biomejs/biome/bin/biome",
+        "format",
+        "--config-path",
+        "{policy}/.config/lint/javascript/biome.package-quality.json",
+        "--stdin-file-path",
+        "{path}"
+      ],
+      "version": "2.5.9",
+      "version_argv": [
+        "node",
+        "{policy}/node_modules/@biomejs/biome/bin/biome",
+        "--version"
+      ],
+      "version_prefix": "Version: 2.5.9"
+    },
+    "prettier": {
+      "extension": "esbenp.prettier-vscode",
+      "adapter": "stdin",
+      "argv": [
+        "node",
+        "{policy}/node_modules/prettier/bin/prettier.cjs",
+        "--ignore-path",
+        "{null}",
+        "--config",
+        "{policy}/.config/lint/javascript/prettier.config.mjs",
+        "--stdin-filepath",
+        "{path}"
+      ],
+      "version": "3.9.6",
+      "version_argv": [
+        "node",
+        "{policy}/node_modules/prettier/bin/prettier.cjs",
+        "--version"
+      ],
+      "version_prefix": "3.9.6"
+    },
+    "shfmt": {
+      "extension": "mkhl.shfmt",
+      "adapter": "stdin",
+      "argv": ["shfmt", "--filename", "{path}"],
+      "version": "3.13.1",
+      "version_argv": ["shfmt", "--version"],
+      "version_prefix": "v3.13.1"
+    },
+    "rustfmt": {
+      "extension": "rust-lang.rust-analyzer",
+      "adapter": "stdin",
+      "argv": [
+        "rustfmt",
+        "+1.85.1",
+        "--edition",
+        "2024",
+        "--config-path",
+        "{policy}/.config/lint/rust/rustfmt.toml",
+        "--emit",
+        "stdout"
+      ],
+      "version": "1.85.1",
+      "version_argv": ["rustfmt", "+1.85.1", "--version"],
+      "version_prefix": "rustfmt 1.8.0-stable"
+    },
+    "clang-format": {
+      "extension": "xaver.clang-format",
+      "adapter": "stdin",
+      "argv": [
+        "clang-format",
+        "--style=file:{policy}/.config/lint/cpp/.clang-format",
+        "--assume-filename={path}"
+      ],
+      "version": "22.1.3",
+      "version_argv": ["clang-format", "--version"],
+      "version_prefix": "clang-format version 22.1.3"
+    },
+    "cljstyle": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "csharpier": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "dotnet-format": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "ktlint": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "stylua": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "php-cs-fixer": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "powershell-formatter": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "rstfmt": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "rubocop": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "snakefmt": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "sqlfluff": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "terraform-fmt": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    },
+    "terragrunt": {
+      "extension": null,
+      "adapter": "engine-only",
+      "argv": []
+    }
+  },
+  "file_classes": [
+    {
+      "id": "python",
+      "extensions": [".py", ".pyi", ".ipynb"],
+      "formatter": "ruff",
+      "package_formatter": null,
+      "compatibility": ["black", "isort", "nbqa-ruff-format"],
+      "lint_only": [
+        "PYTHON_RUFF",
+        "PYTHON_FLAKE8",
+        "PYTHON_MYPY",
+        "PYTHON_PYLINT",
+        "PYTHON_PYRIGHT",
+        "PYTHON_BANDIT"
+      ],
+      "safe_autofix": true,
+      "editor_language_ids": ["python"],
+      "megalinter_ids": ["PYTHON_RUFF_FORMAT"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "javascript",
+      "extensions": [".js", ".mjs", ".cjs", ".jsx"],
+      "formatter": "prettier",
+      "package_formatter": "biome",
+      "compatibility": ["javascript-standard"],
+      "lint_only": ["JAVASCRIPT_ES", "JSX_ESLINT", "oxlint"],
+      "safe_autofix": true,
+      "editor_language_ids": ["javascript", "javascriptreact"],
+      "megalinter_ids": ["JAVASCRIPT_PRETTIER"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "typescript",
+      "extensions": [".ts", ".mts", ".cts", ".tsx"],
+      "formatter": "prettier",
+      "package_formatter": "biome",
+      "compatibility": ["typescript-standard"],
+      "lint_only": ["TYPESCRIPT_ES", "TSX_ESLINT", "oxlint"],
+      "safe_autofix": true,
+      "editor_language_ids": ["typescript", "typescriptreact"],
+      "megalinter_ids": ["TYPESCRIPT_PRETTIER"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "json",
+      "extensions": [".json", ".jsonc"],
+      "formatter": "prettier",
+      "package_formatter": "biome",
+      "compatibility": [],
+      "lint_only": ["JSON_JSONLINT", "JSON_NPM_PACKAGE_JSON_LINT", "JSON_V8R"],
+      "safe_autofix": true,
+      "editor_language_ids": ["json", "jsonc"],
+      "megalinter_ids": ["JSON_PRETTIER"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "json5",
+      "extensions": [".json5"],
+      "formatter": "prettier",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["json5"],
+      "megalinter_ids": [],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "css",
+      "extensions": [".css"],
+      "formatter": "prettier",
+      "package_formatter": "biome",
+      "compatibility": [],
+      "lint_only": ["CSS_STYLELINT"],
+      "safe_autofix": true,
+      "editor_language_ids": ["css"],
+      "megalinter_ids": [],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "stylesheet",
+      "extensions": [".scss", ".less", ".pcss", ".postcss"],
+      "formatter": "prettier",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": ["CSS_STYLELINT"],
+      "safe_autofix": true,
+      "editor_language_ids": ["scss", "less"],
+      "megalinter_ids": [],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "graphql",
+      "extensions": [".graphql", ".gql"],
+      "formatter": "prettier",
+      "package_formatter": "biome",
+      "compatibility": [],
+      "lint_only": ["GRAPHQL_GRAPHQL_SCHEMA_LINTER"],
+      "safe_autofix": true,
+      "editor_language_ids": ["graphql"],
+      "megalinter_ids": [],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "yaml",
+      "extensions": [".yaml", ".yml"],
+      "formatter": "prettier",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [
+        "YAML_YAMLLINT",
+        "ACTION_ACTIONLINT",
+        "ANSIBLE_ANSIBLE_LINT"
+      ],
+      "safe_autofix": true,
+      "editor_language_ids": ["yaml"],
+      "megalinter_ids": ["YAML_PRETTIER"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "markdown",
+      "extensions": [".md", ".mdx", ".markdown"],
+      "formatter": "prettier",
+      "package_formatter": null,
+      "compatibility": ["mdformat", "MARKDOWN_MARKDOWN_TABLE_FORMATTER"],
+      "lint_only": ["MARKDOWN_MARKDOWNLINT", "MARKDOWN_RUMDL"],
+      "safe_autofix": true,
+      "editor_language_ids": ["markdown", "mdx"],
+      "megalinter_ids": [],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "html",
+      "extensions": [".html", ".htm", ".vue", ".svelte"],
+      "formatter": "prettier",
+      "package_formatter": null,
+      "compatibility": ["HTML_DJLINT"],
+      "lint_only": ["HTML_HTMLHINT"],
+      "safe_autofix": true,
+      "editor_language_ids": ["html", "vue", "svelte"],
+      "megalinter_ids": [],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "shell",
+      "extensions": [".sh", ".bash", ".dash", ".ksh"],
+      "formatter": "shfmt",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": ["BASH_SHELLCHECK", "BASH_EXEC"],
+      "safe_autofix": true,
+      "editor_language_ids": ["shellscript"],
+      "megalinter_ids": ["BASH_SHFMT"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "rust",
+      "extensions": [".rs"],
+      "formatter": "rustfmt",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": ["RUST_CLIPPY"],
+      "safe_autofix": true,
+      "editor_language_ids": ["rust"],
+      "megalinter_ids": [],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "c",
+      "extensions": [".c", ".h"],
+      "formatter": "clang-format",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": ["C_CPPCHECK", "C_CPPLINT"],
+      "safe_autofix": true,
+      "editor_language_ids": ["c"],
+      "megalinter_ids": ["C_CLANG_FORMAT"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "cpp",
+      "extensions": [
+        ".cpp",
+        ".cc",
+        ".hpp",
+        ".cxx",
+        ".cu",
+        ".hxx",
+        ".c++",
+        ".hh",
+        ".h++",
+        ".cuh"
+      ],
+      "formatter": "clang-format",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": ["CPP_CPPCHECK", "CPP_CPPLINT"],
+      "safe_autofix": true,
+      "editor_language_ids": ["cpp"],
+      "megalinter_ids": ["CPP_CLANG_FORMAT"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "clojure",
+      "extensions": [".clj", ".cljs", ".cljc", ".edn"],
+      "formatter": "cljstyle",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["clojure"],
+      "megalinter_ids": ["CLOJURE_CLJSTYLE"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "csharp",
+      "extensions": [".cs", ".csproj", ".props", ".targets", ".config"],
+      "formatter": "csharpier",
+      "package_formatter": null,
+      "compatibility": ["CSHARP_DOTNET_FORMAT"],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["csharp"],
+      "megalinter_ids": ["CSHARP_CSHARPIER"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "vb",
+      "extensions": [".vb"],
+      "formatter": "dotnet-format",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["vb"],
+      "megalinter_ids": ["VBDOTNET_DOTNET_FORMAT"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "kotlin",
+      "extensions": [".kt", ".kts"],
+      "formatter": "ktlint",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["kotlin"],
+      "megalinter_ids": ["KOTLIN_KTLINT"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "lua",
+      "extensions": [".lua"],
+      "formatter": "stylua",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["lua"],
+      "megalinter_ids": ["LUA_STYLUA"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "php",
+      "extensions": [".php"],
+      "formatter": "php-cs-fixer",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["php"],
+      "megalinter_ids": ["PHP_PHPCSFIXER"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "powershell",
+      "extensions": [
+        ".ps1",
+        ".psm1",
+        ".psd1",
+        ".ps1xml",
+        ".pssc",
+        ".psrc",
+        ".cdxml"
+      ],
+      "formatter": "powershell-formatter",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["powershell"],
+      "megalinter_ids": ["POWERSHELL_POWERSHELL_FORMATTER"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "rst",
+      "extensions": [".rst"],
+      "formatter": "rstfmt",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["restructuredtext"],
+      "megalinter_ids": ["RST_RSTFMT"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "ruby",
+      "extensions": [".rb"],
+      "formatter": "rubocop",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["ruby"],
+      "megalinter_ids": ["RUBY_RUBOCOP"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "snakemake",
+      "extensions": [".smk"],
+      "formatter": "snakefmt",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["snakemake"],
+      "megalinter_ids": ["SNAKEMAKE_SNAKEFMT"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "sql",
+      "extensions": [".sql"],
+      "formatter": "sqlfluff",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["sql"],
+      "megalinter_ids": ["SQL_SQLFLUFF"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "terraform",
+      "extensions": [".tf"],
+      "formatter": "terraform-fmt",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["terraform"],
+      "megalinter_ids": ["TERRAFORM_TERRAFORM_FMT"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "terragrunt",
+      "extensions": [".hcl"],
+      "formatter": "terragrunt",
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": [],
+      "safe_autofix": true,
+      "editor_language_ids": ["hcl"],
+      "megalinter_ids": ["TERRAFORM_TERRAGRUNT"],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    },
+    {
+      "id": "lint-only",
+      "extensions": [
+        ".bicep",
+        ".coffee",
+        ".dart",
+        ".env",
+        ".feature",
+        ".go",
+        ".groovy",
+        ".gvy",
+        ".gradle",
+        ".nf",
+        ".java",
+        ".tex",
+        ".pl",
+        ".pm",
+        ".t",
+        ".pyx",
+        ".pxd",
+        ".raku",
+        ".rakumod",
+        ".rakutest",
+        ".pm6",
+        ".pl6",
+        ".p6",
+        ".robot",
+        ".resource",
+        ".r",
+        ".R",
+        ".Rmd",
+        ".RMD",
+        ".scala",
+        ".swift",
+        ".proto",
+        ".xml",
+        ".xsd",
+        ".toml",
+        ".txt",
+        ".sass",
+        ".saas"
+      ],
+      "formatter": null,
+      "package_formatter": null,
+      "compatibility": [],
+      "lint_only": ["language-native-analyzers"],
+      "safe_autofix": false,
+      "editor_language_ids": [],
+      "megalinter_ids": [],
+      "conditions": "Git-visible regular source; exclusions first; package profile overrides class default."
+    }
+  ],
+  "behavior": {
+    "default": "check",
+    "staged": "check-only explicitly supplied regular paths; no import or semantic fixes",
+    "write": "explicit local opt-in; refuse in CI",
+    "preview": "isolated immutable Git snapshot; digest/base/post-tree for egolint apply-fix",
+    "code_actions": "off; import organization and lint fixes are separately requested operations"
+  },
+  "megalinter": {
+    "compatibility_only": [
+      "PYTHON_BLACK",
+      "PYTHON_ISORT",
+      "JAVASCRIPT_STANDARD",
+      "TYPESCRIPT_STANDARD",
+      "MARKDOWN_MARKDOWN_TABLE_FORMATTER",
+      "CSHARP_DOTNET_FORMAT"
+    ],
+    "package_scope_exclusions": [
+      "JAVASCRIPT_PRETTIER",
+      "TYPESCRIPT_PRETTIER",
+      "JSON_PRETTIER"
+    ],
+    "header_owner": "C_CLANG_FORMAT",
+    "header_other": "CPP_CLANG_FORMAT",
+    "check_apply_fixes": "none"
+  },
+  "repository_overlay": "egolint.formatters.json",
+  "language_contributions": {
+    "yaml": "redhat.vscode-yaml",
+    "graphql": "GraphQL.vscode-graphql",
+    "svelte": "svelte.svelte-vscode",
+    "vue": "Vue.volar",
+    "json5": "mrmlnc.vscode-json5",
+    "mdx": "unifiedjs.vscode-mdx"
+  }
+}

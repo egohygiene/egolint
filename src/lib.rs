@@ -7,6 +7,7 @@ pub mod debt;
 pub mod enforcement;
 pub mod error;
 pub mod fix;
+pub mod formatters;
 pub mod intelligence_coverage;
 pub mod issue_titles;
 pub mod javascript_architecture;

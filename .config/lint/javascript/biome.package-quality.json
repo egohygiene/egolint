@@ -8,9 +8,7 @@
       "!**/build/**",
       "!**/coverage/**",
       "!**/generated/**",
-      "!**/.reports/**",
-      "!schemas/repository-presentation.schema.json",
-      "!schemas/repository-presentation-report.schema.json"
+      "!**/.reports/**"
     ]
   },
   "formatter": {
@@ -20,7 +18,7 @@
     "lineEnding": "lf",
     "lineWidth": 100,
     "bracketSpacing": true,
-    "useEditorconfig": true
+    "useEditorconfig": false
   },
   "linter": {
     "enabled": false,

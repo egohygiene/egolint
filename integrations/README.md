@@ -12,6 +12,14 @@ manifest digest.
 
 ## GitHub Action
 
+The [formatter ownership contract](../docs/formatter-ownership.md) also derives
+the VS Code recommendations/settings, staged check dispatcher and formatting
+tasks. Source validation, isolated preview and explicit local writes remain
+separate operations. The integration bundle contains the policy/configuration
+inputs; native providers and the frozen Node toolchain must be installed
+explicitly. Editor generation for another workspace refers to that selected
+installation and refuses an unrepresentable nested package-language split.
+
 Pin both trust boundaries: use this action at a reviewed full commit SHA and set `image` to an
 immutable `ghcr.io/egohygiene/egolint-full@sha256:...` reference. The action compiles the CLI from
 that checkout, runs Docker with network access disabled by default, and exposes only local artifact
