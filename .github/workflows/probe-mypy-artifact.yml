@@ -1,0 +1,81 @@
+---
+name: Inspect fixed Mypy artifact
+
+on:
+  push:
+    branches:
+      - probe/mypy-artifact-20261206
+    paths:
+      - .github/workflows/probe-mypy-artifact.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  inspect:
+    name: Bounded Mypy diagnostics
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Download the fixed evidence artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --hostname github.com \
+            repos/egohygiene/egolint/actions/artifacts/15979439842/zip \
+            > "$RUNNER_TEMP/egolint-mypy-evidence.zip"
+
+      - name: Verify bytes and print only public-source Mypy diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/egolint-mypy-evidence.zip" <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path, PurePosixPath
+          import re
+          import sys
+          import zipfile
+
+          archive = Path(sys.argv[1])
+          if archive.stat().st_size != 241218:
+              raise SystemExit("Fixed artifact size mismatch")
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != "ecdf618936a987ed0a0618cd122b0bdd97c21ef0f23edcb9c53bfd1ec0e44d19":
+              raise SystemExit("Fixed artifact digest mismatch")
+          public_paths = set(["scripts/benchmark_ast_grep.py","scripts/complementary_tools.py","scripts/json_skooma.py","scripts/package_integrations.py","scripts/render_image_profiles.py","scripts/repository_release_plan.py","scripts/validate_continuity_schema_parity.py","scripts/validate_megalinter_policy.py","scripts/validate_release_inputs.py","scripts/validate_release_request.py","scripts/validate_repository_release_sources.py","tests/__init__.py","tests/fixtures/complexipy/simple.py","tests/fixtures/consumers/clean/hello.py","tests/fixtures/consumers/findings/hello.py","tests/fixtures/deptry/src/example/__init__.py","tests/fixtures/devskim/valid.py","tests/fixtures/interrogate/documented.py","tests/fixtures/negative/complexipy/complex.py","tests/fixtures/negative/deptry/src/example/__init__.py","tests/fixtures/negative/interrogate/undocumented.py","tests/fixtures/negative/ruff-format/unformatted.py","tests/fixtures/negative/semgrep/dangerous_eval.py","tests/fixtures/negative/vulture/unused.py","tests/fixtures/python/greeting_service.py","tests/fixtures/python/test_greeting_service.py","tests/fixtures/structural/negative.py","tests/fixtures/structural/positive.py","tests/fixtures/vulture/valid.py","tests/test_complementary_tools.py","tests/test_image_profile_renderer.py","tests/test_integration_distribution.py","tests/test_json_skooma_adapter.py","tests/test_megalinter_policy.py","tests/test_megalinter_wrapper.py","tests/test_release_inputs.py","tests/test_release_request.py","tests/test_repository_contract_fixtures.py","tests/test_repository_release_plan.py","tests/test_repository_release_sources.py"])
+          ansi = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+          diagnostic = re.compile(
+              r"^(?P<path>(?:/tmp/lint/)?[A-Za-z0-9_./-]+\.py):"
+              r"(?P<line>[0-9]+)(?::(?P<column>[0-9]+))?:\s*"
+              r"error:\s*(?P<message>[^\r\n]+)$",
+              re.MULTILINE,
+          )
+          records = set()
+          with zipfile.ZipFile(archive) as bundle:
+              members = bundle.infolist()
+              if len(members) > 1000 or sum(item.file_size for item in members) > 20 * 1024 * 1024:
+                  raise SystemExit("Artifact inventory exceeds inspection bounds")
+              for member in members:
+                  member_path = PurePosixPath(member.filename)
+                  if member_path.is_absolute() or ".." in member_path.parts or member.file_size > 2 * 1024 * 1024:
+                      raise SystemExit("Unsafe or oversized artifact member")
+                  if "mypy" not in member.filename.lower() or member_path.suffix.lower() not in {".log", ".txt"}:
+                      continue
+                  text = ansi.sub("", bundle.read(member).decode("utf-8", errors="strict"))
+                  for match in diagnostic.finditer(text):
+                      path = match["path"].removeprefix("/tmp/lint/")
+                      if path not in public_paths:
+                          raise SystemExit("A diagnostic path is outside the fixed public source inventory")
+                      message = match["message"]
+                      if len(message) > 1000 or any(ord(char) < 32 for char in message):
+                          raise SystemExit("A diagnostic message exceeds inspection bounds")
+                      records.add((path, int(match["line"]), int(match["column"] or "0"), message))
+          if not 1 <= len(records) <= 10:
+              raise SystemExit("Expected a bounded nonempty Mypy finding set")
+          for path, line, column, message in sorted(records):
+              print(json.dumps({"path": path, "line": line, "column": column, "message": message}, ensure_ascii=True))
+          print(json.dumps({"verified_artifact": 15979439842, "diagnostic_count": len(records)}))
+          PY
