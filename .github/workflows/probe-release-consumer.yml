@@ -20,9 +20,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      CARGO_TARGET_DIR: "${{ runner.temp }}/egolint-producer-target"
       RUSTUP_TOOLCHAIN: "1.85.1"
     steps:
+      - name: Prepare ephemeral build paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'CARGO_TARGET_DIR=%s/egolint-producer-target\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Check out the exact reviewed producer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
