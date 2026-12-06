@@ -1,5 +1,7 @@
 //! Native, versioned Egolint rule packs.
 
+mod intelligence_markdown;
+mod intelligence_references;
 pub mod inventory;
 pub mod portability;
 pub mod repository_continuity;

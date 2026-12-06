@@ -214,6 +214,37 @@ GitHub URLs are validated structurally only. Reachability, visibility, and live 
 separate read-only evidence collector so an offline semantic run cannot leak protected content or
 vary with network state.
 
+## Markdown and reference boundaries
+
+ADR anatomy, index links and roadmap records use one bounded Markdown representation. The pinned
+`pulldown-cmark` parser supplies source ranges; HTML rendering and its optional dependencies are
+disabled. Fenced and indented code, inline code and escaped examples cannot supply required
+anatomy, index entries, roadmap metadata or checklist/state records. Examples beside real records
+cannot add duplicate graph nodes or edges. Indentation follows Markdown context: an indented list
+continuation is not automatically a code block.
+
+Required ADR sections match complete level-two ATX headings in their canonical order; matching
+words inside prose, code or another heading level do not count. Duplicate live required sections
+fail. Source ranges preserve byte offsets and line breaks, including Unicode prose, and diagnostics
+refer to the original source. Roadmap metadata must be a real named HTML comment. Real field
+markers may retain code-formatted values such as `` **State:** `Complete` ``.
+
+HTTP evidence uses bounded ASCII URI grammar: HTTP(S), a nonempty DNS/IPv4 or bracketed IPv6 host,
+an optional numeric port, and valid percent escapes. Encoded path spaces are supported. Userinfo,
+raw whitespace/control characters, encoded controls, backslashes, invalid hosts/ports and malformed
+escapes fail. Canonical GitHub issue/PR URLs additionally require HTTPS on literal `github.com`, a
+valid nonempty owner/repository and a positive decimal number. Commit evidence requires the full
+40-character lowercase hexadecimal revision. Issue/PR/commit targets retain the existing exact-path
+boundary: query strings, fragments, extra segments and encoded identity separators are not canonical
+references. Roadmap shorthand uses the same owner/repository and positive-number rules.
+
+These checks are offline and do not normalize identity, fetch destinations, establish reachability,
+or authenticate a human approval. Malformed-link diagnostics name the field/kind without copying
+its URL payload. Human disposition, exceptions and policy-owner authority retain their independent
+checks. The accepted ADR pins, proposed roadmap authority, rule IDs and version-1 reports are
+unchanged. The native CLI controls in `tests/adr_policy_owner_pipeline.rs` cover paired real/literal
+records, valid/malformed references, deterministic locations and preservation of consumer files.
+
 ## Fixtures and trust boundary
 
 Positive fixtures include a proposed ADR, a valid accepted/superseded pair, a two-step roadmap,

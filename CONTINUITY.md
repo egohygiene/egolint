@@ -7,23 +7,23 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-11-30T07:22:54Z"
+  updated_at: "2026-12-06T08:56:46Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
   purpose:
-    Restore isolated fix previews for supported custom MegaLinter configuration and ordinary tracked
-    executable files.
+    Integrate the Markdown/reference repair with the merged isolated-preview repair and qualify their
+    combined source.
   includes:
-    - One workspace-relative custom-config representation, candidate-local inherited policy and exact trusted
-      snapshot construction.
-    - Actual CLI preview/default/custom/executable and hostile-refusal controls; original tracked content,
-      modes and index preservation.
+    - Native Markdown/reference validation from121 and isolated configuration/executable preview repair from
+      merged120.
+    - Selected combined-source checks, attributed historical proof, current merge/issue evidence and known hosted
+      debt.
   excludes:
-    - Actual MegaLinter/container and non-Linux qualification, hosted CI, release publication and broader
-      M2 work.
+    - Release, policy ratification, consumer/fleet adoption, human approval and new runtime/platform qualification.
+    - Unrelated cleanup, hosted workflow dispatch, settings changes, private data and raw adapter logs.
   precedence:
     - user-and-runtime-instructions
     - scoped-repository-instructions
@@ -32,118 +32,137 @@ scope:
     - continuity-checkpoint
   canonical_sources:
     - AGENTS.md
-    - src/fix.rs
-    - src/plan.rs
-    - tests/fix_pipeline.rs
-    - docs/configuration.md
+    - ARCHITECTURE.md
     - docs/architecture.md
-    - docs/security.md
-    - https://github.com/egohygiene/egolint/issues/94
+    - docs/repository-intelligence.md
     - https://github.com/egohygiene/egolint/issues/42
+    - https://github.com/egohygiene/egolint/issues/92
+    - https://github.com/egohygiene/egolint/pull/120
+    - https://github.com/egohygiene/egolint/pull/121
+    - https://github.com/egohygiene/egolint/blob/cb9a077c8ce53d8b336b3b4dd2218ee18d49483d/CONTINUITY.md
+    - https://github.com/egohygiene/egolint/blob/8c07fb03a8869f2311f82ee968aca48b193326d3/CONTINUITY.md
 work:
   objective:
-    Restore isolated fix previews for supported custom MegaLinter configuration and ordinary
-    tracked executable files.
+    Integrate the Markdown/reference repair with the merged isolated-preview repair and qualify their
+    combined source.
   success_conditions:
-    - Default/custom configuration and ordinary/nested/leading-dash executable consumers reach the bounded
-      runtime and generate only the intended patch.
-    - Candidate index population precedes executable restoration; exact base-tree matching and explicit
-      path argument separation remain mandatory.
-    - Escaping/missing/uncommitted inputs, symlink/gitlink shapes and base-tree mismatch refuse before runtime;
-      original content/index remain unchanged.
+    - Both native repairs retain their source, tests and documented boundaries.
+    - Shared checkpoint distinguishes actual merged120, open121 and combined-source proof from earlier individual
+      receipts.
+    - Current source checks and deterministic continuity structure pass; historical hosted Dogfood failure remains
+      explicit.
   active_issue:
     provider: github
-    id: egohygiene/egolint#94
-    url: https://github.com/egohygiene/egolint/issues/94
+    id: egohygiene/egolint#92
+    url: https://github.com/egohygiene/egolint/issues/92
   next:
     kind: action
-    id: review-isolated-fix-preview-94
+    id: merge-reconciled-121-and-verify-main
     description:
-      Review this bounded94 candidate and independent92 grammar repair against roadmap42; reconcile
-      overlapping continuity snapshots before any authorized merge.
+      Complete the authorized ordinary merge of reconciled121, verify main/issue state and consult
+      roadmap42 for the next bounded owner checkpoint.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/pull/120
       - https://github.com/egohygiene/egolint/pull/121
       - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
+    revision: e6e93239681265da48bc6cf1938f62652a3aeeb4
     ref: refs/heads/main
-    verified_at: "2026-11-30T07:22:54Z"
+    verified_at: "2026-12-06T08:54:27Z"
   candidate:
-    branch: fix/isolated-preview-94-20261130
+    branch: fix/adr-markdown-references-92-20261130
     revision: null
     pull_request:
       provider: github
-      id: egohygiene/egolint#120
-      url: https://github.com/egohygiene/egolint/pull/120
+      id: egohygiene/egolint#121
+      url: https://github.com/egohygiene/egolint/pull/121
     handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: "2026-11-30T07:22:54Z"
-    default_branch_revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
+    observed_at: "2026-12-06T08:54:27Z"
+    default_branch_revision: e6e93239681265da48bc6cf1938f62652a3aeeb4
     issue_state: open
     pull_request_state: open
     notes:
-      Verified main dcd4fc2, open issue94 and open draftPR120 at functional head708b126 before this
-      metadata-only followup. Independent draftPR121 was open at c6cef814 and remains under review/correction.
-      This checkpoint records actual review references; neither candidate is merged or published.
-  parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#121
-      url: https://github.com/egohygiene/egolint/pull/121
+      PR120 merged normally as e6e9323 after user authorization, with its head SHA checked; issue94 is
+      closed. PR121 was open at8c07fb03 before this followup; the integration conflict was confined to CONTINUITY.md;
+      both domain repairs are retained. Historical Dogfood failed PYTHON_MYPY with4 errors; Rust/native/image
+      checks passed. No failed check is relabeled green.
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-11-30T07:22:54Z"
+  reviewed_at: "2026-12-06T08:56:46Z"
   reviewed_by: Codex
   evidence:
     - command: cargo test --locked --test fix_pipeline; baseline and repaired actual CLI controls
       outcome: passed
       observed_at: "2026-11-30T07:05:55Z"
       notes:
-        Both reported baseline regressions reproduced. Current six integration tests pass, including
-        eight default/custom × executable-shape cases, CLI override, candidate-only inherited input and
-        hostile controls. The simulator checks exact candidate tree/config/mode; original raw index and
-        tracked data are preserved.
+        Both reported baseline regressions reproduced. Current six integration tests pass, including eight
+        default/custom × executable-shape cases, CLI override, candidate-only inherited input and hostile controls.
+        The simulator checks exact candidate tree/config/mode; original raw index and tracked data are preserved.
     - command:
-        cargo fmt --all --check; cargo clippy --all-targets --all-features --locked -- -D warnings;
-        cargo test --all-targets --all-features --locked
+        cargo fmt --all --check; cargo clippy --all-targets --all-features --locked -- -D warnings; cargo
+        test --all-targets --all-features --locked
       outcome: passed
       observed_at: "2026-11-30T07:05:55Z"
       notes:
-        "Pinned Rust1.85.1: formatting and warnings-as-errors checks pass; 285 tests pass across 20
-        suites with zero failures or ignored tests. Focused fix/plan/config units also passed before the
-        full run."
-    - command: Independent read-only source review; Prettier3.9.6 docs/architecture.md; git diff --check
+        "Pinned Rust1.85.1: formatting and warnings-as-errors checks pass; 285 tests pass across 20 suites
+        with zero failures or ignored tests. Focused fix/plan/config units also passed before the full run."
+    - command:
+        Actual native CLI baseline-to-repaired grammar controls with unchanged-main intelligence source
+        attribution
       outcome: passed
-      observed_at: "2026-11-30T07:05:55Z"
+      observed_at: "2026-11-30T07:11:24Z"
       notes:
-        Peer found no actionable source concern. Relative configuration, root-relative EXTENDS hashing
-        and post-add mode restoration match existing contracts. Guide formatting and whitespace checks pass.
-    - command:
-        Pinned vendored continuity schema/formats, twelve-section/budget check and native observe-mode
-        continuity comparison against exact main
+        Seven former false passes are valid/exit0 with the byte-identical main intelligence module in the
+        independent preview candidate, then invalid/exit1 after grammar repair. The baseline executable includes
+        unrelated preview fixes and is not claimed as pure-main or a release. Consumer tracked bytes are preserved.
+    - command: Trailing-blank YAML exact-location regression; final Rust checks and known-PR continuity refresh
       outcome: limited
-      observed_at: "2026-11-30T07:05:55Z"
+      observed_at: "2026-11-30T07:26:39Z"
       notes:
-        Pinned schema/formats and native structural/semantic/current-base checks pass with the expected
-        proposed/unreleased owner-input observe warning. No released conformer qualification is claimed.
-    - command:
-        Live PR/main/issue readback; metadata-only pinned schema/formats, native continuity, budgets,
-        formatting and whitespace checks
+        New source-line edge reproduced60 versus61, then normal/trailing-blank header controls pass. Final
+        fmt/strict Clippy and292 tests across20 suites pass. Earlier evidence clocks remain unchanged. Native/schema
+        handoff checks retain only the expected unreleased-owner observe limit; future combined PR120/121 state
+        is separate.
+    - command: GitHub PR/main/issue/check readback and semantic integration review
       outcome: limited
-      observed_at: "2026-11-30T07:22:54Z"
+      observed_at: "2026-12-06T08:50:13Z"
       notes:
-        PR120 and parallelPR121 references are recorded. Product source/test/guide bytes remain identical
-        to functional708b126; original285-test and peer evidence clocks above are preserved. Native continuity
-        remains valid with only the expected proposed/unreleased-owner observe warning.
+        PR120 ordinary merge e6e9323 succeeded;121 is reconciled above it. No other open EgoLint PRs were
+        observed. Legacy protection visibility is unavailable; normal provider merge enforcement is retained.
+        Prior holistic Dogfood reports4 MyPy errors in unchanged Python source; no hosted retry or rule bypass.
+    - command:
+        cargo fmt --all --check; cargo clippy --locked --all-targets --all-features -- -D warnings; cargo
+        test --locked --all-targets --all-features
+      outcome: passed
+      observed_at: "2026-12-06T08:54:27Z"
+      notes:
+        "Pinned Rust1.85.1: all 297 tests across 20 suites pass, zero failed/ignored. All4 preview and8
+        grammar domain files match their separately reviewed heads byte-for-byte; only CONTINUITY.md overlaps
+        and is semantically reconciled. This is fresh combined local proof, not hosted/container/release acceptance."
+    - command:
+        cargo run --quiet --locked -- --workspace . validate --repository-continuity .config/dogfood/repository-continuity.toml
+        --continuity-base e6e93239681265da48bc6cf1938f62652a3aeeb4 --continuity-head 8fa99e2399a602d6ad1c5ec43151dda151f979d4
+        --continuity-disposition updated --continuity-transition pull-request --continuity-live-verification
+        verified --continuity-live-evidence https://github.com/egohygiene/egolint/commit/e6e93239681265da48bc6cf1938f62652a3aeeb4
+        --continuity-live-evidence https://github.com/egohygiene/egolint/pull/120 --continuity-live-evidence
+        https://github.com/egohygiene/egolint/pull/121 --continuity-evaluation-date 2026-12-06
+      outcome: limited
+      observed_at: "2026-12-06T08:56:46Z"
+      notes:
+        Full-SHA native comparison exits0 with only the unreleased-owner observe warning; pinned schema/formats
+        and12-section/budget checks pass. Earlier precommit comparison was incomplete until merge ancestry existed;
+        symbolic HEAD was rejected before evaluation. No released conformer claim.
   environment_limitations:
-    - Actual MegaLinter/container runtime was simulated; Docker/Podman engine integration is a separate
-      qualification gate.
-    - Local Linux/Unix filesystem, Git and Bash proof only; macOS/Windows behavior is not inferred.
-    - No hosted workflow dispatch, signed publication or consumer/fleet adoption occurred.
+    - Actual engine integration and non-Linux behavior remain scoped by their original receipts; historical hosted
+      core/native/image success does not qualify this new combined head.
+    - Historical holistic Dogfood failed on4 PYTHON_MYPY errors; broader lint warnings remain debt, not source-regression
+      proof or a clean run.
+    - No release, signature, workflow dispatch, settings/policy activation or consumer/fleet adoption occurred.
     - Continuity owner inputs remain proposed/unreleased and observe-only.
 privacy:
   classification: public-repository
@@ -164,67 +183,48 @@ privacy:
 
 ## Purpose and precedence
 
-Repair isolated fix-preview orchestration under issue94. Runtime/user instructions, scoped guidance,
-verified live state and canonical source owners outrank this operational handoff.
+User/runtime and scoped guidance, live evidence and canonical owners outrank this checkpoint. It grants no authority.
 
 ## Resume protocol
 
-Read AGENTS, issue94, roadmap42, the fix source and configuration/security guides. Refresh main and
-PR state before review; the prior97 handoff described source already merged on main.
+Read AGENTS, architecture, roadmap42 and the live PRs. Refresh mutable claims; linked historical checkpoints retain their exact source/test clocks.
 
 ## Current objective and success conditions
 
-Use one supported workspace-relative custom-config representation in original and isolated plans.
-Construct exact trusted snapshots with Git executable modes and retain all existing refusal boundaries.
+Integrate121 above merged120, preserve both repairs and validate combined source with an evidence-grounded shared handoff.
 
 ## State snapshot
 
-Base main is dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e. Issue94 and draftPR120 were open when observed;
-its functional head was708b126 before this metadata followup. The containing candidate revision
-remains null; the actual PR reference is recorded. No merge is inferred.
+Main e6e9323 contains120. PR121 was open at8c07fb03 before this reconciliation; its containing revision remains null. This candidate does not claim its own future merge.
 
 ## Completed and material changes
 
-src/fix.rs reuses normalized relative inputs and populates the trusted index before restoring modes
-with explicit path separation. src/plan.rs hashes EXTENDS from the documented workspace root.
-The actual CLI matrix and hostile controls live in tests/fix_pipeline.rs; docs/architecture.md states
-snapshot behavior and tested platform boundaries.
+src/fix.rs and src/plan.rs retain relative candidate configuration, root-relative inheritance hashing and post-add executable restoration. src/rules/intelligence_markdown.rs, intelligence_references.rs and repository_intelligence.rs retain live Markdown/URI checks and original-source line offsets. Both test families and guide additions are preserved.
 
 ## Validation and review evidence
 
-Both reported regressions failed on the original source and pass after repair. Current CLI controls
-cover default/custom configs, inherited policy, ordinary/nested/leading-dash executables, exact trees,
-unchanged raw index/content and hostile refusals. Exact completed project commands and counts are above.
-Independent source review found no actionable concern; this is local orchestration evidence. The
-metadata followup preserves those original proof clocks and changes no product source or test.
+Front matter attributes285/292-test receipts to their original clocks. The pinned earlier checkpoints preserve full individual evidence. New combined checks are recorded separately; no source merge or green hosted status is inferred from historical proof.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No bounded source blocker observed. Actual engine/container integration, hosted execution, macOS/Windows,
-release and fleet adoption retain independent acceptance. Continuity owner inputs remain observe-only.
+The earlier holistic Dogfood run failed4 PYTHON_MYPY errors, with other classes as warnings. It is not a new combined-head test or a clean run. Actual engine/platform, release, adoption and human gates remain scoped separately; unreleased continuity inputs stay observe-only.
 
 ## Next dependency-ready work
 
-Review this candidate and independent92 grammar work under roadmap42. Merge only after maintainer review;
-reconcile shared continuity prose to the actual resulting state instead of concatenating snapshots.
+Complete the authorized ordinary121 merge and verify resulting main/issue state. Consult roadmap42 before new source work; broader acceptance is not inferred from these fixes.
 
 ## Parallel changes and reconciliation
 
-Independent draftPR121 carries issue92 grammar work and was open at c6cef814 when observed; later
-corrections require fresh readback. Product source is disjoint, while both branches refresh root
-CONTINUITY.md. Whichever merges second needs semantic checkpoint reconciliation and combined-state checks.
-No ADR is required for this localized correctness repair; policy and release ownership are unchanged.
+120 is merged;121 incorporates its source and semantics. Shared checkpoint conflict is reconciled by current evidence. No other open EgoLint PR was observed; refresh before later work.
 
 ## Privacy and redaction
 
-Public source and synthetic fixtures only. Credentials, private context, raw logs and private paths
-remain excluded. A trusted simulator proves orchestration, not real MegaLinter or publication behavior.
+Public source facts and synthetic fixtures only; no credentials, raw logs, personal/private context or local paths enter this handoff.
 
 ## Handoff update protocol
 
-Keep functional source, containing metadata, current provider observations and older proof clocks
-separate. Check pinned schema/formats, native source comparison and target state immediately before review.
+After domain checks, refresh live/source evidence, validate pinned schema/formats, twelve headings/budgets and native exact-base semantics. Preserve receipt clocks.
 
 ## Compaction and supersession
 
-Retain twelve sections below240 lines and16,384 bytes. Canonical sources and Git retain history.
+Remain below240 lines and16,384bytes. Git, linked individual checkpoints and the work tracker retain history; this file is operational navigation.
