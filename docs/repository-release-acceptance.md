@@ -161,8 +161,9 @@ not establish signing, registry acceptance or consumer adoption; those external 
 
 ## Historical original-checkpoint source evidence — 2026-10-30
 
-The source results in this table describe the original integrated v1 checkpoint. Later merged publisher and qualification evidence changes the current verdict; it does not rewrite
-those receipts.
+The source results in this table describe the original integrated v1 checkpoint.
+Later merged publisher and qualification evidence changes the current verdict;
+it does not rewrite those receipts.
 References to then-open #68/#69 describe that historical observation, not current tracker state.
 
 | Original #29 criterion                                                                                          | Source evidence available for review                                                                                                                                                                                  | Acceptance still required                                                                                                       |
@@ -235,9 +236,10 @@ the local process result or folded into a false completed parent state.
 
 For bounded preparation, the current qualified implementation pin is
 `7387cd7a2b034a24373fbf24faa0a177a2f64204`. The original PR #110 pin
-`4e7cc53491a27da5b361ca7ff56568d05fc07701` remains historical evidence for the #91 correction,
-#68 matrix and #69 archive repair. Use a clean disposable producer checkout and verify that exact commit before building or
-replaying controls. The pinned Rust toolchain and lockfiles remain part of the source contract:
+`4e7cc53491a27da5b361ca7ff56568d05fc07701` remains historical evidence for the #91
+correction, #68 matrix and #69 archive repair. Use a clean disposable producer
+checkout and verify that exact commit before building or replaying controls.
+The pinned Rust toolchain and lockfiles remain part of the source contract:
 
 ```sh
 producer_revision="7387cd7a2b034a24373fbf24faa0a177a2f64204"
@@ -312,8 +314,9 @@ on every platform. The historical failed attempt and exact old source verdicts r
 Issue #29's literal requirement that every checkpoint pull request has green validation remains
 unmet in the observed historical check record. The inherited #69 requirement that CI and Dogfood
 pass on its final PR head likewise has no hosted record on that historical head. Closing
-consolidated #68/#69 trackers or passing later sources does not satisfy that wording. The owner must reconcile that criterion and review the
-cumulative current source/package/privacy/compatibility handoff before accepting #29. This ledger
+consolidated #68/#69 trackers or passing later sources does not satisfy that wording.
+The owner must reconcile that criterion and review the cumulative current
+source/package/privacy/compatibility handoff before accepting #29. This ledger
 does not close the parent, modify a checklist, claim a historical PR was green or waive the final
 maintainer review. This documentation candidate uses bounded document/continuity validation rather
 than repeating the already-qualified 297-test source suite.
