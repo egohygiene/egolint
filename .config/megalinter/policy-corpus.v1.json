@@ -9,6 +9,13 @@
       "source_paths": []
     },
     {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/formatters/ownership.v1.json",
+      "sha256": "88f87d774b188a6e64b7efad27e434a8827e2bed5e6a4af695bec9e2497b137f",
+      "source_paths": []
+    },
+    {
       "origin": "proving-ground-adaptation",
       "owner": "egolint",
       "path": ".config/lint/README.md",
@@ -123,7 +130,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/lint/commits/lint-staged.config.mjs",
-      "sha256": "a3f451aa70b5b8b00857cad0689c2c3b98af2fd4a389e5f36cb804cfb8f998f2",
+      "sha256": "59ce61126d42b400c93b83c707a366aee47360897525db6c0a2846587a75b46d",
       "source_paths": []
     },
     {
@@ -265,7 +272,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/lint/javascript/biome.package-quality.json",
-      "sha256": "a4bf75325ec473a532f7f091ad814285e0360099282139cf634f66754a9d15ec",
+      "sha256": "c4f7086d6f8a402ad58c27bfce03530b611cbb3316c6f011fad4d1267b5da022",
       "source_paths": []
     },
     {
@@ -1072,7 +1079,7 @@
       "origin": "proving-ground-adaptation",
       "owner": "egolint",
       "path": ".config/lint/python/ruff.toml",
-      "sha256": "f6efe83728d6f410f5e0337cc6d3f75e66373ad6146ca02580c12d17dc017500",
+      "sha256": "ece353f06b25dc9608d8b8523ee6e189e758d6f7dffd97da6c28a36049cfa329",
       "source_paths": [
         ".config/lint/python/ruff.toml"
       ]
@@ -1141,6 +1148,13 @@
       "owner": "egolint",
       "path": ".config/lint/rust/deny.toml",
       "sha256": "7a5e36660ff13fcb2359071a069d173e2fb720a29344dbbc0f59b8907891747e",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/rust/rustfmt.toml",
+      "sha256": "67ed8596c10e17debff031a631e62cdde4df4a0419cc160d32071894dff4a6c0",
       "source_paths": []
     },
     {
@@ -1282,7 +1296,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/megalinter/policy.yml",
-      "sha256": "5ab93313f032e5e793405784e90dfc06a3880e1c05f6fe6a803723a221732024",
+      "sha256": "59e5a5e77078d840ebc6cc089364763c94bd068bca70f0aa2cb19ba3545a2914",
       "source_paths": []
     },
     {
@@ -1441,7 +1455,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".mega-linter.fast.yml",
-      "sha256": "4816c59a52f28d371a3e196c2b3735199f5a9ed7accca81d39c9cae1d901355a",
+      "sha256": "1f42888ffde0f8d7998fadb6961cec4842a8dd96d83448c716358683c9853178",
       "source_paths": []
     },
     {
@@ -1455,10 +1469,17 @@
       "origin": "proving-ground-adaptation",
       "owner": "egolint",
       "path": ".mega-linter.yml",
-      "sha256": "390c1bf482ca8e8d1df36233694b50a63c2b66a65e0d2d66809ca7e66768cece",
+      "sha256": "728772b0fe55e348e52a55c7a6ab10c98e6f1a8855d647a09f1fb6a314fd96cc",
       "source_paths": [
         ".mega-linter.yml"
       ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": "egolint.formatters.json",
+      "sha256": "e8f9299173e7e1ec03e8f0c65b91515bf3474eaa7e54cf70f652094b1ac9219b",
+      "source_paths": []
     },
     {
       "origin": "proving-ground-adaptation",
@@ -1802,10 +1823,10 @@
       "owner": "egolint",
       "policy_source": ".config/megalinter/policy.yml",
       "profiles": {
-        "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
-        "holistic": "selected",
-        "security": "disabled_by_profile"
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
       },
       "provider": "megalinter",
       "qualification": "declared-not-executed"
@@ -2117,10 +2138,10 @@
       "owner": "egolint",
       "policy_source": ".config/megalinter/policy.yml",
       "profiles": {
-        "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
-        "holistic": "selected",
-        "security": "disabled_by_profile"
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
       },
       "provider": "megalinter",
       "qualification": "declared-not-executed"
@@ -2400,10 +2421,10 @@
       "owner": "egolint",
       "policy_source": ".config/megalinter/policy.yml",
       "profiles": {
-        "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
-        "holistic": "selected",
-        "security": "disabled_by_profile"
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
       },
       "provider": "megalinter",
       "qualification": "declared-not-executed"
@@ -2729,7 +2750,7 @@
       "policy_source": ".config/megalinter/policy.yml",
       "profiles": {
         "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
+        "fast": "selected",
         "holistic": "selected",
         "security": "disabled_by_profile"
       },
