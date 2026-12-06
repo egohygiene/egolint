@@ -212,6 +212,10 @@ struct RunArgs {
     #[arg(long = "enable-linter")]
     enable_linters: Vec<String>,
 
+    /// Select only these `MegaLinter` tools, retaining native policy and applicability checks.
+    #[arg(long = "only-linter", conflicts_with = "enable_linters")]
+    only_linters: Vec<String>,
+
     /// Disable one canonical `MegaLinter` identifier. Repeatable.
     #[arg(long = "disable-linter")]
     disable_linters: Vec<String>,
@@ -655,7 +659,7 @@ fn build(
     };
     let resolved = Config::resolve(workspace, config_path, &overrides)?;
     validate_native_selection(&resolved, arguments)?;
-    let mut options = plan_options(arguments);
+    let mut options = plan_options(arguments)?;
     options.native_only = native_only;
     let plan = ExecutionPlan::build(workspace, &resolved, operation, &options, require_runtime)?;
     Ok((resolved, plan))
@@ -721,8 +725,39 @@ fn native_capability_selected(plan: &ExecutionPlan, id: &str) -> bool {
         })
 }
 
-fn plan_options(arguments: &RunArgs) -> PlanOptions {
-    PlanOptions {
+fn plan_options(arguments: &RunArgs) -> Result<PlanOptions, EgolintError> {
+    let mut enabled = arguments.enable_linters.clone();
+    let mut disabled = arguments.disable_linters.clone();
+    if !arguments.only_linters.is_empty() {
+        let registry = egolint::capabilities::CapabilityRegistry::built_in()?;
+        let known: std::collections::BTreeSet<_> = registry
+            .capabilities
+            .iter()
+            .filter(|tool| tool.provider == "megalinter")
+            .map(|tool| tool.id.clone())
+            .collect();
+        let selected: std::collections::BTreeSet<_> = arguments
+            .only_linters
+            .iter()
+            .map(|id| id.trim().to_ascii_uppercase())
+            .collect();
+        if let Some(unknown) = selected.difference(&known).next() {
+            return Err(EgolintError::Configuration(format!(
+                "--only-linter requires a known MegaLinter identifier: {unknown}"
+            )));
+        }
+        if disabled
+            .iter()
+            .any(|id| selected.contains(&id.trim().to_ascii_uppercase()))
+        {
+            return Err(EgolintError::Configuration(
+                "--only-linter and --disable-linter select the same tool".to_owned(),
+            ));
+        }
+        enabled = selected.iter().cloned().collect();
+        disabled.extend(known.difference(&selected).cloned());
+    }
+    Ok(PlanOptions {
         native_only: false,
         policy_inputs: arguments
             .repository_contracts
@@ -747,8 +782,8 @@ fn plan_options(arguments: &RunArgs) -> PlanOptions {
             .invocation
             .unwrap_or_else(egolint::enforcement::Invocation::from_environment),
         changed_only: arguments.changed_only,
-        enable_linters: arguments.enable_linters.clone(),
-        disable_linters: arguments.disable_linters.clone(),
+        enable_linters: enabled,
+        disable_linters: disabled,
         declared_capabilities: [
             arguments.ast_grep.then_some("AST_GREP"),
             (!arguments.repository_contracts.is_empty()).then_some("EGOLINT_REPOSITORY_CONTRACT"),
@@ -769,7 +804,7 @@ fn plan_options(arguments: &RunArgs) -> PlanOptions {
         .flatten()
         .map(str::to_owned)
         .collect(),
-    }
+    })
 }
 
 // A reserved output must never double as an explicitly selected input. Reject
@@ -1166,7 +1201,7 @@ fn execute_fix_preview(
         false,
         false,
     )?;
-    let outcome = run_isolated_fix(workspace, &resolved, &plan_options(arguments))?;
+    let outcome = run_isolated_fix(workspace, &resolved, &plan_options(arguments)?)?;
     let native = evaluate_native(workspace, arguments, &plan)?;
     let mut findings = native.findings;
     let continuity_report = native.continuity_report;

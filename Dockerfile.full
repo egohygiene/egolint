@@ -81,6 +81,8 @@ RUN apk add --no-cache --virtual .egolint-json-skooma-build-deps build-base ruby
 # useful when developing this repository.
 RUN python3 "/opt/egolint/bin/render_image_profiles.py" \
       --directory "/opt/egolint/profiles" \
+      --policy-root "/opt/egolint" \
+    && rm -rf "/opt/egolint/.config/dogfood" \
     && rm -f "/opt/egolint/bin/render_image_profiles.py"
 
 # Deliberately inherit MegaLinter's USER, ENTRYPOINT, and CMD. The native

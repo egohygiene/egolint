@@ -33,6 +33,7 @@ run_fixture() {
   local expected_status="$2"
   local workspace="${TEMPORARY_ROOT}/${name}"
   local status=0
+  local policy_arguments=()
 
   cp -R "${REPOSITORY_ROOT}/tests/fixtures/consumers/${name}" "${workspace}"
   git -C "${workspace}" init --quiet
@@ -42,6 +43,9 @@ run_fixture() {
   git -C "${workspace}" -c "user.name=Egolint Smoke" \
     -c "user.email=egolint@invalid.example" \
     commit --quiet --no-gpg-sign --message "Consumer fixture"
+  if [[ -f "${workspace}/.mega-linter.yml" ]]; then
+    policy_arguments=(--megalinter-config ".mega-linter.yml")
+  fi
   set +o errexit
   "${TARGET_DIRECTORY}/release/egolint" \
     --workspace "${workspace}" \
@@ -51,7 +55,7 @@ run_fixture() {
     --image "${IMAGE}" \
     --pull-policy "never" \
     --network "none" \
-    --megalinter-config ".mega-linter.yml"
+    "${policy_arguments[@]}"
   status=$?
   set -o errexit
 
@@ -67,7 +71,9 @@ run_fixture() {
     printf "fixture %s did not produce egolint.sarif\n" "${name}" >&2
     return 1
   }
+  git -C "${workspace}" diff --exit-code --
 }
 
 run_fixture "clean" 0
 run_fixture "findings" 1
+run_fixture "polyglot" 0
