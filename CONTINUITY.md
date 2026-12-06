@@ -7,19 +7,19 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-06T10:54:48Z"
+  updated_at: "2026-12-06T22:09:04Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Reconcile current-v1 release acceptance with fresh source, package and Mantle evidence.
+  purpose: Prepare the formatter ownership implementation as the first M3 draft for review.
   includes:
-    - Current source and crate receipts with truthful focused and aggregate consumer outcomes.
-    - Historical checkpoint evidence, literal unmet acceptance and external owner gates.
+    - Versioned ownership, scoped exceptions, generated editor and staged-check projections.
+    - Actual native Biome execution, bounded previews and local qualification.
   excludes:
-    - Runtime or policy changes, issue closure, release execution and wholesale linter adoption.
-    - Temporary probe workflows, raw reports and private execution context.
+    - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
+    - Raw process logs, private execution paths, credentials and historical evidence rewrites.
   precedence:
     - user-and-runtime-instructions
     - scoped-repository-instructions
@@ -29,135 +29,114 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - docs/architecture.md
+    - .config/formatters/ownership.v1.json
+    - schemas/formatter-ownership.schema.json
+    - docs/formatter-ownership.md
+    - integrations/contract.json
     - docs/repository-release-acceptance.md
-    - docs/repository-release-validation.md
-    - docs/repository-continuity.md
-    - docs/releasing.md
-    - .egohygiene/release.json
-    - https://github.com/egohygiene/egolint/issues/29
-    - https://github.com/egohygiene/egolint/issues/5
-    - https://github.com/egohygiene/egolint/pull/113
-    - https://github.com/egohygiene/egolint/pull/122
-    - https://github.com/egohygiene/egolint/blob/0cb8e2ce82a9c954cd56e752198a85a67acaa331/CONTINUITY.md
-    - https://github.com/egohygiene/egolint/blob/7387cd7a2b034a24373fbf24faa0a177a2f64204/CONTINUITY.md
+    - https://github.com/egohygiene/egolint/issues/42
+    - https://github.com/egohygiene/egolint/issues/53
 work:
-  objective: Replace stale release-acceptance state with bounded current-source qualification.
+  objective: Prepare the formatter ownership implementation as the first M3 draft for review.
   success_conditions:
-    - All historical receipts remain attributed to their actual source and observation.
-    - Current crate and seven-check Mantle results remain separate from aggregate findings.
-    - The historical-PR-green clause and publication or adoption gates remain unmet or owned.
-    - Only the acceptance ledger and this validated operational checkpoint change.
+    - Each applicable file resolves one formatter; explicit compatibility and semantic fixes stay
+      distinct.
+    - Read-only checks and isolated previews preserve source, index and executable identity.
+    - Applicable native package formatting executes pinned Biome or reports incomplete evidence.
+    - The draft records actual local validation and remaining installation/platform boundaries.
   active_issue:
     provider: github
-    id: egohygiene/egolint#29
-    url: https://github.com/egohygiene/egolint/issues/29
+    id: egohygiene/egolint#53
+    url: https://github.com/egohygiene/egolint/issues/53
   next:
     kind: action
-    id: review-current-release-acceptance-reconciliation
-    description: Review this bounded ledger and explicitly reconcile the remaining historical acceptance clause.
+    id: review-issue-53-draft
+    description:
+      Review this first draft before the stacked issue 51 policy extraction; issue 54 follows
+      baseline acceptance.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/29
-      - https://github.com/egohygiene/egolint/blob/7387cd7a2b034a24373fbf24faa0a177a2f64204/docs/repository-release-acceptance.md
+      - https://github.com/egohygiene/egolint/issues/53
+      - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: 7387cd7a2b034a24373fbf24faa0a177a2f64204
+    revision: 31aa222490c6849286cd1801c10f6b8b075698d8
     ref: refs/heads/main
-    verified_at: "2026-12-06T10:54:48Z"
+    verified_at: "2026-12-06T22:05:48Z"
   candidate:
-    branch: docs/release-acceptance-20261206
+    branch: codex/53-formatter-ownership-dec6
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-06T10:54:48Z"
-    default_branch_revision: 7387cd7a2b034a24373fbf24faa0a177a2f64204
+    observed_at: "2026-12-06T22:05:48Z"
+    default_branch_revision: 31aa222490c6849286cd1801c10f6b8b075698d8
     issue_state: open
     pull_request_state: not-applicable
-    notes: >-
-      Main was observed at 7387cd7 with all twelve exact-head checks successful.
-      PR #122 was merged and #29 remained open. No open EgoLint pull requests
-      or product Releases were returned; no workflow_dispatch run was returned.
-      This documentation candidate was not yet a pull request.
-  parallel_changes: []
+    notes:
+      Main was rechecked at the recorded revision. Issue 53 was open and only draft PR 125 was open;
+      the new candidate had no PR yet. Issue 51 is a separate local branch. No merge, hosted run or
+      publication is inferred.
+  parallel_changes:
+    - provider: github
+      id: egohygiene/egolint#125
+      url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-06T10:54:48Z"
+  reviewed_at: "2026-12-06T22:09:04Z"
   reviewed_by: Codex
   evidence:
-    - command: Current main CI 47635494429 and Dogfood 47635494428
+    - command:
+        cargo test --locked --all-targets --all-features; strict Clippy; cargo fmt --all --check
       outcome: passed
-      observed_at: "2026-12-06T10:54:48Z"
-      notes: >-
-        Exact source 7387cd7 has twelve successful checks, including 297 Rust,
-        97 Python, 27 schemas, package verification, native Linux/macOS/Windows
-        and both images. Final #122 head 4f9f416 had thirteen green checks.
-    - command: Focused source and actual unpacked-crate stages of run 47639176281
+      notes:
+        302 Rust tests pass; the one ignored real-provider test was separately invoked and passed.
+      observed_at: "2026-12-06T22:09:04Z"
+    - command:
+        EGOLINT_REQUIRE_FORMATTERS=1 python3 -m unittest discover -s tests -p 'test_*.py'; pinned
+        Node suites
       outcome: passed
-      observed_at: "2026-12-06T10:54:48Z"
-      notes: >-
-        Exact producer 7387cd7 passed three self, seven matrix, four pipeline
-        and five Python planner tests in both source and unpacked crate.
-        Actual 250-file inventory includes all 25 release fixtures; 248 payloads
-        match source. Crate and inventory digests are retained in the ledger.
-    - command: Aggregate native Mantle validation in run 47639176281
-      outcome: failed
-      observed_at: "2026-12-06T10:54:48Z"
-      notes: >-
-        The overall probe exited 1 after its successful package stages.
-        Release-specific checks passed; the package-stage executable digest
-        differs from the initial source build and is separately recorded.
-    - command: Copied native executable inspection run 47639703374
-      outcome: limited
-      observed_at: "2026-12-06T10:41:24Z"
-      notes: >-
-        Rust 1.85.1 producer 7387cd7 used executable SHA256
-        e021a38b094de66c5aabaa0e3a3cd27b6160d0cd516a99145f683ce373fe15a6
-        against verified Mantle dc6a6985. Seven required release checks passed,
-        validation complete, zero release findings/SARIF. Aggregate exit 1
-        retained 222 other findings; .shellrc role applicability is untriaged.
-        No context, adoption, source mutation, publication or upload occurred.
-    - command: Historical checkpoint heads and original issue acceptance inspection
-      outcome: limited
-      observed_at: "2026-12-06T10:49:07Z"
-      notes: >-
-        PR #109/#110/#111/#113 current exact final heads return zero hosted check
-        and Actions records. Literal every-checkpoint-PR-green acceptance stays
-        unmet; later main greens do not establish an old run or waive a clause.
-    - command: Independent read-only acceptance and receipt review
+      notes:
+        129 Python tests pass with real providers and native apply binary required, zero skips; 140
+        Node controls pass.
+      observed_at: "2026-12-06T22:09:04Z"
+    - command: Pinned real formatter qualification and seven-mode native adoption probe
       outcome: passed
-      observed_at: "2026-12-06T10:49:07Z"
-      notes: >-
-        Confirmed the original and inherited #69 clauses, preserved tracker
-        consolidation boundaries and distinguished successful probe stages
-        from whole-run failures and mixed-severity portability findings.
-    - command: Exact-candidate document and native continuity validation run 47640818725
+      notes:
+        17 real controls cover five providers, generated consumer configs, staged filenames,
+        hardlinks, stale proof and reviewed apply/rollback. Seven adoption cases use actual Biome
+        and an explicit engine command double.
+      observed_at: "2026-12-06T22:09:04Z"
+    - command:
+        Formatter policy/editor/schema checks; integration bundle; cargo package --locked
+        --allow-dirty preflight
       outcome: passed
-      observed_at: "2026-12-06T10:54:48Z"
-      notes: >-
-        Candidate eee31bef passed the pinned Draft 2020-12 schema, twelve headings,
-        10084-byte and 226-line budgets, five relative links and git diff --check.
-        Native exact-base continuity was valid, aggregate exit 0 and clean, with
-        only the expected unreleased-contract observe warning. Final receipt
-        metadata and bounded wording changes receive the same targeted check.
-    - command: Earlier candidate schema validation run 47640717233
-      outcome: failed
-      observed_at: "2026-12-06T10:54:48Z"
-      notes: Relative next-work reference rejected as non-URI; corrected without changing the schema.
+      notes:
+        Owner/schema/profile/editor and deterministic bundle checks pass. Preflight crate extraction
+        compiled; a later clean archive must bind its own exact head.
+      observed_at: "2026-12-06T22:09:04Z"
+    - command: Native exact-base continuity and pinned schema with registered formats
+      outcome: passed
+      notes:
+        "Base31aa222 to working-tree, updated pull-request transition with actual public issue/PR
+        live-evidence links: valid, zero blocking diagnostics. Expected unreleased/provisional owner
+        advisories remain."
+      observed_at: "2026-12-06T22:09:04Z"
   environment_limitations:
-    - The selected local execution workspace failed startup; public isolated CI supplies actual receipts.
-    - Probes uploaded no artifacts or caches and were not release qualification or publication.
-    - Continuity authority remains proposed or unreleased and observe-only.
-    - No new 297-test run is needed for this documentation-only change; current source CI remains exact-pin evidence.
-    - Historical absent provider records, owner acceptance and signed release or adoption are not inferred.
+    - Local Linux evidence; no hosted Actions, Docker image build or non-Linux qualification.
+    - Node/native providers are explicit prerequisites. Declared package native checks require exact
+      pinned host Biome.
+    - Interactive VS Code is unverified; nested mixed package editor mapping is rejected with
+      workspace guidance.
+    - Continuity owner inputs remain draft/proposed and unreleased, observe-only.
+    - Release acceptance PR 125, issues 29/5 and future audit 126 remain independent.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
   redactions:
-    - Raw reports, credentials, private execution context and local filesystem details omitted.
+    - Private execution paths, credentials, raw logs and unrelated conversation context omitted.
   excluded:
     - secrets-and-credentials
     - private-conversation-text
@@ -172,65 +151,65 @@ privacy:
 
 ## Purpose and precedence
 
-Reconcile current release-source evidence under the actual #29 acceptance.
-User/runtime, scoped guidance, live evidence and canonical owners outrank this handoff.
+User/runtime instructions, scoped guidance, verified live state and canonical owners outrank this
+operational checkpoint.
 
 ## Resume protocol
 
-Read AGENTS, architecture, the acceptance ledger, #29 and #5; refresh exact refs.
-Preserve historical failures, owner authority and focused-versus-aggregate results.
+Read AGENTS, the named implementation sources, issue acceptance and roadmap #42. Recheck main and
+all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Update only the acceptance ledger and checkpoint after fresh current-source,
-crate inventory, unpacked replay and native Mantle release inspection.
+Prepare the formatter ownership implementation as the first M3 draft for review.
 
 ## State snapshot
 
-Main 7387cd7 contains merged #122 and twelve successful checks. This candidate
-starts there; #29 remains open. No candidate PR existed at the recorded observation.
+At 2026-12-06T22:05:48Z, main was `31aa222490c6849286cd1801c10f6b8b075698d8` and this issue was
+open. The candidate starts from `31aa222490c6849286cd1801c10f6b8b075698d8`; its own containing
+revision and pre-PR reference are intentionally null.
 
 ## Completed and material changes
 
-The ledger owns dated receipt attribution. Merged #113 now passes seven advisory
-self-release checks. Actual current crate replay passes; Mantle release checks
-pass while its overall native run retains findings. No runtime or policy changes occur.
+The ownership matrix and schema own selection. The dispatcher and native formatter module enforce
+actual execution and safe preview boundaries. Editor/hook projections derive from the matrix;
+consumer exceptions remain explicit.
 
 ## Validation and review evidence
 
-Current main CI proves the complete source suite. Fresh isolated probes prove
-the current package stages and focused consumer result, with overall exit 1
-preserved. Bounded document checks and native continuity passed on eee31bef;
-the final receipt update receives the same targeted validation.
+The recorded source suites pass. Real controls cover check/write/check parity, generated consumer
+configs, unusual staged filenames, immutable preview, native digest/base/tree application and
+rollback. Command-double adoption checks qualify mode plumbing, not a full engine. Native exact-base
+continuity is valid with zero blocking diagnostics; expected provisional owner advisories remain.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The literal historical checkpoint-PR-green clause remains unmet in available
-provider records. Owner acceptance, #5 signed publication, actual rehearsal and
-consumer adoption stay separate. Mantle portability applicability is untriaged.
+No observed source blocker remains for draft review. Host provider installation, unsupported editor
+splits, full-image/platform execution and release/adoption remain explicit boundaries.
 
 ## Next dependency-ready work
 
-Review the bounded ledger and explicitly reconcile #29's remaining historical
-clause. This ready review action grants no merge, closure or publication authority.
+Review this first draft before the stacked issue 51 policy extraction; issue 54 follows baseline
+acceptance.
 
 ## Parallel changes and reconciliation
 
-No open EgoLint PR was returned at observation. Both qualification helpers were
-retired normally to the unchanged source tree; refresh peers and main before writes.
+Issue 51 is prepared on a separate branch and will stack on this candidate. Draft PR 125
+independently proposes release acceptance reconciliation; preserve its evidence and resolve
+overlapping continuity by current facts.
 
 ## Privacy and redaction
 
-Public source facts and bounded diagnostics only. Raw reports, credentials,
-private execution context and local paths remain excluded.
+Only necessary public source facts and bounded results are retained. Credentials, private paths,
+unrestricted logs and unrelated conversation details are excluded.
 
 ## Handoff update protocol
 
-After domain validation, refresh this checkpoint and validate the pinned schema,
-twelve headings, budgets and exact-base native continuity semantics.
+After domain checks, refresh the checkpoint and verify the pinned schema with registered formats,
+twelve sections, size limits, privacy and native exact-base continuity. Reconcile overlapping
+checkpoint edits by evidence.
 
 ## Compaction and supersession
 
-The linked 0cb8e2 checkpoint retains original 285/292/297-test receipts and clocks.
-The linked 7387cd7 checkpoint retains the Mypy repair and failed baseline history.
-Git and the ledger preserve history; this file records the bounded current handoff.
+Git, the linked issue/roadmap and canonical evidence keep detailed history. Replace this snapshot on
+the next authorized change; do not rewrite historical receipts.
