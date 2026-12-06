@@ -105,14 +105,10 @@ pub fn run_isolated_fix(
         }
     }
 
-    let isolated_resolved = resolved_for_isolated_copy(resolved, workspace, &candidate)?;
-    let isolated_plan = ExecutionPlan::build(
-        &candidate,
-        &isolated_resolved,
-        Operation::Fix,
-        options,
-        true,
-    )?;
+    // Resolution stores repository-local inputs relative to the workspace.
+    // Keep that representation: planning revalidates the custom configuration
+    // and its inherited policy against the immutable candidate, not live files.
+    let isolated_plan = ExecutionPlan::build(&candidate, resolved, Operation::Fix, options, true)?;
     let status = isolated_plan.execute()?;
     let adapter_exit_code = status.code();
     if !matches!(
@@ -256,23 +252,6 @@ pub fn apply_reviewed_fix(
         )));
     }
     Ok(())
-}
-
-fn resolved_for_isolated_copy(
-    resolved: &ResolvedConfig,
-    workspace: &Path,
-    candidate: &Path,
-) -> Result<ResolvedConfig> {
-    let mut isolated = resolved.clone();
-    if let Some(config) = resolved.config.megalinter_config.as_deref() {
-        let relative = config.strip_prefix(workspace).map_err(|_| {
-            EgolintError::Configuration(
-                "MegaLinter config must remain inside the fix-preview workspace".to_owned(),
-            )
-        })?;
-        isolated.config.megalinter_config = Some(candidate.join(relative));
-    }
-    Ok(isolated)
 }
 
 fn require_clean_repository_root(workspace: &Path) -> Result<String> {
@@ -807,11 +786,6 @@ fn initialize_repository(
             OsStr::new(&format),
         ],
     )?;
-    for paths in executable_paths.chunks(100) {
-        let mut arguments = vec![OsStr::new("update-index"), OsStr::new("--chmod=+x")];
-        arguments.extend(paths.iter().map(|path| path.as_os_str()));
-        run_git_checked(workspace, &arguments)?;
-    }
     run_git_checked(
         workspace,
         &[
@@ -821,6 +795,17 @@ fn initialize_repository(
             OsStr::new("--"),
         ],
     )?;
+    // The files must exist in the trusted index before restoring Git modes.
+    // Keep legal leading-dash paths separate from update-index options.
+    for paths in executable_paths.chunks(100) {
+        let mut arguments = vec![
+            OsStr::new("update-index"),
+            OsStr::new("--chmod=+x"),
+            OsStr::new("--"),
+        ];
+        arguments.extend(paths.iter().map(|path| path.as_os_str()));
+        run_git_checked(workspace, &arguments)?;
+    }
     run_git_checked(
         workspace,
         &[

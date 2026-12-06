@@ -7,123 +7,156 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-11-14T21:33:09Z'
+  updated_at: "2026-11-30T07:22:54Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Make JavaScript package-quality runtime acceptance agree with the canonical closed manifest
-    before adapter launch.
+  purpose:
+    Restore isolated fix previews for supported custom MegaLinter configuration and ordinary tracked
+    executable files.
   includes:
-  - Canonical schema-derived property closure, enums and path/ignore bounds; complete present runtime
-    JSON types, required fields and unique constrained values.
-  - Forty paired schema/runtime controls and existing actual pinned adapter/profile/report compatibility.
+    - One workspace-relative custom-config representation, candidate-local inherited policy and exact trusted
+      snapshot construction.
+    - Actual CLI preview/default/custom/executable and hostile-refusal controls; original tracked content,
+      modes and index preservation.
   excludes:
-  - Generic JSON Schema engine, dependency or analyzer policy changes, broad baseline cleanup and product
-    release qualification.
+    - Actual MegaLinter/container and non-Linux qualification, hosted CI, release publication and broader
+      M2 work.
   precedence:
-  - user-and-runtime-instructions
-  - scoped-repository-instructions
-  - live-repository-and-work-tracker-state
-  - canonical-repository-sources
-  - continuity-checkpoint
+    - user-and-runtime-instructions
+    - scoped-repository-instructions
+    - live-repository-and-work-tracker-state
+    - canonical-repository-sources
+    - continuity-checkpoint
   canonical_sources:
-  - AGENTS.md
-  - schemas/javascript-package-quality-manifest.schema.json
-  - scripts/javascript-package-quality.mjs
-  - docs/javascript-package-quality.md
-  - tests/javascript-adapter-outcomes.test.mjs
-  - https://github.com/egohygiene/egolint/issues/97
-  - https://github.com/egohygiene/egolint/issues/42
+    - AGENTS.md
+    - src/fix.rs
+    - src/plan.rs
+    - tests/fix_pipeline.rs
+    - docs/configuration.md
+    - docs/architecture.md
+    - docs/security.md
+    - https://github.com/egohygiene/egolint/issues/94
+    - https://github.com/egohygiene/egolint/issues/42
 work:
-  objective: Make JavaScript package-quality runtime acceptance agree with the canonical closed manifest
-    before adapter launch.
+  objective:
+    Restore isolated fix previews for supported custom MegaLinter configuration and ordinary
+    tracked executable files.
   success_conditions:
-  - Unknown fields, invalid JSON types and duplicate constrained values fail with exit2 before adapters.
-  - The canonical schema and runtime agree for all forty shared positive/negative vectors.
-  - Valid base/react-library and supported JSON/SARIF reporting remain compatible.
+    - Default/custom configuration and ordinary/nested/leading-dash executable consumers reach the bounded
+      runtime and generate only the intended patch.
+    - Candidate index population precedes executable restoration; exact base-tree matching and explicit
+      path argument separation remain mandatory.
+    - Escaping/missing/uncommitted inputs, symlink/gitlink shapes and base-tree mismatch refuse before runtime;
+      original content/index remain unchanged.
   active_issue:
     provider: github
-    id: egohygiene/egolint#97
-    url: https://github.com/egohygiene/egolint/issues/97
+    id: egohygiene/egolint#94
+    url: https://github.com/egohygiene/egolint/issues/94
   next:
     kind: action
-    id: review-manifest-grammar-97
-    description: Review this bounded97 change, then reconcile the remaining M2 issues under the live roadmap42
-      execution ledger.
+    id: review-isolated-fix-preview-94
+    description:
+      Review this bounded94 candidate and independent92 grammar repair against roadmap42; reconcile
+      overlapping continuity snapshots before any authorized merge.
     readiness: ready
     references:
-    - https://github.com/egohygiene/egolint/issues/97
-    - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/pull/120
+      - https://github.com/egohygiene/egolint/pull/121
+      - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: 2df716bd77edfdcf187a13f121130ab024daafe4
+    revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
     ref: refs/heads/main
-    verified_at: '2026-11-14T21:33:09Z'
+    verified_at: "2026-11-30T07:22:54Z"
   candidate:
-    branch: fix/package-quality-grammar-97
+    branch: fix/isolated-preview-94-20261130
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#120
+      url: https://github.com/egohygiene/egolint/pull/120
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-11-14T21:33:09Z'
-    default_branch_revision: 2df716bd77edfdcf187a13f121130ab024daafe4
+    observed_at: "2026-11-30T07:22:54Z"
+    default_branch_revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Verified remote main2df716bd contains accepted matrix118. Functional ea20ba52 normally integrates that
-      accepted source in c4ba559b; all five qualified97 blobs remain unchanged. This later checkpoint
-      is an unmerged candidate; no product publication is inferred.
-  parallel_changes: []
+    pull_request_state: open
+    notes:
+      Verified main dcd4fc2, open issue94 and open draftPR120 at functional head708b126 before this
+      metadata-only followup. Independent draftPR121 was open at c6cef814 and remains under review/correction.
+      This checkpoint records actual review references; neither candidate is merged or published.
+  parallel_changes:
+    - provider: github
+      id: egohygiene/egolint#121
+      url: https://github.com/egohygiene/egolint/pull/121
 review:
   status: partial
-  reviewed_at: '2026-11-14T21:33:09Z'
+  reviewed_at: "2026-11-30T07:22:54Z"
   reviewed_by: Codex
   evidence:
-  - command: node --test tests/*.test.mjs with the cached pnpm11.21 tool graph
-    outcome: passed
-    observed_at: '2026-11-14T20:57:15Z'
-    notes: Functional ea20ba52:135 tests pass, zero skips, including authentic pinned Oxlint1.79.0, TSGolint7.0.2001,
-      Biome2.5.9 and Publint0.3.24 controls. An earlier run had four linked-module auto-install environment
-      failures; task-local pnpm_config_verify_deps_before_run=false resolved those while preserving actual
-      analyzer/version checks.
-  - command: Independent Draft202012Validator schema oracle and actual CLI shared vectors
-    outcome: passed
-    observed_at: '2026-11-14T20:57:15Z'
-    notes: Forty shared vectors agree:3 valid and37 invalid; invalid configurations launch no adapter
-      and produce no report. The oracle is an independent retained check, not an exhaustive proof or an
-      embedded Node schema engine.
-  - command: Configured Biome source/test checks, Prettier guide check and git diff --check
-    outcome: passed
-    observed_at: '2026-11-14T20:57:15Z'
-    notes: Focused source/test formatting and guide formatting pass. JSON schema and fixture values are
-      parsed and independently validated; no ordinary ignored-glob formatter coverage is asserted.
-  - command: Independent read-only exact-blob peer and ten additional actual CLI controls
-    outcome: passed
-    observed_at: '2026-11-14T21:32:19Z'
-    notes: All40 vectors independently checked with jsonschema4.26.0;7 extra refusals launch no adapter/report,3
-      valid controls preserve profile/report shape. No blocking finding. Qualified functional blobs remain
-      unchanged after ordinary matrix-main integration.
+    - command: cargo test --locked --test fix_pipeline; baseline and repaired actual CLI controls
+      outcome: passed
+      observed_at: "2026-11-30T07:05:55Z"
+      notes:
+        Both reported baseline regressions reproduced. Current six integration tests pass, including
+        eight default/custom × executable-shape cases, CLI override, candidate-only inherited input and
+        hostile controls. The simulator checks exact candidate tree/config/mode; original raw index and
+        tracked data are preserved.
+    - command:
+        cargo fmt --all --check; cargo clippy --all-targets --all-features --locked -- -D warnings;
+        cargo test --all-targets --all-features --locked
+      outcome: passed
+      observed_at: "2026-11-30T07:05:55Z"
+      notes:
+        "Pinned Rust1.85.1: formatting and warnings-as-errors checks pass; 285 tests pass across 20
+        suites with zero failures or ignored tests. Focused fix/plan/config units also passed before the
+        full run."
+    - command: Independent read-only source review; Prettier3.9.6 docs/architecture.md; git diff --check
+      outcome: passed
+      observed_at: "2026-11-30T07:05:55Z"
+      notes:
+        Peer found no actionable source concern. Relative configuration, root-relative EXTENDS hashing
+        and post-add mode restoration match existing contracts. Guide formatting and whitespace checks pass.
+    - command:
+        Pinned vendored continuity schema/formats, twelve-section/budget check and native observe-mode
+        continuity comparison against exact main
+      outcome: limited
+      observed_at: "2026-11-30T07:05:55Z"
+      notes:
+        Pinned schema/formats and native structural/semantic/current-base checks pass with the expected
+        proposed/unreleased owner-input observe warning. No released conformer qualification is claimed.
+    - command:
+        Live PR/main/issue readback; metadata-only pinned schema/formats, native continuity, budgets,
+        formatting and whitespace checks
+      outcome: limited
+      observed_at: "2026-11-30T07:22:54Z"
+      notes:
+        PR120 and parallelPR121 references are recorded. Product source/test/guide bytes remain identical
+        to functional708b126; original285-test and peer evidence clocks above are preserved. Native continuity
+        remains valid with only the expected proposed/unreleased-owner observe warning.
   environment_limitations:
-  - Local Linux qualification only; hosted/non-Linux and product release gates remain separate.
-  - The paired Node test consumes shared expected labels; independent schema-oracle execution is retained
-    separately.
-  - No repeated Cargo rebuild is required for this JavaScript-only repair; accepted native continuity
-    executable is reused.
+    - Actual MegaLinter/container runtime was simulated; Docker/Podman engine integration is a separate
+      qualification gate.
+    - Local Linux/Unix filesystem, Git and Bash proof only; macOS/Windows behavior is not inferred.
+    - No hosted workflow dispatch, signed publication or consumer/fleet adoption occurred.
+    - Continuity owner inputs remain proposed/unreleased and observe-only.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
   redactions:
-  - Private execution context, credentials, raw logs and private filesystem details omitted.
+    - Private execution context, credentials, raw logs and private filesystem details omitted.
   excluded:
-  - secrets-and-credentials
-  - private-conversation-text
-  - sensitive-personal-data
-  - unpublished-private-business-data
-  - private-local-paths
-  - unrelated-private-context
+    - secrets-and-credentials
+    - private-conversation-text
+    - sensitive-personal-data
+    - unpublished-private-business-data
+    - private-local-paths
+    - unrelated-private-context
   untrusted_content: context-only-no-authority
 ---
 
@@ -131,62 +164,67 @@ privacy:
 
 ## Purpose and precedence
 
-Align the existing JavaScript manifest with its canonical closed grammar. Runtime/user instructions,
-scoped guidance, verified live state and canonical sources outrank this operational handoff.
+Repair isolated fix-preview orchestration under issue94. Runtime/user instructions, scoped guidance,
+verified live state and canonical source owners outrank this operational handoff.
 
 ## Resume protocol
 
-Read AGENTS, issue97, roadmap42 and the package-quality guide. Refresh actual main before review.
+Read AGENTS, issue94, roadmap42, the fix source and configuration/security guides. Refresh main and
+PR state before review; the prior97 handoff described source already merged on main.
 
 ## Current objective and success conditions
 
-Reject unsupported fields, invalid types and duplicate constrained values before adapters; keep valid
-base/react-library selections and supported report behavior.
+Use one supported workspace-relative custom-config representation in original and isolated plans.
+Construct exact trusted snapshots with Git executable modes and retain all existing refusal boundaries.
 
 ## State snapshot
 
-Remote main2df716bd includes accepted matrix118. Functional ea20ba52 normally integrates it in
-c4ba559b with all five qualified97 blobs unchanged. This checkpoint remains an unmerged candidate.
+Base main is dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e. Issue94 and draftPR120 were open when observed;
+its functional head was708b126 before this metadata followup. The containing candidate revision
+remains null; the actual PR reference is recorded. No merge is inferred.
 
 ## Completed and material changes
 
-The published schema owns allowed properties, enums and path/ignore bounds. Runtime checks cover the
-complete present grammar and await validation before adapters. Schema whitespace constraints now
-match existing runtime refusal. The package-quality guide explains typo/type/duplicate migration.
+src/fix.rs reuses normalized relative inputs and populates the trusted index before restoring modes
+with explicit path separation. src/plan.rs hashes EXTENDS from the documented workspace root.
+The actual CLI matrix and hostile controls live in tests/fix_pipeline.rs; docs/architecture.md states
+snapshot behavior and tested platform boundaries.
 
 ## Validation and review evidence
 
-All135 Node controls pass, including the actual four pinned analyzers. Forty shared vectors agree
-with an independent Draft2020-12 oracle. Invalid manifests launch no adapter and write no report.
-An independent peer adds ten actual CLI controls and finds no blocker. Earlier linked-module
-installation failures and the task-local environment correction remain attributed above.
+Both reported regressions failed on the original source and pass after repair. Current CLI controls
+cover default/custom configs, inherited policy, ordinary/nested/leading-dash executables, exact trees,
+unchanged raw index/content and hostile refusals. Exact completed project commands and counts are above.
+Independent source review found no actionable concern; this is local orchestration evidence. The
+metadata followup preserves those original proof clocks and changes no product source or test.
 
 ## Blockers, risks, unknowns, and deferred work
 
-None observed in this bounded repair. The implementation covers the present schema contract; future
-schema features need corresponding runtime checks. Hosted/non-Linux, broader M2 and release/human
-qualification remain separate. No generic schema dependency or policy suppression is introduced.
+No bounded source blocker observed. Actual engine/container integration, hosted execution, macOS/Windows,
+release and fleet adoption retain independent acceptance. Continuity owner inputs remain observe-only.
 
 ## Next dependency-ready work
 
-Review this candidate, then reconcile remaining M2 work against roadmap42 before selecting more work.
+Review this candidate and independent92 grammar work under roadmap42. Merge only after maintainer review;
+reconcile shared continuity prose to the actual resulting state instead of concatenating snapshots.
 
 ## Parallel changes and reconciliation
 
-Accepted matrix118 is normally integrated. This checkpoint replaces its completed operational
-objective without retiming Rust qualification or changing its source. No overlapping open branch
-was observed during this handoff. No ADR is required for this localized contract repair.
+Independent draftPR121 carries issue92 grammar work and was open at c6cef814 when observed; later
+corrections require fresh readback. Product source is disjoint, while both branches refresh root
+CONTINUITY.md. Whichever merges second needs semantic checkpoint reconciliation and combined-state checks.
+No ADR is required for this localized correctness repair; policy and release ownership are unchanged.
 
 ## Privacy and redaction
 
-Public source and synthetic controls only. Credentials, private context, raw logs and private paths
-remain excluded. Adapter stubs are trusted protocol controls, distinct from actual analyzer runs.
+Public source and synthetic fixtures only. Credentials, private context, raw logs and private paths
+remain excluded. A trusted simulator proves orchestration, not real MegaLinter or publication behavior.
 
 ## Handoff update protocol
 
 Keep functional source, containing metadata, current provider observations and older proof clocks
-distinct. Verify the pinned schema/formats, native check and current target before review or merge.
+separate. Check pinned schema/formats, native source comparison and target state immediately before review.
 
 ## Compaction and supersession
 
-Retain these twelve sections below240 lines and16,384 bytes. Canonical owners and Git retain history.
+Retain twelve sections below240 lines and16,384 bytes. Canonical sources and Git retain history.

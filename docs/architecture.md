@@ -93,6 +93,17 @@ reports, and creates a bounded patch in the untouched comparison repository. `ap
 only that reviewed patch plus its SHA-256, base commit, and expected post-tree; it never starts the
 lint engine.
 
+Custom MegaLinter configuration stays workspace-relative through isolated planning. Both the
+configuration and repository-root-relative `EXTENDS` inputs are revalidated in the committed
+candidate; ignored or unavailable live policy cannot become a fix input. Trusted comparison
+repositories populate their index before restoring Git executable modes, with paths separated from
+Git options. Their exact base tree must still match before any runtime starts.
+
+Fix-preview regression controls exercise ordinary, nested and leading-dash executable paths on a
+Linux Unix filesystem, using native Git and a bounded Bash runtime simulator. These controls prove
+snapshot and preview orchestration; actual MegaLinter/container integration and macOS/Windows
+execution retain separate qualification.
+
 ## Focused Git ignore semantics
 
 `egolint gitignore` is a native metadata-only evaluation path. It validates the reviewed Empathy

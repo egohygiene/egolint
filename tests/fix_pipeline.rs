@@ -5,7 +5,7 @@
 
 use std::ffi::OsStr;
 use std::os::unix::fs::PermissionsExt;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 fn git(workspace: &Path, arguments: &[&str]) -> Output {
@@ -167,5 +167,412 @@ printf 'PRIVATE-RAW-REPORT\n' >"${candidate}/.reports/untrusted/raw.log"
         String::from_utf8(git(&workspace, &["diff", "--cached", "--name-only"]).stdout)
             .expect("staged path"),
         "example.txt\n"
+    );
+}
+
+struct PreviewFixture {
+    _root: tempfile::TempDir,
+    workspace: PathBuf,
+    home: PathBuf,
+    bin: PathBuf,
+    marker: PathBuf,
+}
+
+impl PreviewFixture {
+    fn new() -> Self {
+        let root = tempfile::tempdir().expect("fixture root");
+        let workspace = root.path().join("workspace");
+        let home = root.path().join("home");
+        let bin = root.path().join("bin");
+        let marker = root.path().join("runtime-called");
+        for path in [&workspace, &home, &bin] {
+            std::fs::create_dir(path).expect("fixture directory");
+        }
+        write(&workspace, ".gitignore", ".env\n.reports/\n");
+        write(&workspace, "example.txt", "before\n");
+        git(&workspace, &["init", "--quiet"]);
+        git(&workspace, &["config", "core.autocrlf", "false"]);
+        git(&workspace, &["config", "core.filemode", "true"]);
+        write(&bin, "docker", PREVIEW_RUNTIME);
+        std::fs::set_permissions(bin.join("docker"), std::fs::Permissions::from_mode(0o755))
+            .expect("runtime executable");
+        Self {
+            _root: root,
+            workspace,
+            home,
+            bin,
+            marker,
+        }
+    }
+
+    fn commit(&self) {
+        git(&self.workspace, &["add", "--all", "--"]);
+        self.commit_index();
+    }
+
+    fn commit_index(&self) {
+        git(
+            &self.workspace,
+            &[
+                "-c",
+                "user.name=Egolint Test",
+                "-c",
+                "user.email=egolint@invalid.example",
+                "commit",
+                "--quiet",
+                "--no-gpg-sign",
+                "--message",
+                "Fixture",
+            ],
+        );
+    }
+
+    fn command(&self) -> Command {
+        let path = std::env::join_paths(std::iter::once(self.bin.clone()).chain(
+            std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()),
+        ))
+        .expect("fixture PATH");
+        let mut command = Command::new(env!("CARGO_BIN_EXE_egolint"));
+        command
+            .env_clear()
+            .env("PATH", path)
+            .env("HOME", &self.home)
+            .env("CI", "true")
+            .env("EGOLINT_FIX_TEST_MARKER", &self.marker)
+            .env(
+                "EGOLINT_FIX_TEST_CONFIG",
+                "/opt/egolint/profiles/holistic.yml",
+            )
+            .env("EGOLINT_FIX_TEST_EXECUTABLE", "")
+            .env("EGOLINT_FIX_TEST_INHERITED", "")
+            .env(
+                "EGOLINT_FIX_TEST_TREE",
+                String::from_utf8(git(&self.workspace, &["rev-parse", "HEAD^{tree}"]).stdout)
+                    .expect("base tree")
+                    .trim(),
+            )
+            .arg("--workspace")
+            .arg(&self.workspace)
+            .args([
+                "fix",
+                "--profile",
+                "holistic",
+                "--runtime",
+                "docker",
+                "--image",
+                "egolint-full:test",
+                "--pull-policy",
+                "never",
+                "--network",
+                "none",
+                "--enable-linter",
+                "PYTHON_RUFF",
+            ]);
+        command
+    }
+}
+
+const PREVIEW_RUNTIME: &str = r#"#!/usr/bin/env bash
+set -o errexit
+set -o nounset
+set -o pipefail
+candidate=""
+configuration=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --mount)
+      shift
+      if [[ $1 == *"target=/tmp/lint" ]]; then
+        candidate="${1#*source=}"
+        candidate="${candidate%%,target=*}"
+      fi
+      ;;
+    --env)
+      shift
+      if [[ $1 == MEGALINTER_CONFIG=* ]]; then configuration="${1#*=}"; fi
+      ;;
+  esac
+  shift
+done
+test -n "${candidate}"
+test "${configuration}" = "${EGOLINT_FIX_TEST_CONFIG}"
+test "$(git -C "${candidate}" write-tree)" = "${EGOLINT_FIX_TEST_TREE}"
+test ! -e "${candidate}/.env"
+if [[ -n ${EGOLINT_FIX_TEST_EXECUTABLE} ]]; then
+  test -x "${candidate}/${EGOLINT_FIX_TEST_EXECUTABLE}"
+  mode="$(git -C "${candidate}" ls-files --stage -- "${EGOLINT_FIX_TEST_EXECUTABLE}")"
+  test "${mode:0:6}" = "100755"
+fi
+if [[ -n ${EGOLINT_FIX_TEST_INHERITED} ]]; then
+  test -f "${candidate}/${EGOLINT_FIX_TEST_INHERITED}"
+fi
+printf 'called\n' >"${EGOLINT_FIX_TEST_MARKER}"
+printf 'after\n' >"${candidate}/example.txt"
+"#;
+
+fn write(root: &Path, path: &str, content: &str) {
+    let target = root.join(path);
+    std::fs::create_dir_all(target.parent().expect("fixture file parent"))
+        .expect("fixture file directory");
+    std::fs::write(target, content).expect("fixture file");
+}
+
+fn assert_unchanged(fixture: &PreviewFixture, index: &[u8], entries: &[u8]) {
+    assert_eq!(
+        std::fs::read(fixture.workspace.join(".git/index")).expect("original index"),
+        index
+    );
+    assert_eq!(
+        git(&fixture.workspace, &["ls-files", "--stage", "-z"]).stdout,
+        entries
+    );
+    assert_eq!(
+        std::fs::read_to_string(fixture.workspace.join("example.txt")).unwrap(),
+        "before\n"
+    );
+    git(
+        &fixture.workspace,
+        &[
+            "diff",
+            "--exit-code",
+            "--no-ext-diff",
+            "--no-textconv",
+            "--",
+        ],
+    );
+}
+
+#[test]
+fn cli_fix_preserves_relative_custom_config_and_tracked_executable_modes() {
+    for custom in [false, true] {
+        for executable in ["", "tool.sh", "scripts/nested/tool.sh", "-tool.sh"] {
+            let fixture = PreviewFixture::new();
+            if custom {
+                write(
+                    &fixture.workspace,
+                    "config/override.yml",
+                    "EXTENDS: policy.yml\n",
+                );
+                write(
+                    &fixture.workspace,
+                    "policy.yml",
+                    "VALIDATE_ALL_CODEBASE: true\n",
+                );
+                write(
+                    &fixture.workspace,
+                    "egolint.toml",
+                    "config-version = 1\nmegalinter-config = \"config/override.yml\"\n",
+                );
+            }
+            if !executable.is_empty() {
+                write(&fixture.workspace, executable, "#!/bin/sh\nexit 0\n");
+                std::fs::set_permissions(
+                    fixture.workspace.join(executable),
+                    std::fs::Permissions::from_mode(0o755),
+                )
+                .expect("consumer executable");
+            }
+            fixture.commit();
+            write(&fixture.workspace, ".env", "IGNORED_SECRET=never-copy\n");
+            let index = std::fs::read(fixture.workspace.join(".git/index")).expect("base index");
+            let entries = git(&fixture.workspace, &["ls-files", "--stage", "-z"]).stdout;
+            let mut command = fixture.command();
+            command.env("EGOLINT_FIX_TEST_EXECUTABLE", executable);
+            if custom {
+                command
+                    .env("EGOLINT_FIX_TEST_CONFIG", "/tmp/lint/config/override.yml")
+                    .env("EGOLINT_FIX_TEST_INHERITED", "policy.yml");
+            }
+            let result = command.output().expect("actual fix CLI");
+            assert!(
+                result.status.success(),
+                "custom={custom} executable={executable:?}: {}",
+                String::from_utf8_lossy(&result.stderr)
+            );
+            assert!(fixture.marker.is_file(), "runtime must be reached");
+            let patch =
+                std::fs::read_to_string(fixture.workspace.join(".reports/egolint/fixes.patch"))
+                    .expect("preview patch");
+            assert!(
+                patch.starts_with("diff --git a/example.txt b/example.txt\n"),
+                "{patch}"
+            );
+            assert_eq!(
+                patch.matches("diff --git ").count(),
+                1,
+                "no spurious mode/config changes"
+            );
+            assert!(patch.contains("+after\n"));
+            assert_unchanged(&fixture, &index, &entries);
+        }
+    }
+}
+
+#[test]
+fn cli_fix_custom_config_override_is_resolved_in_the_committed_candidate() {
+    let fixture = PreviewFixture::new();
+    write(&fixture.workspace, "custom.yml", "EXTENDS: inherited.yml\n");
+    write(
+        &fixture.workspace,
+        "inherited.yml",
+        "VALIDATE_ALL_CODEBASE: true\n",
+    );
+    fixture.commit();
+    let result = fixture
+        .command()
+        .args(["--megalinter-config", "custom.yml"])
+        .env("EGOLINT_FIX_TEST_CONFIG", "/tmp/lint/custom.yml")
+        .env("EGOLINT_FIX_TEST_INHERITED", "inherited.yml")
+        .output()
+        .expect("custom-config CLI override");
+    assert!(
+        result.status.success(),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    assert!(fixture.marker.is_file());
+}
+
+#[test]
+fn cli_fix_refuses_escaping_missing_or_uncommitted_policy_before_runtime() {
+    for configuration in ["../outside.yml", "missing.yml", "custom.yml"] {
+        let fixture = PreviewFixture::new();
+        write(&fixture.workspace, "custom.yml", "EXTENDS: ignored.yml\n");
+        write(
+            &fixture.workspace,
+            ".gitignore",
+            ".env\n.reports/\nignored.yml\n",
+        );
+        write(
+            fixture.workspace.parent().unwrap(),
+            "outside.yml",
+            "VALIDATE_ALL_CODEBASE: true\n",
+        );
+        fixture.commit();
+        write(
+            &fixture.workspace,
+            "ignored.yml",
+            "VALIDATE_ALL_CODEBASE: true\n",
+        );
+        let index = std::fs::read(fixture.workspace.join(".git/index")).unwrap();
+        let entries = git(&fixture.workspace, &["ls-files", "--stage", "-z"]).stdout;
+        let result = fixture
+            .command()
+            .args(["--megalinter-config", configuration])
+            .output()
+            .expect("refused custom configuration");
+        assert_eq!(
+            result.status.code(),
+            Some(2),
+            "{configuration}: {}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        assert!(!fixture.marker.exists());
+        assert!(
+            !fixture
+                .workspace
+                .join(".reports/egolint/fixes.patch")
+                .exists()
+        );
+        assert_unchanged(&fixture, &index, &entries);
+    }
+}
+
+#[test]
+fn cli_fix_retains_symlink_and_gitlink_snapshot_refusals() {
+    for gitlink in [false, true] {
+        let fixture = PreviewFixture::new();
+        if gitlink {
+            fixture.commit();
+            let commit =
+                String::from_utf8(git(&fixture.workspace, &["rev-parse", "HEAD"]).stdout).unwrap();
+            git(
+                &fixture.workspace,
+                &[
+                    "update-index",
+                    "--add",
+                    "--cacheinfo",
+                    "160000",
+                    commit.trim(),
+                    "submodule",
+                ],
+            );
+            std::fs::create_dir(fixture.workspace.join("submodule"))
+                .expect("uninitialized gitlink");
+            fixture.commit_index();
+        } else {
+            std::os::unix::fs::symlink("example.txt", fixture.workspace.join("link.txt"))
+                .expect("tracked symlink");
+            fixture.commit();
+        }
+        assert!(
+            git(&fixture.workspace, &["status", "--porcelain"])
+                .stdout
+                .is_empty(),
+            "hostile fixture must otherwise be clean"
+        );
+        let index = std::fs::read(fixture.workspace.join(".git/index")).unwrap();
+        let entries = git(&fixture.workspace, &["ls-files", "--stage", "-z"]).stdout;
+        let result = fixture.command().output().expect("refused snapshot shape");
+        assert_eq!(
+            result.status.code(),
+            Some(2),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        let stderr = String::from_utf8_lossy(&result.stderr);
+        assert!(
+            stderr.contains("symlink")
+                || stderr.contains("symbolic link")
+                || stderr.contains("gitlink"),
+            "{stderr}"
+        );
+        assert!(!fixture.marker.exists());
+        assert_unchanged(&fixture, &index, &entries);
+    }
+}
+
+#[test]
+fn cli_fix_retains_exact_base_tree_mismatch_refusal() {
+    let fixture = PreviewFixture::new();
+    // The original repository disables normalization through local Git data.
+    // An immutable copy sees only committed attributes and must refuse the
+    // resulting tree mismatch instead of silently changing the reviewed base.
+    write(&fixture.workspace, ".gitattributes", "example.txt text\n");
+    write(
+        &fixture.workspace,
+        ".git/info/attributes",
+        "example.txt -text\n",
+    );
+    write(&fixture.workspace, "example.txt", "before\r\n");
+    fixture.commit();
+    let index = std::fs::read(fixture.workspace.join(".git/index")).unwrap();
+    let entries = git(&fixture.workspace, &["ls-files", "--stage", "-z"]).stdout;
+    let result = fixture
+        .command()
+        .output()
+        .expect("refused base tree mismatch");
+    assert_eq!(
+        result.status.code(),
+        Some(2),
+        "{}",
+        String::from_utf8_lossy(&result.stderr)
+    );
+    assert!(
+        String::from_utf8_lossy(&result.stderr)
+            .contains("immutable fix snapshot changed the base tree")
+    );
+    assert!(!fixture.marker.exists());
+    assert_eq!(
+        std::fs::read(fixture.workspace.join(".git/index")).unwrap(),
+        index
+    );
+    assert_eq!(
+        git(&fixture.workspace, &["ls-files", "--stage", "-z"]).stdout,
+        entries
+    );
+    assert_eq!(
+        std::fs::read(fixture.workspace.join("example.txt")).unwrap(),
+        b"before\r\n"
     );
 }
