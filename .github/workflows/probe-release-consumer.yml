@@ -4,14 +4,19 @@
 ---
 name: Qualify pinned release producer and Mantle
 
-on: create
+on:
+  push:
+    branches:
+      - probe/release-consumer-20261206-b
+    paths:
+      - .github/workflows/probe-release-consumer.yml
 
 permissions:
   contents: read
 
 jobs:
   qualify:
-    if: ${{ github.repository == 'egohygiene/egolint' && github.event.ref_type == 'branch' && github.event.ref == 'probe/release-consumer-20261206-b' }}
+    if: ${{ github.repository == 'egohygiene/egolint' && github.ref == 'refs/heads/probe/release-consumer-20261206-b' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
