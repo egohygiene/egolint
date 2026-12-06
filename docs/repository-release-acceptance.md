@@ -297,13 +297,15 @@ not transfer a completed product-release or fleet-conformance claim to the consu
 ## Remaining acceptance gates
 
 The current source, actual archive/unpacked replay, native self-consumer and current Mantle release
-checks have the bounded evidence recorded above. The source defects and current hosted/image/native
-platform omissions described by the old checkpoint are resolved at the new pins. The historical
-failed attempt and exact old source verdicts remain failures for their original observations.
+checks have the bounded evidence recorded above. The current source now has canonical hosted,
+native-rule-pack and image-job evidence at the pins above. The non-Linux jobs run native rule-pack
+unit tests; they do not establish complete CLI, container, installation or consumer qualification
+on every platform. The historical failed attempt and exact old source verdicts remain failures for their original observations.
 
 Issue #29's literal requirement that every checkpoint pull request has green validation remains
-unmet in the observed historical check record. Closing consolidated #68/#69 trackers or passing
-later sources does not satisfy that wording. The owner must reconcile that criterion and review the
+unmet in the observed historical check record. The inherited #69 requirement that CI and Dogfood
+pass on its final PR head likewise has no hosted record on that historical head. Closing
+consolidated #68/#69 trackers or passing later sources does not satisfy that wording. The owner must reconcile that criterion and review the
 cumulative current source/package/privacy/compatibility handoff before accepting #29. This ledger
 does not close the parent, modify a checklist, claim a historical PR was green or waive the final
 maintainer review. This documentation candidate uses bounded document/continuity validation rather

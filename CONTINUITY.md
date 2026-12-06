@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-06T10:50:13Z"
+  updated_at: "2026-12-06T10:54:48Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -65,15 +65,15 @@ state:
   base:
     revision: 7387cd7a2b034a24373fbf24faa0a177a2f64204
     ref: refs/heads/main
-    verified_at: "2026-12-06T10:50:13Z"
+    verified_at: "2026-12-06T10:54:48Z"
   candidate:
     branch: docs/release-acceptance-20261206
     revision: null
     pull_request: null
-    handoff_state: in-progress
+    handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-06T10:50:13Z"
+    observed_at: "2026-12-06T10:54:48Z"
     default_branch_revision: 7387cd7a2b034a24373fbf24faa0a177a2f64204
     issue_state: open
     pull_request_state: not-applicable
@@ -85,19 +85,19 @@ state:
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-06T10:50:13Z"
+  reviewed_at: "2026-12-06T10:54:48Z"
   reviewed_by: Codex
   evidence:
     - command: Current main CI 47635494429 and Dogfood 47635494428
       outcome: passed
-      observed_at: "2026-12-06T10:50:13Z"
+      observed_at: "2026-12-06T10:54:48Z"
       notes: >-
         Exact source 7387cd7 has twelve successful checks, including 297 Rust,
         97 Python, 27 schemas, package verification, native Linux/macOS/Windows
         and both images. Final #122 head 4f9f416 had thirteen green checks.
     - command: Focused source and actual unpacked-crate stages of run 47639176281
       outcome: passed
-      observed_at: "2026-12-06T10:50:13Z"
+      observed_at: "2026-12-06T10:54:48Z"
       notes: >-
         Exact producer 7387cd7 passed three self, seven matrix, four pipeline
         and five Python planner tests in both source and unpacked crate.
@@ -105,7 +105,7 @@ review:
         match source. Crate and inventory digests are retained in the ledger.
     - command: Aggregate native Mantle validation in run 47639176281
       outcome: failed
-      observed_at: "2026-12-06T10:50:13Z"
+      observed_at: "2026-12-06T10:54:48Z"
       notes: >-
         The overall probe exited 1 after its successful package stages.
         Release-specific checks passed; the package-stage executable digest
@@ -134,10 +134,19 @@ review:
         Confirmed the original and inherited #69 clauses, preserved tracker
         consolidation boundaries and distinguished successful probe stages
         from whole-run failures and mixed-severity portability findings.
-    - command: Candidate document schema, links, whitespace and native continuity validation
-      outcome: not-run
-      observed_at: "2026-12-06T10:50:13Z"
-      notes: Bounded exact-candidate hosted validation follows before pull-request presentation.
+    - command: Exact-candidate document and native continuity validation run 47640818725
+      outcome: passed
+      observed_at: "2026-12-06T10:54:48Z"
+      notes: >-
+        Candidate eee31bef passed the pinned Draft 2020-12 schema, twelve headings,
+        10084-byte and 226-line budgets, five relative links and git diff --check.
+        Native exact-base continuity was valid, aggregate exit 0 and clean, with
+        only the expected unreleased-contract observe warning. Final receipt
+        metadata and bounded wording changes receive the same targeted check.
+    - command: Earlier candidate schema validation run 47640717233
+      outcome: failed
+      observed_at: "2026-12-06T10:54:48Z"
+      notes: Relative next-work reference rejected as non-URI; corrected without changing the schema.
   environment_limitations:
     - The selected local execution workspace failed startup; public isolated CI supplies actual receipts.
     - Probes uploaded no artifacts or caches and were not release qualification or publication.
@@ -191,7 +200,8 @@ pass while its overall native run retains findings. No runtime or policy changes
 
 Current main CI proves the complete source suite. Fresh isolated probes prove
 the current package stages and focused consumer result, with overall exit 1
-preserved. The final document and native continuity check remain to be run.
+preserved. Bounded document checks and native continuity passed on eee31bef;
+the final receipt update receives the same targeted validation.
 
 ## Blockers, risks, unknowns, and deferred work
 
