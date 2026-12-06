@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # Isolated source qualification; never merged to main.
 ---
-name: Qualify pinned release producer and Mantle
+name: Inspect pinned Mantle native findings
 
 on:
   push:
@@ -55,16 +55,16 @@ jobs:
           gh api repos/egohygiene/mantle/commits/dc6a6985e0da23cd026fb0b651372fe0e5116dd5 \
             --jq '{sha,tree:.commit.tree.sha}' \
             > "$RUNNER_TEMP/mantle-provider-commit.json"
-      - name: Qualify only the native release source corpus and producer
+      - name: Build and copy only the exact native source producer
         working-directory: producer
         shell: bash
         run: |
           set -euo pipefail
           test "$(git rev-parse --verify HEAD)" = "7387cd7a2b034a24373fbf24faa0a177a2f64204"
           python3 scripts/validate_repository_release_sources.py
-          cargo test --locked --test repository_release_matrix --test repository_release_pipeline --test repository_release_dogfood
-          python3 -m unittest discover --start-directory tests --pattern "test_repository_release_plan.py"
           cargo build --locked --bin egolint
+          cp "$CARGO_TARGET_DIR/debug/egolint" "$RUNNER_TEMP/qualified-egolint"
+          chmod 0555 "$RUNNER_TEMP/qualified-egolint"
           python3 - <<'PY'
           import hashlib
           import json
@@ -74,7 +74,7 @@ jobs:
           import subprocess
           
           root = Path.cwd()
-          binary = Path(os.environ["CARGO_TARGET_DIR"]) / "debug/egolint"
+          binary = Path(os.environ["RUNNER_TEMP"]) / "qualified-egolint"
           def command(*arguments):
               return subprocess.run(list(arguments), check=True, capture_output=True, text=True).stdout.strip()
           rustc = command("rustc", "--version", "--verbose")
@@ -90,101 +90,7 @@ jobs:
               "binary_profile": "debug", "publication_claimed": False,
           }, sort_keys=True))
           PY
-      - name: Build and inventory the exact current crate
-        working-directory: producer
-        shell: bash
-        run: |
-          set -euo pipefail
-          cargo package --locked
-          cargo package --list --locked > "$RUNNER_TEMP/current-crate-files.txt"
-          python3 - "$CARGO_TARGET_DIR/package/egolint-0.1.0-alpha.1.crate" "$RUNNER_TEMP/current-crate-files.txt" <<'PY'
-          import hashlib
-          import json
-          from pathlib import Path, PurePosixPath
-          import subprocess
-          import sys
-          import tarfile
-          
-          producer = Path.cwd()
-          archive = Path(sys.argv[1])
-          listed = set(Path(sys.argv[2]).read_text().splitlines())
-          prefix = "egolint-0.1.0-alpha.1/"
-          expected_revision = "7387cd7a2b034a24373fbf24faa0a177a2f64204"
-          records = []
-          seen = set()
-          matched = 0
-          with tarfile.open(archive, "r:gz") as bundle:
-              members = bundle.getmembers()
-              if len(members) > 5000 or sum(item.size for item in members) > 32 * 1024 * 1024:
-                  raise SystemExit("Crate inventory exceeds bounded inspection")
-              for member in members:
-                  path = PurePosixPath(member.name)
-                  if path.is_absolute() or ".." in path.parts or not member.name.startswith(prefix):
-                      raise SystemExit("Unsafe crate member")
-                  if member.isdir():
-                      continue
-                  if not member.isfile() or member.size > 8 * 1024 * 1024:
-                      raise SystemExit("Unsupported crate member")
-                  relative = member.name[len(prefix):]
-                  if relative in seen:
-                      raise SystemExit("Duplicate crate member")
-                  seen.add(relative)
-                  stream = bundle.extractfile(member)
-                  if stream is None:
-                      raise SystemExit("Unreadable crate member")
-                  payload = stream.read()
-                  digest = hashlib.sha256(payload).hexdigest()
-                  records.append({"path": relative, "bytes": len(payload), "sha256": digest})
-                  if relative == ".cargo_vcs_info.json":
-                      vcs = json.loads(payload)
-                      if vcs["git"]["sha1"] != expected_revision or vcs["git"].get("dirty", False):
-                          raise SystemExit("Crate source identity mismatch")
-                  elif relative == "Cargo.toml":
-                      continue
-                  else:
-                      source = producer / ("Cargo.toml" if relative == "Cargo.toml.orig" else relative)
-                      if not source.is_file() or source.read_bytes() != payload:
-                          raise SystemExit("Crate/source byte mismatch for " + relative)
-                      matched += 1
-          if seen != listed:
-              raise SystemExit("Crate archive and Cargo package list differ")
-          def tracked(*paths):
-              result = subprocess.run(["git", "ls-files", "-z", "--", *paths], check=True, capture_output=True)
-              return {value.decode() for value in result.stdout.split(b"\0") if value}
-          fixtures = tracked("tests/fixtures/repository-release")
-          required = tracked(
-              "src", "schemas", "vendor/aether",
-              "vendor/hygiene/repository-release-policy.v1.json",
-              ".config/rules/repository-release-sources.v1.json",
-              "tests/repository_release_matrix.rs", "tests/repository_release_pipeline.rs",
-              "tests/repository_release_dogfood.rs", "tests/test_repository_release_plan.py",
-              "scripts/repository_release_plan.py", "Taskfile.yml", "AGENTS.md",
-              "CHANGELOG.md", ".egohygiene/release.json", ".github/workflows/release.yml",
-          )
-          if len(fixtures) != 25 or not (fixtures | required) <= seen:
-              raise SystemExit("Required native contracts or release fixtures are absent")
-          inventory = json.dumps(sorted(records, key=lambda item: item["path"]), sort_keys=True, separators=(",", ":")).encode()
-          print(json.dumps({
-              "record": "current_crate_inventory", "producer_revision": expected_revision,
-              "crate_sha256": hashlib.sha256(archive.read_bytes()).hexdigest(),
-              "crate_files": len(records), "inventory_sha256": hashlib.sha256(inventory).hexdigest(),
-              "source_matched_files": matched, "release_fixture_files": len(fixtures),
-              "required_contract_and_source_files": len(required),
-              "all_required_files_present": True, "vcs_source_verified": True,
-          }, sort_keys=True))
-          PY
-      - name: Replay native release and planner controls from the unpacked crate
-        working-directory: producer
-        shell: bash
-        run: |
-          set -euo pipefail
-          package_manifest="$CARGO_TARGET_DIR/package/egolint-0.1.0-alpha.1/Cargo.toml"
-          package_tests="$CARGO_TARGET_DIR/package/egolint-0.1.0-alpha.1/tests"
-          CARGO_TARGET_DIR="$RUNNER_TEMP/egolint-unpacked-target" \
-            cargo test --manifest-path "$package_manifest" --locked \
-              --test repository_release_matrix --test repository_release_pipeline --test repository_release_dogfood
-          python3 -m unittest discover --start-directory "$package_tests" --pattern "test_repository_release_plan.py"
-      - name: Inspect the pinned consumer without inherited identity or adoption
+      - name: Record the complete bounded native consumer finding set
         working-directory: consumer
         shell: bash
         run: |
@@ -200,7 +106,7 @@ jobs:
           
           producer = Path(os.environ["GITHUB_WORKSPACE"]) / "producer"
           consumer = Path.cwd()
-          binary = Path(os.environ["CARGO_TARGET_DIR"]) / "debug/egolint"
+          binary = Path(os.environ["RUNNER_TEMP"]) / "qualified-egolint"
           temporary = Path(os.environ["RUNNER_TEMP"])
           producer_revision = "7387cd7a2b034a24373fbf24faa0a177a2f64204"
           consumer_revision = "dc6a6985e0da23cd026fb0b651372fe0e5116dd5"
@@ -273,6 +179,15 @@ jobs:
               subprocess.run(["git", "-C", str(root), "diff", "--cached", "--quiet", "--exit-code"], check=True)
           if hashlib.sha256(binary.read_bytes()).hexdigest() != binary_digest:
               raise SystemExit("Producer executable changed")
+          other_findings = [item for item in run.get("findings", []) if item.get("rule", {}).get("tool_id") != "EGOLINT_REPOSITORY_RELEASE"]
+          other_records = [{
+              "tool_id": safe(item.get("rule", {}).get("tool_id")),
+              "rule_id": safe(item.get("rule", {}).get("rule_id")),
+              "severity": safe(item.get("severity")), "count": item.get("count"),
+              "path": safe((item.get("location") or {}).get("path")),
+              "line": (item.get("location") or {}).get("line"),
+              "message": safe(item.get("message")),
+          } for item in other_findings[:20]]
           summary = {key: value for key, value in focused.get("summary", {}).items() if isinstance(value, (int, bool))}
           policy = focused.get("policy", {})
           sources = {key: {field: policy.get(key, {}).get(field) for field in ("repository", "revision", "sha256")} for key in ("aether_source", "hygiene_source")}
@@ -284,6 +199,7 @@ jobs:
               "summary": summary, "checks": checks, "boundary": focused.get("boundary"),
               "release_tool": tool, "release_findings": len(release_findings), "release_sarif_results": len(release_sarif),
               "run_status": run.get("status"),
+              "other_findings_count": len(other_findings), "other_findings": other_records, "other_findings_truncated": len(other_findings) > 20,
               "enforcement": {key: enforcement.get(key) for key in ("mode", "invocation", "execution_skipped", "effective_exit_code", "executable_sha256")},
               "source_inputs": sources, "tracked_sources_unchanged": True,
               "maintained_repository_adoption_claimed": False,
