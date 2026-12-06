@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-06T08:54:27Z"
+  updated_at: "2026-12-06T08:56:46Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -93,7 +93,7 @@ state:
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-06T08:54:27Z"
+  reviewed_at: "2026-12-06T08:56:46Z"
   reviewed_by: Codex
   evidence:
     - command: cargo test --locked --test fix_pipeline; baseline and repaired actual CLI controls
@@ -136,14 +136,27 @@ review:
         observed. Legacy protection visibility is unavailable; normal provider merge enforcement is retained.
         Prior holistic Dogfood reports4 MyPy errors in unchanged Python source; no hosted retry or rule bypass.
     - command:
-        Combined-source cargo fmt, strict all-target/all-feature locked Clippy and cargo test --locked
-        --all-targets --all-features
+        cargo fmt --all --check; cargo clippy --locked --all-targets --all-features -- -D warnings; cargo
+        test --locked --all-targets --all-features
       outcome: passed
       observed_at: "2026-12-06T08:54:27Z"
       notes:
         "Pinned Rust1.85.1: all 297 tests across 20 suites pass, zero failed/ignored. All4 preview and8
         grammar domain files match their separately reviewed heads byte-for-byte; only CONTINUITY.md overlaps
         and is semantically reconciled. This is fresh combined local proof, not hosted/container/release acceptance."
+    - command:
+        cargo run --quiet --locked -- --workspace . validate --repository-continuity .config/dogfood/repository-continuity.toml
+        --continuity-base e6e93239681265da48bc6cf1938f62652a3aeeb4 --continuity-head 8fa99e2399a602d6ad1c5ec43151dda151f979d4
+        --continuity-disposition updated --continuity-transition pull-request --continuity-live-verification
+        verified --continuity-live-evidence https://github.com/egohygiene/egolint/commit/e6e93239681265da48bc6cf1938f62652a3aeeb4
+        --continuity-live-evidence https://github.com/egohygiene/egolint/pull/120 --continuity-live-evidence
+        https://github.com/egohygiene/egolint/pull/121 --continuity-evaluation-date 2026-12-06
+      outcome: limited
+      observed_at: "2026-12-06T08:56:46Z"
+      notes:
+        Full-SHA native comparison exits0 with only the unreleased-owner observe warning; pinned schema/formats
+        and12-section/budget checks pass. Earlier precommit comparison was incomplete until merge ancestry existed;
+        symbolic HEAD was rejected before evaluation. No released conformer claim.
   environment_limitations:
     - Actual engine integration and non-Linux behavior remain scoped by their original receipts; historical hosted
       core/native/image success does not qualify this new combined head.
