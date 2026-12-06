@@ -76,7 +76,7 @@ state:
     pull_request_state: draft
     notes: >-
       PR #121 merged normally as d45ce169 after its source was reconciled with merged #120.
-      PR #122 was draft at head 7eb9c400 with all thirteen triggered checks successful.
+      PR #122 was observed draft at head 7eb9c400 with all thirteen triggered checks successful.
       The earlier head 0cb8e2 Dogfood failed with four Mypy findings in unchanged
       Python inputs. This separate candidate is not merged.
   parallel_changes: []
