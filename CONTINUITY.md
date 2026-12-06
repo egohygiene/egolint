@@ -7,24 +7,23 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-11-30T07:26:39Z"
+  updated_at: "2026-12-06T08:54:27Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
   purpose:
-    Reject literal-only Markdown anatomy and malformed offline evidence references in native Repository
-    Intelligence validation.
+    Integrate the Markdown/reference repair with the merged isolated-preview repair and qualify their
+    combined source.
   includes:
-    - Shared source-range Markdown structure for canonical ADR anatomy/index and roadmap comments/headings/fields/checklists.
-    - Offline HTTP authority and canonical GitHub identity/number/commit grammar across native evidence
-      and exception rules.
-    - Paired actual-CLI real/literal and valid/malformed controls, exact source locations, historical compatibility
-      and independent human authority.
+    - Native Markdown/reference validation from121 and isolated configuration/executable preview repair from
+      merged120.
+    - Selected combined-source checks, attributed historical proof, current merge/issue evidence and known hosted
+      debt.
   excludes:
-    - Human ratification, historical ADR migration, policy pin or authority changes, destination lookup,
-      hosted qualification, release and consumer adoption.
+    - Release, policy ratification, consumer/fleet adoption, human approval and new runtime/platform qualification.
+    - Unrelated cleanup, hosted workflow dispatch, settings changes, private data and raw adapter logs.
   precedence:
     - user-and-runtime-instructions
     - scoped-repository-instructions
@@ -33,47 +32,45 @@ scope:
     - continuity-checkpoint
   canonical_sources:
     - AGENTS.md
-    - src/rules/repository_intelligence.rs
-    - src/rules/intelligence_markdown.rs
-    - src/rules/intelligence_references.rs
-    - tests/adr_policy_owner_pipeline.rs
+    - ARCHITECTURE.md
+    - docs/architecture.md
     - docs/repository-intelligence.md
-    - .config/rules/repository-intelligence.v1.toml
-    - https://github.com/egohygiene/egolint/issues/92
     - https://github.com/egohygiene/egolint/issues/42
+    - https://github.com/egohygiene/egolint/issues/92
+    - https://github.com/egohygiene/egolint/pull/120
+    - https://github.com/egohygiene/egolint/pull/121
+    - https://github.com/egohygiene/egolint/blob/cb9a077c8ce53d8b336b3b4dd2218ee18d49483d/CONTINUITY.md
+    - https://github.com/egohygiene/egolint/blob/8c07fb03a8869f2311f82ee968aca48b193326d3/CONTINUITY.md
 work:
   objective:
-    Reject literal-only Markdown anatomy and malformed offline evidence references in native
-    Repository Intelligence validation.
+    Integrate the Markdown/reference repair with the merged isolated-preview repair and qualify their
+    combined source.
   success_conditions:
-    - Fenced/indented/inline/escaped examples cannot satisfy anatomy or create index/roadmap nodes, duplicates
-      or edges.
-    - Real headings preserve exact required identity/levels/order; diagnostics retain original source locations.
-    - Supported HTTP/GitHub references pass and malformed authority/identity/targets fail without fetching
-      or copying URL payloads.
-    - Existing owner/historical fixtures and independent lifecycle/approval checks remain valid; consumer
-      tracked source remains unchanged.
+    - Both native repairs retain their source, tests and documented boundaries.
+    - Shared checkpoint distinguishes actual merged120, open121 and combined-source proof from earlier individual
+      receipts.
+    - Current source checks and deterministic continuity structure pass; historical hosted Dogfood failure remains
+      explicit.
   active_issue:
     provider: github
     id: egohygiene/egolint#92
     url: https://github.com/egohygiene/egolint/issues/92
   next:
     kind: action
-    id: review-adr-markdown-reference-92
+    id: merge-reconciled-121-and-verify-main
     description:
-      Review this bounded92 candidate and independent preview PR120 under roadmap42; reconcile
-      the shared continuity snapshot before merging the second candidate.
+      Complete the authorized ordinary merge of reconciled121, verify main/issue state and consult
+      roadmap42 for the next bounded owner checkpoint.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/92
-      - https://github.com/egohygiene/egolint/pull/120
+      - https://github.com/egohygiene/egolint/pull/121
       - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
+    revision: e6e93239681265da48bc6cf1938f62652a3aeeb4
     ref: refs/heads/main
-    verified_at: "2026-11-30T07:26:39Z"
+    verified_at: "2026-12-06T08:54:27Z"
   candidate:
     branch: fix/adr-markdown-references-92-20261130
     revision: null
@@ -84,73 +81,76 @@ state:
     handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: "2026-11-30T07:26:39Z"
-    default_branch_revision: dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e
+    observed_at: "2026-12-06T08:54:27Z"
+    default_branch_revision: e6e93239681265da48bc6cf1938f62652a3aeeb4
     issue_state: open
     pull_request_state: open
     notes:
-      Verified maindcd4fc2e, issue92 open, draftPR121 atc6cef814 and parallel draftPR120 atcb9a077c
-      before this followup. Candidate and future combined state are unmerged; selected source tests do
-      not imply release, approval or adoption.
-  parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#120
-      url: https://github.com/egohygiene/egolint/pull/120
+      PR120 merged normally as e6e9323 after user authorization, with its head SHA checked; issue94 is
+      closed. PR121 was open at8c07fb03 before this followup; the integration conflict was confined to CONTINUITY.md;
+      both domain repairs are retained. Historical Dogfood failed PYTHON_MYPY with4 errors; Rust/native/image
+      checks passed. No failed check is relabeled green.
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-11-30T07:26:39Z"
+  reviewed_at: "2026-12-06T08:54:27Z"
   reviewed_by: Codex
   evidence:
+    - command: cargo test --locked --test fix_pipeline; baseline and repaired actual CLI controls
+      outcome: passed
+      observed_at: "2026-11-30T07:05:55Z"
+      notes:
+        Both reported baseline regressions reproduced. Current six integration tests pass, including eight
+        default/custom × executable-shape cases, CLI override, candidate-only inherited input and hostile controls.
+        The simulator checks exact candidate tree/config/mode; original raw index and tracked data are preserved.
     - command:
-        cargo fmt --all --check; cargo clippy --locked --all-targets --all-features -- -D warnings;
-        cargo test --locked --all-targets --all-features
+        cargo fmt --all --check; cargo clippy --all-targets --all-features --locked -- -D warnings; cargo
+        test --all-targets --all-features --locked
+      outcome: passed
+      observed_at: "2026-11-30T07:05:55Z"
+      notes:
+        "Pinned Rust1.85.1: formatting and warnings-as-errors checks pass; 285 tests pass across 20 suites
+        with zero failures or ignored tests. Focused fix/plan/config units also passed before the full run."
+    - command:
+        Actual native CLI baseline-to-repaired grammar controls with unchanged-main intelligence source
+        attribution
       outcome: passed
       observed_at: "2026-11-30T07:11:24Z"
       notes:
-        "Pinned Rust1.85.1: formatting, warnings-as-errors and292 tests across20 suites pass, zero
-        failures/ignored. Includes13 actual-CLI ADR/roadmap/reference groups and existing historical/owner
-        fixtures."
-    - command:
-        Actual native CLI baseline-to-repaired grammar controls with unchanged-main intelligence
-        source attribution
-      outcome: passed
-      observed_at: "2026-11-30T07:11:24Z"
-      notes:
-        Seven former false passes are valid/exit0 with the byte-identical main intelligence module
-        in the independent preview candidate, then invalid/exit1 after grammar repair. The baseline executable
-        includes unrelated preview fixes and is not claimed as pure-main or a release. Consumer tracked
-        bytes are preserved.
-    - command: Review of recorded independent source findings; documentation formatting and whitespace inspection
-      outcome: passed
-      observed_at: "2026-11-30T07:14:37Z"
-      notes:
-        Independent source snapshot at 2026-11-30T07:06:09.693411+00:00 found no actionable concern.
-        Current guide formatting/whitespace pass. Later bounded URI/location and fixture changes retain
-        current native-test attribution; historical audits and pinned owner contracts are unchanged.
-    - command: Pinned vendored continuity schema/formats and native exact-main observe comparison
-      outcome: limited
-      observed_at: "2026-11-30T07:13:26.343071+00:00"
-      notes:
-        Pinned schema/formats, twelve sections/budgets and native semantic/exact-main comparison pass
-        with only the expected proposed/unreleased continuity-input observe warning. Parallel PR120 is recorded;
-        the native comparison qualifies this individual candidate, not the future combined state.
-    - command:
-        Trailing-blank YAML exact-location regression; final Rust checks and known-PR continuity
-        refresh
+        Seven former false passes are valid/exit0 with the byte-identical main intelligence module in the
+        independent preview candidate, then invalid/exit1 after grammar repair. The baseline executable includes
+        unrelated preview fixes and is not claimed as pure-main or a release. Consumer tracked bytes are preserved.
+    - command: Trailing-blank YAML exact-location regression; final Rust checks and known-PR continuity refresh
       outcome: limited
       observed_at: "2026-11-30T07:26:39Z"
       notes:
-        New source-line edge reproduced60 versus61, then normal/trailing-blank header controls pass.
-        Final fmt/strict Clippy and292 tests across20 suites pass. Earlier evidence clocks remain unchanged.
-        Native/schema handoff checks retain only the expected unreleased-owner observe limit; future combined
-        PR120/121 state is separate.
+        New source-line edge reproduced60 versus61, then normal/trailing-blank header controls pass. Final
+        fmt/strict Clippy and292 tests across20 suites pass. Earlier evidence clocks remain unchanged. Native/schema
+        handoff checks retain only the expected unreleased-owner observe limit; future combined PR120/121 state
+        is separate.
+    - command: GitHub PR/main/issue/check readback and semantic integration review
+      outcome: limited
+      observed_at: "2026-12-06T08:50:13Z"
+      notes:
+        PR120 ordinary merge e6e9323 succeeded;121 is reconciled above it. No other open EgoLint PRs were
+        observed. Legacy protection visibility is unavailable; normal provider merge enforcement is retained.
+        Prior holistic Dogfood reports4 MyPy errors in unchanged Python source; no hosted retry or rule bypass.
+    - command:
+        Combined-source cargo fmt, strict all-target/all-feature locked Clippy and cargo test --locked
+        --all-targets --all-features
+      outcome: passed
+      observed_at: "2026-12-06T08:54:27Z"
+      notes:
+        "Pinned Rust1.85.1: all 297 tests across 20 suites pass, zero failed/ignored. All4 preview and8
+        grammar domain files match their separately reviewed heads byte-for-byte; only CONTINUITY.md overlaps
+        and is semantically reconciled. This is fresh combined local proof, not hosted/container/release acceptance."
   environment_limitations:
-    - Native local Linux proof only; macOS/Windows and hosted workflows were not qualified.
-    - No destination network fetch, human approval, policy activation, historical ADR backfill, release
-      or consumer adoption occurred.
-    - Pinned continuity owner inputs remain proposed/unreleased and observe-only.
-    - Independent source review is bounded to its recorded snapshot; final fixture/source deltas retain
-      actual test attribution.
+    - Actual engine integration and non-Linux behavior remain scoped by their original receipts; historical hosted
+      core/native/image success does not qualify this new combined head.
+    - Historical holistic Dogfood failed on4 PYTHON_MYPY errors; broader lint warnings remain debt, not source-regression
+      proof or a clean run.
+    - No release, signature, workflow dispatch, settings/policy activation or consumer/fleet adoption occurred.
+    - Continuity owner inputs remain proposed/unreleased and observe-only.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -170,64 +170,48 @@ privacy:
 
 ## Purpose and precedence
 
-Repair native ADR/roadmap Markdown recognition and reference grammar under issue92. Runtime/user
-instructions, scoped guidance, verified live state and canonical owners outrank this checkpoint.
+User/runtime and scoped guidance, live evidence and canonical owners outrank this checkpoint. It grants no authority.
 
 ## Resume protocol
 
-Read AGENTS, issue92 including former93, roadmap42, native intelligence sources and guide. Refresh
-main and PR state before review. Prior97 source is already merged; its old handoff is superseded.
+Read AGENTS, architecture, roadmap42 and the live PRs. Refresh mutable claims; linked historical checkpoints retain their exact source/test clocks.
 
 ## Current objective and success conditions
 
-Literal examples cannot satisfy live anatomy or create graph/index records. Real source retains
-exact headings, locations and supported references, including trailing-blank YAML headers.
+Integrate121 above merged120, preserve both repairs and validate combined source with an evidence-grounded shared handoff.
 
 ## State snapshot
 
-Base main is dcd4fc2e91c72e7bdafc002f2e5e55ab7e58478e. Issue92 is open; this candidate is unmerged.
-Its containing revision stays null; draftPR121 and independent preview PR120 are open.
+Main e6e9323 contains120. PR121 was open at8c07fb03 before this reconciliation; its containing revision remains null. This candidate does not claim its own future merge.
 
 ## Completed and material changes
 
-intelligence_markdown.rs uses pinned parser ranges without rendering, masking literals while
-preserving offsets. repository_intelligence.rs consumes that structure and corrects body-line
-attribution. intelligence_references.rs owns shared bounded offline HTTP/GitHub grammar. Existing
-contract pins, rule IDs, report version and human lifecycle authority remain unchanged.
+src/fix.rs and src/plan.rs retain relative candidate configuration, root-relative inheritance hashing and post-add executable restoration. src/rules/intelligence_markdown.rs, intelligence_references.rs and repository_intelligence.rs retain live Markdown/URI checks and original-source line offsets. Both test families and guide additions are preserved.
 
 ## Validation and review evidence
 
-All292 Rust tests across20 suites pass with fmt and strict all-target Clippy. Thirteen actual-CLI
-groups prove real/literal and valid/malformed pairs, exact locations, source preservation and human
-checks. Seven attributed baseline false passes now fail correctly; this is source evidence, not a release.
+Front matter attributes285/292-test receipts to their original clocks. The pinned earlier checkpoints preserve full individual evidence. New combined checks are recorded separately; no source merge or green hosted status is inferred from historical proof.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No bounded source blocker observed. Hosted/non-Linux qualification, destination reachability,
-human ratification, historical migration, release and consumer adoption remain separate. The
-Markdown dependency is pinned with rendering disabled; selected ASCII URI grammar is documented.
+The earlier holistic Dogfood run failed4 PYTHON_MYPY errors, with other classes as warnings. It is not a new combined-head test or a clean run. Actual engine/platform, release, adoption and human gates remain scoped separately; unreleased continuity inputs stay observe-only.
 
 ## Next dependency-ready work
 
-Review this candidate and preview PR120 under roadmap42. Before the second merge, reconcile
-CONTINUITY.md to actual combined source and checks. Existing release/policy gates remain intact.
+Complete the authorized ordinary121 merge and verify resulting main/issue state. Consult roadmap42 before new source work; broader acceptance is not inferred from these fixes.
 
 ## Parallel changes and reconciliation
 
-PR120 changes disjoint preview source; both candidates refresh the same root checkpoint.
-Product code has no stacking requirement. Reconcile checkpoint facts semantically instead of
-concatenating snapshots; never infer merge or approval from candidate wording.
+120 is merged;121 incorporates its source and semantics. Shared checkpoint conflict is reconciled by current evidence. No other open EgoLint PR was observed; refresh before later work.
 
 ## Privacy and redaction
 
-Public source and synthetic fixtures only. Private context, local paths, credentials and raw logs
-are excluded. Malformed-link diagnostics omit URL payloads; structure never authenticates approval.
+Public source facts and synthetic fixtures only; no credentials, raw logs, personal/private context or local paths enter this handoff.
 
 ## Handoff update protocol
 
-After domain checks, verify current target/provider evidence, compare pinned schema/formats and
-native exact-base continuity. Preserve proof clocks and limitations before PR presentation.
+After domain checks, refresh live/source evidence, validate pinned schema/formats, twelve headings/budgets and native exact-base semantics. Preserve receipt clocks.
 
 ## Compaction and supersession
 
-Keep twelve sections below240 lines and16,384 bytes. Canonical sources and Git retain history.
+Remain below240 lines and16,384bytes. Git, linked individual checkpoints and the work tracker retain history; this file is operational navigation.
