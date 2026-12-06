@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-06T22:20:09Z"
+  updated_at: "2026-12-06T22:24:04Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -92,7 +92,7 @@ state:
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-06T22:20:09Z"
+  reviewed_at: "2026-12-06T22:24:04Z"
   reviewed_by: Codex
   evidence:
     - command:
@@ -102,7 +102,7 @@ review:
       notes:
         "Combined stack: 307 Rust tests pass. The one ignored pinned Biome provider test is
         separately invoked and passes."
-      observed_at: "2026-12-06T22:20:09Z"
+      observed_at: "2026-12-06T22:24:04Z"
     - command:
         EGOLINT_REQUIRE_FORMATTERS=1 python3 -m unittest discover -s tests -p 'test_*.py'; three
         pinned Node suites
@@ -110,7 +110,7 @@ review:
       notes:
         135 Python tests including 17 required real-provider controls pass with zero skips; all 140
         Node controls pass. Frozen Node dependencies installed without lifecycle scripts.
-      observed_at: "2026-12-06T22:20:09Z"
+      observed_at: "2026-12-06T22:24:04Z"
     - command:
         validate_policy_corpus.py --check --source-repository; policy/editor/bundle checks; task
         schemas:check; configured Ruff
@@ -119,20 +119,20 @@ review:
         All 230 immutable source entries verify; 174 current assets and 170 classified records are
         explicit inventory, not execution claims. All 27 native schemas match; tool/profile, editor
         and integration contracts pass.
-      observed_at: "2026-12-06T22:20:09Z"
+      observed_at: "2026-12-06T22:24:04Z"
     - command: Fresh seven-class formatter/native polyglot qualification; seven-mode adoption probe
       outcome: passed
       notes:
         Actual pinned providers and native validate pass on a fresh Git consumer with source/index
         content preserved. All 7 native adoption cases pass with actual Biome and an explicit engine
         command double.
-      observed_at: "2026-12-06T22:20:09Z"
+      observed_at: "2026-12-06T22:24:04Z"
     - command: Pinned handoff schema/formats and native exact-parent continuity
       outcome: passed
       notes:
         "Parent 97774fa to working-tree, updated pull-request transition with verified public
         evidence: valid, zero blocking diagnostics; expected provisional owner advisories remain."
-      observed_at: "2026-12-06T22:20:09Z"
+      observed_at: "2026-12-06T22:24:04Z"
   environment_limitations:
     - Local Linux evidence only; no hosted Actions, Docker image build, non-Linux or interactive VS
       Code qualification.
@@ -184,7 +184,8 @@ revision and pre-PR reference are intentionally null.
 
 The 230-file source ledger owns provenance. The derived inventory names owners and current bytes.
 The renderer removes explicit self-consumer exceptions only in copied reusable policy. Exact
---only-linter selection and isolated fix tasks retain existing runtime authority.
+--only-linter selection and isolated fix tasks retain existing runtime authority. The polyglot
+fixture materializes its Rust manifest template so Cargo archives retain the complete consumer.
 
 ## Validation and review evidence
 

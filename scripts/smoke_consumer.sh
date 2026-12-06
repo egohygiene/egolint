@@ -36,6 +36,9 @@ run_fixture() {
   local policy_arguments=()
 
   cp -R "${REPOSITORY_ROOT}/tests/fixtures/consumers/${name}" "${workspace}"
+  if [[ -f "${workspace}/Cargo.toml.fixture" ]]; then
+    mv "${workspace}/Cargo.toml.fixture" "${workspace}/Cargo.toml"
+  fi
   git -C "${workspace}" init --quiet
   git -C "${workspace}" -c "user.name=Egolint Smoke" \
     -c "user.email=egolint@invalid.example" \

@@ -29,6 +29,13 @@ fn consumer() -> TempDir {
         &Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/consumers/polyglot"),
         root.path(),
     );
+    // Cargo omits nested packages from archives. Store the manifest as data,
+    // following the existing release-fixture convention, then materialize it.
+    std::fs::rename(
+        root.path().join("Cargo.toml.fixture"),
+        root.path().join("Cargo.toml"),
+    )
+    .unwrap();
     let output = Command::new("git")
         .args(["init", "--quiet"])
         .arg(root.path())
