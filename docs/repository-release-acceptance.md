@@ -14,6 +14,13 @@ the [release operator guide](releasing.md) owns the existing repository adapter.
 connects their evidence to the original work without replacing either guide or the upstream
 contracts.
 
+The [current-v1 final review handoff](repository-release-final-review.md) adds a
+fresh clean-source crate, independently extracted replay and real native
+self-consumer receipt at `31aa222490c6849286cd1801c10f6b8b075698d8`. It maps the
+original acceptance to available proof and proposes an explicit owner review
+of the missing historical-record clause. Issue #29 stays open; this candidate
+does not change that criterion or claim an old PR was green.
+
 ## Current source and acceptance reconciliation — 2026-12-06
 
 The merged manual publisher [PR #113](https://github.com/egohygiene/egolint/pull/113) now makes
@@ -32,24 +39,24 @@ schemas, package verification, native Linux/macOS/Windows, and both images. The 
 four existing Mypy errors without changing linter policy. These later runs qualify their exact
 sources; they do not create historical runs on older checkpoint heads.
 
-| Original scope | Current source disposition | Acceptance boundary |
-| --- | --- | --- |
-| Nine profiles and six states, cross-language versions/drift, entrypoints and no-runtime controls | Seven matrix tests cover 54 profile/state projections. All 25 authored release fixture files match the qualified #110 source. Four pipeline tests retain the exact Task/workflow binding cases. | Source and current unpacked-crate replay passed; historical failed inventory remains recorded. |
-| No external publication claim and truthful rollout | Native reports retain `network_access: not_performed` and `external_publication: not_verified`; fixtures distinguish state, severity, enforcement and exit. | A passing source check is not registry, signing, deployment or release evidence. |
-| Real self-dogfood and package compatibility | Three self-consumer tests, five planner CLI tests, current package inventory and actual unpacked replay passed. | Current EgoLint declaration is incubating/advisory; upstream authority and actual publication are unchanged. |
-| Every checkpoint issue complete and every checkpoint PR green | #65–#67 are completed; #68/#69 trackers were consolidated with acceptance preserved in #29. The current final heads of historical PRs #109/#110/#111/#113 return zero hosted check and Actions records. | The literal criterion remains **not satisfied**. Current-main and #122 greens cannot retroactively satisfy it; maintainer reconciliation remains explicit. |
-| Cumulative maintainer-ready handoff | This ledger records source, package, consumer and external boundaries; #90 and #101 are now closed. | Issue #29 stays open pending owner acceptance of its remaining criteria. This documentation does not edit its checklist or waive a clause. |
+| Original scope                                                                                   | Current source disposition                                                                                                                                                                              | Acceptance boundary                                                                                                                                        |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Nine profiles and six states, cross-language versions/drift, entrypoints and no-runtime controls | Seven matrix tests cover 54 profile/state projections. All 25 authored release fixture files match the qualified #110 source. Four pipeline tests retain the exact Task/workflow binding cases.         | Source and current unpacked-crate replay passed; historical failed inventory remains recorded.                                                             |
+| No external publication claim and truthful rollout                                               | Native reports retain `network_access: not_performed` and `external_publication: not_verified`; fixtures distinguish state, severity, enforcement and exit.                                             | A passing source check is not registry, signing, deployment or release evidence.                                                                           |
+| Real self-dogfood and package compatibility                                                      | Three self-consumer tests, five planner CLI tests, current package inventory and actual unpacked replay passed.                                                                                         | Current EgoLint declaration is incubating/advisory; upstream authority and actual publication are unchanged.                                               |
+| Every checkpoint issue complete and every checkpoint PR green                                    | #65–#67 are completed; #68/#69 trackers were consolidated with acceptance preserved in #29. The current final heads of historical PRs #109/#110/#111/#113 return zero hosted check and Actions records. | The literal criterion remains **not satisfied**. Current-main and #122 greens cannot retroactively satisfy it; maintainer reconciliation remains explicit. |
+| Cumulative maintainer-ready handoff                                                              | This ledger records source, package, consumer and external boundaries; #90 and #101 are now closed.                                                                                                     | Issue #29 stays open pending owner acceptance of its remaining criteria. This documentation does not edit its checklist or waive a clause.                 |
 
 At 2026-12-06 10:49:07 UTC, the following final PR heads each returned zero current check-run
 and Actions-run records. This is an observed provider-record gap, not a failed run or proof that a
 historical run never existed.
 
-| Historical PR | Observed final head |
-| --- | --- |
-| #109 | `8c524bd1e8155e241220ef3ccd6f606975624d3d` |
-| #110 | `98bb81b2eb75a8dd65b1ed1e8ae460bb0f3cb346` |
-| #111 | `c869b58456efd8417f6cc9ef2a4c0ed6e5e5b0cb` |
-| #113 | `9c123f82e8918b5064202d5c42a139e4ab3c1781` |
+| Historical PR | Observed final head                        |
+| ------------- | ------------------------------------------ |
+| #109          | `8c524bd1e8155e241220ef3ccd6f606975624d3d` |
+| #110          | `98bb81b2eb75a8dd65b1ed1e8ae460bb0f3cb346` |
+| #111          | `c869b58456efd8417f6cc9ef2a4c0ed6e5e5b0cb` |
+| #113          | `9c123f82e8918b5064202d5c42a139e4ab3c1781` |
 
 ### Current package inventory and unpacked replay
 
@@ -65,9 +72,9 @@ native source/contract files. All 248 payload files matched their source bytes; 
 manifest and VCS metadata were checked separately. The package file list matched the inspected
 archive, and clean VCS metadata named the exact producer revision.
 
-| Current receipt | SHA-256 |
-| --- | --- |
-| Crate archive | `b2d1f7e91784dc05eda30941c407b9c0d664cf8d299c4daa697dd3239213ba07` |
+| Current receipt               | SHA-256                                                            |
+| ----------------------------- | ------------------------------------------------------------------ |
+| Crate archive                 | `b2d1f7e91784dc05eda30941c407b9c0d664cf8d299c4daa697dd3239213ba07` |
 | Canonical JSON file inventory | `ee17ea19648164bb9375b2f80a5bfa03952fac45fb8b1db6d6c22efe9e90a37f` |
 
 Both source execution and actual unpacked execution passed three self-consumer, seven matrix, four
@@ -94,15 +101,15 @@ supplied, and no maintained repository adoption was asserted. The canonical invo
 qualified native executable with `--workspace <pinned-mantle> validate`. Source inputs remained
 unchanged. The release resolver read Mantle's own declaration without borrowing EgoLint's identity.
 
-| Required release check | Actual result |
-| --- | --- |
-| `agents_profile_pointer` | passed |
-| `aether_declaration` | passed |
-| `changelog` | passed |
-| `manual_workflow` | passed |
-| `release_rollback_docs` | passed |
-| `task_handoffs` | passed |
-| `version_authority` | passed |
+| Required release check   | Actual result |
+| ------------------------ | ------------- |
+| `agents_profile_pointer` | passed        |
+| `aether_declaration`     | passed        |
+| `changelog`              | passed        |
+| `manual_workflow`        | passed        |
+| `release_rollback_docs`  | passed        |
+| `task_handoffs`          | passed        |
+| `version_authority`      | passed        |
 
 The focused state was `compliant` for active `cli-library`, with seven completed required slots,
 zero failed slots, zero unavailable/external evidence items, zero release findings and zero release

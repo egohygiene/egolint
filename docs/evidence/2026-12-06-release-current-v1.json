@@ -1,0 +1,378 @@
+{
+  "kind": "current-v1-release-source-qualification",
+  "record_version": 1,
+  "observed_at": "2026-12-06T17:26:00Z",
+  "scope": "Current-v1 source and actual local crate compatibility; no release, installed distribution or fleet claim.",
+  "producer": {
+    "producer_revision": "31aa222490c6849286cd1801c10f6b8b075698d8",
+    "producer_tree": "0cfa31669e2ad6fa242e70845c5697c5a7cf9296",
+    "version": "0.1.0-alpha.1",
+    "cargo_package_sha256": "e8c0b4002d844ec7b50cc4c88b202c0b793446be98f17cfa30e3b82446b9996e",
+    "canonical_inventory_sha256": "685da96da0c4ee3fe8d4c5ca9d5038341392d97d2a0ac7439215148a2a1a04f2",
+    "files": 250,
+    "release_fixtures": 25,
+    "source_identical_payloads": 248,
+    "transformed_manifest": "Package identity, edition/MSRV and normalized dependency tables match source; original manifest and lock bytes match; Cargo normalizes generated targets.",
+    "vcs_info": "Exact producer revision; clean source.",
+    "rust": "1.85.1 (4eb161250e340c8f48f66e2b929ef4a5bed7c181)",
+    "cargo": "1.85.1 (d73d2caf9 2024-12-31)"
+  },
+  "implementation_equivalence": {
+    "qualified_implementation": "7387cd7a2b034a24373fbf24faa0a177a2f64204",
+    "observed_source": "31aa222490c6849286cd1801c10f6b8b075698d8",
+    "only_different_paths": ["CONTINUITY.md", "docs/repository-release-acceptance.md"],
+    "runtime_schemas_fixtures_locks_workflow_versions": "byte-identical"
+  },
+  "owner_sources": [
+    {
+      "id": "aether-repository-release-schema",
+      "repository": "egohygiene/aether",
+      "revision": "8a2a3d08f3aa9da3847bd5277843506ab855192e",
+      "source_path": "catalog/schemas/aether.repository-release.v1.schema.json",
+      "vendored_path": "vendor/aether/aether.repository-release.v1.schema.json",
+      "git_blob_sha1": "6631635a7e91212f888a0e10b68f5a35df41bce7",
+      "sha256": "8431ea7651336aa7695aee5b9aedce536b1e7c76c3cb15927f64a6206f9cc1f5"
+    },
+    {
+      "id": "hygiene-repository-release-profile",
+      "repository": "egohygiene/hygiene",
+      "revision": "28f9d6c7519d820644572634ba4476614f418d83",
+      "source_path": "catalog/repository-release-policy.json",
+      "vendored_path": "vendor/hygiene/repository-release-policy.v1.json",
+      "git_blob_sha1": "46277cbb57d753d447b20b3630b9f7ddd500548a",
+      "sha256": "20030513c311416c5130a15af897590892025b55cfd79d210be362d47748063f"
+    }
+  ],
+  "focused_tests": {
+    "source": {
+      "self": 3,
+      "matrix": 7,
+      "pipeline": 4,
+      "planner": 5,
+      "failed": 0,
+      "ignored_or_skipped": 0
+    },
+    "actual_extraction": {
+      "self": 3,
+      "matrix": 7,
+      "pipeline": 4,
+      "planner": 5,
+      "failed": 0,
+      "ignored_or_skipped": 0
+    },
+    "independently_authored_focused_goldens": 54,
+    "controls": [
+      "Cross-language authority and drift",
+      "Exact Task/workflow binding",
+      "Archived and contract-only no-runtime admission",
+      "Hostile tag publication restores a visible finding",
+      "Focused/run/SARIF identity and process-exit distinctions"
+    ],
+    "golden_fixture_profiles": [
+      "rust",
+      "python",
+      "npm",
+      "container",
+      "site",
+      "publication",
+      "workspace",
+      "contract-only",
+      "archived"
+    ],
+    "golden_case_variants": [
+      "advisory_migration",
+      "compliant",
+      "external",
+      "invalid",
+      "not_applicable",
+      "unavailable"
+    ],
+    "focused_semantic_states": [
+      "advisory",
+      "compliant",
+      "external",
+      "invalid",
+      "not_applicable",
+      "unavailable"
+    ]
+  },
+  "extracted_cli_self_consumer": {
+    "observed_at": "2026-12-06T17:23:15Z",
+    "producer_revision": "31aa222490c6849286cd1801c10f6b8b075698d8",
+    "producer_executable_sha256": "f03feabf6a815029b3563af7ce8131784b9e6b4b86bef47678f8b3fabd49a073",
+    "executable_origin": "Built from an independently extracted actual crate outside the source checkout.",
+    "consumer_revision": "31aa222490c6849286cd1801c10f6b8b075698d8",
+    "consumer_tree": "0cfa31669e2ad6fa242e70845c5697c5a7cf9296",
+    "invocation": ["egolint", "--workspace", "<exact-public-source-consumer>", "validate"],
+    "aggregate_exit": 0,
+    "aggregate_findings": 0,
+    "release_state": "advisory",
+    "release_summary": {
+      "required_slots": 0,
+      "advisory_slots": 7,
+      "not_applicable_slots": 0,
+      "validation_complete": true,
+      "checks_completed": 7,
+      "checks_failed": 0,
+      "external_evidence_items": 0,
+      "unavailable_evidence_items": 0
+    },
+    "release_findings": 0,
+    "release_tool_result": {
+      "schema_version": 1,
+      "tool_id": "EGOLINT_REPOSITORY_RELEASE",
+      "owner": "egohygiene/egolint",
+      "policy_source": "vendor/hygiene/repository-release-policy.v1.json",
+      "status": "passed",
+      "enforcement": "advisory",
+      "finding_count": 0,
+      "warning_count": 0,
+      "duration_ms": null,
+      "evidence": [
+        {
+          "schema_version": 1,
+          "kind": "other",
+          "path": ".reports/egolint/repository-release.json",
+          "sha256": null,
+          "description": "Focused repository-release applicability and validation state."
+        }
+      ]
+    },
+    "boundary": {
+      "network_access": "not_performed",
+      "external_publication": "not_verified"
+    },
+    "report_sha256": {
+      "repository-release.json": "eac4775daa13c4a3b510ba2db77d9fee80c29d635a35f984e44de358801e2ee3",
+      "run.json": "2845474457dd749d5faaaf14a2eb97147382e181657a586a110d4302ed4c74a3",
+      "egolint.sarif": "c344155999c452f8357a0024fee12764e8829aa26d5d50959754b5d31560c127"
+    }
+  },
+  "self_release_checks": [
+    {
+      "id": "agents_profile_pointer",
+      "rule_id": "EGOLINT_RELEASE_AGENTS_PROFILE_POINTER",
+      "state": "passed",
+      "requirement": "advisory",
+      "authority": "repository",
+      "source_evidence": [
+        {
+          "path": "vendor/hygiene/repository-release-policy.v1.json",
+          "sha256": "20030513c311416c5130a15af897590892025b55cfd79d210be362d47748063f"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256": "99cd0cd9786f5d27367964fc49c4fbe34b9d98f45039263e3c5aa6c414908441"
+        }
+      ]
+    },
+    {
+      "id": "aether_declaration",
+      "rule_id": "EGOLINT_RELEASE_AETHER_DECLARATION",
+      "state": "passed",
+      "requirement": "advisory",
+      "authority": "egohygiene/aether",
+      "source_evidence": [
+        {
+          "path": "vendor/hygiene/repository-release-policy.v1.json",
+          "sha256": "20030513c311416c5130a15af897590892025b55cfd79d210be362d47748063f"
+        },
+        {
+          "path": ".egohygiene/release.json",
+          "sha256": "0ea8299fd87d4aeb0fea4195fbea6bcb29a5b4c4d5f765718611716cd96ffff3"
+        }
+      ]
+    },
+    {
+      "id": "changelog",
+      "rule_id": "EGOLINT_RELEASE_CHANGELOG",
+      "state": "passed",
+      "requirement": "advisory",
+      "authority": "repository",
+      "source_evidence": [
+        {
+          "path": "vendor/hygiene/repository-release-policy.v1.json",
+          "sha256": "20030513c311416c5130a15af897590892025b55cfd79d210be362d47748063f"
+        },
+        {
+          "path": "CHANGELOG.md",
+          "sha256": "41ad19553a6c1d7cc3a5979719a68f5b02009d31a7fbde6ae3d860f46bfe543e"
+        }
+      ]
+    },
+    {
+      "id": "manual_workflow",
+      "rule_id": "EGOLINT_RELEASE_MANUAL_WORKFLOW",
+      "state": "passed",
+      "requirement": "advisory",
+      "authority": "repository",
+      "source_evidence": [
+        {
+          "path": "vendor/hygiene/repository-release-policy.v1.json",
+          "sha256": "20030513c311416c5130a15af897590892025b55cfd79d210be362d47748063f"
+        },
+        {
+          "path": ".github/workflows/release.yml",
+          "sha256": "bc1065fb084c7a08578c7d0f41f4339bdcbbf60b8eaf58245c7aabedf856cd0b"
+        }
+      ]
+    },
+    {
+      "id": "release_rollback_docs",
+      "rule_id": "EGOLINT_RELEASE_ROLLBACK_DOCS",
+      "state": "passed",
+      "requirement": "advisory",
+      "authority": "repository",
+      "source_evidence": [
+        {
+          "path": "vendor/hygiene/repository-release-policy.v1.json",
+          "sha256": "20030513c311416c5130a15af897590892025b55cfd79d210be362d47748063f"
+        },
+        {
+          "path": ".egohygiene/release.json",
+          "sha256": "0ea8299fd87d4aeb0fea4195fbea6bcb29a5b4c4d5f765718611716cd96ffff3"
+        }
+      ]
+    },
+    {
+      "id": "task_handoffs",
+      "rule_id": "EGOLINT_RELEASE_TASK_HANDOFFS",
+      "state": "passed",
+      "requirement": "advisory",
+      "authority": "repository",
+      "source_evidence": [
+        {
+          "path": "vendor/hygiene/repository-release-policy.v1.json",
+          "sha256": "20030513c311416c5130a15af897590892025b55cfd79d210be362d47748063f"
+        },
+        {
+          "path": "Taskfile.yml",
+          "sha256": "c9a7a7445efe7d21e603e44790078e4f6af22798153359e0e316a9ae702a30a5"
+        }
+      ]
+    },
+    {
+      "id": "version_authority",
+      "rule_id": "EGOLINT_RELEASE_VERSION_AUTHORITY",
+      "state": "passed",
+      "requirement": "advisory",
+      "authority": "repository",
+      "source_evidence": [
+        {
+          "path": "vendor/hygiene/repository-release-policy.v1.json",
+          "sha256": "20030513c311416c5130a15af897590892025b55cfd79d210be362d47748063f"
+        },
+        {
+          "path": ".egohygiene/release.json",
+          "sha256": "0ea8299fd87d4aeb0fea4195fbea6bcb29a5b4c4d5f765718611716cd96ffff3"
+        },
+        {
+          "path": "Cargo.toml",
+          "sha256": "35b41e4ad2120389212d772de4cdc71ad977c8a78ab4cb104fe730031aaf40d8"
+        }
+      ]
+    }
+  ],
+  "consumer_source_mutation": "No tracked source changes; generated reports remain in the disposable consumer boundary.",
+  "historical_provider_observation": {
+    "observed_at": "2026-12-06T17:16:25Z",
+    "historical_prs": [
+      {
+        "pr": 109,
+        "head": "8c524bd1e8155e241220ef3ccd6f606975624d3d",
+        "merged": true,
+        "check_runs": 0,
+        "actions_runs": 0,
+        "statuses": 0
+      },
+      {
+        "pr": 110,
+        "head": "98bb81b2eb75a8dd65b1ed1e8ae460bb0f3cb346",
+        "merged": true,
+        "check_runs": 0,
+        "actions_runs": 0,
+        "statuses": 0
+      },
+      {
+        "pr": 111,
+        "head": "c869b58456efd8417f6cc9ef2a4c0ed6e5e5b0cb",
+        "merged": true,
+        "check_runs": 0,
+        "actions_runs": 0,
+        "statuses": 0
+      },
+      {
+        "pr": 113,
+        "head": "9c123f82e8918b5064202d5c42a139e4ab3c1781",
+        "merged": true,
+        "check_runs": 0,
+        "actions_runs": 0,
+        "statuses": 0
+      }
+    ],
+    "qualified_implementation": {
+      "sha": "7387cd7a2b034a24373fbf24faa0a177a2f64204",
+      "checks": [
+        ["Native rules (macos-15)", "completed", "success"],
+        ["Native rules (windows-2025)", "completed", "success"],
+        ["Native rules (ubuntu-24.04)", "completed", "success"],
+        ["Rust core", "completed", "success"],
+        ["Policy contracts", "completed", "success"],
+        ["CLI image", "completed", "success"],
+        ["Full policy image", "completed", "success"],
+        ["reference-consumer", "completed", "success"],
+        ["Generated schemas", "completed", "success"],
+        ["architecture", "completed", "success"],
+        ["Validate and verify generated identity", "completed", "success"],
+        ["package-quality", "completed", "success"]
+      ]
+    }
+  },
+  "candidate_acceptance": {
+    "issue": "egohygiene/egolint#29",
+    "status": "open; final cumulative review proposed, no criteria waived",
+    "containing_revision": null,
+    "current_final_pr_CI_and_Dogfood": "pending actual provider observation on final review head",
+    "literal_historical_PR_green_clause": "not satisfied by unavailable old records or later source greens",
+    "reconciliation": "Owner may explicitly accept cumulative current final-head proof with old records retained as unavailable; no such disposition inferred here."
+  },
+  "commands": [
+    {
+      "stage": "source",
+      "argv": "cargo test --locked --test repository_release_matrix --test repository_release_dogfood --test repository_release_pipeline",
+      "outcome": "passed"
+    },
+    {
+      "stage": "source",
+      "argv": "python3 -m unittest discover --start-directory tests --pattern test_repository_release_plan.py",
+      "outcome": "passed"
+    },
+    {
+      "stage": "source",
+      "argv": "cargo package --locked",
+      "outcome": "passed; actual archive inspected and independently extracted"
+    },
+    {
+      "stage": "extractedcrate",
+      "argv": "cargo test --locked --manifest-path <actual-extraction>/Cargo.toml --test repository_release_matrix --test repository_release_dogfood --test repository_release_pipeline",
+      "outcome": "passed"
+    },
+    {
+      "stage": "extractedcrate",
+      "argv": "python3 -m unittest discover --start-directory <actual-extraction>/tests --pattern test_repository_release_plan.py",
+      "outcome": "passed"
+    },
+    {
+      "stage": "extractedCLI",
+      "argv": "egolint --workspace <exact-detached-self-source> validate",
+      "outcome": "native exit0; zero findings; seven advisory releasechecks passed"
+    }
+  ],
+  "limits": [
+    "Actual local clean-source, archive and native CLI results do not establish signed publication, registry acceptance, full-engine execution or installed consumer adoption.",
+    "The nine golden consumers are authored synthetic fixtures. The extracted CLI self-consumer is the actual unchanged public repository source.",
+    "The earlier Mantle receipt retains seven release passes versus aggregate exit 1 and 222 other findings; it is not relabeled as current or whole-consumer conformance.",
+    "Twelve checks on implementation 7387 retain their exact-source boundary. No CI result transfers to historical checkpoint heads or this future containing commit.",
+    "Issue #29 remains open for final-head CI/Dogfood and owner reconciliation of literal historical criteria. Issue #5 owns signed distribution, rehearsal, registry and adoption. Empathy #110 hold remains."
+  ]
+}
