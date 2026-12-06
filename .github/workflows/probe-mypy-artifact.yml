@@ -69,7 +69,14 @@ jobs:
                       path = match["path"].removeprefix("/tmp/lint/")
                       if path not in public_paths:
                           raise SystemExit("A diagnostic path is outside the fixed public source inventory")
-                      message = match["message"]
+                      message_parts = [match["message"]]
+                      for continuation in text[match.end():].splitlines()[1:5]:
+                          if re.search(r"\[[a-z][a-z0-9-]*\]\s*$", message_parts[-1]):
+                              break
+                          if not re.match(r'^\s*(?:"|item type |expected |but |expression |variable |argument )', continuation):
+                              break
+                          message_parts.append(continuation.strip())
+                      message = " ".join(message_parts)
                       if len(message) > 1000 or any(ord(char) < 32 for char in message):
                           raise SystemExit("A diagnostic message exceeds inspection bounds")
                       records.add((path, int(match["line"]), int(match["column"] or "0"), message))
