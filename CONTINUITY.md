@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-06T09:19:08Z"
+  updated_at: "2026-12-06T09:28:02Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -16,7 +16,7 @@ scope:
   purpose: Repair strict typing of the malformed JSONSkooma selector test corpus.
   includes:
     - Explicit object types for the existing heterogeneous invalid-value fixture lists.
-    - Exact hosted Mypy diagnostics, unchanged-input attribution and pending canonical validation.
+    - Exact hosted Mypy diagnostics, unchanged-input attribution and source-bound canonical validation.
   excludes:
     - Product behavior, policy changes, new capabilities, release and consumer or fleet acceptance.
     - Raw adapter reports, private execution context and the isolated diagnostic probe workflow.
@@ -36,6 +36,8 @@ scope:
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/pull/120
     - https://github.com/egohygiene/egolint/pull/121
+    - https://github.com/egohygiene/egolint/pull/122
+    - https://github.com/egohygiene/egolint/actions/runs/47632722894
     - https://github.com/egohygiene/egolint/blob/0cb8e2ce82a9c954cd56e752198a85a67acaa331/CONTINUITY.md
 work:
   objective: Preserve every malformed-selector assertion while making its input types explicit.
@@ -46,8 +48,8 @@ work:
   active_issue: null
   next:
     kind: action
-    id: qualify-mypy-selector-fixture-repair
-    description: Review this bounded candidate and run its canonical Python and Dogfood checks.
+    id: review-qualified-mypy-selector-fixture-repair
+    description: Review the current candidate and source-bound checks before any separately authorized main merge.
     readiness: ready
     references:
       - https://github.com/egohygiene/egolint/issues/42
@@ -57,29 +59,33 @@ state:
   base:
     revision: d45ce169c651a9b3b12de603b0da4f714f80b6b4
     ref: refs/heads/main
-    verified_at: "2026-12-06T09:19:08Z"
+    verified_at: "2026-12-06T09:28:02Z"
   candidate:
     branch: fix/mypy-selector-fixtures-20261206
     revision: null
-    pull_request: null
-    handoff_state: in-progress
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#122
+      url: https://github.com/egohygiene/egolint/pull/122
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: "2026-12-06T09:19:08Z"
+    observed_at: "2026-12-06T09:28:02Z"
     default_branch_revision: d45ce169c651a9b3b12de603b0da4f714f80b6b4
     issue_state: not-applicable
-    pull_request_state: not-applicable
+    pull_request_state: draft
     notes: >-
       PR #121 merged normally as d45ce169 after its source was reconciled with merged #120.
-      No open EgoLint PR was observed. Its head0cb8e2 Dogfood failed with four Mypy
-      findings in unchanged Python inputs. This separate candidate is not merged.
+      PR #122 was draft at head 7eb9c400 with all thirteen triggered checks successful.
+      The earlier head 0cb8e2 Dogfood failed with four Mypy findings in unchanged
+      Python inputs. This separate candidate is not merged.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-06T09:19:08Z"
+  reviewed_at: "2026-12-06T09:28:02Z"
   reviewed_by: Codex
   evidence:
-    - command: GitHub exact source and merged PR #121 comparison
+    - command: GitHub exact source and merged pull request 121 comparison
       outcome: passed
       observed_at: "2026-12-06T09:19:08Z"
       notes: >-
@@ -108,12 +114,26 @@ review:
         Add list[object] to invalid values, versions and modes; retain all twenty-one
         values, generated mappings, Ruby non-invocation and configuration-error assertions.
         No type ignore, policy change, dependency change or product behavior is proposed.
-    - command: Canonical Python tests, strict Mypy and candidate hosted workflows
-      outcome: not-run
-      observed_at: "2026-12-06T09:19:08Z"
+    - command: Canonical CI run 47632723023 and Dogfood run 47632722894
+      outcome: passed
+      observed_at: "2026-12-06T09:28:02Z"
       notes: >-
-        The execution workspace failed to start. Candidate checks require hosted
-        execution after the reviewable source is pushed; no candidate pass is claimed.
+        Exact functional head 7eb9c400c6ba073185b149576d573288ddbe5d74 has thirteen
+        successful checks. All 97 Python tests and 297 Rust tests across 20 suites
+        pass, with strict Clippy, formatting, 27 generated schemas, 250-file Cargo
+        package verification, native Linux/macOS/Windows, both images, JavaScript
+        and Identity checks. Canonical Dogfood job 146028722548 passes with unchanged
+        strict Mypy policy; the four blocking errors are absent. Existing configured
+        warning debt and the unreleased-continuity observe warning remain explicit.
+    - command: Independent exact-source and continuity review of head 7eb9c400
+      outcome: passed
+      observed_at: "2026-12-06T09:28:02Z"
+      notes: >-
+        No blocking findings. All 5+8+8 malformed input literals, the complete
+        assertion tail and source outside the target method are byte-identical.
+        The probe workflow is absent; historical source attribution and receipts,
+        twelve headings and budgets were checked. This followup changes only
+        the operational checkpoint; normal exact-head checks remain provider evidence.
   environment_limitations:
     - Local execution is unavailable after the selected workspace startup failed.
     - The probe establishes failure locations only and is not release or candidate qualification.
@@ -154,7 +174,8 @@ all twenty-one malformed inputs and their configuration-error/non-invocation che
 ## State snapshot
 
 Main d45ce169 contains merged #120 and #121. This separate candidate starts from
-that main and has no PR reference at the recorded observation time.
+that main. PR #122 was draft at qualified functional head 7eb9c400 when observed;
+this metadata followup does not contain its own eventual revision.
 
 ## Completed and material changes
 
@@ -164,25 +185,27 @@ runtime behavior, accepted grammar, linter policy, dependencies or owner pins.
 
 ## Validation and review evidence
 
-The fixed source-bound artifact and bounded probe establish four Mypy locations
-and their inferred-type cause. Candidate Python, strict Mypy and canonical hosted
-checks are pending. The prior combined Dogfood failure remains a failure.
+The fixed artifact/probe establish the four original Mypy locations and cause.
+All thirteen triggered checks pass on functional head 7eb9c400, including canonical
+Dogfood, 97 Python and 297 Rust tests. Independent review found no blocker.
+This checkpoint-only followup preserves those exact source clocks; the prior
+combined Dogfood failure remains historical failure evidence.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The local workspace failed startup. Hosted checks must qualify the candidate.
-Continuity remains observe-only; unrelated linter warnings and release/adoption
-gates stay with their existing owners.
+The local workspace failed startup; actual hosted checks qualify the functional
+source instead. Continuity remains observe-only. Other configured linter warning
+debt and release/adoption gates stay with their existing owners.
 
 ## Next dependency-ready work
 
-Review the bounded source and qualify canonical Python and Dogfood behavior.
-Record actual results and preserve any remaining failures before merge review.
+Review this bounded source and current exact-head provider checks before any
+separately authorized main merge. Preserve existing warning and publication gates.
 
 ## Parallel changes and reconciliation
 
-No other open EgoLint PR was observed. The diagnostic probe is isolated and
-unmerged; its workflow is absent from this candidate. Refresh live state before writes.
+PR #122 was the only open EgoLint PR observed. The diagnostic probe is isolated
+and unmerged; its workflow is absent from this candidate. Refresh live state before writes.
 
 ## Privacy and redaction
 
