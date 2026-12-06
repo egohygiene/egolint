@@ -20,7 +20,10 @@
   "implementation_equivalence": {
     "qualified_implementation": "7387cd7a2b034a24373fbf24faa0a177a2f64204",
     "observed_source": "31aa222490c6849286cd1801c10f6b8b075698d8",
-    "only_different_paths": ["CONTINUITY.md", "docs/repository-release-acceptance.md"],
+    "only_different_paths": [
+      "CONTINUITY.md",
+      "docs/repository-release-acceptance.md"
+    ],
     "runtime_schemas_fixtures_locks_workflow_versions": "byte-identical"
   },
   "owner_sources": [
@@ -103,7 +106,12 @@
     "executable_origin": "Built from an independently extracted actual crate outside the source checkout.",
     "consumer_revision": "31aa222490c6849286cd1801c10f6b8b075698d8",
     "consumer_tree": "0cfa31669e2ad6fa242e70845c5697c5a7cf9296",
-    "invocation": ["egolint", "--workspace", "<exact-public-source-consumer>", "validate"],
+    "invocation": [
+      "egolint",
+      "--workspace",
+      "<exact-public-source-consumer>",
+      "validate"
+    ],
     "aggregate_exit": 0,
     "aggregate_findings": 0,
     "release_state": "advisory",
