@@ -59,7 +59,7 @@ work:
     readiness: ready
     references:
       - https://github.com/egohygiene/egolint/issues/29
-      - docs/repository-release-acceptance.md
+      - https://github.com/egohygiene/egolint/blob/7387cd7a2b034a24373fbf24faa0a177a2f64204/docs/repository-release-acceptance.md
     depends_on: []
 state:
   base:
