@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: egohygiene/egolint
-          ref: 7243ec330ed6e0c6a6f15d497b12d8d600c059cf
+          ref: eee31bef713234f6e950fd4ad8c32cadce64f71d
           path: candidate
           persist-credentials: false
           fetch-depth: 0
@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C producer rev-parse HEAD)" = 7387cd7a2b034a24373fbf24faa0a177a2f64204
-          test "$(git -C candidate rev-parse HEAD)" = 7243ec330ed6e0c6a6f15d497b12d8d600c059cf
+          test "$(git -C candidate rev-parse HEAD)" = eee31bef713234f6e950fd4ad8c32cadce64f71d
           test "$(gh api repos/egohygiene/egolint/branches/main --jq '.commit.sha')" = 7387cd7a2b034a24373fbf24faa0a177a2f64204
           test "$(gh api repos/egohygiene/egolint/issues/29 --jq '.state')" = open
       - name: Create bounded schema checker
@@ -113,7 +113,7 @@ jobs:
             --repository-contract ".config/dogfood/repository-context.toml" \
             --repository-continuity ".config/dogfood/repository-continuity.toml" \
             --continuity-base "7387cd7a2b034a24373fbf24faa0a177a2f64204" \
-            --continuity-head "7243ec330ed6e0c6a6f15d497b12d8d600c059cf" \
+            --continuity-head "eee31bef713234f6e950fd4ad8c32cadce64f71d" \
             --continuity-disposition updated --continuity-transition pull-request \
             --continuity-live-verification verified \
             --continuity-live-evidence "https://github.com/egohygiene/egolint/issues/29" \
