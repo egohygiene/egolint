@@ -7,19 +7,19 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-06T09:28:02Z"
+  updated_at: "2026-12-06T10:54:48Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Repair strict typing of the malformed JSONSkooma selector test corpus.
+  purpose: Reconcile current-v1 release acceptance with fresh source, package and Mantle evidence.
   includes:
-    - Explicit object types for the existing heterogeneous invalid-value fixture lists.
-    - Exact hosted Mypy diagnostics, unchanged-input attribution and source-bound canonical validation.
+    - Current source and crate receipts with truthful focused and aggregate consumer outcomes.
+    - Historical checkpoint evidence, literal unmet acceptance and external owner gates.
   excludes:
-    - Product behavior, policy changes, new capabilities, release and consumer or fleet acceptance.
-    - Raw adapter reports, private execution context and the isolated diagnostic probe workflow.
+    - Runtime or policy changes, issue closure, release execution and wholesale linter adoption.
+    - Temporary probe workflows, raw reports and private execution context.
   precedence:
     - user-and-runtime-instructions
     - scoped-repository-instructions
@@ -30,120 +30,134 @@ scope:
     - AGENTS.md
     - ARCHITECTURE.md
     - docs/architecture.md
-    - docs/dogfooding.md
-    - .config/lint/python/.mypy.ini
-    - tests/test_json_skooma_adapter.py
-    - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/pull/120
-    - https://github.com/egohygiene/egolint/pull/121
+    - docs/repository-release-acceptance.md
+    - docs/repository-release-validation.md
+    - docs/repository-continuity.md
+    - docs/releasing.md
+    - .egohygiene/release.json
+    - https://github.com/egohygiene/egolint/issues/29
+    - https://github.com/egohygiene/egolint/issues/5
+    - https://github.com/egohygiene/egolint/pull/113
     - https://github.com/egohygiene/egolint/pull/122
-    - https://github.com/egohygiene/egolint/actions/runs/47632722894
     - https://github.com/egohygiene/egolint/blob/0cb8e2ce82a9c954cd56e752198a85a67acaa331/CONTINUITY.md
+    - https://github.com/egohygiene/egolint/blob/7387cd7a2b034a24373fbf24faa0a177a2f64204/CONTINUITY.md
 work:
-  objective: Preserve every malformed-selector assertion while making its input types explicit.
+  objective: Replace stale release-acceptance state with bounded current-source qualification.
   success_conditions:
-    - Existing twenty-one malformed values still return configuration errors before Ruby starts.
-    - Strict canonical Mypy accepts the fixture without ignores, exclusions or rule changes.
-    - Canonical Python and hosted Dogfood evidence is recorded with its exact tested source.
-  active_issue: null
+    - All historical receipts remain attributed to their actual source and observation.
+    - Current crate and seven-check Mantle results remain separate from aggregate findings.
+    - The historical-PR-green clause and publication or adoption gates remain unmet or owned.
+    - Only the acceptance ledger and this validated operational checkpoint change.
+  active_issue:
+    provider: github
+    id: egohygiene/egolint#29
+    url: https://github.com/egohygiene/egolint/issues/29
   next:
     kind: action
-    id: review-qualified-mypy-selector-fixture-repair
-    description: Review the current candidate and source-bound checks before any separately authorized main merge.
+    id: review-current-release-acceptance-reconciliation
+    description: Review this bounded ledger and explicitly reconcile the remaining historical acceptance clause.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/42
-      - https://github.com/egohygiene/egolint/actions/runs/47632404437
+      - https://github.com/egohygiene/egolint/issues/29
+      - https://github.com/egohygiene/egolint/blob/7387cd7a2b034a24373fbf24faa0a177a2f64204/docs/repository-release-acceptance.md
     depends_on: []
 state:
   base:
-    revision: d45ce169c651a9b3b12de603b0da4f714f80b6b4
+    revision: 7387cd7a2b034a24373fbf24faa0a177a2f64204
     ref: refs/heads/main
-    verified_at: "2026-12-06T09:28:02Z"
+    verified_at: "2026-12-06T10:54:48Z"
   candidate:
-    branch: fix/mypy-selector-fixtures-20261206
+    branch: docs/release-acceptance-20261206
     revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/egolint#122
-      url: https://github.com/egohygiene/egolint/pull/122
-    handoff_state: review-reference-recorded
+    pull_request: null
+    handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-06T09:28:02Z"
-    default_branch_revision: d45ce169c651a9b3b12de603b0da4f714f80b6b4
-    issue_state: not-applicable
-    pull_request_state: draft
+    observed_at: "2026-12-06T10:54:48Z"
+    default_branch_revision: 7387cd7a2b034a24373fbf24faa0a177a2f64204
+    issue_state: open
+    pull_request_state: not-applicable
     notes: >-
-      PR #121 merged normally as d45ce169 after its source was reconciled with merged #120.
-      PR #122 was observed draft at head 7eb9c400 with all thirteen triggered checks successful.
-      The earlier head 0cb8e2 Dogfood failed with four Mypy findings in unchanged
-      Python inputs. This separate candidate is not merged.
+      Main was observed at 7387cd7 with all twelve exact-head checks successful.
+      PR #122 was merged and #29 remained open. No open EgoLint pull requests
+      or product Releases were returned; no workflow_dispatch run was returned.
+      This documentation candidate was not yet a pull request.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-06T09:28:02Z"
+  reviewed_at: "2026-12-06T10:54:48Z"
   reviewed_by: Codex
   evidence:
-    - command: GitHub exact source and merged pull request 121 comparison
+    - command: Current main CI 47635494429 and Dogfood 47635494428
       outcome: passed
-      observed_at: "2026-12-06T09:19:08Z"
+      observed_at: "2026-12-06T10:54:48Z"
       notes: >-
-        All 194 Python, Mypy, lint configuration, image and workflow inputs match
-        pre-PR main e6e932 and reconciled #121 head 0cb8e2. All 803 head blobs match
-        merged main d45ce169. The Mypy failures were not introduced by the native repairs.
-    - command: Hosted Dogfood run 47630602315 on 0cb8e2
+        Exact source 7387cd7 has twelve successful checks, including 297 Rust,
+        97 Python, 27 schemas, package verification, native Linux/macOS/Windows
+        and both images. Final #122 head 4f9f416 had thirteen green checks.
+    - command: Focused source and actual unpacked-crate stages of run 47639176281
+      outcome: passed
+      observed_at: "2026-12-06T10:54:48Z"
+      notes: >-
+        Exact producer 7387cd7 passed three self, seven matrix, four pipeline
+        and five Python planner tests in both source and unpacked crate.
+        Actual 250-file inventory includes all 25 release fixtures; 248 payloads
+        match source. Crate and inventory digests are retained in the ledger.
+    - command: Aggregate native Mantle validation in run 47639176281
       outcome: failed
-      observed_at: "2026-12-06T09:07:00Z"
+      observed_at: "2026-12-06T10:54:48Z"
       notes: >-
-        reference-consumer job 146022038340 reports four blocking PYTHON_MYPY errors.
-        Other linter warnings remain separate debt; this is not a passing holistic run.
-    - command: Bounded read-only diagnostic probe run 47632404437
+        The overall probe exited 1 after its successful package stages.
+        Release-specific checks passed; the package-stage executable digest
+        differs from the initial source build and is separately recorded.
+    - command: Copied native executable inspection run 47639703374
+      outcome: limited
+      observed_at: "2026-12-06T10:41:24Z"
+      notes: >-
+        Rust 1.85.1 producer 7387cd7 used executable SHA256
+        e021a38b094de66c5aabaa0e3a3cd27b6160d0cd516a99145f683ce373fe15a6
+        against verified Mantle dc6a6985. Seven required release checks passed,
+        validation complete, zero release findings/SARIF. Aggregate exit 1
+        retained 222 other findings; .shellrc role applicability is untriaged.
+        No context, adoption, source mutation, publication or upload occurred.
+    - command: Historical checkpoint heads and original issue acceptance inspection
+      outcome: limited
+      observed_at: "2026-12-06T10:49:07Z"
+      notes: >-
+        PR #109/#110/#111/#113 current exact final heads return zero hosted check
+        and Actions records. Literal every-checkpoint-PR-green acceptance stays
+        unmet; later main greens do not establish an old run or waive a clause.
+    - command: Independent read-only acceptance and receipt review
       outcome: passed
-      observed_at: "2026-12-06T09:18:30Z"
+      observed_at: "2026-12-06T10:49:07Z"
       notes: >-
-        Fixed artifact 15979439842 matched 241218 bytes and SHA256
-        ecdf618936a987ed0a0618cd122b0bdd97c21ef0f23edcb9c53bfd1ec0e44d19.
-        Only four public-source Mypy findings were printed. Lines 151 and 156 need
-        variable annotations; 153 and 157 reject dictionary generator items under
-        the inferred narrower list union. Raw reports and runtime values were not printed.
-    - command: Candidate source inspection
+        Confirmed the original and inherited #69 clauses, preserved tracker
+        consolidation boundaries and distinguished successful probe stages
+        from whole-run failures and mixed-severity portability findings.
+    - command: Exact-candidate document and native continuity validation run 47640818725
       outcome: passed
-      observed_at: "2026-12-06T09:19:08Z"
+      observed_at: "2026-12-06T10:54:48Z"
       notes: >-
-        Add list[object] to invalid values, versions and modes; retain all twenty-one
-        values, generated mappings, Ruby non-invocation and configuration-error assertions.
-        No type ignore, policy change, dependency change or product behavior is proposed.
-    - command: Canonical CI run 47632723023 and Dogfood run 47632722894
-      outcome: passed
-      observed_at: "2026-12-06T09:28:02Z"
-      notes: >-
-        Exact functional head 7eb9c400c6ba073185b149576d573288ddbe5d74 has thirteen
-        successful checks. All 97 Python tests and 297 Rust tests across 20 suites
-        pass, with strict Clippy, formatting, 27 generated schemas, 250-file Cargo
-        package verification, native Linux/macOS/Windows, both images, JavaScript
-        and Identity checks. Canonical Dogfood job 146028722548 passes with unchanged
-        strict Mypy policy; the four blocking errors are absent. Existing configured
-        warning debt and the unreleased-continuity observe warning remain explicit.
-    - command: Independent exact-source and continuity review of head 7eb9c400
-      outcome: passed
-      observed_at: "2026-12-06T09:28:02Z"
-      notes: >-
-        No blocking findings. All 5+8+8 malformed input literals, the complete
-        assertion tail and source outside the target method are byte-identical.
-        The probe workflow is absent; historical source attribution and receipts,
-        twelve headings and budgets were checked. This followup changes only
-        the operational checkpoint; normal exact-head checks remain provider evidence.
+        Candidate eee31bef passed the pinned Draft 2020-12 schema, twelve headings,
+        10084-byte and 226-line budgets, five relative links and git diff --check.
+        Native exact-base continuity was valid, aggregate exit 0 and clean, with
+        only the expected unreleased-contract observe warning. Final receipt
+        metadata and bounded wording changes receive the same targeted check.
+    - command: Earlier candidate schema validation run 47640717233
+      outcome: failed
+      observed_at: "2026-12-06T10:54:48Z"
+      notes: Relative next-work reference rejected as non-URI; corrected without changing the schema.
   environment_limitations:
-    - Local execution is unavailable after the selected workspace startup failed.
-    - The probe establishes failure locations only and is not release or candidate qualification.
-    - Continuity owner inputs remain proposed or unreleased and observe-only.
-    - Signed release, publication, human authority and consumer adoption remain separately gated.
+    - The selected local execution workspace failed startup; public isolated CI supplies actual receipts.
+    - Probes uploaded no artifacts or caches and were not release qualification or publication.
+    - Continuity authority remains proposed or unreleased and observe-only.
+    - No new 297-test run is needed for this documentation-only change; current source CI remains exact-pin evidence.
+    - Historical absent provider records, owner acceptance and signed release or adoption are not inferred.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
   redactions:
-    - Raw adapter logs, credentials, private execution context and local filesystem details omitted.
+    - Raw reports, credentials, private execution context and local filesystem details omitted.
   excluded:
     - secrets-and-credentials
     - private-conversation-text
@@ -158,54 +172,52 @@ privacy:
 
 ## Purpose and precedence
 
-Repair the strict typing of one existing negative test corpus. User/runtime,
-scoped guidance, live evidence and canonical owners outrank this checkpoint.
+Reconcile current release-source evidence under the actual #29 acceptance.
+User/runtime, scoped guidance, live evidence and canonical owners outrank this handoff.
 
 ## Resume protocol
 
-Read AGENTS, architecture, Dogfood guidance and the live branch/PR checks.
-Preserve the exact strict Mypy configuration and all existing negative assertions.
+Read AGENTS, architecture, the acceptance ledger, #29 and #5; refresh exact refs.
+Preserve historical failures, owner authority and focused-versus-aggregate results.
 
 ## Current objective and success conditions
 
-Make the three heterogeneous fixture lists explicit as list[object], retaining
-all twenty-one malformed inputs and their configuration-error/non-invocation checks.
+Update only the acceptance ledger and checkpoint after fresh current-source,
+crate inventory, unpacked replay and native Mantle release inspection.
 
 ## State snapshot
 
-Main d45ce169 contains merged #120 and #121. This separate candidate starts from
-that main. PR #122 was draft at qualified functional head 7eb9c400 when observed;
-this metadata followup does not contain its own eventual revision.
+Main 7387cd7 contains merged #122 and twelve successful checks. This candidate
+starts there; #29 remains open. No candidate PR existed at the recorded observation.
 
 ## Completed and material changes
 
-tests/test_json_skooma_adapter.py owns the existing malformed-selector cases.
-This candidate adds types to their values, versions and modes; it changes no
-runtime behavior, accepted grammar, linter policy, dependencies or owner pins.
+The ledger owns dated receipt attribution. Merged #113 now passes seven advisory
+self-release checks. Actual current crate replay passes; Mantle release checks
+pass while its overall native run retains findings. No runtime or policy changes occur.
 
 ## Validation and review evidence
 
-The fixed artifact/probe establish the four original Mypy locations and cause.
-All thirteen triggered checks pass on functional head 7eb9c400, including canonical
-Dogfood, 97 Python and 297 Rust tests. Independent review found no blocker.
-This checkpoint-only followup preserves those exact source clocks; the prior
-combined Dogfood failure remains historical failure evidence.
+Current main CI proves the complete source suite. Fresh isolated probes prove
+the current package stages and focused consumer result, with overall exit 1
+preserved. Bounded document checks and native continuity passed on eee31bef;
+the final receipt update receives the same targeted validation.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The local workspace failed startup; actual hosted checks qualify the functional
-source instead. Continuity remains observe-only. Other configured linter warning
-debt and release/adoption gates stay with their existing owners.
+The literal historical checkpoint-PR-green clause remains unmet in available
+provider records. Owner acceptance, #5 signed publication, actual rehearsal and
+consumer adoption stay separate. Mantle portability applicability is untriaged.
 
 ## Next dependency-ready work
 
-Review this bounded source and current exact-head provider checks before any
-separately authorized main merge. Preserve existing warning and publication gates.
+Review the bounded ledger and explicitly reconcile #29's remaining historical
+clause. This ready review action grants no merge, closure or publication authority.
 
 ## Parallel changes and reconciliation
 
-PR #122 was the only open EgoLint PR observed. The diagnostic probe is isolated
-and unmerged; its workflow is absent from this candidate. Refresh live state before writes.
+No open EgoLint PR was returned at observation. Both qualification helpers were
+retired normally to the unchanged source tree; refresh peers and main before writes.
 
 ## Privacy and redaction
 
@@ -214,11 +226,11 @@ private execution context and local paths remain excluded.
 
 ## Handoff update protocol
 
-After domain checks, refresh this snapshot and validate its pinned schema,
+After domain validation, refresh this checkpoint and validate the pinned schema,
 twelve headings, budgets and exact-base native continuity semantics.
 
 ## Compaction and supersession
 
-The exact 0cb8e2 checkpoint linked above retains both original 285/292-test
-receipts, combined 297-test proof and their original clocks. Git and PR #120/#121
-retain history; this file records the current bounded follow-up.
+The linked 0cb8e2 checkpoint retains original 285/292/297-test receipts and clocks.
+The linked 7387cd7 checkpoint retains the Mypy repair and failed baseline history.
+Git and the ledger preserve history; this file records the bounded current handoff.
