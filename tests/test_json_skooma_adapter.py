@@ -148,15 +148,13 @@ class JSONSkoomaApplicabilityTests(unittest.TestCase):
                 JSON_SKOOMA.evaluate_applicability(workspace)
 
     def test_malformed_selector_types_never_start_ruby(self) -> None:
-        invalid_values = [[], None, True, 1, "auto"]
+        invalid_values: list[object] = [[], None, True, 1, "auto"]
+        invalid_versions: list[object] = [True, False, 1.0, "1", None, [], {}, 2]
+        invalid_modes: list[object] = [[], {}, None, True, False, 1, 1.0, "other"]
         invalid_values.extend(
-            {"schema_version": version, "mode": "disabled"}
-            for version in [True, False, 1.0, "1", None, [], {}, 2]
+            {"schema_version": version, "mode": "disabled"} for version in invalid_versions
         )
-        invalid_values.extend(
-            {"schema_version": 1, "mode": mode}
-            for mode in [[], {}, None, True, False, 1, 1.0, "other"]
-        )
+        invalid_values.extend({"schema_version": 1, "mode": mode} for mode in invalid_modes)
         with tempfile.TemporaryDirectory() as temporary_directory:
             workspace = Path(temporary_directory)
             config = workspace / ".egolint/json-skooma.json"
