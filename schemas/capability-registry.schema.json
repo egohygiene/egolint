@@ -225,7 +225,7 @@
           ]
         },
         {
-          "description": "Release work needs both an explicit lifecycle and a locally verified comparison.",
+          "description": "Release work needs explicit comparison selection; execution verifies its artifacts.",
           "type": "object",
           "properties": {
             "kind": {

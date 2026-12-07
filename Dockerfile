@@ -25,6 +25,7 @@ COPY .config/megalinter/tool-matrix.json .config/megalinter/tool-matrix.json
 COPY .config/megalinter/v10-catalog.json .config/megalinter/v10-catalog.json
 COPY .config/toolchain/complementary-tools.json .config/toolchain/complementary-tools.json
 COPY .config/toolchain/cargo-machete.v1.json .config/toolchain/cargo-machete.v1.json
+COPY .config/toolchain/cargo-semver-checks.v1.json .config/toolchain/cargo-semver-checks.v1.json
 COPY .config/structural/ .config/structural/
 COPY .config/megalinter/snapshots/ .config/megalinter/snapshots/
 COPY .config/security/scanner-ownership.json .config/security/scanner-ownership.json

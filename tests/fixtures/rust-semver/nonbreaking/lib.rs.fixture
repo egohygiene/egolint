@@ -1,0 +1,3 @@
+pub fn retained() -> u32 { 42 }
+pub fn removed() {}
+pub fn added() {}

@@ -1,0 +1,5 @@
+    Checking <unknown> v1.0.0 -> v2.0.0 (major change)
+    Starting 0 checks, 279 unnecessary on 4 threads
+     Checked [   0.000s] 0 checks: 0 pass, 279 skip
+     Summary no semver update required
+    Finished [   0.041s] <unknown>

@@ -1,14 +1,12 @@
 # Machine-readable contracts
 
-Adaptive selection adds version-1 registry/decision schemas and planned
-capability decisions to plans/reports. Progressive enforcement adds baseline
-and enforcement schemas plus optional source/policy identity and adoption
-results to run reports. `status` continues to describe actual findings or
-execution failure; `egolint_exit_code` may be nonblocking under explicit
-adoption. See [enforcement](enforcement.md) for consistency and baseline rules.
-Old reports remain readable through optional fields; consumers pinned to an
-older closed schema must update that schema to accept new output. These source
-changes do not assert a new published contract release.
+Adaptive selection adds version-1 registry/decision schemas and planned capability decisions to
+plans/reports. Progressive enforcement adds baseline and enforcement schemas plus optional
+source/policy identity and adoption results to run reports. `status` continues to describe actual
+findings or execution failure; `egolint_exit_code` may be nonblocking under explicit adoption. See
+[enforcement](enforcement.md) for consistency and baseline rules. Old reports remain readable
+through optional fields; consumers pinned to an older closed schema must update that schema to
+accept new output. These source changes do not assert a new published contract release.
 
 Egolint owns versioned contracts for profiles, findings, suppressions, evidence, per-tool results,
 execution plans, run reports, the repository-contract validation envelope, Repository Continuity,
@@ -35,6 +33,10 @@ The focused [issue-title interface](issue-titles.md) exposes `issue-title-snapsh
 `issue-title-report`, and `issue-title-proposal` schemas. Its offline formatter and validator
 consume an immutable organization contract candidate; title conformance does not imply contract
 acceptance, repository adoption, or provider enforcement.
+
+The [Rust API comparison interface](rust-semver.md) exposes `rust-semver-input` and
+`rust-semver-report` schemas. Its normalized findings retain hash-bound focused evidence in SARIF
+properties; baseline spans are not presented as current-source primary locations.
 
 ## Profile scope
 
@@ -112,18 +114,18 @@ repository contracts, explicit-base/head repository continuity, Repository Intel
 repository-presentation structure and evidence, and suppressions. It writes
 `.reports/egolint/run.json`, canonical SARIF, and any selected focused report without starting a
 container. See [repository continuity validation](repository-continuity.md) for the evidence-layer
-and rollout semantics. `plan` prints the redacted execution plan. `doctor` additionally requires
-and probes Docker or Podman before printing that plan. `check` is a compatibility alias for `lint`;
+and rollout semantics. `plan` prints the redacted execution plan. `doctor` additionally requires and
+probes Docker or Podman before printing that plan. `check` is a compatibility alias for `lint`;
 `config explain` remains a compatibility form of `explain`.
 
 ### Current-run artifact lifecycle
 
-Sequential `lint`/`check`, `validate`, `gitignore`, and `fix` invocations invalidate the previous core report set before
-loading configuration or policy content. Invalidation uses the existing fixed report-directory
-safeguards and does not create a report directory on a fresh failed invocation. Declared inputs
-inside that writable boundary, including existing aliases, are refused before cleanup so a
-selected input cannot be deleted as an output. Read-only introspection and `apply-fix` preserve
-the existing reports and reviewed patch.
+Sequential `lint`/`check`, `validate`, `gitignore`, and `fix` invocations invalidate the previous
+core report set before loading configuration or policy content. Invalidation uses the existing fixed
+report-directory safeguards and does not create a report directory on a fresh failed invocation.
+Declared inputs inside that writable boundary, including existing aliases, are refused before
+cleanup so a selected input cannot be deleted as an output. Read-only introspection and `apply-fix`
+preserve the existing reports and reviewed patch.
 
 This is a shared single-run boundary; concurrent report-producing invocations in the same workspace
 are not isolated from each other.
@@ -138,8 +140,8 @@ The complete core run-owned inventory under `.reports/egolint` is:
 | Derived outputs                | `debt.json`, `debt.md`, `fixes.patch`                                                                                                                |
 
 Cleanup removes only these names. Unrelated diagnostics, separately owned JavaScript reports, and
-other retained private artifacts remain untouched. An omitted capability leaves no old focused
-file behind. Archive prior reports outside this single current-run boundary when retaining them.
+other retained private artifacts remain untouched. An omitted capability leaves no old focused file
+behind. Archive prior reports outside this single current-run boundary when retaining them.
 
 `run.json` is published atomically after the selected focused reports, canonical SARIF, and any
 derived debt outputs. Consumers must require that aggregate completion marker and its referenced
@@ -168,22 +170,22 @@ independent checks. Unknown evidence is blocking; accepted exceptions remain vis
 ## Repository release evidence
 
 Repository release conformance is derived from two separately owned inputs: Aether defines the
-normative declaration schema, and Hygiene defines applicability by repository profile and
-lifecycle. EgoLint vendors exact reviewed revisions and verifies their bytes before using them.
-See [repository release validation](repository-release-validation.md) for the ownership boundary,
+normative declaration schema, and Hygiene defines applicability by repository profile and lifecycle.
+EgoLint vendors exact reviewed revisions and verifies their bytes before using them. See
+[repository release validation](repository-release-validation.md) for the ownership boundary,
 accepted revisions, and staged implementation plan.
 
-Repository-release applicability is a universal native capability for `lint`, `validate`, and
-`fix`. It discovers `.egohygiene/release.json` without a network request and always writes the
-closed `egolint.repository-release-report/v1` contract to
-`.reports/egolint/repository-release.json`. Missing declarations remain `unavailable`; malformed or
-unsupported declarations are `invalid`; incubating rollout is `advisory`; explicitly delegated
-evidence is `external`; and an authorized planner may pass
-`--release-adoption-state "not-applicable"` when release policy has no meaningful application.
+Repository-release applicability is a universal native capability for `lint`, `validate`, and `fix`.
+It discovers `.egohygiene/release.json` without a network request and always writes the closed
+`egolint.repository-release-report/v1` contract to `.reports/egolint/repository-release.json`.
+Missing declarations remain `unavailable`; malformed or unsupported declarations are `invalid`;
+incubating rollout is `advisory`; explicitly delegated evidence is `external`; and an authorized
+planner may pass `--release-adoption-state "not-applicable"` when release policy has no meaningful
+application.
 
-Checkpoint 3 derives seven source-pinned mechanical checks from repository evidence; callers
-cannot provide or inflate completion counters. Stable findings from failed, unavailable, and
-external checks flow through the focused report, standard run report, tool result, suppressions,
-and SARIF. The report contract permits `compliant` only when every applicable local check passes
-with no external or unavailable evidence. Every state also records that network access was not
-performed and external publication was not verified.
+Checkpoint 3 derives seven source-pinned mechanical checks from repository evidence; callers cannot
+provide or inflate completion counters. Stable findings from failed, unavailable, and external
+checks flow through the focused report, standard run report, tool result, suppressions, and SARIF.
+The report contract permits `compliant` only when every applicable local check passes with no
+external or unavailable evidence. Every state also records that network access was not performed and
+external publication was not verified.

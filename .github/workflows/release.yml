@@ -120,8 +120,10 @@ jobs:
           temporary_directory="$(mktemp -d)"
           trap 'rm -rf "${temporary_directory}"' EXIT
           for schema_path in schemas/*.schema.json; do
-            # These authored JavaScript contracts are checked by their Node owners.
+            # Authored formatter/JavaScript contracts have separate source checks.
             case "${schema_path}" in
+              schemas/formatter-ownership.schema.json|\
+              schemas/formatter-overlay.schema.json|\
               schemas/javascript-architecture-profile.schema.json|\
               schemas/javascript-architecture-overlay.schema.json|\
               schemas/javascript-package-quality-profile.schema.json|\

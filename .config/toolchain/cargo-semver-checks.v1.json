@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "CARGO_SEMVER_CHECKS",
+  "version": "0.52.0",
+  "owner": "egolint",
+  "placement": "host-adapter",
+  "profiles": ["holistic"],
+  "source": {
+    "repository": "https://github.com/obi1kenobi/cargo-semver-checks",
+    "commit": "7b38a16f0c5d5b51d2bf1f8b0e84d57359bd78f5",
+    "license": "Apache-2.0 OR MIT",
+    "source_rust_version": "1.93"
+  },
+  "provider": {
+    "executable": "cargo-semver-checks",
+    "host": "x86_64-unknown-linux-musl",
+    "archive": "https://github.com/obi1kenobi/cargo-semver-checks/releases/download/v0.52.0/cargo-semver-checks-x86_64-unknown-linux-musl.tar.gz",
+    "archive_sha256": "4fc67b86b97db25d0bb8b0b0b90210cdf59289c19af5b2ab75e1f6b6c2afc771",
+    "executable_sha256": "6509a03f829c824bf45d7528944159c95585aed2fa6c5f484c7509c1ab429a66",
+    "provisioning": "separate_explicit_step_never_during_lint"
+  },
+  "qualified_artifacts": {
+    "rustc": "1.97.1",
+    "rustc_commit": "8bab26f4f68e0e26f0bb7960be334d5b520ea452",
+    "target": "x86_64-unknown-linux-gnu",
+    "rustdoc_format": 57,
+    "producer_attestation": "not_verified"
+  },
+  "protocol": {
+    "mode": "prebuilt_rustdoc_only",
+    "output": "version_qualified_verbose_text_with_embedded_diagnostic_json",
+    "clean_exit": 0,
+    "findings_exit": 100,
+    "execution_error_exit": 101
+  }
+}

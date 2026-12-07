@@ -1440,6 +1440,13 @@
     {
       "origin": "egolint-native",
       "owner": "egolint",
+      "path": ".config/toolchain/cargo-semver-checks.v1.json",
+      "sha256": "4bc2594969b7243099bb8035cab068144663d1d631b113aed326ae2fb929dbaf",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
       "path": ".config/toolchain/complementary-tools.json",
       "sha256": "5e32a56c90c6567d84b9d30a6e33a368a36bf3bc38487c5d00100319713bd1c7",
       "source_paths": []
@@ -1559,6 +1566,19 @@
       "provider": "host-adapter",
       "qualification": "declared-not-executed",
       "version": "0.10.1"
+    },
+    {
+      "classification": "native-adapter-only",
+      "configuration": ".config/toolchain/cargo-semver-checks.v1.json",
+      "id": "CARGO_SEMVER_CHECKS",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/cargo-semver-checks.v1.json",
+      "profiles": [
+        "holistic"
+      ],
+      "provider": "host-adapter",
+      "qualification": "declared-not-executed",
+      "version": "0.52.0"
     },
     {
       "applicability": [],

@@ -81,7 +81,7 @@ pub enum Predicate {
     Runtime {
         executable: String,
     },
-    /// Release work needs both an explicit lifecycle and a locally verified comparison.
+    /// Release work needs explicit comparison selection; execution verifies its artifacts.
     ReleaseComparison,
     /// All nested requirements must hold.
     All {
@@ -307,6 +307,7 @@ impl CapabilityRegistry {
             runtime: Some("ast-grep".to_owned()),
         });
         capabilities.push(cargo_machete_capability());
+        capabilities.push(cargo_semver_capability());
         capabilities.sort_by(|a, b| a.id.cmp(&b.id));
         Ok(Self {
             schema_version: 1,
@@ -425,6 +426,35 @@ fn cargo_machete_capability() -> CapabilityDefinition {
             .collect(),
         policy_source: ".config/toolchain/cargo-machete.v1.json".to_owned(),
         runtime: Some("cargo-machete".to_owned()),
+    }
+}
+
+fn cargo_semver_capability() -> CapabilityDefinition {
+    CapabilityDefinition {
+        id: crate::cargo_semver::TOOL_ID.to_owned(),
+        version: crate::cargo_semver::VERSION.to_owned(),
+        provider: "egolint".to_owned(),
+        placement: Placement::HostAdapter,
+        predicate: Predicate::All {
+            predicates: vec![
+                declared(crate::cargo_semver::TOOL_ID),
+                Predicate::ReleaseComparison,
+                Predicate::CargoProject,
+                Predicate::Any {
+                    predicates: [
+                        crate::enforcement::Invocation::Local,
+                        crate::enforcement::Invocation::WorkflowDispatch,
+                        crate::enforcement::Invocation::Release,
+                    ]
+                    .into_iter()
+                    .map(|event| Predicate::Lifecycle { event })
+                    .collect(),
+                },
+            ],
+        },
+        profiles: ["holistic".to_owned()].into_iter().collect(),
+        policy_source: "egolint/rust-semver/v1".to_owned(),
+        runtime: Some("cargo-semver-checks".to_owned()),
     }
 }
 

@@ -162,6 +162,7 @@ fn sarif_result(
             "egolintToolId": finding.rule.tool_id,
             "egolintOwner": finding.ownership.owner,
             "egolintSuppressionId": finding.suppressed_by,
+            "egolintEvidence": finding.evidence,
         }),
     );
     Ok(Value::Object(result))

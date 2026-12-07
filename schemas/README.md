@@ -37,6 +37,11 @@ equivalent semantic validation.
 - `repository-continuity-report.schema.json` describes explicit base/head topology, separately
   bounded evidence layers, semantic status, stable diagnostics, and remediation.
 
+- `rust-semver-input.schema.json` describes explicit immutable release comparisons using hash-bound
+  prebuilt Rust API artifacts, separate from artifact production.
+- `rust-semver-report.schema.json` records provider-qualified API diagnostics, declared producer
+  provenance, exact artifact hashes and unavailable/not-applicable states.
+
 Every contract version is constrained to exactly `1` in its generated schema.
 The report declares whether it contains adapter-exit-only, partial, or complete
 normalized detail; empty finding arrays are never presented as complete adapter

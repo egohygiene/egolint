@@ -1,0 +1,364 @@
+{
+  "toolchain": "1.97.1",
+  "rustdoc_version": "rustdoc 1.97.1 (8bab26f4f 2026-07-14)",
+  "sysroot_note": "Stable generic sysroot avoids private host checkout paths in external_crates; remap-path-prefix alone does not remap external_crates.path. No generated JSON rewriting.",
+  "provider_version": "0.52.0",
+  "provider_sha256": "6509a03f829c824bf45d7528944159c95585aed2fa6c5f484c7509c1ab429a66",
+  "fixtures": [
+    {
+      "name": "baseline",
+      "version": "1.0.0",
+      "generation_argv": [
+        "rustdoc",
+        "+1.97.1",
+        "--sysroot",
+        "/tmp/egolint-qualified-rust-1.97.1",
+        "--crate-name",
+        "semver_fixture",
+        "--crate-type",
+        "lib",
+        "--edition",
+        "2024",
+        "--crate-version",
+        "1.0.0",
+        "-Z",
+        "unstable-options",
+        "--output-format",
+        "json",
+        "-o",
+        "rustdoc",
+        "src/lib.rs"
+      ],
+      "generation_env": {
+        "RUSTC_BOOTSTRAP": "1",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "source_path": "src/lib.rs",
+      "source_sha256": "5db4d308d37b332b70c30a6b1e4a042259ff37d49a0e07db1196546427e613f2",
+      "manifest_sha256": "8a39eb3acc864f01ae926a53d22551a3637c030da1c805600bfdb2e038985ce9",
+      "rustdoc_path": "rustdoc/semver_fixture.json",
+      "rustdoc_sha256": "5df4d4c7e9fa521884d788a82b6114d42f7b7409a06270cb23023521fdb1ba7a",
+      "format_version": 57,
+      "span_filenames": [
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "nonbreaking",
+      "version": "1.0.1",
+      "generation_argv": [
+        "rustdoc",
+        "+1.97.1",
+        "--sysroot",
+        "/tmp/egolint-qualified-rust-1.97.1",
+        "--crate-name",
+        "semver_fixture",
+        "--crate-type",
+        "lib",
+        "--edition",
+        "2024",
+        "--crate-version",
+        "1.0.1",
+        "-Z",
+        "unstable-options",
+        "--output-format",
+        "json",
+        "-o",
+        "rustdoc",
+        "src/lib.rs"
+      ],
+      "generation_env": {
+        "RUSTC_BOOTSTRAP": "1",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "source_path": "src/lib.rs",
+      "source_sha256": "b698f077fcc5e5c71a4f258fd2f54fe20e67115acbdfaa2d50189b52c24a58c8",
+      "manifest_sha256": "c2a5a768d1ea1b8611f7af3359c15e7faebe3ab43b5c5fca365e64449abbfd49",
+      "rustdoc_path": "rustdoc/semver_fixture.json",
+      "rustdoc_sha256": "250af75328c8cf2b8d280a9da0addf4bad50bf18d771cf0208ac7db506b829ec",
+      "format_version": 57,
+      "span_filenames": [
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "breaking",
+      "version": "1.0.1",
+      "generation_argv": [
+        "rustdoc",
+        "+1.97.1",
+        "--sysroot",
+        "/tmp/egolint-qualified-rust-1.97.1",
+        "--crate-name",
+        "semver_fixture",
+        "--crate-type",
+        "lib",
+        "--edition",
+        "2024",
+        "--crate-version",
+        "1.0.1",
+        "-Z",
+        "unstable-options",
+        "--output-format",
+        "json",
+        "-o",
+        "rustdoc",
+        "src/lib.rs"
+      ],
+      "generation_env": {
+        "RUSTC_BOOTSTRAP": "1",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "source_path": "src/lib.rs",
+      "source_sha256": "50ed641cdf2635442f6f3ef54b37e64bfdcf90bb055c6a849400d6d1949d9969",
+      "manifest_sha256": "c2a5a768d1ea1b8611f7af3359c15e7faebe3ab43b5c5fca365e64449abbfd49",
+      "rustdoc_path": "rustdoc/semver_fixture.json",
+      "rustdoc_sha256": "3b5aa2a0a801aaa272e76ab56a80b35a69d29dc18748d4175900ae4a29443d2e",
+      "format_version": 57,
+      "span_filenames": [
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "major",
+      "version": "2.0.0",
+      "generation_argv": [
+        "rustdoc",
+        "+1.97.1",
+        "--sysroot",
+        "/tmp/egolint-qualified-rust-1.97.1",
+        "--crate-name",
+        "semver_fixture",
+        "--crate-type",
+        "lib",
+        "--edition",
+        "2024",
+        "--crate-version",
+        "2.0.0",
+        "-Z",
+        "unstable-options",
+        "--output-format",
+        "json",
+        "-o",
+        "rustdoc",
+        "src/lib.rs"
+      ],
+      "generation_env": {
+        "RUSTC_BOOTSTRAP": "1",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "source_path": "src/lib.rs",
+      "source_sha256": "50ed641cdf2635442f6f3ef54b37e64bfdcf90bb055c6a849400d6d1949d9969",
+      "manifest_sha256": "37243db29b0e23d11b6688f9dac2e14fdfab058512537c136d9e7150c87cdec7",
+      "rustdoc_path": "rustdoc/semver_fixture.json",
+      "rustdoc_sha256": "06575105722b31325f7eca2821680a936d31236a337728939bf79313fe94b5fd",
+      "format_version": 57,
+      "span_filenames": [
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "prerelease",
+      "version": "1.1.0-beta.1",
+      "generation_argv": [
+        "rustdoc",
+        "+1.97.1",
+        "--sysroot",
+        "/tmp/egolint-qualified-rust-1.97.1",
+        "--crate-name",
+        "semver_fixture",
+        "--crate-type",
+        "lib",
+        "--edition",
+        "2024",
+        "--crate-version",
+        "1.1.0-beta.1",
+        "-Z",
+        "unstable-options",
+        "--output-format",
+        "json",
+        "-o",
+        "rustdoc",
+        "src/lib.rs"
+      ],
+      "generation_env": {
+        "RUSTC_BOOTSTRAP": "1",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "source_path": "src/lib.rs",
+      "source_sha256": "50ed641cdf2635442f6f3ef54b37e64bfdcf90bb055c6a849400d6d1949d9969",
+      "manifest_sha256": "4ca6ea12771690beea14862163317f9d788d718f8269230daa9f7e21e0f78243",
+      "rustdoc_path": "rustdoc/semver_fixture.json",
+      "rustdoc_sha256": "99ce6ece4580dee622f4b531ee634b35fe026fbceb42a0be7b18e3938b52823e",
+      "format_version": 57,
+      "span_filenames": [
+        "src/lib.rs"
+      ]
+    },
+    {
+      "name": "worsened",
+      "version": "1.0.1",
+      "generation_argv": [
+        "rustdoc",
+        "+1.97.1",
+        "--sysroot",
+        "/tmp/egolint-qualified-rust-1.97.1",
+        "--crate-name",
+        "semver_fixture",
+        "--crate-type",
+        "lib",
+        "--edition",
+        "2024",
+        "--crate-version",
+        "1.0.1",
+        "-Z",
+        "unstable-options",
+        "--output-format",
+        "json",
+        "-o",
+        "rustdoc",
+        "src/lib.rs"
+      ],
+      "generation_env": {
+        "RUSTC_BOOTSTRAP": "1",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "source_path": "src/lib.rs",
+      "source_sha256": "2559faa7209f9aea2a9b8ee1fae2b4657c20d9a564c1fea86ecbc1a864d82d82",
+      "manifest_sha256": "c2a5a768d1ea1b8611f7af3359c15e7faebe3ab43b5c5fca365e64449abbfd49",
+      "rustdoc_path": "rustdoc/semver_fixture.json",
+      "rustdoc_sha256": "c0a4392ad852b2c8403fc2c17d00c60b9b8435bb1a50fa9faa1771a5ddf29c88",
+      "format_version": 57,
+      "span_filenames": [
+        "src/lib.rs"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "case": "nonbreaking-derived",
+      "argv": [
+        "cargo-semver-checks",
+        "--baseline-rustdoc",
+        "baseline/rustdoc.json",
+        "--current-rustdoc",
+        "nonbreaking/rustdoc.json",
+        "--color",
+        "never",
+        "-vv"
+      ],
+      "exit_code": 0,
+      "stdout_path": "nonbreaking-stdout.txt",
+      "stderr_path": "nonbreaking-stderr.txt",
+      "inputs_unchanged": true,
+      "observed_provider_execs": 1,
+      "observed_network_calls": 0,
+      "trace_evidence": "Observed scratch trace; raw host trace intentionally not distributed."
+    },
+    {
+      "case": "breaking-derived",
+      "argv": [
+        "cargo-semver-checks",
+        "--baseline-rustdoc",
+        "baseline/rustdoc.json",
+        "--current-rustdoc",
+        "breaking/rustdoc.json",
+        "--color",
+        "never",
+        "-vv"
+      ],
+      "exit_code": 100,
+      "stdout_path": "breaking-stdout.txt",
+      "stderr_path": "breaking-stderr.txt",
+      "inputs_unchanged": true,
+      "observed_provider_execs": 1,
+      "observed_network_calls": 0,
+      "trace_evidence": "Observed scratch trace; raw host trace intentionally not distributed."
+    },
+    {
+      "case": "major-derived",
+      "argv": [
+        "cargo-semver-checks",
+        "--baseline-rustdoc",
+        "baseline/rustdoc.json",
+        "--current-rustdoc",
+        "major/rustdoc.json",
+        "--color",
+        "never",
+        "-vv"
+      ],
+      "exit_code": 0,
+      "stdout_path": "major-stdout.txt",
+      "stderr_path": "major-stderr.txt",
+      "inputs_unchanged": true,
+      "observed_provider_execs": 1,
+      "observed_network_calls": 0,
+      "trace_evidence": "Observed scratch trace; raw host trace intentionally not distributed."
+    },
+    {
+      "case": "prerelease-derived",
+      "argv": [
+        "cargo-semver-checks",
+        "--baseline-rustdoc",
+        "baseline/rustdoc.json",
+        "--current-rustdoc",
+        "prerelease/rustdoc.json",
+        "--color",
+        "never",
+        "-vv"
+      ],
+      "exit_code": 100,
+      "stdout_path": null,
+      "stderr_path": null,
+      "inputs_unchanged": true,
+      "observed_provider_execs": 1,
+      "observed_network_calls": 0,
+      "trace_evidence": "Observed scratch trace; raw host trace intentionally not distributed."
+    },
+    {
+      "case": "breaking-assume-major",
+      "argv": [
+        "cargo-semver-checks",
+        "--baseline-rustdoc",
+        "baseline/rustdoc.json",
+        "--current-rustdoc",
+        "breaking/rustdoc.json",
+        "--color",
+        "never",
+        "-vv",
+        "--release-type",
+        "major"
+      ],
+      "exit_code": 0,
+      "stdout_path": null,
+      "stderr_path": null,
+      "inputs_unchanged": true,
+      "observed_provider_execs": 1,
+      "observed_network_calls": 0,
+      "trace_evidence": "Observed scratch trace; raw host trace intentionally not distributed."
+    },
+    {
+      "case": "worsened-derived",
+      "argv": [
+        "cargo-semver-checks",
+        "--baseline-rustdoc",
+        "baseline/rustdoc.json",
+        "--current-rustdoc",
+        "worsened/rustdoc.json",
+        "--color",
+        "never",
+        "-vv"
+      ],
+      "exit_code": 100,
+      "stdout_path": "worsened-stdout.txt",
+      "stderr_path": "worsened-stderr.txt",
+      "inputs_unchanged": true,
+      "evidence_scope": "Actual pinned provider reports both removed public functions."
+    }
+  ],
+  "provider_archive_sha256": "4fc67b86b97db25d0bb8b0b0b90210cdf59289c19af5b2ab75e1f6b6c2afc771",
+  "provider_binary_sha256": "6509a03f829c824bf45d7528944159c95585aed2fa6c5f484c7509c1ab429a66",
+  "provider_source_commit": "7b38a16f0c5d5b51d2bf1f8b0e84d57359bd78f5",
+  "rustdoc_commit": "8bab26f4f68e0e26f0bb7960be334d5b520ea452",
+  "rustdoc_host": "x86_64-unknown-linux-gnu"
+}
