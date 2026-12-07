@@ -7,18 +7,18 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T10:49:02Z"
+  updated_at: "2026-12-07T11:05:01Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare the governed file-header evaluation as the first new M4 review draft.
+  purpose: Prepare the native CSpell dictionary workflow as the second M4 review draft.
   includes:
-    - Proposed ADR-0006 and supported REUSE-native checks, explicit-rights previews, exclusions and
-      recovery.
-    - Pinned provider evaluation and authored fixture qualification without a new runtime or live
-      header rewrite.
+    - Pinned CSpell audit/list/sync/clean/doctor with native exact-word evidence and explicit cache
+      scopes.
+    - Conservative preview/confirmed cleanup, XDG backup transactions and configuration/input
+      integrity guards.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -31,99 +31,106 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - DECISIONS.md
-    - docs/header-workflows.md
-    - scripts/qualify_header_workflows.py
-    - evidence/header-workflows/providers.v1.json
-    - evidence/header-workflows/qualification.v1.json
-    - tests/fixtures/header-workflows/cases.json
+    - scripts/cspell-dicts.mjs
+    - scripts/cspell-dicts/core.mjs
+    - scripts/cspell-dicts/cleanup.mjs
+    - scripts/cspell-dicts/upstream.mjs
+    - docs/cspell-dicts.md
+    - .config/toolchain/cspell-dicts.v1.json
+    - tests/cspell-dicts.test.mjs
+    - package.json
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/47
+    - https://github.com/egohygiene/egolint/issues/72
 work:
-  objective: Prepare the governed file-header evaluation as the first new M4 review draft.
+  objective: Prepare the native CSpell dictionary workflow as the second M4 review draft.
   success_conditions:
-    - Compare Copywrite against existing REUSE/Addlicense and alternatives before adding another
-      writer.
-    - Keep holder/year/license declarations explicit; preserve imported notices and sidecar
-      ownership.
-    - Prove read-only checks, reviewed previews, unusual paths, historical owners and byte/mode
-      recovery.
-    - Leave the proposed decision for review and preserve platform/rights/publication boundaries.
+    - Use native CSpell semantics while refusing remote/scripted/PnP/virtual configuration
+      execution.
+    - Keep active/installed/cached-upstream scopes distinct and audit offline.
+    - Require preview and explicit consent for atomic cleanup with verified backups and stale-input
+      refusal.
+    - Preserve ambiguous syntax/comments and prove actual module/archive behavior.
   active_issue:
     provider: github
-    id: egohygiene/egolint#47
-    url: https://github.com/egohygiene/egolint/issues/47
+    id: egohygiene/egolint#72
+    url: https://github.com/egohygiene/egolint/issues/72
   next:
     kind: action
     id: review-five-m4-drafts
     description:
-      Review this header proposal, then the secret-scanner, CSpell, diagram and EPUB drafts as the
-      five-issue batch.
+      Review header133 and this CSpell draft, then the diagram, EPUB and secret-scanner drafts in
+      the final stack order.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/47
+      - https://github.com/egohygiene/egolint/issues/72
       - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: 89b5e586d02a522289144a3f02fbf0841314541c
-    ref: refs/heads/main
-    verified_at: "2026-12-07T10:45:55Z"
+    revision: dc71655bc8e1f96cfb32b2f6b340612458c46072
+    ref: refs/heads/codex/m4-47-review-dec7
+    verified_at: "2026-12-07T11:05:01.336962+00:00"
   candidate:
-    branch: codex/m4-47-review-dec7
+    branch: codex/m4-72-review-dec7
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T10:45:55Z"
+    observed_at: "2026-12-07T11:05:01.336962+00:00"
     default_branch_revision: 89b5e586d02a522289144a3f02fbf0841314541c
     issue_state: open
     pull_request_state: not-applicable
     notes:
-      Verified all five prior PRs125/129/130/131/132 merged; main is89b5e58. Issue47 is open and
-      this candidate has no PR yet. Four other M4 implementations remain isolated for draft review.
-  parallel_changes: []
+      Verified all old PRs merged atmain89b5e58 and header133 open/draft. Issue72 is open; this
+      candidate has no PR yet. Scanner hardening is being finished separately, so it will follow the
+      other independent M4 drafts.
+  parallel_changes:
+    - provider: github
+      id: egohygiene/egolint#133
+      url: https://github.com/egohygiene/egolint/pull/133
 review:
   status: partial
-  reviewed_at: "2026-12-07T10:49:02Z"
+  reviewed_at: "2026-12-07T11:05:01Z"
   reviewed_by: Codex
   evidence:
     - command:
-        Pinned REUSE6.2.0/Copywrite0.25.3 qualifier:22 actual controls and fresh receipt replay
+        Root actual CSpell/ESLint suite21 controls; original135 JS adapter/package and4
+        commit-policy controls
       outcome: passed
       notes:
-        Read-only/positive lint, explicit/idempotent annotation, multiowner/history,
-        sidecars/exclusions, unusual paths and preview/rollback pass. Fixture modes are regenerated
-        after executable-mode correction; no maintained consumer is written.
-      observed_at: "2026-12-07T10:49:02Z"
+        Native data/import/format/CI controls and ESM/CommonJS parsing pass. Independent
+        alias/mutual-coverage, folded-YAML, stale-input/cache and no-execution probes found fixes
+        and now pass.
+      observed_at: "2026-12-07T11:05:01Z"
     - command:
-        Configured Ruff/Prettier/canonical ownership checks; native fast self inspection; historical
-        ADR semantic comparison
+        Owner clean371-file source archive,19 owned asset identities, frozen offline Node install
+        and21 extracted controls
       outcome: passed
       notes:
-        Native exit0 with seven advisory release checks. Qualifier and shebang fixture use
-        tracked755. Two pre-existing historical paragraphs are canonically rewrapped; ADR
-        text/IDs/dispositions stay unchanged.
-      observed_at: "2026-12-07T10:49:02Z"
+        Qualified source183fbbf plus9998261 remains unchanged in the integration. Entry mode755 and
+        source closure verified. Source archive
+        SHA340c04594947c54ca76868f288d4cce43e70c9cc4ffda10f67951d1516cdcba8.
+      observed_at: "2026-12-07T11:05:01Z"
     - command:
-        Pinned handoff schema/formats and exact-main native continuity using qualified12a57c6e
+        Canonical formatting, native fast self inspection, regenerated corpus and pinned
+        exact-parent continuity
       outcome: passed
       notes:
-        Twelve sections, size/privacy budgets, source links and current proposed-owner advisories
-        verified before draft publication.
-      observed_at: "2026-12-07T10:49:02Z"
+        Native exit0 and seven advisory release checks; corpus178 assets/172 classifications. Twelve
+        handoff sections and size/privacy/schema budgets verified before publication.
+      observed_at: "2026-12-07T11:05:01Z"
   environment_limitations:
-    - Actual provider coverage is Linux x86_64 only; macOS/Windows and image-size impact are
-      unqualified.
-    - ADR-0006 is proposed; no organization policy, rights determination or fleet write
-      authorization is conferred.
-    - No new runtime adapter, scanner contract, automatic ownership/year inference or live-source
-      header rewrite.
-    - Existing REUSE/Addlicense checks retain their owners; current outcomes do not establish legal
-      correctness.
-    - No hosted Actions, image build, signing, publication or adoption qualification; issue29/5
-      retain their gates.
+    - No live upstream registry sync or hosted Actions/image qualification was performed; sync
+      networking is explicit and separately tested.
+    - Recognition by a dictionary is not domain-language correctness; raw Hunspell affix expansion
+      follows the pinned native limitation.
+    - Flagged/ambiguous/multiline and compressed custom dictionary targets remain read-only for
+      cleanup.
+    - Only authored disposable sources are mutated by qualification; no maintained repository
+      dictionary was cleaned.
+    - Continuity owner inputs remain draft/proposed and observe-only; release/qualification gates
+      remain separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -153,41 +160,42 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare the governed file-header evaluation as the first new M4 review draft.
+Prepare the native CSpell dictionary workflow as the second M4 review draft.
 
 ## State snapshot
 
-At 2026-12-07T10:45:55Z, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this issue was
-open. The candidate starts from `89b5e586d02a522289144a3f02fbf0841314541c`; its containing revision
-is intentionally null. Review references are recorded when available.
+At 2026-12-07T11:05:01.336962+00:00, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this
+issue was open. The candidate starts from `dc71655bc8e1f96cfb32b2f6b340612458c46072`; its containing
+revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Propose rejecting an additional Copywrite runtime in favor of existing REUSE-native checks and
-explicit-rights previews. Add pinned evidence, recovery guidance and authored controls; preserve
-historical ADR meaning. Correct executable input modes and expose the guide in README.
+Add the maintained Node dictionary CLI using already locked native CSpell APIs. Introduce XDG
+snapshots/backups, conservative source edits and integrity-bound cleanup. Restore explicit ESM
+parser mode without changing CommonJS rules, package the source closure and refresh the owned asset
+inventory.
 
 ## Validation and review evidence
 
-Fresh22 actual-provider controls, canonical Python/Markdown/JSON formatting, native fast self
-inspection and historical semantic preservation pass. The regenerated receipt records current
-fixture modes. Exact-main continuity is verified before publication.
+Root21 actual controls pass; source-qualified archive/extracted21, existing139 JS controls and
+independent data-safety probes also pass. Canonical formatting and native self inspection pass;
+exact-parent handoff is verified before draft publication.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed source-review blocker remains. The decision and explicit rights inputs await their
-normal owner review; Linux-only qualification is not a cross-platform or fleet claim.
+No observed CSpell source-review blocker remains. Live sync and broader platforms are not inferred
+from controlled fixtures; ambiguous syntax remains explicit/manual.
 
 ## Next dependency-ready work
 
-Review this header proposal, then the secret-scanner, CSpell, diagram and EPUB drafts as the
-five-issue batch.
+Review header133 and this CSpell draft, then the diagram, EPUB and secret-scanner drafts in the
+final stack order.
 
 ## Parallel changes and reconciliation
 
-All old open PRs are merged. This is the first of five new M4 review drafts;52/72/74/77 are
-implemented or in final validation on separate branches. The comprehensive audit126 remains future
-work;29 and38 keep their explicit qualification gaps.
+Header133 is the parent draft. Diagram74 and EPUB77 are complete and will stack next; scanner52
+follows after its concrete Git history hardening regressions pass. All five new drafts remain for
+user review; audit126 is future work.
 
 ## Privacy and redaction
 
