@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T01:16:52Z"
+  updated_at: "2026-12-07T01:31:28Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -67,21 +67,24 @@ state:
   base:
     revision: fbbf62513070396e07c625104cd8f8d2f653c50e
     ref: refs/heads/codex/124-shell-roles-dec7
-    verified_at: "2026-12-07T01:16:12Z"
+    verified_at: "2026-12-07T01:29:00Z"
   candidate:
     branch: codex/38-cargo-machete-review-dec7
     revision: null
-    pull_request: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#131
+      url: https://github.com/egohygiene/egolint/pull/131
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T01:16:12Z"
+    observed_at: "2026-12-07T01:29:00Z"
     default_branch_revision: cf63700f9e56a014237d1fc5c5bb8688633fbac4
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: draft
     notes:
-      Verified main cf63700 and open drafts129/130. Issue38 is open; this candidate has no PR yet.
-      PR125 retains separate release acceptance.
+      Verified main cf63700, open issue38 and drafts129/130/131. PR131 was observed at3460284 before
+      this lifecycle correction; no merge occurred. PR125 remains separate.
   parallel_changes:
     - provider: github
       id: egohygiene/egolint#129
@@ -94,35 +97,36 @@ state:
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-07T01:16:52Z"
+  reviewed_at: "2026-12-07T01:31:28Z"
   reviewed_by: Codex
   evidence:
     - command:
-        cargo +1.85.1 fmt; strict all-target/all-feature Clippy; cargo test --test
-        cargo_source_pipeline --test cargo_machete_pipeline --test shell_entrypoint_pipeline --
-        --include-ignored
+        Rust1.85.1 formatting/strict all-target Clippy; 18 source/provider/Git/Bash controls with
+        ignored provider tests included
       outcome: passed
       notes:
-        Sixteen controls pass, including actual pinned Machete cases, continued-error rejection and
-        Git hook/filter/index preservation. Earlier source-owner24 existing integrations and10
-        focused/common units also passed.
-      observed_at: "2026-12-07T01:16:52Z"
+        Fresh18 pass, including actual Machete plus an explicit engine command double preserving
+        JSON/SARIF/log/hash references, host-only lint initialization and hook/filter/index
+        preservation. Earlier24 existing integrations and10 focused/common units also passed.
+      observed_at: "2026-12-07T01:31:28Z"
     - command:
-        Eight setup/corpus Python tests; explicit cached-archive bootstrap; canonical
-        formatting/editor projections; corpus check; 28 native schema byte comparisons
+        Clean317-file crate compile/extracted18 controls; earlier eight Python setup/corpus
+        controls, real setup, formatting, corpus and28 native schemas
       outcome: passed
       notes:
-        Exact archive and executable bytes verified. Authored JSON values preserved; the generated
-        inventory is excluded from competing formatters. Historical f6 provider receipt remains
-        attributed to its original executable/pin.
-      observed_at: "2026-12-07T01:16:52Z"
+        Crate source81d39cd66778f487c0e44567d1623c01d640000f is clean and retains fixture assets.
+        Earlier byte-layout checks preserve JSON values and historical f6 receipt attribution; no
+        image execution is inferred.
+      observed_at: "2026-12-07T01:31:28Z"
     - command: Pinned handoff schema/formats and fresh exact-parent native continuity
       outcome: passed
       notes:
         Twelve sections and size limits verified; provisional owner-policy advisories remain
         visible.
-      observed_at: "2026-12-07T01:16:52Z"
+      observed_at: "2026-12-07T01:31:28Z"
   environment_limitations:
+    - The engine evidence-preservation control uses an explicit command double; it is not a
+      MegaLinter engine qualification.
     - Only Linux x86_64 host0.10.1 is qualified; no OS network/descendant sandbox is claimed.
     - Native-only debt evidence remains partial when engine scanners have not executed.
     - Host byte costs and fixture timings are measured; image-size delta/full-image execution remain
@@ -162,22 +166,23 @@ Prepare pinned advisory Rust dependency-usage coverage as the third review draft
 
 ## State snapshot
 
-At 2026-12-07T01:16:12Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
-open. The candidate starts from `fbbf62513070396e07c625104cd8f8d2f653c50e`; its own containing
-revision and pre-PR reference are intentionally null.
+At 2026-12-07T01:29:00Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
+open. The candidate starts from `fbbf62513070396e07c625104cd8f8d2f653c50e`; its containing revision
+is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
 Add advisory Machete host coverage with bounded declarative Cargo selection, copied verified
 provider/source inputs, exact reviewed exceptions, truthful failure normalization and explicit
 setup. Reuse hardened Git inspection and avoid clean filters or optional index writes. Keep existing
-formatter/corpus owners consistent.
+formatter/corpus owners consistent. Initialize the report boundary before engine/host execution;
+provider publication validates without clearing fresh engine reports or logs.
 
 ## Validation and review evidence
 
-Fresh sixteen native controls, strict Rust checks, eight Python controls, real cached-archive setup,
-canonical formatting, inventory and28 native schemas pass. Owner/provider receipts preserve exact
-original attribution; no image success is inferred.
+Fresh18 source/provider controls and strict Rust checks pass; the clean317-file crate compiles and
+replays18 controls from extraction. Earlier Python/schema/formatting checks remain attributed. Fresh
+exact-parent continuity is verified before updating the draft.
 
 ## Blockers, risks, unknowns, and deferred work
 
