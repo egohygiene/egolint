@@ -7,14 +7,13 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T00:54:19Z"
+  updated_at: "2026-12-07T10:16:11Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose:
-    Prepare sourced-shell applicability research and regression controls as the second review draft.
+  purpose: Reconcile the approved sourced-shell research candidate against merged audit main.
   includes:
     - Existing Suppression v1 decision, immutable Mantle role evidence and conditional migration
       guidance.
@@ -40,8 +39,7 @@ scope:
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/124
 work:
-  objective:
-    Prepare sourced-shell applicability research and regression controls as the second review draft.
+  objective: Reconcile the approved sourced-shell research candidate against merged audit main.
   success_conditions:
     - Distinguish sourced, command and unknown roles through explicit evidence without automatic
       exemptions.
@@ -56,8 +54,8 @@ work:
     kind: action
     id: review-issue-124-draft
     description:
-      Review the audit parent, then this research draft, followed by the new Rust adapter drafts
-      when ready.
+      Merge this approved research candidate, then reconcile adapters131/132 and release handoff125;
+      prepare five new M4 drafts.
     readiness: ready
     references:
       - https://github.com/egohygiene/egolint/issues/124
@@ -65,59 +63,66 @@ work:
     depends_on: []
 state:
   base:
-    revision: efdb2192423c646e818913c6abdad070bdf81e3c
-    ref: refs/heads/codex/54-tool-gap-audit-dec7
-    verified_at: "2026-12-07T00:50:12Z"
+    revision: 70da776ba52b62eac6cebc4c69a1a173ec4c6e36
+    ref: refs/heads/main
+    verified_at: "2026-12-07T10:16:11.321141+00:00"
   candidate:
     branch: codex/124-shell-roles-dec7
     revision: null
-    pull_request: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#130
+      url: https://github.com/egohygiene/egolint/pull/130
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T00:50:12Z"
-    default_branch_revision: cf63700f9e56a014237d1fc5c5bb8688633fbac4
+    observed_at: "2026-12-07T10:16:11.321141+00:00"
+    default_branch_revision: 70da776ba52b62eac6cebc4c69a1a173ec4c6e36
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: draft
     notes:
-      Verified main cf63700 after the prior merges. Draft PR129 contains the audit parent; this
-      research candidate has no PR yet. Issue124 is open and PR125 remains the separate release
-      review.
+      Verified audit129 merged at70da776. Research130 is open atfbbf625 before this metadata
+      reconciliation;131,132 and125 remain open. User authorized all existing PR merges and the next
+      five M4 implementations.
   parallel_changes:
     - provider: github
-      id: egohygiene/egolint#129
-      url: https://github.com/egohygiene/egolint/pull/129
+      id: egohygiene/egolint#131
+      url: https://github.com/egohygiene/egolint/pull/131
+    - provider: github
+      id: egohygiene/egolint#132
+      url: https://github.com/egohygiene/egolint/pull/132
     - provider: github
       id: egohygiene/egolint#125
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-07T00:54:19Z"
+  reviewed_at: "2026-12-07T10:16:11Z"
   reviewed_by: Codex
   evidence:
     - command: Nine actual native/Git/Bash controls and independent replay
       outcome: passed
       notes:
-        Narrow selected exceptions, unknown/command findings, expiry/config errors, legacy
-        fingerprints, unchanged source and seven release checks are exercised. Same-path/mode
-        content changes can still match the old fingerprint; no automatic source-drift claim.
+        "Earlier source-qualified proof atfbbf625: Narrow selected exceptions, unknown/command
+        findings, expiry/config errors, legacy fingerprints, unchanged source and seven release
+        checks are exercised. Same-path/mode content changes can still match the old fingerprint; no
+        automatic source-drift claim."
       observed_at: "2026-12-07T00:54:19Z"
     - command:
         Focused strict Clippy/format, 15 portability plus three suppression unit controls,
         schema/style/link review
       outcome: passed
       notes:
-        Suppression fixture matches the existing schema. No runtime/catalog/schema policy behavior
-        changes. Immutable Mantle README and shell-entrypoint Git blobs independently match the
-        guide.
+        "Earlier source-qualified proof atfbbf625: Suppression fixture matches the existing schema.
+        No runtime/catalog/schema policy behavior changes. Immutable Mantle README and
+        shell-entrypoint Git blobs independently match the guide."
       observed_at: "2026-12-07T00:54:19Z"
-    - command: Pinned handoff schema/formats and baseline native exact-base continuity
+    - command:
+        Pinned handoff schema/formats and source-qualified12a57c6e native exact-main continuity
       outcome: passed
       notes:
-        Pinned schema/formats and baseline native exact-base continuity pass with expected
-        provisional owner advisories. Cargo changes are test-package inclusion only; runtime, rules
-        and schemas are unchanged.
-      observed_at: "2026-12-07T00:54:19Z"
+        Only continuity is reconciled; no runtime, policy, fixture or package change. Previous
+        native/package proof remains attributed to its original source.
+      observed_at: "2026-12-07T10:16:11Z"
   environment_limitations:
     - No maintained Mantle file/configuration change, initialization or adoption/requalification
       occurred.
@@ -155,13 +160,13 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare sourced-shell applicability research and regression controls as the second review draft.
+Reconcile the approved sourced-shell research candidate against merged audit main.
 
 ## State snapshot
 
-At 2026-12-07T00:50:12Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
-open. The candidate starts from `efdb2192423c646e818913c6abdad070bdf81e3c`; its own containing
-revision and pre-PR reference are intentionally null.
+At 2026-12-07T10:16:11.321141+00:00, main was `70da776ba52b62eac6cebc4c69a1a173ec4c6e36` and this
+issue was open. The candidate starts from `70da776ba52b62eac6cebc4c69a1a173ec4c6e36`; its containing
+revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
@@ -183,14 +188,14 @@ Full-image/platform/release scope stays separate.
 
 ## Next dependency-ready work
 
-Review the audit parent, then this research draft, followed by the new Rust adapter drafts when
-ready.
+Merge this approved research candidate, then reconcile adapters131/132 and release handoff125;
+prepare five new M4 drafts.
 
 ## Parallel changes and reconciliation
 
-This draft stacks on audit PR129. The issue38/39 Rust adapter branches are being prepared
-independently and consume its scoped host decisions. PR125 remains a separate release-acceptance
-review.
+Audit129 is merged. This approved130 candidate is being retargeted to main;131/132 follow in order
+and125 is the separately approved release documentation handoff. Five new M4 implementations remain
+isolated.
 
 ## Privacy and redaction
 
