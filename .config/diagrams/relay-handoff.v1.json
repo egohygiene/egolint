@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "id": "egolint.diagram-syntax-relay-handoff/v1",
+  "handoff_state": "prepared-immutable-source-reference",
+  "producer": {
+    "repository": "https://github.com/egohygiene/egolint",
+    "commit": "6a8676df08b3a3f4f6c885e31479ee6676358a3b",
+    "tree": "cb6bbdf3c74b3921cc59b2b097a376b4a867e42e",
+    "authority": "EgoLint owns the capability envelope and upstream projects own language/file semantics."
+  },
+  "capability": {
+    "id": "egolint.diagram-syntax/v1",
+    "contract": ".config/diagrams/capability.v1.json",
+    "report_schema": ".config/diagrams/report.v1.schema.json",
+    "scope": "upstream-syntax-only",
+    "qualified": "Named Mermaid syntax subset only; complete diagram semantic validation remains unavailable.",
+    "plantuml": "unavailable",
+    "excalidraw": "unavailable"
+  },
+  "artifacts": [
+    {
+      "path": ".config/diagrams/capability.v1.json",
+      "sha256": "4c28a50cad04da3dada16f36973b5ab824427320d78fb5c0dc5a7aeac21b48c2"
+    },
+    {
+      "path": ".config/diagrams/report.v1.schema.json",
+      "sha256": "2c50ebc7402c259ac1a7e0af298b46f18da5f0e1cd38ecc1918b9b33ffec5535"
+    },
+    {
+      "path": "docs/diagram-validation.md",
+      "sha256": "dcaed4c2fefb12f69f343d9003cfd15f14234d9e2a4b7e22c7de13656b09c414"
+    },
+    {
+      "path": "evidence/diagram-validation/fixture-report.v1.json",
+      "sha256": "f2db7c3771f68895755e2fe7ed4a8afc6f91d16653284ad1b2200575491fd523"
+    },
+    {
+      "path": "evidence/diagram-validation/qualification.v1.json",
+      "sha256": "520079c6e06ca97d37cbb225c444abd33959147ce5b41d3192c524fc75d8bd77"
+    },
+    {
+      "path": "integrations/diagram-validation/.gitignore",
+      "sha256": "c2238586002ffc31b4f5c213b90e22db079239b7a24d72d6a8c46174028a6d21"
+    },
+    {
+      "path": "integrations/diagram-validation/package.json",
+      "sha256": "b2e76217366c04328afcddee42579b86dbe1fb03dc7f65df9408cde1642a2232"
+    },
+    {
+      "path": "integrations/diagram-validation/pnpm-lock.yaml",
+      "sha256": "7529e3278852686ecfc2f8fc41575507b9eda362c9033dadb313b99dc18d8159"
+    },
+    {
+      "path": "integrations/diagram-validation/provider-inventory.json",
+      "sha256": "12108f26b67b3f9edc2bf1cd12783568def6106fe61b0a61632fb01e771b809b"
+    },
+    {
+      "path": "integrations/diagram-validation/runtime.json",
+      "sha256": "ad20c9b62a096c7a5c003786f135faf1af3feb5e4d330caccf850bc7847efdb3"
+    },
+    {
+      "path": "integrations/diagram-validation/worker.mjs",
+      "sha256": "b701b752a7ddef41b0797680868e4d5ef0402025186b5891930a15b3822898af"
+    },
+    {
+      "path": "scripts/diagram_validation.py",
+      "sha256": "25b78adced2f78583bde72c35c5e97162b6cd1e67f0e2b3bf1f99d9c8768b567"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/active.mmd",
+      "sha256": "75cbc310bc6b47ea592bb3c57f3d6814a1537bae2f4e2fbdf2859f632fd8db6c"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/architecture.mmd",
+      "sha256": "1c1378b5bf9c1dfcba5327a6010336d86b03bdcf6b8538ffe8d0e3a09ee211a6"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/embedded.md",
+      "sha256": "78c394b328cda10b7297938b7af1ec253f6092b407385f163a3c59b724d2d6a5"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/empty.mmd",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/gitgraph.mmd",
+      "sha256": "dc8f919b5f387343c270fe03753ba58d8f4dc410483d94f01a7f17cdf4d9d5e2"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/hostile.excalidraw",
+      "sha256": "dfd121b83b8ae7b0373717e602168ac4af7bcbcb704aa950992cad4864ce6847"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/hostile.puml",
+      "sha256": "fabb9468cc4710b7fe78c5aead74912b3f60d367f63a61d8a789aee5349b1f40"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/info.mmd",
+      "sha256": "96bac4de3ce48eccdafa38eb18e0581fe70d26b8d8d5a74ca8af79c77658dcde"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/invalid.md",
+      "sha256": "4ae4817398ec6ccc55efc3504e5a9ad3de26247a14598b7ac300ffc6611303f1"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/invalid.mmd",
+      "sha256": "de09b72bf7a2b4d51388fe526458d1dbb4f47c6ba357326728636e760a86175c"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/packet.mmd",
+      "sha256": "9207c961909292dd4dbf1dca9ae1693575b8752242f98897cd101acbf5b16249"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/pie.mmd",
+      "sha256": "aae6a3f1b65c217e66777fe999c38a9dc6219c324912a188bf3a4220b7b950d4"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/sample.excalidraw",
+      "sha256": "efdd6af0d0bf5cdb2e365fe53f67dca69d705d3e90c9bc1a22cc346fcbce8cd5"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/sample.puml",
+      "sha256": "a13a898d714ca777db4fd88e09d32e7d3d66cd34db7756fad31752c3cc8db0b8"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/truncated.md",
+      "sha256": "e646ecad261b6a632d5d7d8c79874ba4c5fc1b3bcf3fbcff52569ec77ec662f8"
+    },
+    {
+      "path": "tests/fixtures/diagram-validation/unknown.mmd",
+      "sha256": "5f3a359e466b40c0f4c4c5d30635a767ca46e6c2c38ad14120ed45738575efd9"
+    },
+    {
+      "path": "tests/test_diagram_validation.py",
+      "sha256": "e46222b5ff31f96b91a1a08185a32eb7c0ac35e745d2ac00a4b1b9c24b41efb0"
+    }
+  ],
+  "consumer_sequence": [
+    "Acquire the exact producer commit and verify its tree and every artifact SHA256 before execution.",
+    "Provision the exact Node, Linux OS helper/library tuple and frozen integrity-locked npm dependencies outside checking.",
+    "Invoke the pinned checker against explicit bounded relative source paths; never pass consumer configuration or source roots into the child parser.",
+    "Preserve every rule ID, region, source digest, scope and valid/invalid/unknown/unavailable/empty/truncated state.",
+    "Do not promote discovery, syntax-only acceptance or rendering to complete semantic validity.",
+    "Adopt through a separately reviewed Relay profile/adapter revision; leave required enforcement, publication and fleet rollout unchanged."
+  ],
+  "related_issue": "https://github.com/egohygiene/relay/issues/99",
+  "qualification": "evidence/diagram-validation/qualification.v1.json",
+  "source_publication": "This reference is prepared locally. A publishing maintainer must retain this exact producer commit or refresh the source reference and hashes after any history rewrite. No hosted execution or publication is claimed."
+}
