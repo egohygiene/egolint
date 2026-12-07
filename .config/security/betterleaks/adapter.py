@@ -32,10 +32,20 @@ MAX_FINDINGS = 20_000
 MAX_PATH_LENGTH = 2048
 MIN_PRINTABLE = 32
 MAX_POSITION = 10_000_000
-PUBLIC_SOURCE_RULE = "aws-amazon-bedrock-api-key-short-lived"
 PUBLIC_SOURCE_PINS = {
-    ".config/security/betterleaks/.betterleaks.toml": "canonical_rules_sha256",
-    ".config/security/betterleaks/upstream.v1.7.3.toml": "upstream_rules_sha256",
+    ".config/security/betterleaks/.betterleaks.toml": (
+        "aws-amazon-bedrock-api-key-short-lived",
+        "canonical_rules_sha256",
+    ),
+    ".config/security/betterleaks/upstream.v1.7.3.toml": (
+        "aws-amazon-bedrock-api-key-short-lived",
+        "upstream_rules_sha256",
+    ),
+    ".secrets.baseline": ("generic-api-key", "baseline_content_sha256"),
+    "integrations/diagram-validation/provider-inventory.json": (
+        "generic-api-key",
+        "diagram_inventory_content_sha256",
+    ),
 }
 MESSAGE = "Potential credential detected. Rotate it and remove it from the referenced source."
 
@@ -311,15 +321,15 @@ def _public_sources(
     pin: dict,
     evidence: SourceEvidence,
 ) -> tuple[list[dict], list[dict]]:
-    """Recognize one public regex literal only in two exact, content-addressed source files."""
+    """Recognize only reviewed rule/path pairs in four exact, content-addressed source files."""
     retained, public = [], []
     blobs = {}
     for finding in findings:
         path = finding["path"]
-        field = PUBLIC_SOURCE_PINS.get(path)
-        expected = pin.get(field) if field else None
+        selected = PUBLIC_SOURCE_PINS.get(path)
+        expected = pin.get(selected[1]) if selected else None
         observed = None
-        if finding["rule_id"] == PUBLIC_SOURCE_RULE and expected:
+        if selected and finding["rule_id"] == selected[0] and expected:
             if evidence.mode == "git":
                 commit = finding.get("commit")
                 if not commit:

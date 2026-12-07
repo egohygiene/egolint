@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T11:27:07Z"
+  updated_at: "2026-12-07T11:38:20Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -38,6 +38,7 @@ scope:
     - docs/proposals/ADR-0007-betterleaks.md
     - evidence/secret-scanners/git-boundary.v1.json
     - Cargo.toml
+    - docs/work/m4/LOCAL_REVIEW_2026-12-07.md
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/52
 work:
@@ -70,21 +71,24 @@ state:
   base:
     revision: 512d523985940d98418b6eddae577763650dd4b4
     ref: refs/heads/codex/m4-77-review-dec7
-    verified_at: "2026-12-07T11:26:39.021997+00:00"
+    verified_at: "2026-12-07T11:38:19.765723+00:00"
   candidate:
     branch: codex/m4-52-final-review-dec7
     revision: null
-    pull_request: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#137
+      url: https://github.com/egohygiene/egolint/pull/137
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T11:26:39.021997+00:00"
+    observed_at: "2026-12-07T11:38:19.765723+00:00"
     default_branch_revision: 89b5e586d02a522289144a3f02fbf0841314541c
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: open
     notes:
-      Main89b5e58 and drafts133 through136 are verified open/draft and mergeable. Issue52 remains
-      open. This candidate is the final source draft; no new drafts are merged.
+      Main89b5e58 and drafts133 through137 are verified open/draft. This is the final review
+      candidate; none of the five new drafts is merged.
   parallel_changes:
     - provider: github
       id: egohygiene/egolint#133
@@ -100,40 +104,41 @@ state:
       url: https://github.com/egohygiene/egolint/pull/136
 review:
   status: partial
-  reviewed_at: "2026-12-07T11:27:07Z"
+  reviewed_at: "2026-12-07T11:38:20Z"
   reviewed_by: Codex
   evidence:
+    - command: Rust1.85.1 fmt, all-target Clippy and full offline tests including ignored providers
+      outcome: passed
+      observed_at: "2026-12-07T11:26:37.463523+00:00"
+      notes:
+        357 tests; zero failed/ignored. Rust source and tests remain unchanged from
+        checkpointdb9d432.
+    - command: Final complete Python, retained JavaScript and focused Rust scanner replay
+      outcome: passed
+      observed_at: "2026-12-07T11:37:06.921866+00:00"
+      notes:
+        Python194, JavaScript160 and current Rust scanner3 pass; no skips. Provider bytes stayed
+        stable.
     - command:
-        Root Rust1.85.1 fmt, Clippy all-targets/all-features with denied warnings and full offline
-        test suite including ignored provider controls
+        Generated contracts, canonical formatting, native self inspection and exact-parent
+        continuity
       outcome: passed
       notes:
-        357 tests passed across27 binaries, zero failed or ignored. Actual pinned Machete, SemVer,
-        EPUB and Betterleaks prerequisite controls ran. Historical Empathy receipt remains
-        unchanged; current policy migration assertions are explicit.
-      observed_at: "2026-12-07T11:27:07Z"
-    - command:
-        Root combined Python suite with actual Betterleaks, diagram, EPUB and formatter
-        prerequisites required
+        31 native schemas,280 paired cases and policy186assets/173tools pass. Native continuity is
+        valid.
+      observed_at: "2026-12-07T11:38:20Z"
+    - command: Clean checkpoint archive and actual extracted workflows
+      outcome: passed
+      observed_at: "2026-12-07T11:29:36.541999+00:00"
+      notes:
+        db9 archive457files/101identities; Rust35, Node21, diagrams18, EPUB15, scanner16 and
+        header22 pass.
+    - command: Final exact-public-source controls and independent actual-provider review
       outcome: passed
       notes:
-        190 tests passed, zero skips. Fresh final binary separately passes17 actual formatter parity
-        controls; original capability receipts retain source attribution.
-      observed_at: "2026-12-07T11:27:07Z"
-    - command: Root combined JavaScript suite and generated/native contracts
-      outcome: passed
-      notes:
-        160 tests passed, zero skips. All31 native schemas equal generated output;280 paired
-        continuity/schema-format cases agree. Canonical132-file checks and policy
-        inventory186assets/173tools pass.
-      observed_at: "2026-12-07T11:27:07Z"
-    - command: Independent source-boundary and package-closure review
-      outcome: passed
-      notes:
-        Git signature and promisor transport positive controls reproduce execution; hardened wrapper
-        executes neither. Sixteen actual scanner tests pass. Exact public-source byte/path/history
-        controls preserve changed findings; header replay source closure is included.
-      observed_at: "2026-12-07T11:27:07Z"
+        20 scanner controls and14 independent probes pass; corrected1015-file
+        scan:0findings/27reviewed matches. Initial25 false positives retained.
+      observed_at: "2026-12-07T11:38:20Z"
   environment_limitations:
     - This is local source qualification; hosted Actions, full image build/delta and cross-platform
       execution were not run.
@@ -178,7 +183,7 @@ Prepare the hardened secret-scanner default and the complete five-draft M4 revie
 
 ## State snapshot
 
-At 2026-12-07T11:26:39.021997+00:00, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this
+At 2026-12-07T11:38:19.765723+00:00, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this
 issue was open. The candidate starts from `512d523985940d98418b6eddae577763650dd4b4`; its containing
 revision is intentionally null. Review references are recorded when available.
 
@@ -187,13 +192,15 @@ revision is intentionally null. Review references are recorded when available.
 Adapt the pinned existing Betterleaks owner with owned detector rules and normalized private
 evidence. Close actual Git signature/lazy-fetch execution paths and retain independent failed SARIF
 invocations. Correct current policy assertions without changing the historical baseline, normalize
-shared source formatting and include all new capability replay inputs.
+shared source formatting and include all new capability replay inputs. Four exact public source pins
+address demonstrated digest false positives without ignoring changed paths, bytes, rules or
+historical blobs.
 
 ## Validation and review evidence
 
-Python190 and JavaScript160 controls pass with no skips; Rust357 tests and warning-free Clippy pass;
-extracted-package checks are recorded separately after completion. Native fast inspection, canonical
-formatting and generated schemas pass. Exact-parent continuity is verified before draft publication.
+Rust357, final Python194 and JavaScript160 pass; current scanner Rust3 also passes.
+Archive/extracted controls and source-delta attribution are in the local receipt. Native
+exact-parent continuity is verified before publication.
 
 ## Blockers, risks, unknowns, and deferred work
 

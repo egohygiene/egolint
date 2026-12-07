@@ -64,13 +64,24 @@ separate integration. A mutable consumer default catalog cannot silently change 
 
 ## Working tree, history and verification
 
-One known-public exception recognizes the Bedrock detector's own regex literal, only for its rule
-and the exact canonical/upstream detector-source paths with their complete pinned byte hashes.
-Directory scans require the same source identity before and after execution. Git scans hash the blob
-at the finding's actual commit; restoring the current worktree cannot hide a historical finding.
-Changed bytes, other paths and other rules remain reportable. Safe reports retain these
-`known_public_source_matches` explicitly. Provenance digests use neutral typed records rather than
-credential-like map assignments. These controls add no blanket fixture, vendor or rule exclusions.
+Four exact known-public source pins recognize detector literals and recorded digests. Their complete
+expected SHA-256 values are owned by the provider manifest:
+
+| Exact source path                                         | Only recognized rule                     | Manifest digest field              |
+| --------------------------------------------------------- | ---------------------------------------- | ---------------------------------- |
+| `.config/security/betterleaks/.betterleaks.toml`          | `aws-amazon-bedrock-api-key-short-lived` | `canonical_rules_sha256`           |
+| `.config/security/betterleaks/upstream.v1.7.3.toml`       | `aws-amazon-bedrock-api-key-short-lived` | `upstream_rules_sha256`            |
+| `.secrets.baseline`                                       | `generic-api-key`                        | `baseline_content_sha256`          |
+| `integrations/diagram-validation/provider-inventory.json` | `generic-api-key`                        | `diagram_inventory_content_sha256` |
+
+Directory scans require the same complete bytes and source identity before and after execution. Git
+scans hash the blob at the finding's actual commit; restoring the current worktree cannot hide a
+historical finding. Changed bytes, other paths and other rules remain reportable. The baseline's
+stored SHA-1 fingerprints and the provider inventory's package-file SHA-256 digest are public
+metadata, not validated credentials. This classification does not modify the diagram provider
+artifacts or waive other content. Safe reports retain `known_public_source_matches` explicitly.
+Provenance digests use neutral typed records rather than credential-like map assignments. These
+controls add no blanket fixture, vendor or rule exclusions and prove no general secret absence.
 
 MegaLinter's pinned default invokes Betterleaks in `dir` mode. It inspects available working-tree
 files, including untracked files; a successful directory scan is not Git-history coverage. The fast

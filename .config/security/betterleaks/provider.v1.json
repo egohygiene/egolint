@@ -23,5 +23,7 @@
   "canonical_rules_sha256": "aa9d52985ded366d8b98f3b2e7cae7e8d2ed9446abfbbfe80b893f8c35d23ba0",
   "megalinter_descriptor_sha256": "b715f9f4fb020730b4ac4f6d03cfb7c9e091069e4b989e55035f95f97d9e2ee1",
   "megalinter_adapter_sha256": "3ffdbaab3544642e6ea1a42ffd20fb1e0d659e93b0f2a75299a19448de2e0e16",
-  "megalinter_sarif_reporter_sha256": "3fd0cf7adce5ee4691097c3a4162698e999f27744ea1d8911acc00da33335a94"
+  "megalinter_sarif_reporter_sha256": "3fd0cf7adce5ee4691097c3a4162698e999f27744ea1d8911acc00da33335a94",
+  "baseline_content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+  "diagram_inventory_content_sha256": "12108f26b67b3f9edc2bf1cd12783568def6106fe61b0a61632fb01e771b809b"
 }

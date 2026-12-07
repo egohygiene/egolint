@@ -83,6 +83,16 @@ actual signature-verifier and promisor-fetch regressions. The wrapper disables s
 requires demonstrated no-lazy-fetch support before Git scans. Unsupported Git remains an explicit
 execution failure; no image upgrade or expanded verification authority is inferred.
 
+The reviewed public-source classification is limited to four exact rule/path/full-byte identities:
+the Bedrock rule in `.config/security/betterleaks/.betterleaks.toml` and
+`.config/security/betterleaks/upstream.v1.7.3.toml`, plus `generic-api-key` in `.secrets.baseline`
+and `integrations/diagram-validation/provider-inventory.json`. The provider manifest pins complete
+file digests. Directory identity must agree before and after scanning; Git identity is the matched
+commit blob. Mutation, relocation or another rule restores findings. These are explicit public
+metadata observations, not broad path/rule exemptions or evidence of secret absence. The
+[tracked-source receipt](../../evidence/secret-scanners/tracked-source.v1.json) distinguishes the
+original 25-finding probe from the corrected scan without changing the diagram artifacts.
+
 ## Replacement or exit strategy
 
 Disable the selected capability and replace it with a reviewed immutable provider/policy tuple.

@@ -1324,7 +1324,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/security/betterleaks/adapter.py",
-      "sha256": "554e6421c129ca2d56db6c562c39244a5718976c45e11ae2d8ad78fccafc07e7",
+      "sha256": "b7dc7f8ace719d0ccff35209e97b6d9572abc0b45e9fa9cb666e995d948717cb",
       "source_paths": []
     },
     {
@@ -1338,7 +1338,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/security/betterleaks/provider.v1.json",
-      "sha256": "2d6f71ee3087be3a867561be0ccb73f2569bb4b258dc9df2eb204f90a165cb8f",
+      "sha256": "41f752c94760972cb76a913f2f804c069be9ca4205e56bfc0e61b242d2384ce8",
       "source_paths": []
     },
     {
