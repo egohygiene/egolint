@@ -1185,6 +1185,15 @@ fn evaluate_machete(
     Ok(failed)
 }
 
+fn native_debt_is_partial(plan: &ExecutionPlan) -> bool {
+    plan.view.profile == Profile::DependencyDebt
+        && plan
+            .view
+            .capabilities
+            .iter()
+            .any(|cap| cap.reason == "not_executed_by_native_validation")
+}
+
 fn execute_validate(
     workspace: &Path,
     config_path: Option<&Path>,
@@ -1257,14 +1266,7 @@ fn execute_validate(
         findings,
         suppressions,
         native.evidence,
-        if machete_failed || semver_failed
-            || (plan.view.profile == Profile::DependencyDebt
-                && plan
-                    .view
-                    .capabilities
-                    .iter()
-                    .any(|cap| cap.reason == "not_executed_by_native_validation"))
-        {
+        if machete_failed || semver_failed || native_debt_is_partial(&plan) {
             ReportCompleteness::Partial
         } else {
             ReportCompleteness::Normalized
