@@ -27,8 +27,12 @@ python3 scripts/repository_release_plan.py --workspace "."
 python3 scripts/repository_release_plan.py --workspace "." --output ".reports/egolint/release-review.md"
 ```
 
-No release Task or workflow was executed to qualify this source checkpoint. Hosted final-head,
-full-image and non-Linux qualification remain deferred.
+No release Task or workflow was executed to qualify the source checkpoint. The
+[current acceptance ledger](repository-release-acceptance.md) records later exact-source CI, image
+jobs and native rule-pack checks on Linux/macOS/Windows; their scope does not establish release
+execution or installed CLI/consumer qualification on every platform. The
+[final review handoff](repository-release-final-review.md) keeps the cumulative candidate and
+remaining historical acceptance separate from those source results.
 
 The [acceptance ledger and consumer handoff](repository-release-acceptance.md) identify the exact
 source-qualified producer, retained self-findings and remaining maintainer/hosted gates.

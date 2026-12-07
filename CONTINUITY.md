@@ -7,19 +7,19 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T10:20:45Z"
+  updated_at: "2026-12-07T10:27:31Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
   purpose:
-    Reconcile the approved Rust API comparison adapter against merged dependency-adapter main.
+    Merge the approved current-v1 release documentation while retaining historical acceptance
+    boundaries.
   includes:
-    - Pinned artifact-only SemVer comparisons, bounded publishable-library selection and exact
-      comparison evidence.
-    - Adoption/Ratchet controls, provider/source preservation, schemas, fixture qualification and
-      integration cleanup.
+    - Current release handoff, immutable original receipt and scoped source documentation
+      reconciliation.
+    - Fresh local source-planner/release checks, historical attribution and next M4 work.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -32,111 +32,101 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - src/cargo_semver.rs
-    - src/cargo_projects.rs
-    - src/host_tools.rs
-    - .config/toolchain/cargo-semver-checks.v1.json
-    - docs/rust-semver.md
-    - tests/rust_semver_pipeline.rs
-    - tests/fixtures/rust-semver/qualification.json
-    - scripts/qualify_rust_semver_fixtures.py
+    - docs/repository-release-final-review.md
+    - docs/repository-release-acceptance.md
+    - docs/evidence/2026-12-06-release-current-v1.json
+    - docs/releasing.md
+    - .egohygiene/release.json
+    - scripts/repository_release_plan.py
+    - vendor/hygiene/repository-release-policy.v1.json
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/39
+    - https://github.com/egohygiene/egolint/issues/29
 work:
   objective:
-    Reconcile the approved Rust API comparison adapter against merged dependency-adapter main.
+    Merge the approved current-v1 release documentation while retaining historical acceptance
+    boundaries.
   success_conditions:
-    - Require explicit SHA-bound baseline/current artifacts and a clean committed current source.
-    - Keep missing/invalid comparisons blocking; distinguish first-release/private/application
-      skips.
-    - Preserve API/lint/bump/span provenance and comparable Ratchet policy across ordinary source
-      changes.
-    - Retain both provider/report lifecycles and review drafts129,130,131 and this candidate in
-      order.
+    - Preserve original source/artifact clocks and receipt bytes; do not invent historical greens.
+    - Keep source validation separate from publication/adoption and unresolved literal acceptance.
+    - Verify the current source planner, seven advisory release checks, links and handoff.
+    - Finish all existing approved PR merges and continue the five new M4 drafts.
   active_issue:
     provider: github
-    id: egohygiene/egolint#39
-    url: https://github.com/egohygiene/egolint/issues/39
+    id: egohygiene/egolint#29
+    url: https://github.com/egohygiene/egolint/issues/29
   next:
     kind: action
-    id: review-issue-39-draft
+    id: finish-m4-five-drafts
     description:
-      Merge this approved API adapter and release handoff125, then finish the five isolated M4
-      drafts for morning review.
+      Finish issue47 alongside52,72,74 and77, then present the five new draft PRs for review.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/39
+      - https://github.com/egohygiene/egolint/issues/47
       - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: be1156e748c128e820a1a5d3fc053412a87cf6b4
+    revision: dd333e63b4b41aec83226a8233a449645d416838
     ref: refs/heads/main
-    verified_at: "2026-12-07T10:20:45.312871+00:00"
+    verified_at: "2026-12-07T10:27:31.459963+00:00"
   candidate:
-    branch: codex/39-cargo-semver-review-dec7
+    branch: docs/release-acceptance-current-v1-20261206
     revision: null
     pull_request:
       provider: github
-      id: egohygiene/egolint#132
-      url: https://github.com/egohygiene/egolint/pull/132
+      id: egohygiene/egolint#125
+      url: https://github.com/egohygiene/egolint/pull/125
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T10:20:45.312871+00:00"
-    default_branch_revision: be1156e748c128e820a1a5d3fc053412a87cf6b4
+    observed_at: "2026-12-07T10:27:31.459963+00:00"
+    default_branch_revision: dd333e63b4b41aec83226a8233a449645d416838
     issue_state: open
     pull_request_state: draft
     notes:
-      Verified129,130 and131 merged; main is be1156e. Adapter132 is open at6e881de before this
-      reconciliation, with125 still open. User authorized all existing PR merges and five new M4
-      drafts.
-  parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#125
-      url: https://github.com/egohygiene/egolint/pull/125
+      Verified129,130,131 and132 merged; main is dd333e6. Release documentation125 is open at48df7ca
+      before this reconciliation. User authorized merging all existing PRs and the next five M4
+      implementations.
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-07T10:20:45Z"
+  reviewed_at: "2026-12-07T10:27:31Z"
   reviewed_by: Codex
   evidence:
     - command:
-        cargo +1.85.1 fmt; strict all-target/all-feature Clippy; cargo test --all-targets
-        --all-features --locked --offline -- --include-ignored
+        Five source-planner Python controls, immutable source-pin validator and actual12a57c6e
+        native self inspection
       outcome: passed
       notes:
-        "Earlier source-qualified e7c92e5/6e881de proof: All349 Rust controls pass with zero
-        ignored, including pinned providers, adoption/Ratchet, engine-evidence preservation and both
-        host-only lint paths. Source-qualified candidate is
-        e7c92e506d4b03c4447b904f207afcca0d58f6fa."
-      observed_at: "2026-12-07T01:36:51Z"
+        All five planner controls and all seven advisory release checks pass, complete with zero
+        failed slots. No release workflow, task, registry or network operation is performed.
+      observed_at: "2026-12-07T10:27:31Z"
     - command:
-        Required real-formatter Python suite137; Node suite140;30 native schema comparisons;
-        canonical formatting/corpus; independent actual Git-filter probe
+        Canonical Markdown formatting/local links; historical receipt byte comparison to48df7ca;
+        source-only diff inspection
       outcome: passed
       notes:
-        "Earlier source-qualified e7c92e5/6e881de proof: Zero Python/Node skips. Inventory binds177
-        assets and172 tool classifications. Final copied CLI12a57c6e passes the filter/index
-        boundary replay; fixture provenance and original receipts remain attributed."
-      observed_at: "2026-12-07T01:36:51Z"
+        The original31aa222 receipt stays byte-identical. Historical13 successful checks remain
+        attributed to48df7ca; no current hosted result is claimed. Changes remain release
+        docs/receipt plus continuity.
+      observed_at: "2026-12-07T10:27:31Z"
     - command:
-        Pinned handoff schema/formats and source-qualified12a57c6e exact-main native continuity;
-        prior352-file package/extracted27 controls
+        Pinned handoff schema/formats and exact-main native continuity using qualified12a57c6e
       outcome: passed
       notes:
-        Fresh metadata/ancestry reconciliation changes no other tracked bytes. Earlier clean package
-        and27 extracted controls retain their e7c92e5/6e881de source attribution.
-      observed_at: "2026-12-07T10:20:45Z"
+        Twelve sections and size/privacy budgets verified; current proposed/unreleased owner-policy
+        advisories remain visible.
+      observed_at: "2026-12-07T10:27:31Z"
   environment_limitations:
-    - Linux x86_64 provider tuple only; no OS network or descendant-process sandbox is claimed.
-    - Artifact hashes/metadata are verified, while declared source/compiler/features association has
-      no producer attestation.
-    - The engine-preservation regression uses an explicit command double; it is not full MegaLinter
-      execution.
-    - No hosted Actions, full-image/delta, non-Linux, signing, publication or downstream adoption
+    - Issue29's literal historical checkpoint-green wording remains unresolved; merging docs does
+      not fabricate old evidence.
+    - Prior current-v1 source/package receipts and13 hosted checks keep their original source and
+      observation.
+    - No new hosted Actions/Dogfood, full-image/delta, non-Linux or installed-distribution
       qualification.
-    - Continuity owner inputs remain draft/proposed and observe-only; release125 and issue5 retain
-      their gates.
+    - No release task, tag, signing, registry publication or downstream adoption occurs; issue5
+      retains those gates.
+    - Continuity owner inputs remain draft/proposed and observe-only.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -166,43 +156,42 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Reconcile the approved Rust API comparison adapter against merged dependency-adapter main.
+Merge the approved current-v1 release documentation while retaining historical acceptance
+boundaries.
 
 ## State snapshot
 
-At 2026-12-07T10:20:45.312871+00:00, main was `be1156e748c128e820a1a5d3fc053412a87cf6b4` and this
-issue was open. The candidate starts from `be1156e748c128e820a1a5d3fc053412a87cf6b4`; its containing
+At 2026-12-07T10:27:31.459963+00:00, main was `dd333e63b4b41aec83226a8233a449645d416838` and this
+issue was open. The candidate starts from `dd333e63b4b41aec83226a8233a449645d416838`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Add explicit artifact-only API comparisons for publishable Rust libraries, with bounded
-pin/version-qualified execution, safe provenance-linked JSON/SARIF and stable Ratchet policy.
-Preserve both input preflights and report lifecycles. Keep authored formatter schemas outside
-Rust-only release parity without changing publication guards.
+Reconcile the approved cumulative release handoff against the merged audit/Rust adapters. Preserve
+immutable receipt bytes and original source/package proof, clarify approved documentation merge, and
+retain historical acceptance as open scope.
 
 ## Validation and review evidence
 
-Combined349 Rust,137 Python,140 Node and30 native-schema checks pass with actual optional providers
-included. The clean352-file source crate compiles and passes27 extracted controls. Fresh canonical
-inventory, Git-filter preservation and exact-parent handoff checks pass.
+Five current planner controls, source pins and seven advisory native release checks pass.
+Markdown/links, receipt byte equality and exact-main continuity are verified. This documentation
+reconciliation changes no validator, provider, schema, lock, version or publication behavior.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed source blocker remains for four-draft review. Source/compiler association stays
-declared/unattested; no external release or adoption acceptance is inferred.
-Full-image/platform/publication gates remain separate.
+No source-documentation merge blocker is observed. Historical acceptance reconciliation remains
+in29; full-image/rehearsal/publication/adoption remain in5. The five M4 implementations are
+authorized and isolated.
 
 ## Next dependency-ready work
 
-Merge this approved API adapter and release handoff125, then finish the five isolated M4 drafts for
-morning review.
+Finish issue47 alongside52,72,74 and77, then present the five new draft PRs for review.
 
 ## Parallel changes and reconciliation
 
-Audit129, research130 and dependency adapter131 are merged. This approved132 candidate is retargeted
-to main;125 follows. Five new M4 implementation branches remain isolated and will be draft for
-review.
+The four audit/research/Rust PRs are merged; this125 documentation candidate is the last old open
+PR. Five M4 branches for47,52,72,74 and77 are in progress and will remain drafts for review.
+Audit126 remains future work.
 
 ## Privacy and redaction
 
