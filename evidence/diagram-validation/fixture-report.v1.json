@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "capability": "egolint.diagram-syntax/v1",
+  "scope": "upstream-syntax-only",
+  "source_mutation": false,
+  "complete": false,
+  "sources": [
+    {
+      "path": "active.mmd",
+      "source_sha256": "75cbc310bc6b47ea592bb3c57f3d6814a1537bae2f4e2fbdf2859f632fd8db6c",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "75cbc310bc6b47ea592bb3c57f3d6814a1537bae2f4e2fbdf2859f632fd8db6c",
+          "scope": "upstream-syntax-only",
+          "state": "unavailable",
+          "reason": "diagram.active-content-unavailable",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 4,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.active-content-unavailable",
+          "remediation": "Remove initialization, callbacks, includes or scripts from this syntax-only input."
+        }
+      ]
+    },
+    {
+      "path": "architecture.mmd",
+      "source_sha256": "1c1378b5bf9c1dfcba5327a6010336d86b03bdcf6b8538ffe8d0e3a09ee211a6",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "1c1378b5bf9c1dfcba5327a6010336d86b03bdcf6b8538ffe8d0e3a09ee211a6",
+          "scope": "upstream-syntax-only",
+          "state": "valid",
+          "reason": "diagram.syntax-accepted",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 5,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.syntax-accepted",
+          "remediation": "No syntax repair is required within the qualified parser scope."
+        }
+      ]
+    },
+    {
+      "path": "embedded.md",
+      "source_sha256": "78c394b328cda10b7297938b7af1ec253f6092b407385f163a3c59b724d2d6a5",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "4ea8cea397077a41854ed5ef05eacf3dcc079ddb82eaab7081b0cb2a18f8f9dc",
+          "scope": "upstream-syntax-only",
+          "state": "valid",
+          "reason": "diagram.syntax-accepted",
+          "region": {
+            "start": {
+              "line": 4,
+              "column": 1
+            },
+            "end": {
+              "line": 5,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.syntax-accepted",
+          "remediation": "No syntax repair is required within the qualified parser scope."
+        },
+        {
+          "format": "plantuml",
+          "source_sha256": "9a0ee90e88ac801d9d30d12625263d095d817b0325b9d98d1a16ed2fd64dd042",
+          "scope": "upstream-syntax-only",
+          "state": "unavailable",
+          "reason": "diagram.format-unavailable",
+          "region": {
+            "start": {
+              "line": 9,
+              "column": 1
+            },
+            "end": {
+              "line": 11,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.format-unavailable",
+          "remediation": "Retain unavailable semantics; separately qualify a format-owned validator before enforcement."
+        },
+        {
+          "format": "excalidraw",
+          "source_sha256": "39432f63dbb64a91614d1d33b845f7a61b5240d1dfff90424c38d785b43884e7",
+          "scope": "upstream-syntax-only",
+          "state": "unavailable",
+          "reason": "diagram.format-unavailable",
+          "region": {
+            "start": {
+              "line": 15,
+              "column": 1
+            },
+            "end": {
+              "line": 15,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.format-unavailable",
+          "remediation": "Retain unavailable semantics; separately qualify a format-owned validator before enforcement."
+        }
+      ]
+    },
+    {
+      "path": "empty.mmd",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "results": [
+        {
+          "state": "empty",
+          "reason": "diagram.empty",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 1,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.empty",
+          "remediation": "Provide nonempty diagram source."
+        }
+      ]
+    },
+    {
+      "path": "gitgraph.mmd",
+      "source_sha256": "dc8f919b5f387343c270fe03753ba58d8f4dc410483d94f01a7f17cdf4d9d5e2",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "dc8f919b5f387343c270fe03753ba58d8f4dc410483d94f01a7f17cdf4d9d5e2",
+          "scope": "upstream-syntax-only",
+          "state": "valid",
+          "reason": "diagram.syntax-accepted",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 3,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.syntax-accepted",
+          "remediation": "No syntax repair is required within the qualified parser scope."
+        }
+      ]
+    },
+    {
+      "path": "hostile.excalidraw",
+      "source_sha256": "dfd121b83b8ae7b0373717e602168ac4af7bcbcb704aa950992cad4864ce6847",
+      "results": [
+        {
+          "state": "unavailable",
+          "reason": "diagram.format-unavailable",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 1,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.format-unavailable",
+          "remediation": "Retain unavailable semantics; separately qualify a format-owned validator before enforcement."
+        }
+      ]
+    },
+    {
+      "path": "hostile.puml",
+      "source_sha256": "fabb9468cc4710b7fe78c5aead74912b3f60d367f63a61d8a789aee5349b1f40",
+      "results": [
+        {
+          "state": "unavailable",
+          "reason": "diagram.format-unavailable",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 1,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.format-unavailable",
+          "remediation": "Retain unavailable semantics; separately qualify a format-owned validator before enforcement."
+        }
+      ]
+    },
+    {
+      "path": "info.mmd",
+      "source_sha256": "96bac4de3ce48eccdafa38eb18e0581fe70d26b8d8d5a74ca8af79c77658dcde",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "96bac4de3ce48eccdafa38eb18e0581fe70d26b8d8d5a74ca8af79c77658dcde",
+          "scope": "upstream-syntax-only",
+          "state": "valid",
+          "reason": "diagram.syntax-accepted",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 2,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.syntax-accepted",
+          "remediation": "No syntax repair is required within the qualified parser scope."
+        }
+      ]
+    },
+    {
+      "path": "invalid.md",
+      "source_sha256": "4ae4817398ec6ccc55efc3504e5a9ad3de26247a14598b7ac300ffc6611303f1",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "de09b72bf7a2b4d51388fe526458d1dbb4f47c6ba357326728636e760a86175c",
+          "scope": "upstream-syntax-only",
+          "state": "invalid",
+          "reason": "diagram.syntax-rejected",
+          "region": {
+            "start": {
+              "line": 5,
+              "column": 29
+            },
+            "end": {
+              "line": 5,
+              "column": 29
+            }
+          },
+          "rule_id": "diagram.syntax-rejected",
+          "remediation": "Repair syntax at the reported source region using the pinned upstream grammar."
+        }
+      ]
+    },
+    {
+      "path": "invalid.mmd",
+      "source_sha256": "de09b72bf7a2b4d51388fe526458d1dbb4f47c6ba357326728636e760a86175c",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "de09b72bf7a2b4d51388fe526458d1dbb4f47c6ba357326728636e760a86175c",
+          "scope": "upstream-syntax-only",
+          "state": "invalid",
+          "reason": "diagram.syntax-rejected",
+          "region": {
+            "start": {
+              "line": 2,
+              "column": 29
+            },
+            "end": {
+              "line": 2,
+              "column": 29
+            }
+          },
+          "rule_id": "diagram.syntax-rejected",
+          "remediation": "Repair syntax at the reported source region using the pinned upstream grammar."
+        }
+      ]
+    },
+    {
+      "path": "packet.mmd",
+      "source_sha256": "9207c961909292dd4dbf1dca9ae1693575b8752242f98897cd101acbf5b16249",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "9207c961909292dd4dbf1dca9ae1693575b8752242f98897cd101acbf5b16249",
+          "scope": "upstream-syntax-only",
+          "state": "valid",
+          "reason": "diagram.syntax-accepted",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 3,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.syntax-accepted",
+          "remediation": "No syntax repair is required within the qualified parser scope."
+        }
+      ]
+    },
+    {
+      "path": "pie.mmd",
+      "source_sha256": "aae6a3f1b65c217e66777fe999c38a9dc6219c324912a188bf3a4220b7b950d4",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "aae6a3f1b65c217e66777fe999c38a9dc6219c324912a188bf3a4220b7b950d4",
+          "scope": "upstream-syntax-only",
+          "state": "valid",
+          "reason": "diagram.syntax-accepted",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 3,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.syntax-accepted",
+          "remediation": "No syntax repair is required within the qualified parser scope."
+        }
+      ]
+    },
+    {
+      "path": "sample.excalidraw",
+      "source_sha256": "efdd6af0d0bf5cdb2e365fe53f67dca69d705d3e90c9bc1a22cc346fcbce8cd5",
+      "results": [
+        {
+          "state": "unavailable",
+          "reason": "diagram.format-unavailable",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 1,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.format-unavailable",
+          "remediation": "Retain unavailable semantics; separately qualify a format-owned validator before enforcement."
+        }
+      ]
+    },
+    {
+      "path": "sample.puml",
+      "source_sha256": "a13a898d714ca777db4fd88e09d32e7d3d66cd34db7756fad31752c3cc8db0b8",
+      "results": [
+        {
+          "state": "unavailable",
+          "reason": "diagram.format-unavailable",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 1,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.format-unavailable",
+          "remediation": "Retain unavailable semantics; separately qualify a format-owned validator before enforcement."
+        }
+      ]
+    },
+    {
+      "path": "truncated.md",
+      "source_sha256": "e646ecad261b6a632d5d7d8c79874ba4c5fc1b3bcf3fbcff52569ec77ec662f8",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "4ea8cea397077a41854ed5ef05eacf3dcc079ddb82eaab7081b0cb2a18f8f9dc",
+          "scope": "upstream-syntax-only",
+          "state": "truncated",
+          "reason": "diagram.truncated",
+          "region": {
+            "start": {
+              "line": 4,
+              "column": 1
+            },
+            "end": {
+              "line": 5,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.truncated",
+          "remediation": "Close the Markdown fence and submit the complete source."
+        }
+      ]
+    },
+    {
+      "path": "unknown.mmd",
+      "source_sha256": "5f3a359e466b40c0f4c4c5d30635a767ca46e6c2c38ad14120ed45738575efd9",
+      "results": [
+        {
+          "format": "mermaid",
+          "source_sha256": "5f3a359e466b40c0f4c4c5d30635a767ca46e6c2c38ad14120ed45738575efd9",
+          "scope": "upstream-syntax-only",
+          "state": "unknown",
+          "reason": "diagram.syntax-unqualified",
+          "region": {
+            "start": {
+              "line": 1,
+              "column": 1
+            },
+            "end": {
+              "line": 3,
+              "column": 1
+            }
+          },
+          "rule_id": "diagram.syntax-unqualified",
+          "remediation": "Use a qualified Mermaid kind or retain incomplete evidence until an upstream parser is qualified."
+        }
+      ]
+    }
+  ]
+}

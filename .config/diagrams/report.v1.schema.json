@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://egohygiene.io/egolint/diagram-report/v1",
+  "title": "Bounded upstream diagram syntax evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "capability",
+    "scope",
+    "source_mutation",
+    "complete",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "capability": {
+      "const": "egolint.diagram-syntax/v1"
+    },
+    "scope": {
+      "const": "upstream-syntax-only"
+    },
+    "source_mutation": {
+      "const": false
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "results"],
+        "properties": {
+          "path": {
+            "type": ["string", "null"],
+            "maxLength": 4096
+          },
+          "source_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "results": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "reason",
+                "region",
+                "rule_id",
+                "remediation"
+              ],
+              "properties": {
+                "state": {
+                  "enum": [
+                    "valid",
+                    "invalid",
+                    "unknown",
+                    "unavailable",
+                    "empty",
+                    "truncated"
+                  ]
+                },
+                "reason": {
+                  "enum": [
+                    "diagram.syntax-accepted",
+                    "diagram.syntax-rejected",
+                    "diagram.syntax-unqualified",
+                    "diagram.format-unavailable",
+                    "diagram.active-content-unavailable",
+                    "diagram.truncated",
+                    "diagram.source-count-limit",
+                    "diagram.empty",
+                    "diagram.no-sources",
+                    "diagram.embedding-unqualified",
+                    "diagram.runtime-unavailable",
+                    "diagram.runtime-integrity",
+                    "diagram.isolation-unavailable",
+                    "diagram.provider-unavailable",
+                    "diagram.provider-timeout",
+                    "diagram.provider-output-limit",
+                    "diagram.provider-protocol",
+                    "diagram.path-unavailable",
+                    "diagram.input-limit",
+                    "diagram.input-or-runtime-unavailable",
+                    "diagram.format-unknown",
+                    "diagram.report-limit",
+                    "diagram.workspace-unavailable",
+                    "diagram.source-changed",
+                    "diagram.python-unavailable"
+                  ]
+                },
+                "rule_id": {
+                  "enum": [
+                    "diagram.syntax-accepted",
+                    "diagram.syntax-rejected",
+                    "diagram.syntax-unqualified",
+                    "diagram.format-unavailable",
+                    "diagram.active-content-unavailable",
+                    "diagram.truncated",
+                    "diagram.source-count-limit",
+                    "diagram.empty",
+                    "diagram.no-sources",
+                    "diagram.embedding-unqualified",
+                    "diagram.runtime-unavailable",
+                    "diagram.runtime-integrity",
+                    "diagram.isolation-unavailable",
+                    "diagram.provider-unavailable",
+                    "diagram.provider-timeout",
+                    "diagram.provider-output-limit",
+                    "diagram.provider-protocol",
+                    "diagram.path-unavailable",
+                    "diagram.input-limit",
+                    "diagram.input-or-runtime-unavailable",
+                    "diagram.format-unknown",
+                    "diagram.report-limit",
+                    "diagram.workspace-unavailable",
+                    "diagram.source-changed",
+                    "diagram.python-unavailable"
+                  ]
+                },
+                "remediation": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "region": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["start", "end"],
+                  "properties": {
+                    "start": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["line", "column"],
+                      "properties": {
+                        "line": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 131073
+                        },
+                        "column": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 65536
+                        }
+                      }
+                    },
+                    "end": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["line", "column"],
+                      "properties": {
+                        "line": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 131073
+                        },
+                        "column": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 65536
+                        }
+                      }
+                    }
+                  }
+                },
+                "format": {
+                  "enum": ["mermaid", "plantuml", "excalidraw"]
+                },
+                "scope": {
+                  "const": "upstream-syntax-only"
+                },
+                "source_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reason": {
+      "enum": [
+        "diagram.syntax-accepted",
+        "diagram.syntax-rejected",
+        "diagram.syntax-unqualified",
+        "diagram.format-unavailable",
+        "diagram.active-content-unavailable",
+        "diagram.truncated",
+        "diagram.source-count-limit",
+        "diagram.empty",
+        "diagram.no-sources",
+        "diagram.embedding-unqualified",
+        "diagram.runtime-unavailable",
+        "diagram.runtime-integrity",
+        "diagram.isolation-unavailable",
+        "diagram.provider-unavailable",
+        "diagram.provider-timeout",
+        "diagram.provider-output-limit",
+        "diagram.provider-protocol",
+        "diagram.path-unavailable",
+        "diagram.input-limit",
+        "diagram.input-or-runtime-unavailable",
+        "diagram.format-unknown",
+        "diagram.report-limit",
+        "diagram.workspace-unavailable",
+        "diagram.source-changed",
+        "diagram.python-unavailable"
+      ]
+    }
+  }
+}

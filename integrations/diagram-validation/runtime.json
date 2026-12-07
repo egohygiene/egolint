@@ -1,0 +1,32 @@
+{
+  "node_version": "v24.19.0",
+  "node_sha256": "bc17c508ffeed0ec622934f9b7fa72f8e78da65350e63c3eceb56fa688aa5e12",
+  "libraries": {
+    "/lib/x86_64-linux-gnu/libc.so.6": "fa430b8f298f817a266046af84a77533185ad6fc4406c7d3787b5a0a0c207826",
+    "/lib/x86_64-linux-gnu/libdl.so.2": "295fa521a03cd2faa99974f378c9e23dd622021ec7d32bcad4f8ea61aec8a872",
+    "/lib/x86_64-linux-gnu/libgcc_s.so.1": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+    "/lib/x86_64-linux-gnu/libm.so.6": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+    "/lib/x86_64-linux-gnu/libpthread.so.0": "85e21f7dba0394411d00959176fd18b470e575b0b05f1f4f41e5636802ce0500",
+    "/lib/x86_64-linux-gnu/libstdc++.so.6": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+    "/lib64/ld-linux-x86-64.so.2": "438c546d8e8cc48496bf3a95f753051afd9db66a629a74e31a9ded71586b56e0",
+    "/lib/x86_64-linux-gnu/libselinux.so.1": "5cb5293b4e7590463b94f7b23152d54807a6a2ccaf8cac9e343908c6692c086c",
+    "/lib/x86_64-linux-gnu/libcap.so.2": "41217b0af128444f66dee8adda52b2ceaf19da00e5b0b155e2b87b857671286b",
+    "/lib/x86_64-linux-gnu/libpcre2-8.so.0": "8ee551e7f9645d6212c017df0938062ba046608a5378aab7d7c01c47b81a9f50",
+    "/lib/x86_64-linux-gnu/libsmartcols.so.1": "f97455584112dae5d2594ca9a771af006343088444ca1d62a02329eb51534c47"
+  },
+  "bubblewrap_version": "bubblewrap 0.12.0",
+  "bubblewrap_sha256": "573236e5328ac2ebb08f59ae3a9805b4f8d12bdef14be8af4450d5463294985f",
+  "prlimit_sha256": "06275e616ca2b721482aeb564260489be3fdc6d5f86836b4a78e96485845f060",
+  "prlimit_version": "prlimit from util-linux 2.41.5",
+  "debian_packages": [
+    "bubblewrap 0.12.0-1~deb13u1",
+    "libc6 2.41-12+deb13u3",
+    "libcap2 1:2.75-10+deb13u1+b1",
+    "libgcc-s1 14.2.0-19",
+    "libpcre2-8-0 10.46-1~deb13u1",
+    "libselinux1 3.8.1-1",
+    "libsmartcols1 2.41.5-0+deb13u1",
+    "libstdc++6 14.2.0-19",
+    "util-linux 2.41.5-0+deb13u1"
+  ]
+}

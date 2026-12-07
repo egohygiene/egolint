@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "capability": "egolint.diagram-syntax/v1",
+  "qualification_scope": "Actual pinned upstream syntax parsers and Linux OS boundary; no browser/rendering or whole-language semantic validation.",
+  "tests": {
+    "command": "EGOLINT_REQUIRE_DIAGRAM_PROVIDER=1 python3 -m unittest discover -s tests -p test_diagram_validation.py -v",
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+  },
+  "dependency_install": {
+    "command": "pnpm --ignore-workspace --dir integrations/diagram-validation install --frozen-lockfile --ignore-scripts",
+    "exit_code": 0
+  },
+  "independent_checks": {
+    "report_schema": "Draft2020-12 validated against actual16-source report",
+    "source_bytes_modes_unchanged": true,
+    "diagnostic_private_source_or_host_paths": false
+  },
+  "os_boundary_evidence": {
+    "host_canary_read": "denied because host path absent from namespace",
+    "provider_file_write": "denied by read-only private bind mount",
+    "network_namespace": "child identity differs from host",
+    "controlled_host_loopback_listener": "no connection received",
+    "cpu_limit_seconds": 3,
+    "address_space_limit_bytes": 1073741824,
+    "file_size_limit_bytes": 0,
+    "open_file_limit": 64,
+    "actual_process_controls": [
+      "stdout flood rejected",
+      "CPU loop killed by kernel",
+      "waiting process killed by parent watchdog"
+    ],
+    "scope": "Separate trusted probe workers test containment, not substitute diagram semantics."
+  },
+  "fixtures": {
+    "active.mmd": {
+      "sha256": "75cbc310bc6b47ea592bb3c57f3d6814a1537bae2f4e2fbdf2859f632fd8db6c",
+      "observed_states": ["unavailable"]
+    },
+    "architecture.mmd": {
+      "sha256": "1c1378b5bf9c1dfcba5327a6010336d86b03bdcf6b8538ffe8d0e3a09ee211a6",
+      "observed_states": ["valid"]
+    },
+    "embedded.md": {
+      "sha256": "78c394b328cda10b7297938b7af1ec253f6092b407385f163a3c59b724d2d6a5",
+      "observed_states": ["valid", "unavailable", "unavailable"]
+    },
+    "empty.mmd": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observed_states": ["empty"]
+    },
+    "gitgraph.mmd": {
+      "sha256": "dc8f919b5f387343c270fe03753ba58d8f4dc410483d94f01a7f17cdf4d9d5e2",
+      "observed_states": ["valid"]
+    },
+    "hostile.excalidraw": {
+      "sha256": "dfd121b83b8ae7b0373717e602168ac4af7bcbcb704aa950992cad4864ce6847",
+      "observed_states": ["unavailable"]
+    },
+    "hostile.puml": {
+      "sha256": "fabb9468cc4710b7fe78c5aead74912b3f60d367f63a61d8a789aee5349b1f40",
+      "observed_states": ["unavailable"]
+    },
+    "info.mmd": {
+      "sha256": "96bac4de3ce48eccdafa38eb18e0581fe70d26b8d8d5a74ca8af79c77658dcde",
+      "observed_states": ["valid"]
+    },
+    "invalid.md": {
+      "sha256": "4ae4817398ec6ccc55efc3504e5a9ad3de26247a14598b7ac300ffc6611303f1",
+      "observed_states": ["invalid"]
+    },
+    "invalid.mmd": {
+      "sha256": "de09b72bf7a2b4d51388fe526458d1dbb4f47c6ba357326728636e760a86175c",
+      "observed_states": ["invalid"]
+    },
+    "packet.mmd": {
+      "sha256": "9207c961909292dd4dbf1dca9ae1693575b8752242f98897cd101acbf5b16249",
+      "observed_states": ["valid"]
+    },
+    "pie.mmd": {
+      "sha256": "aae6a3f1b65c217e66777fe999c38a9dc6219c324912a188bf3a4220b7b950d4",
+      "observed_states": ["valid"]
+    },
+    "sample.excalidraw": {
+      "sha256": "efdd6af0d0bf5cdb2e365fe53f67dca69d705d3e90c9bc1a22cc346fcbce8cd5",
+      "observed_states": ["unavailable"]
+    },
+    "sample.puml": {
+      "sha256": "a13a898d714ca777db4fd88e09d32e7d3d66cd34db7756fad31752c3cc8db0b8",
+      "observed_states": ["unavailable"]
+    },
+    "truncated.md": {
+      "sha256": "e646ecad261b6a632d5d7d8c79874ba4c5fc1b3bcf3fbcff52569ec77ec662f8",
+      "observed_states": ["truncated"]
+    },
+    "unknown.mmd": {
+      "sha256": "5f3a359e466b40c0f4c4c5d30635a767ca46e6c2c38ad14120ed45738575efd9",
+      "observed_states": ["unknown"]
+    }
+  },
+  "unavailable": [
+    "PlantUML preprocessing/JVM entrypoints not qualified",
+    "Excalidraw full file/element schema validation not available through reviewed import guard",
+    "Mermaid kinds beyond the named subset are unknown",
+    "Unpinned or unavailable runtime/namespaces have no host fallback"
+  ],
+  "host_logs": "Raw host process logs, paths and canary values are intentionally not distributed."
+}
