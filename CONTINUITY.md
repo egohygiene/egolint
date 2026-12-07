@@ -7,17 +7,18 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T00:48:01Z"
+  updated_at: "2026-12-07T10:16:11Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose:
-    Prepare the source-backed tool-gap audit as the first draft of the four-issue review batch.
+  purpose: Reconcile the approved sourced-shell research candidate against merged audit main.
   includes:
-    - Twelve versioned tool decisions, immutable baseline evidence and a bounded replay helper.
-    - Explicit host-adapter recommendations for issues 38/39 and deferred overlap decisions.
+    - Existing Suppression v1 decision, immutable Mantle role evidence and conditional migration
+      guidance.
+    - Nine actual native/Git/Bash controls without policy, fingerprint or maintained consumer
+      changes.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -30,94 +31,106 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - docs/tool-gap-audit.md
-    - evidence/tool-gap-audit/baseline.v1.json
-    - evidence/tool-gap-audit/decisions.v1.json
-    - evidence/tool-gap-audit/cargo-machete-probes.v1.json
-    - scripts/probe_tool_gap_audit.py
+    - docs/shell-entrypoint-roles.md
+    - tests/shell_entrypoint_pipeline.rs
+    - tests/fixtures/shell-entrypoints/cases.v1.json
+    - tests/fixtures/shell-entrypoints/source-only.suppression.v1.json
+    - schemas/suppression.schema.json
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/54
+    - https://github.com/egohygiene/egolint/issues/124
 work:
-  objective:
-    Prepare the source-backed tool-gap audit as the first draft of the four-issue review batch.
+  objective: Reconcile the approved sourced-shell research candidate against merged audit main.
   success_conditions:
-    - Inventory the accepted baseline before comparing candidates.
-    - Record versions, owners, overlap, fix authority, costs and evidence limits for every
-      candidate.
-    - Recommend only the selected Rust adapters; preserve current formatter/type/scanner owners.
-    - Keep research, actual provider probes and runtime adoption distinct.
+    - Distinguish sourced, command and unknown roles through explicit evidence without automatic
+      exemptions.
+    - Keep the default executable rule and independent owner requirements unchanged.
+    - Prove exact exception selection, expiry, selector and source-content limitations honestly.
+    - Preserve release checks and conditional future Mantle adoption as independent scope.
   active_issue:
     provider: github
-    id: egohygiene/egolint#54
-    url: https://github.com/egohygiene/egolint/issues/54
+    id: egohygiene/egolint#124
+    url: https://github.com/egohygiene/egolint/issues/124
   next:
     kind: action
-    id: review-issue-54-draft
+    id: review-issue-124-draft
     description:
-      Review this audit first, followed by issue 124 research and the issue 38/39 host adapters when
-      their drafts are prepared.
+      Merge this approved research candidate, then reconcile adapters131/132 and release handoff125;
+      prepare five new M4 drafts.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/54
+      - https://github.com/egohygiene/egolint/issues/124
       - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: cf63700f9e56a014237d1fc5c5bb8688633fbac4
+    revision: 70da776ba52b62eac6cebc4c69a1a173ec4c6e36
     ref: refs/heads/main
-    verified_at: "2026-12-07T00:46:38Z"
+    verified_at: "2026-12-07T10:16:11.321141+00:00"
   candidate:
-    branch: codex/54-tool-gap-audit-dec7
+    branch: codex/124-shell-roles-dec7
     revision: null
-    pull_request: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#130
+      url: https://github.com/egohygiene/egolint/pull/130
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T00:46:38Z"
-    default_branch_revision: cf63700f9e56a014237d1fc5c5bb8688633fbac4
+    observed_at: "2026-12-07T10:16:11.321141+00:00"
+    default_branch_revision: 70da776ba52b62eac6cebc4c69a1a173ec4c6e36
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: draft
     notes:
-      Verified main cf63700 after merged PRs 127/128 and closed source issues 53/51. This audit
-      issue is open and its candidate has no PR yet. PR125 remains the separate release review;
-      other authorized issue branches are being prepared.
+      Verified audit129 merged at70da776. Research130 is open atfbbf625 before this metadata
+      reconciliation;131,132 and125 remain open. User authorized all existing PR merges and the next
+      five M4 implementations.
   parallel_changes:
+    - provider: github
+      id: egohygiene/egolint#131
+      url: https://github.com/egohygiene/egolint/pull/131
+    - provider: github
+      id: egohygiene/egolint#132
+      url: https://github.com/egohygiene/egolint/pull/132
     - provider: github
       id: egohygiene/egolint#125
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-07T00:48:01Z"
+  reviewed_at: "2026-12-07T10:16:11Z"
   reviewed_by: Codex
   evidence:
+    - command: Nine actual native/Git/Bash controls and independent replay
+      outcome: passed
+      notes:
+        "Earlier source-qualified proof atfbbf625: Narrow selected exceptions, unknown/command
+        findings, expiry/config errors, legacy fingerprints, unchanged source and seven release
+        checks are exercised. Same-path/mode content changes can still match the old fingerprint; no
+        automatic source-drift claim."
+      observed_at: "2026-12-07T00:54:19Z"
     - command:
-        Pinned configured Ruff/format, Prettier, policy-corpus validation and relative-link review
+        Focused strict Clippy/format, 15 portability plus three suppression unit controls,
+        schema/style/link review
       outcome: passed
       notes:
-        The new replay script, report and evidence use repository formatting; no product runtime,
-        policy, lockfile or image changes.
-      observed_at: "2026-12-07T00:48:01Z"
-    - command: Audit artifact integrity and independent real cargo-machete replay
+        "Earlier source-qualified proof atfbbf625: Suppression fixture matches the existing schema.
+        No runtime/catalog/schema policy behavior changes. Immutable Mantle README and
+        shell-entrypoint Git blobs independently match the guide."
+      observed_at: "2026-12-07T00:54:19Z"
+    - command:
+        Pinned handoff schema/formats and source-qualified12a57c6e native exact-main continuity
       outcome: passed
       notes:
-        12 decision rows, nine immutable baseline hashes and probe-source digest verify. Three
-        actual provider controls produce 0/1/0, preserve fixtures/create no lock, and observe zero
-        network syscalls under strace; isolation is not established.
-      observed_at: "2026-12-07T00:48:01Z"
-    - command: Pinned handoff schema/formats and baseline native exact-base continuity
-      outcome: passed
-      notes:
-        Pinned schema/formats and baseline native exact-base continuity are valid with only expected
-        provisional owner advisories; no fresh full product suite or image qualification is implied.
-      observed_at: "2026-12-07T00:48:01Z"
+        Only continuity is reconciled; no runtime, policy, fixture or package change. Previous
+        native/package proof remains attributed to its original source.
+      observed_at: "2026-12-07T10:16:11Z"
   environment_limitations:
-    - Audit recommendations are not a second executable tool registry or automatic adoption.
-    - Fresh behavior probes cover three small cargo-machete fixtures only; unmeasured costs remain
-      explicit.
-    - No full-engine, hosted Actions, non-Linux, interactive editor, release or consumer-adoption
-      qualification.
-    - Continuity owner inputs remain draft/proposed and observe-only; PR125/issue29 remain separate.
-    - Other authorized branches prepare124/38/39; no unrelated tool adoption is included.
+    - No maintained Mantle file/configuration change, initialization or adoption/requalification
+      occurred.
+    - Evidence digests are asserted provenance; current suppression fingerprints are not
+      source-content hashes.
+    - No new role registry, role schema, automatic chmod or generic evidence verifier is introduced.
+    - No hosted Actions, full-image, non-Linux, signing, publication or fleet qualification.
+    - Continuity owner inputs remain draft/proposed and observe-only; PR125 remains separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -147,42 +160,42 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare the source-backed tool-gap audit as the first draft of the four-issue review batch.
+Reconcile the approved sourced-shell research candidate against merged audit main.
 
 ## State snapshot
 
-At 2026-12-07T00:46:38Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
-open. The candidate starts from `cf63700f9e56a014237d1fc5c5bb8688633fbac4`; its own containing
-revision and pre-PR reference are intentionally null.
+At 2026-12-07T10:16:11.321141+00:00, main was `70da776ba52b62eac6cebc4c69a1a173ec4c6e36` and this
+issue was open. The candidate starts from `70da776ba52b62eac6cebc4c69a1a173ec4c6e36`; its containing
+revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-The dated report and decision matrix own recommendations. Nine frozen baseline hashes bind the
-input; provider receipts and the replay helper record actual bounded behavior. Existing Biome and
-Betterleaks work retains its owning issues.
+The source-role guide records the reviewed exception decision in the existing suppression contract.
+Synthetic fixtures and native controls retain the unchanged default and independent owner/release
+requirements. No consumer policy is silently adopted.
 
 ## Validation and review evidence
 
-Pinned style and artifact-integrity checks pass. Independent real-provider replay confirms only the
-recorded three cases; zero observed network calls is not an OS isolation claim. No product runtime
-changed, so prior full suites are not presented as new audit runs.
+Nine real native/Git/Bash controls and independent replay pass, alongside focused strict source
+checks and 18 existing unit controls. The actual source-content limitation is tested and documented;
+rule fingerprints are not described as file hashes.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed blocker remains for draft review. Tombi routing and TruffleHog metadata gaps remain
-explicit existing-owner follow-ups. Provider/platform/image and release acceptance remain separately
-evidenced.
+No observed blocker remains for research draft review. A future consumer must select its own
+reviewed exact exception and check current evidence; Mantle adoption is not performed here.
+Full-image/platform/release scope stays separate.
 
 ## Next dependency-ready work
 
-Review this audit first, followed by issue 124 research and the issue 38/39 host adapters when their
-drafts are prepared.
+Merge this approved research candidate, then reconcile adapters131/132 and release handoff125;
+prepare five new M4 drafts.
 
 ## Parallel changes and reconciliation
 
-Issue124 research and issue38/39 implementation branches are being prepared independently. The
-latter consume this audit's scoped host decisions. PR125 remains a separate release-acceptance
-draft.
+Audit129 is merged. This approved130 candidate is being retargeted to main;131/132 follow in order
+and125 is the separately approved release documentation handoff. Five new M4 implementations remain
+isolated.
 
 ## Privacy and redaction
 

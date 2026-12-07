@@ -7,6 +7,8 @@ use Semantic Versioning once its public contracts stabilize.
 
 ### Added
 
+- Sourced-shell exception guidance and executable-role regression controls that preserve default
+  policy.
 - Evidence-backed tool-gap audit with a versioned overlap matrix and scoped host-adapter decisions.
 - Immutable policy-corpus provenance and owned asset inventory, thin polyglot consumer guidance, and
   exact single-tool selection through `--only-linter`.

@@ -51,13 +51,12 @@ Egolint separates orchestration from the lint engine:
 | `egolint explain`      | Show effective configuration and ordered sources.                                                        |
 | `egolint schema`       | Emit a checked-in machine contract as JSON Schema.                                                       |
 
-Adaptive plans explain availability, applicability and selection for the pinned
-tool catalog. [Progressive enforcement](docs/enforcement.md) supports manual,
-observe, reviewed-baseline ratchet and enforce modes without hiding execution
-errors. The optional [ast-grep adapter](docs/ast-grep-evaluation.md) adds advisory
-structural checks through `egolint validate --ast-grep`. See
-[capability selection](docs/adaptive-capabilities.md) for migration and the
-explicit legacy selection switch.
+Adaptive plans explain availability, applicability and selection for the pinned tool catalog.
+[Progressive enforcement](docs/enforcement.md) supports manual, observe, reviewed-baseline ratchet
+and enforce modes without hiding execution errors. The optional
+[ast-grep adapter](docs/ast-grep-evaluation.md) adds advisory structural checks through
+`egolint validate --ast-grep`. See [capability selection](docs/adaptive-capabilities.md) for
+migration and the explicit legacy selection switch.
 
 `check` remains an alias for `lint`, and `config explain` remains available for compatibility with
 the first alpha surface.
@@ -161,6 +160,7 @@ variables, and CLI options. User and local files are skipped when `CI` is truthy
 - [Identity Brand Kit](docs/identity.md)
 - [Configuration](docs/configuration.md)
 - [Canonical formatter ownership and editor parity](docs/formatter-ownership.md)
+- [Sourced shell entrypoints and executable-mode review](docs/shell-entrypoint-roles.md)
 - [Dogfooding and self-consumer proof](docs/dogfooding.md)
 - [Adaptive JSONSkooma capability](docs/json-skooma-evaluation.md)
 - [Versioned consumer integrations](integrations/README.md)
