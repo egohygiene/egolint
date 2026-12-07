@@ -7,6 +7,7 @@ use Semantic Versioning once its public contracts stabilize.
 
 ### Added
 
+- Evidence-backed tool-gap audit with a versioned overlap matrix and scoped host-adapter decisions.
 - Immutable policy-corpus provenance and owned asset inventory, thin polyglot consumer guidance, and
   exact single-tool selection through `--only-linter`.
 - Canonical formatter ownership, generated editor and staged-check projections, safe local previews,

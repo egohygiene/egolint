@@ -7,16 +7,17 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T00:21:39Z"
+  updated_at: "2026-12-07T00:48:01Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Integrate the reviewed M3 source baseline through PR 128 after parent PR 127 merged.
+  purpose:
+    Prepare the source-backed tool-gap audit as the first draft of the four-issue review batch.
   includes:
-    - Reviewed source baseline, exact parent merge and the retargeted merge handoff.
-    - Retained local qualification, explicit image/release limits and next ready work.
+    - Twelve versioned tool decisions, immutable baseline evidence and a bounded replay helper.
+    - Explicit host-adapter recommendations for issues 38/39 and deferred overlap decisions.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -29,121 +30,94 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - docs/policy-corpus.md
-    - evidence/policy-corpus/proving-ground.v1.json
-    - .config/megalinter/policy-corpus.v1.json
-    - .config/dogfood/consumer-exceptions.json
-    - scripts/render_image_profiles.py
-    - scripts/validate_policy_corpus.py
-    - tasks/lint.yml
-    - tests/policy_corpus_pipeline.rs
+    - docs/tool-gap-audit.md
+    - evidence/tool-gap-audit/baseline.v1.json
+    - evidence/tool-gap-audit/decisions.v1.json
+    - evidence/tool-gap-audit/cargo-machete-probes.v1.json
+    - scripts/probe_tool_gap_audit.py
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/51
-    - https://github.com/egohygiene/egolint/pull/128
     - https://github.com/egohygiene/egolint/issues/54
 work:
-  objective: Integrate the reviewed M3 source baseline through PR 128 after parent PR 127 merged.
+  objective:
+    Prepare the source-backed tool-gap audit as the first draft of the four-issue review batch.
   success_conditions:
-    - Preserve every reviewed implementation byte outside the operational checkpoint.
-    - Reconcile PR 128 against actual merged main and retain dated qualification honestly.
-    - Finish the authorized merge and identify issue 54 without starting new implementation.
+    - Inventory the accepted baseline before comparing candidates.
+    - Record versions, owners, overlap, fix authority, costs and evidence limits for every
+      candidate.
+    - Recommend only the selected Rust adapters; preserve current formatter/type/scanner owners.
+    - Keep research, actual provider probes and runtime adoption distinct.
   active_issue:
     provider: github
-    id: egohygiene/egolint#51
-    url: https://github.com/egohygiene/egolint/issues/51
+    id: egohygiene/egolint#54
+    url: https://github.com/egohygiene/egolint/issues/54
   next:
     kind: action
-    id: verify-policy-merge-and-next-issue
+    id: review-issue-54-draft
     description:
-      Verify the authorized PR 128 merge; issue 54 is next after the accepted baseline, with issue
-      124 independently ready.
+      Review this audit first, followed by issue 124 research and the issue 38/39 host adapters when
+      their drafts are prepared.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/pull/128
       - https://github.com/egohygiene/egolint/issues/54
-      - https://github.com/egohygiene/egolint/issues/124
+      - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: c109cdf262c70b57e58675d16f5b171775d4b84e
+    revision: cf63700f9e56a014237d1fc5c5bb8688633fbac4
     ref: refs/heads/main
-    verified_at: "2026-12-07T00:21:39Z"
+    verified_at: "2026-12-07T00:46:38Z"
   candidate:
-    branch: codex/51-policy-corpus-dec6
+    branch: codex/54-tool-gap-audit-dec7
     revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/egolint#128
-      url: https://github.com/egohygiene/egolint/pull/128
-    handoff_state: review-reference-recorded
+    pull_request: null
+    handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T00:21:39Z"
-    default_branch_revision: c109cdf262c70b57e58675d16f5b171775d4b84e
+    observed_at: "2026-12-07T00:46:38Z"
+    default_branch_revision: cf63700f9e56a014237d1fc5c5bb8688633fbac4
     issue_state: open
-    pull_request_state: open
+    pull_request_state: not-applicable
     notes:
-      "Verified GitHub merge response and Git refs: PR 127 is merged, main is
-      c109cdf262c70b57e58675d16f5b171775d4b84e, and PR 128 remains open for its authorized merge. PR
-      125 stays a separate draft. Source issue 51 remains open pending merge reconciliation."
+      Verified main cf63700 after merged PRs 127/128 and closed source issues 53/51. This audit
+      issue is open and its candidate has no PR yet. PR125 remains the separate release review;
+      other authorized issue branches are being prepared.
   parallel_changes:
     - provider: github
       id: egohygiene/egolint#125
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-07T00:21:39Z"
+  reviewed_at: "2026-12-07T00:48:01Z"
   reviewed_by: Codex
   evidence:
     - command:
-        cargo fmt --all --check; cargo clippy --locked --all-targets --all-features -- -D warnings;
-        cargo test --locked --all-targets --all-features
+        Pinned configured Ruff/format, Prettier, policy-corpus validation and relative-link review
       outcome: passed
       notes:
-        "Combined stack: 307 Rust tests pass. The one ignored pinned Biome provider test is
-        separately invoked and passes."
-      observed_at: "2026-12-06T22:24:04Z"
-    - command:
-        EGOLINT_REQUIRE_FORMATTERS=1 python3 -m unittest discover -s tests -p 'test_*.py'; three
-        pinned Node suites
+        The new replay script, report and evidence use repository formatting; no product runtime,
+        policy, lockfile or image changes.
+      observed_at: "2026-12-07T00:48:01Z"
+    - command: Audit artifact integrity and independent real cargo-machete replay
       outcome: passed
       notes:
-        135 Python tests including 17 required real-provider controls pass with zero skips; all 140
-        Node controls pass. Frozen Node dependencies installed without lifecycle scripts.
-      observed_at: "2026-12-06T22:24:04Z"
-    - command:
-        validate_policy_corpus.py --check --source-repository; policy/editor/bundle checks; task
-        schemas:check; configured Ruff
+        12 decision rows, nine immutable baseline hashes and probe-source digest verify. Three
+        actual provider controls produce 0/1/0, preserve fixtures/create no lock, and observe zero
+        network syscalls under strace; isolation is not established.
+      observed_at: "2026-12-07T00:48:01Z"
+    - command: Pinned handoff schema/formats and baseline native exact-base continuity
       outcome: passed
       notes:
-        All 230 immutable source entries verify; 174 current assets and 170 classified records are
-        explicit inventory, not execution claims. All 27 native schemas match; tool/profile, editor
-        and integration contracts pass.
-      observed_at: "2026-12-06T22:24:04Z"
-    - command: Fresh seven-class formatter/native polyglot qualification; seven-mode adoption probe
-      outcome: passed
-      notes:
-        Actual pinned providers and native validate pass on a fresh Git consumer with source/index
-        content preserved. All 7 native adoption cases pass with actual Biome and an explicit engine
-        command double.
-      observed_at: "2026-12-06T22:24:04Z"
-    - command:
-        Exact prior-head tree comparison, pinned continuity schema and native exact-main continuity
-      outcome: passed
-      observed_at: "2026-12-07T00:22:41Z"
-      notes:
-        All tracked bytes outside CONTINUITY.md match qualified source 854967c. Pinned
-        schema/formats and native exact-main continuity pass; only expected unreleased/provisional
-        owner advisories remain.
+        Pinned schema/formats and baseline native exact-base continuity are valid with only expected
+        provisional owner advisories; no fresh full product suite or image qualification is implied.
+      observed_at: "2026-12-07T00:48:01Z"
   environment_limitations:
-    - Prior Linux source qualification remains attached to 854967c; runtime/configuration/fixture
-      bytes are unchanged.
-    - No fresh full suite, package, hosted Action, image build, non-Linux or interactive VS Code run
-      is claimed for this handoff-only change.
-    - Full-engine, signed publication and actual consumer adoption remain under issue 5; owner
-      continuity contracts remain draft/proposed and observe-only.
-    - PR 125 and issue 29 retain separate acceptance; issue 126 remains the later comprehensive
-      audit.
+    - Audit recommendations are not a second executable tool registry or automatic adoption.
+    - Fresh behavior probes cover three small cargo-machete fixtures only; unmeasured costs remain
+      explicit.
+    - No full-engine, hosted Actions, non-Linux, interactive editor, release or consumer-adoption
+      qualification.
+    - Continuity owner inputs remain draft/proposed and observe-only; PR125/issue29 remain separate.
+    - Other authorized branches prepare124/38/39; no unrelated tool adoption is included.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -173,43 +147,42 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Integrate the reviewed M3 source baseline through PR 128 after parent PR 127 merged.
+Prepare the source-backed tool-gap audit as the first draft of the four-issue review batch.
 
 ## State snapshot
 
-At 2026-12-07T00:21:39Z, verified main is `c109cdf262c70b57e58675d16f5b171775d4b84e` after PR 127
-merged. PR 128 is open and authorized for merging. Its containing revision remains null; its known
-PR reference is recorded.
+At 2026-12-07T00:46:38Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
+open. The candidate starts from `cf63700f9e56a014237d1fc5c5bb8688633fbac4`; its own containing
+revision and pre-PR reference are intentionally null.
 
 ## Completed and material changes
 
-PR 127 supplies the accepted formatter baseline. This candidate preserves the reviewed policy
-extraction and changes only this checkpoint after reconciling the parent merge. The source ledger
-and derived inventory retain their canonical owners.
+The dated report and decision matrix own recommendations. Nine frozen baseline hashes bind the
+input; provider receipts and the replay helper record actual bounded behavior. Existing Biome and
+Betterleaks work retains its owning issues.
 
 ## Validation and review evidence
 
-The retained source checks are dated qualification of 854967c, including native and actual provider
-controls. Fresh tree comparison and pinned schema/native continuity qualify this handoff only.
-Engine command doubles remain plumbing evidence.
+Pinned style and artifact-integrity checks pass. Independent real-provider replay confirms only the
+recorded three cases; zero observed network calls is not an OS isolation claim. No product runtime
+changed, so prior full suites are not presented as new audit runs.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed source merge blocker remains. Full-image/platform execution, installed providers and
-release/adoption stay independently evidenced under issue 5. PR 125 and issue 29 are separate
-acceptance work.
+No observed blocker remains for draft review. Tombi routing and TruffleHog metadata gaps remain
+explicit existing-owner follow-ups. Provider/platform/image and release acceptance remain separately
+evidenced.
 
 ## Next dependency-ready work
 
-Finish and verify this authorized merge. Issue 54 is the next M3 tool-gap/overlap audit; issue 124
-is independent sourced-shell applicability research. M4 issues 38 and 39 follow the gap decisions.
-No new issue implementation begins in this merge task.
+Review this audit first, followed by issue 124 research and the issue 38/39 host adapters when their
+drafts are prepared.
 
 ## Parallel changes and reconciliation
 
-PR 127 is merged and its main commit is the comparison base. PR 125 remains a separate draft. This
-PR 128 checkpoint records the actual parent state without changing runtime, policy, locks, fixtures
-or historical evidence.
+Issue124 research and issue38/39 implementation branches are being prepared independently. The
+latter consume this audit's scoped host decisions. PR125 remains a separate release-acceptance
+draft.
 
 ## Privacy and redaction
 
