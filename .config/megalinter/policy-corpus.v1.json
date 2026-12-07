@@ -1357,7 +1357,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/security/scanner-ownership.json",
-      "sha256": "39bfda41cc08586969fc7210fb6e7d39bb5cd1e033702b4e324281efc38734c7",
+      "sha256": "1eab503772126e81dd0c7cd8e549ff0a4ba4c95c224fa9af96e297a004e47b3c",
       "source_paths": []
     },
     {
@@ -1434,7 +1434,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/toolchain/cargo-machete.v1.json",
-      "sha256": "ff658171fa4b0e0ddf452eef88ee9924aebbe852fc86532f8196b579afc37f9f",
+      "sha256": "a8377597f6f50a86dc966403f7fe8de4171b2f7db92ebe56829d5fc6cd289e23",
       "source_paths": []
     },
     {
@@ -1485,7 +1485,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": "egolint.formatters.json",
-      "sha256": "e8f9299173e7e1ec03e8f0c65b91515bf3474eaa7e54cf70f652094b1ac9219b",
+      "sha256": "bda3df150a191d00d8054394666004a5c297424eb3afb62706e008961221ef59",
       "source_paths": []
     },
     {

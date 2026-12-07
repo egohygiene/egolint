@@ -7,19 +7,18 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T00:54:19Z"
+  updated_at: "2026-12-07T01:16:52Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose:
-    Prepare sourced-shell applicability research and regression controls as the second review draft.
+  purpose: Prepare pinned advisory Rust dependency-usage coverage as the third review draft.
   includes:
-    - Existing Suppression v1 decision, immutable Mantle role evidence and conditional migration
-      guidance.
-    - Nine actual native/Git/Bash controls without policy, fingerprint or maintained consumer
-      changes.
+    - Bounded Cargo selection and host capture, exact reviewed exceptions, normalized native/debt
+      evidence.
+    - Explicit pin-driven setup, future Dogfood prerequisites and generated-inventory formatter
+      ownership.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -32,99 +31,103 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - docs/shell-entrypoint-roles.md
-    - tests/shell_entrypoint_pipeline.rs
-    - tests/fixtures/shell-entrypoints/cases.v1.json
-    - tests/fixtures/shell-entrypoints/source-only.suppression.v1.json
-    - schemas/suppression.schema.json
+    - src/cargo_machete.rs
+    - src/cargo_projects.rs
+    - src/host_tools.rs
+    - .config/toolchain/cargo-machete.v1.json
+    - docs/cargo-machete.md
+    - tests/cargo_machete_pipeline.rs
+    - tests/cargo_source_pipeline.rs
+    - evidence/cargo-machete/qualification.v1.json
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/124
+    - https://github.com/egohygiene/egolint/issues/38
 work:
-  objective:
-    Prepare sourced-shell applicability research and regression controls as the second review draft.
+  objective: Prepare pinned advisory Rust dependency-usage coverage as the third review draft.
   success_conditions:
-    - Distinguish sourced, command and unknown roles through explicit evidence without automatic
-      exemptions.
-    - Keep the default executable rule and independent owner requirements unchanged.
-    - Prove exact exception selection, expiry, selector and source-content limitations honestly.
-    - Preserve release checks and conditional future Mantle adoption as independent scope.
+    - Select Cargo projects only in holistic/dependency-debt; keep heuristic findings advisory.
+    - Require exact reviewed ignores and preserve sources, lockfiles and process boundaries.
+    - Keep incomplete providers/output blocking and preserve separate Clippy/cargo-deny ownership.
+    - Provide reproducible source assets, fixture replay and explicit host/image limits.
   active_issue:
     provider: github
-    id: egohygiene/egolint#124
-    url: https://github.com/egohygiene/egolint/issues/124
+    id: egohygiene/egolint#38
+    url: https://github.com/egohygiene/egolint/issues/38
   next:
     kind: action
-    id: review-issue-124-draft
+    id: review-issue-38-draft
     description:
-      Review the audit parent, then this research draft, followed by the new Rust adapter drafts
-      when ready.
+      Review drafts129 and130, then this adapter draft and the pending SemVer adapter draft; merge
+      only after maintainer review.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/124
+      - https://github.com/egohygiene/egolint/issues/38
       - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: efdb2192423c646e818913c6abdad070bdf81e3c
-    ref: refs/heads/codex/54-tool-gap-audit-dec7
-    verified_at: "2026-12-07T00:50:12Z"
+    revision: fbbf62513070396e07c625104cd8f8d2f653c50e
+    ref: refs/heads/codex/124-shell-roles-dec7
+    verified_at: "2026-12-07T01:16:12Z"
   candidate:
-    branch: codex/124-shell-roles-dec7
+    branch: codex/38-cargo-machete-review-dec7
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T00:50:12Z"
+    observed_at: "2026-12-07T01:16:12Z"
     default_branch_revision: cf63700f9e56a014237d1fc5c5bb8688633fbac4
     issue_state: open
     pull_request_state: not-applicable
     notes:
-      Verified main cf63700 after the prior merges. Draft PR129 contains the audit parent; this
-      research candidate has no PR yet. Issue124 is open and PR125 remains the separate release
-      review.
+      Verified main cf63700 and open drafts129/130. Issue38 is open; this candidate has no PR yet.
+      PR125 retains separate release acceptance.
   parallel_changes:
     - provider: github
       id: egohygiene/egolint#129
       url: https://github.com/egohygiene/egolint/pull/129
     - provider: github
+      id: egohygiene/egolint#130
+      url: https://github.com/egohygiene/egolint/pull/130
+    - provider: github
       id: egohygiene/egolint#125
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-07T00:54:19Z"
+  reviewed_at: "2026-12-07T01:16:52Z"
   reviewed_by: Codex
   evidence:
-    - command: Nine actual native/Git/Bash controls and independent replay
-      outcome: passed
-      notes:
-        Narrow selected exceptions, unknown/command findings, expiry/config errors, legacy
-        fingerprints, unchanged source and seven release checks are exercised. Same-path/mode
-        content changes can still match the old fingerprint; no automatic source-drift claim.
-      observed_at: "2026-12-07T00:54:19Z"
     - command:
-        Focused strict Clippy/format, 15 portability plus three suppression unit controls,
-        schema/style/link review
+        cargo +1.85.1 fmt; strict all-target/all-feature Clippy; cargo test --test
+        cargo_source_pipeline --test cargo_machete_pipeline --test shell_entrypoint_pipeline --
+        --include-ignored
       outcome: passed
       notes:
-        Suppression fixture matches the existing schema. No runtime/catalog/schema policy behavior
-        changes. Immutable Mantle README and shell-entrypoint Git blobs independently match the
-        guide.
-      observed_at: "2026-12-07T00:54:19Z"
-    - command: Pinned handoff schema/formats and baseline native exact-base continuity
+        Sixteen controls pass, including actual pinned Machete cases, continued-error rejection and
+        Git hook/filter/index preservation. Earlier source-owner24 existing integrations and10
+        focused/common units also passed.
+      observed_at: "2026-12-07T01:16:52Z"
+    - command:
+        Eight setup/corpus Python tests; explicit cached-archive bootstrap; canonical
+        formatting/editor projections; corpus check; 28 native schema byte comparisons
       outcome: passed
       notes:
-        Pinned schema/formats and baseline native exact-base continuity pass with expected
-        provisional owner advisories. Cargo changes are test-package inclusion only; runtime, rules
-        and schemas are unchanged.
-      observed_at: "2026-12-07T00:54:19Z"
+        Exact archive and executable bytes verified. Authored JSON values preserved; the generated
+        inventory is excluded from competing formatters. Historical f6 provider receipt remains
+        attributed to its original executable/pin.
+      observed_at: "2026-12-07T01:16:52Z"
+    - command: Pinned handoff schema/formats and fresh exact-parent native continuity
+      outcome: passed
+      notes:
+        Twelve sections and size limits verified; provisional owner-policy advisories remain
+        visible.
+      observed_at: "2026-12-07T01:16:52Z"
   environment_limitations:
-    - No maintained Mantle file/configuration change, initialization or adoption/requalification
-      occurred.
-    - Evidence digests are asserted provenance; current suppression fingerprints are not
-      source-content hashes.
-    - No new role registry, role schema, automatic chmod or generic evidence verifier is introduced.
-    - No hosted Actions, full-image, non-Linux, signing, publication or fleet qualification.
+    - Only Linux x86_64 host0.10.1 is qualified; no OS network/descendant sandbox is claimed.
+    - Native-only debt evidence remains partial when engine scanners have not executed.
+    - Host byte costs and fixture timings are measured; image-size delta/full-image execution remain
+      unmeasured under issue5.
+    - No hosted Actions, non-Linux, signing, publication or fleet adoption qualification.
     - Continuity owner inputs remain draft/proposed and observe-only; PR125 remains separate.
 privacy:
   classification: public-repository
@@ -155,42 +158,41 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare sourced-shell applicability research and regression controls as the second review draft.
+Prepare pinned advisory Rust dependency-usage coverage as the third review draft.
 
 ## State snapshot
 
-At 2026-12-07T00:50:12Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
-open. The candidate starts from `efdb2192423c646e818913c6abdad070bdf81e3c`; its own containing
+At 2026-12-07T01:16:12Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
+open. The candidate starts from `fbbf62513070396e07c625104cd8f8d2f653c50e`; its own containing
 revision and pre-PR reference are intentionally null.
 
 ## Completed and material changes
 
-The source-role guide records the reviewed exception decision in the existing suppression contract.
-Synthetic fixtures and native controls retain the unchanged default and independent owner/release
-requirements. No consumer policy is silently adopted.
+Add advisory Machete host coverage with bounded declarative Cargo selection, copied verified
+provider/source inputs, exact reviewed exceptions, truthful failure normalization and explicit
+setup. Reuse hardened Git inspection and avoid clean filters or optional index writes. Keep existing
+formatter/corpus owners consistent.
 
 ## Validation and review evidence
 
-Nine real native/Git/Bash controls and independent replay pass, alongside focused strict source
-checks and 18 existing unit controls. The actual source-content limitation is tested and documented;
-rule fingerprints are not described as file hashes.
+Fresh sixteen native controls, strict Rust checks, eight Python controls, real cached-archive setup,
+canonical formatting, inventory and28 native schemas pass. Owner/provider receipts preserve exact
+original attribution; no image success is inferred.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed blocker remains for research draft review. A future consumer must select its own
-reviewed exact exception and check current evidence; Mantle adoption is not performed here.
-Full-image/platform/release scope stays separate.
+No observed source blocker remains for draft review. Execution checkpoint3 retains an unmeasured
+image-cost portion; actual full-engine/platform/release qualification stays under issue5.
 
 ## Next dependency-ready work
 
-Review the audit parent, then this research draft, followed by the new Rust adapter drafts when
-ready.
+Review drafts129 and130, then this adapter draft and the pending SemVer adapter draft; merge only
+after maintainer review.
 
 ## Parallel changes and reconciliation
 
-This draft stacks on audit PR129. The issue38/39 Rust adapter branches are being prepared
-independently and consume its scoped host decisions. PR125 remains a separate release-acceptance
-review.
+This draft stacks on research130 and audit129. The SemVer adapter consumes the same frozen
+source/process ports and will stack next. Release-acceptance125 remains separate.
 
 ## Privacy and redaction
 

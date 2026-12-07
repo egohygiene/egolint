@@ -4,10 +4,7 @@
   "version": "0.10.1",
   "owner": "egolint",
   "placement": "host-adapter",
-  "profiles": [
-    "holistic",
-    "dependency-debt"
-  ],
+  "profiles": ["holistic", "dependency-debt"],
   "source": {
     "repository": "https://github.com/bnjbvr/cargo-machete",
     "revision": "431e75731b681a69a4cfdeb1315b505778bb5c70",
@@ -26,11 +23,7 @@
   ],
   "selection_evidence": "egohygiene/egolint#54",
   "execution": {
-    "arguments": [
-      "--json",
-      "--no-ignore",
-      "--skip-target-dir"
-    ],
+    "arguments": ["--json", "--no-ignore", "--skip-target-dir"],
     "with_metadata": false,
     "fix": false,
     "source": "bounded-disposable-copy",
