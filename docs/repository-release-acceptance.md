@@ -1,11 +1,11 @@
 # Current-v1 release capability acceptance
 
 This ledger reconciles [issue #29](https://github.com/egohygiene/egolint/issues/29) against
-source-qualified main `7387cd7a2b034a24373fbf24faa0a177a2f64204`, observed on 2026-12-06.
-The dated sections retain their original implementation pins, failures and qualification boundaries.
-Former checkpoint tickets [#68/#69](https://github.com/egohygiene/egolint/issues/29) were consolidated
-into #29 on 2026-11-10 with their complete scope preserved there; tracker consolidation did not
-complete acceptance. The current source and package evidence is below. The literal historical
+source-qualified main `7387cd7a2b034a24373fbf24faa0a177a2f64204`, observed on 2026-12-06. The dated
+sections retain their original implementation pins, failures and qualification boundaries. Former
+checkpoint tickets [#68/#69](https://github.com/egohygiene/egolint/issues/29) were consolidated into
+#29 on 2026-11-10 with their complete scope preserved there; tracker consolidation did not complete
+acceptance. The current source and package evidence is below. The literal historical
 checkpoint-PR-green criterion remains unmet. No signed release, registry publication or fleet
 adoption is established.
 
@@ -14,20 +14,19 @@ the [release operator guide](releasing.md) owns the existing repository adapter.
 connects their evidence to the original work without replacing either guide or the upstream
 contracts.
 
-The [current-v1 final review handoff](repository-release-final-review.md) adds a
-fresh clean-source crate, independently extracted replay and real native
-self-consumer receipt at `31aa222490c6849286cd1801c10f6b8b075698d8`. It maps the
-original acceptance to available proof and proposes an explicit owner review
-of the missing historical-record clause. Issue #29 stays open; this candidate
-does not change that criterion or claim an old PR was green.
+The [current-v1 final review handoff](repository-release-final-review.md) adds a fresh clean-source
+crate, independently extracted replay and real native self-consumer receipt at
+`31aa222490c6849286cd1801c10f6b8b075698d8`. It maps the original acceptance to available proof and
+proposes an explicit owner review of the missing historical-record clause. Issue #29 stays open;
+this candidate does not change that criterion or claim an old PR was green.
 
 ## Current source and acceptance reconciliation — 2026-12-06
 
 The merged manual publisher [PR #113](https://github.com/egohygiene/egolint/pull/113) now makes
 EgoLint's real incubating/advisory declaration pass all seven source checks. Three self-consumer
 tests assert that result, stable focused/run/SARIF evidence, no publication claim, and a visible
-failure when a hostile control restores tag automation. The six-pass/manual-workflow-failure
-receipt below remains the actual result of the original #69 source.
+failure when a hostile control restores tag automation. The six-pass/manual-workflow-failure receipt
+below remains the actual result of the original #69 source.
 
 Current main `7387cd7a2b034a24373fbf24faa0a177a2f64204` has twelve successful exact-head checks:
 [CI 47635494429](https://github.com/egohygiene/egolint/actions/runs/47635494429) and
@@ -35,9 +34,9 @@ Current main `7387cd7a2b034a24373fbf24faa0a177a2f64204` has twelve successful ex
 JavaScript and Identity workflows. Canonical CI covers 297 Rust tests, 97 Python tests, 27 generated
 schemas, package verification, native Linux/macOS/Windows, and both images. The merged
 [PR #122](https://github.com/egohygiene/egolint/pull/122) final head
-`4f9f416c125b1fd7320e3cff3c14ae3597f77caf` had thirteen successful checks after correcting
-four existing Mypy errors without changing linter policy. These later runs qualify their exact
-sources; they do not create historical runs on older checkpoint heads.
+`4f9f416c125b1fd7320e3cff3c14ae3597f77caf` had thirteen successful checks after correcting four
+existing Mypy errors without changing linter policy. These later runs qualify their exact sources;
+they do not create historical runs on older checkpoint heads.
 
 | Original scope                                                                                   | Current source disposition                                                                                                                                                                              | Acceptance boundary                                                                                                                                        |
 | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -47,8 +46,8 @@ sources; they do not create historical runs on older checkpoint heads.
 | Every checkpoint issue complete and every checkpoint PR green                                    | #65–#67 are completed; #68/#69 trackers were consolidated with acceptance preserved in #29. The current final heads of historical PRs #109/#110/#111/#113 return zero hosted check and Actions records. | The literal criterion remains **not satisfied**. Current-main and #122 greens cannot retroactively satisfy it; maintainer reconciliation remains explicit. |
 | Cumulative maintainer-ready handoff                                                              | This ledger records source, package, consumer and external boundaries; #90 and #101 are now closed.                                                                                                     | Issue #29 stays open pending owner acceptance of its remaining criteria. This documentation does not edit its checklist or waive a clause.                 |
 
-At 2026-12-06 10:49:07 UTC, the following final PR heads each returned zero current check-run
-and Actions-run records. This is an observed provider-record gap, not a failed run or proof that a
+At 2026-12-06 10:49:07 UTC, the following final PR heads each returned zero current check-run and
+Actions-run records. This is an observed provider-record gap, not a failed run or proof that a
 historical run never existed.
 
 | Historical PR | Observed final head                        |
@@ -60,7 +59,8 @@ historical run never existed.
 
 ### Current package inventory and unpacked replay
 
-The bounded [qualification run 47639176281](https://github.com/egohygiene/egolint/actions/runs/47639176281)
+The bounded
+[qualification run 47639176281](https://github.com/egohygiene/egolint/actions/runs/47639176281)
 checked producer commit `7387cd7a2b034a24373fbf24faa0a177a2f64204`, tree
 `4e887d364424a9919ee42e6baf7400a1240b8672`. Rust was `1.85.1`
 (`4eb161250e340c8f48f66e2b929ef4a5bed7c181`, LLVM 19.1.7), Cargo was
@@ -85,8 +85,9 @@ evidence, not a green whole-run claim. It uploaded no artifacts or caches.
 
 ### Current Mantle source-consumer receipt
 
-A fresh [native inspection 47639703374](https://github.com/egohygiene/egolint/actions/runs/47639703374)
-used the same exact producer and a copied, unchanged debug executable:
+A fresh
+[native inspection 47639703374](https://github.com/egohygiene/egolint/actions/runs/47639703374) used
+the same exact producer and a copied, unchanged debug executable:
 
 - SHA-256: `e021a38b094de66c5aabaa0e3a3cd27b6160d0cd516a99145f683ce373fe15a6`.
 - Build: `cargo build --locked --bin egolint`, with the Rust/Cargo toolchain above.
@@ -95,8 +96,8 @@ used the same exact producer and a copied, unchanged debug executable:
 - Mantle release declaration SHA-256:
   `63efe7b37a6f9c4e2570d53fbca5d8b25c2ea650af8dce86c3f82fd260fa643f`.
 
-Provider metadata bound the public `egohygiene/mantle` checkout to repository ID `1320127077`
-and the exact commit/tree. No maintained EgoLint configuration was found, no operator context was
+Provider metadata bound the public `egohygiene/mantle` checkout to repository ID `1320127077` and
+the exact commit/tree. No maintained EgoLint configuration was found, no operator context was
 supplied, and no maintained repository adoption was asserted. The canonical invocation was the
 qualified native executable with `--workspace <pinned-mantle> validate`. Source inputs remained
 unchanged. The release resolver read Mantle's own declaration without borrowing EgoLint's identity.
@@ -117,21 +118,21 @@ SARIF results. The release tool passed with blocking enforcement and zero warnin
 remained `network_access: not_performed`, `external_publication: not_verified`.
 
 The **overall native process exited 1** with 222 findings from other rule families. Its bounded
-sample includes `EGO-PORT-EXEC-001` on `.shellrc` (a shebang file tracked as `100644` where
-the generic rule expects `100755`), multi-OS workflow-shell warnings and GNU/BSD command warnings.
-The executable-role finding remains untriaged applicability: Mantle deliberately sources that
-entrypoint and has not selected EgoLint adoption or explicit consumer-role policy. This receipt
-does not change the file mode, weaken a rule or infer repository-wide conformance. The inspection
-correctly failed overall, used no release Task, signing or publication, and uploaded no artifacts
-or caches.
+sample includes `EGO-PORT-EXEC-001` on `.shellrc` (a shebang file tracked as `100644` where the
+generic rule expects `100755`), multi-OS workflow-shell warnings and GNU/BSD command warnings. The
+executable-role finding remains untriaged applicability: Mantle deliberately sources that entrypoint
+and has not selected EgoLint adoption or explicit consumer-role policy. This receipt does not change
+the file mode, weaken a rule or infer repository-wide conformance. The inspection correctly failed
+overall, used no release Task, signing or publication, and uploaded no artifacts or caches.
 
 The earlier combined probe also passed all seven focused release checks but invoked the
 package-verification build with executable SHA-256
-`df6fa40ffa6fd7cbbf94e8a16b8d29a500d587ff691fd4bff60580e30e22da34`.
-The separate copied-executable run above removes any ambiguity about which build executed;
-neither digest denotes a published artifact.
+`df6fa40ffa6fd7cbbf94e8a16b8d29a500d587ff691fd4bff60580e30e22da34`. The separate copied-executable
+run above removes any ambiguity about which build executed; neither digest denotes a published
+artifact.
 
-Mantle's own [manual-main Test Suite 47634644654](https://github.com/egohygiene/mantle/actions/runs/47634644654)
+Mantle's own
+[manual-main Test Suite 47634644654](https://github.com/egohygiene/mantle/actions/runs/47634644654)
 passed Linux, macOS and static validation on the exact consumer commit and uploaded no artifacts.
 That run and the native source check establish different evidence. They do not establish a Mantle
 release, signature, installation acceptance or approved publication handoff.
@@ -148,23 +149,23 @@ below qualify only their recorded sources and do not become evidence for a later
 
 ## Historical manual publisher source candidate — 2026-11-09
 
-At that observation, the #5/#101 dependency candidate removes tag-push publication and binds manual publication
-to an exact current-main revision, Cargo version, matching version tag and successful prior
-rehearsal of that same workflow/source. Native self-dogfood now passes all seven source checks with
-advisory rollout and no release finding. A hostile control restores tag automation and retains the
-original visible failure. No release workflow or publication has been executed to establish this
+At that observation, the #5/#101 dependency candidate removes tag-push publication and binds manual
+publication to an exact current-main revision, Cargo version, matching version tag and successful
+prior rehearsal of that same workflow/source. Native self-dogfood now passes all seven source checks
+with advisory rollout and no release finding. A hostile control restores tag automation and retains
+the original visible failure. No release workflow or publication has been executed to establish this
 candidate.
 
-At that observation the publisher migration remained under review and #90 remained open after
-PR #103. PR #113 has since merged, and #90/#101 are closed. The historical source evidence does
-not establish signing, registry acceptance or consumer adoption; those external gates remain with #5.
+At that observation the publisher migration remained under review and #90 remained open after PR
+#103. PR #113 has since merged, and #90/#101 are closed. The historical source evidence does not
+establish signing, registry acceptance or consumer adoption; those external gates remain with #5.
 
 ## Historical original-checkpoint source evidence — 2026-10-30
 
-The source results in this table describe the original integrated v1 checkpoint.
-Later merged publisher and qualification evidence changes the current verdict;
-it does not rewrite those receipts.
-References to then-open #68/#69 describe that historical observation, not current tracker state.
+The source results in this table describe the original integrated v1 checkpoint. Later merged
+publisher and qualification evidence changes the current verdict; it does not rewrite those
+receipts. References to then-open #68/#69 describe that historical observation, not current tracker
+state.
 
 | Original #29 criterion                                                                                          | Source evidence available for review                                                                                                                                                                                  | Acceptance still required                                                                                                       |
 | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -185,10 +186,11 @@ References to then-open #68/#69 describe that historical observation, not curren
 | [#68](https://github.com/egohygiene/egolint/issues/68): fixture matrix                  | Open; [PR #109](https://github.com/egohygiene/egolint/pull/109) merged as `7a28bc8410f6c5a8c9fbf570ce591f13eaa739a9`   | `4e21013c0f1f0e9998cb54775b80da21d890f339` | Nine-profile/six-state source matrix; the first crate archive omitted the nested Rust fixture despite its include glob.                                                                            |
 | [#69](https://github.com/egohygiene/egolint/issues/69): self-dogfood                    | Open; [PR #110](https://github.com/egohygiene/egolint/pull/110) merged as `817652a9574700ec18465928ca3bcdc1a074cc25`   | `4e7cc53491a27da5b361ca7ff56568d05fc07701` | Merged source includes the archive repair and unpacked replay below. Hosted and full acceptance remain pending.                                                                                    |
 
-Historical green runs qualify their recorded heads only. This source stack used `[skip ci]`;
-at that observation hosted Actions, full-image and native non-Linux qualification were deferred. A merged historical PR,
-a local passing suite and a completed external release are different evidence. PR #64 is historical;
-the old instruction to move it out of draft does not apply to these new focused candidates.
+Historical green runs qualify their recorded heads only. This source stack used `[skip ci]`; at that
+observation hosted Actions, full-image and native non-Linux qualification were deferred. A merged
+historical PR, a local passing suite and a completed external release are different evidence. PR #64
+is historical; the old instruction to move it out of draft does not apply to these new focused
+candidates.
 
 ## Packaging qualification receipt
 
@@ -214,8 +216,8 @@ subsequent main integration adds the independent audit repairs: 232 Rust tests, 
 JavaScript tests, strict linting and all 23 schemas passed. Its actual 219-file crate built, all 25
 tracked release fixtures matched, and the unpacked two self, seven matrix and five planner tests
 passed. All 661 non-Markdown files matched the previously qualified composite, with equivalent Cargo
-include semantics and no dependency drift. This records local evidence; hosted qualification was then
-deferred and the final handoff-only refresh has separate continuity evidence in PR #110.
+include semantics and no dependency drift. This records local evidence; hosted qualification was
+then deferred and the final handoff-only refresh has separate continuity evidence in PR #110.
 
 ## Original #69 self-consumer verdicts
 
@@ -226,20 +228,20 @@ deferred and the final handoff-only refresh has separate continuity evidence in 
 | Continuity report           | Valid with the expected unreleased-contract observe warning | Local structure/freshness/Git evidence passed for the declared comparison; released upstream conformance is not claimed. |
 | Broader Intelligence report | `invalid`, nonblocking; seven diagnostics                   | Unknown ADR evidence and six pre-existing roadmap state-format warnings remain under #101.                               |
 
-Source release-profile exercise does not establish repository-wide conformance. At that historical observation the current-v1
-manual-only publisher migration remained separately reviewed work under
-[issue #5](https://github.com/egohygiene/egolint/issues/5). The then-open broader documentation findings
-were tracked under [issue #101](https://github.com/egohygiene/egolint/issues/101). Neither is hidden by
-the local process result or folded into a false completed parent state.
+Source release-profile exercise does not establish repository-wide conformance. At that historical
+observation the current-v1 manual-only publisher migration remained separately reviewed work under
+[issue #5](https://github.com/egohygiene/egolint/issues/5). The then-open broader documentation
+findings were tracked under [issue #101](https://github.com/egohygiene/egolint/issues/101). Neither
+is hidden by the local process result or folded into a false completed parent state.
 
 ## Operator and consumer handoff
 
 For bounded preparation, the current qualified implementation pin is
 `7387cd7a2b034a24373fbf24faa0a177a2f64204`. The original PR #110 pin
-`4e7cc53491a27da5b361ca7ff56568d05fc07701` remains historical evidence for the #91
-correction, #68 matrix and #69 archive repair. Use a clean disposable producer
-checkout and verify that exact commit before building or replaying controls.
-The pinned Rust toolchain and lockfiles remain part of the source contract:
+`4e7cc53491a27da5b361ca7ff56568d05fc07701` remains historical evidence for the #91 correction, #68
+matrix and #69 archive repair. Use a clean disposable producer checkout and verify that exact commit
+before building or replaying controls. The pinned Rust toolchain and lockfiles remain part of the
+source contract:
 
 ```sh
 producer_revision="7387cd7a2b034a24373fbf24faa0a177a2f64204"
@@ -300,33 +302,34 @@ Read `.reports/egolint/repository-release.json`, `run.json` and `egolint.sarif` 
 report boundary separately from process exit. Retain every failed, advisory, unavailable or
 externally owned check. Mantle's installation identity, semver compatibility, non-overwriting
 publication path and supported-platform evidence remain its own acceptance responsibilities. The
-remaining producer acceptance and external gates stay visible; current source self-dogfood does
-not transfer a completed product-release or fleet-conformance claim to the consumer.
+remaining producer acceptance and external gates stay visible; current source self-dogfood does not
+transfer a completed product-release or fleet-conformance claim to the consumer.
 
 ## Remaining acceptance gates
 
 The current source, actual archive/unpacked replay, native self-consumer and current Mantle release
 checks have the bounded evidence recorded above. The current source now has canonical hosted,
 native-rule-pack and image-job evidence at the pins above. The non-Linux jobs run native rule-pack
-unit tests; they do not establish complete CLI, container, installation or consumer qualification
-on every platform. The historical failed attempt and exact old source verdicts remain failures for their original observations.
+unit tests; they do not establish complete CLI, container, installation or consumer qualification on
+every platform. The historical failed attempt and exact old source verdicts remain failures for
+their original observations.
 
 Issue #29's literal requirement that every checkpoint pull request has green validation remains
 unmet in the observed historical check record. The inherited #69 requirement that CI and Dogfood
 pass on its final PR head likewise has no hosted record on that historical head. Closing
-consolidated #68/#69 trackers or passing later sources does not satisfy that wording.
-The owner must reconcile that criterion and review the cumulative current
-source/package/privacy/compatibility handoff before accepting #29. This ledger
-does not close the parent, modify a checklist, claim a historical PR was green or waive the final
-maintainer review. This documentation candidate uses bounded document/continuity validation rather
-than repeating the already-qualified 297-test source suite.
+consolidated #68/#69 trackers or passing later sources does not satisfy that wording. The owner must
+reconcile that criterion and review the cumulative current source/package/privacy/compatibility
+handoff before accepting #29. This ledger does not close the parent, modify a checklist, claim a
+historical PR was green or waive the final maintainer review. This documentation candidate uses
+bounded document/continuity validation rather than repeating the already-qualified 297-test source
+suite.
 
 Actual signed immutable EgoLint product release, protected-environment configuration, successful
-rehearsal of the exact approved source, registry acceptance, and Empathy plus another pinned consumer
-adoption remain separately owned by [#5](https://github.com/egohygiene/egolint/issues/5). On the
-2026-12-06 provider observation, EgoLint had no Release or `workflow_dispatch` run. No release
-workflow was executed by these probes. Mantle's own release approval and publication prerequisites
-also remain its responsibility. Source-qualified native use is allowed for bounded Mantle #26
-preparation; wholesale linter migration and global adoption are not established by these checks.
-Successor release-model issue #76 does not replace the current-v1 scope or promote the selected
-Aether/Hygiene authority.
+rehearsal of the exact approved source, registry acceptance, and Empathy plus another pinned
+consumer adoption remain separately owned by [#5](https://github.com/egohygiene/egolint/issues/5).
+On the 2026-12-06 provider observation, EgoLint had no Release or `workflow_dispatch` run. No
+release workflow was executed by these probes. Mantle's own release approval and publication
+prerequisites also remain its responsibility. Source-qualified native use is allowed for bounded
+Mantle #26 preparation; wholesale linter migration and global adoption are not established by these
+checks. Successor release-model issue #76 does not replace the current-v1 scope or promote the
+selected Aether/Hygiene authority.

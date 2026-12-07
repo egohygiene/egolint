@@ -7,33 +7,22 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-06T17:30:14Z"
+  updated_at: "2026-12-07T10:27:31Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
   purpose:
-    Prepare the final current-v1 release acceptance candidate with fresh clean-source, actual crate/extracted
-    CLI and native self-consumer proof, preserving historical provider gaps.
+    Merge the approved current-v1 release documentation while retaining historical acceptance
+    boundaries.
   includes:
-    - Current producer 31aa222 has unchanged runtime, schemas, source locks, fixtures, workflows, dependencies
-      and versions relative to qualified implementation 7387cd7; only prior acceptance prose and continuity differ.
-    - Fresh Rust/Cargo 1.85.1 proof passes 14 focused Rust and five Python planner tests in both source and actual
-      extraction, with zero failures/ignored/skips.
-    - The real 250-file crate includes all 25 release fixtures and 248 source-identical payloads; transformed
-      package identity/dependencies/lock and clean source metadata qualify separately.
-    - "The CLI compiled from that extraction validates actual clean detached self source: seven advisory release
-      checks pass, validation complete, zero release findings and aggregate exit 0/zero findings."
+    - Current release handoff, immutable original receipt and scoped source documentation
+      reconciliation.
+    - Fresh local source-planner/release checks, historical attribution and next M4 work.
   excludes:
-    - Issue 29 remains open. Missing final-head records on historical checkpoint PRs are unavailable evidence;
-      later greens do not supply those runs or waive literal acceptance.
-    - This draft proposes cumulative final-head CI/Dogfood and owner review as an explicit reconciliation. No
-      owner disposition, merge or closure is inferred.
-    - Actual signed publication, protected release configuration, successful rehearsal of exact approved source,
-      registry acceptance and downstream digest-pinned adoption stay under issue 5.
-    - Native validation and local archive replay do not run MegaLinter, establish full-engine or installed-distribution
-      acceptance, expand supported platforms or lift Empathy 110 runtime repair hold.
+    - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
+    - Raw process logs, private execution paths, credentials and historical evidence rewrites.
   precedence:
     - user-and-runtime-instructions
     - scoped-repository-instructions
@@ -43,120 +32,106 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - docs/architecture.md
-    - docs/repository-release-acceptance.md
     - docs/repository-release-final-review.md
+    - docs/repository-release-acceptance.md
     - docs/evidence/2026-12-06-release-current-v1.json
-    - docs/repository-release-validation.md
     - docs/releasing.md
     - .egohygiene/release.json
-    - .config/rules/repository-release-sources.v1.json
+    - scripts/repository_release_plan.py
+    - vendor/hygiene/repository-release-policy.v1.json
+    - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/29
-    - https://github.com/egohygiene/egolint/issues/5
 work:
   objective:
-    Prepare the final current-v1 release acceptance candidate with fresh clean-source, actual crate/extracted
-    CLI and native self-consumer proof, preserving historical provider gaps.
+    Merge the approved current-v1 release documentation while retaining historical acceptance
+    boundaries.
   success_conditions:
-    - Reuse current-v1 native semantics and exact owner inputs; record actual archive/executable/consumer identities
-      and bounded results.
-    - Map every original acceptance criterion to proven source evidence, pending current final-head CI/Dogfood
-      or the genuine historical provider-record gap.
-    - Keep issue state, proposed reconciliation, signed release and adoption authority separate without changing
-      code, policy or historical outcomes.
+    - Preserve original source/artifact clocks and receipt bytes; do not invent historical greens.
+    - Keep source validation separate from publication/adoption and unresolved literal acceptance.
+    - Verify the current source planner, seven advisory release checks, links and handoff.
+    - Finish all existing approved PR merges and continue the five new M4 drafts.
   active_issue:
     provider: github
     id: egohygiene/egolint#29
     url: https://github.com/egohygiene/egolint/issues/29
   next:
     kind: action
-    id: review-final-current-v1-release-acceptance
+    id: finish-m4-five-drafts
     description:
-      Review this draft and its actual final-head CI/Dogfood, then explicitly dispose of the original
-      historical-PR-green wording; retain issue 29 open until its true acceptance is met.
+      Finish issue47 alongside52,72,74 and77, then present the five new draft PRs for review.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/29
+      - https://github.com/egohygiene/egolint/issues/47
+      - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: 31aa222490c6849286cd1801c10f6b8b075698d8
+    revision: dd333e63b4b41aec83226a8233a449645d416838
     ref: refs/heads/main
-    verified_at: "2026-12-06T17:26:02Z"
+    verified_at: "2026-12-07T10:27:31.459963+00:00"
   candidate:
     branch: docs/release-acceptance-current-v1-20261206
     revision: null
-    pull_request: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#125
+      url: https://github.com/egohygiene/egolint/pull/125
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-06T17:26:02Z"
-    default_branch_revision: 31aa222490c6849286cd1801c10f6b8b075698d8
+    observed_at: "2026-12-07T10:27:31.459963+00:00"
+    default_branch_revision: dd333e63b4b41aec83226a8233a449645d416838
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: draft
     notes:
-      "Observed through authorized read-only GitHub API: main31aa222, issue29open and no open EgoLint
-      PRs at the recorded clock. This draft proposes final review; no historical criterion, release or human
-      disposition is inferred."
+      Verified129,130,131 and132 merged; main is dd333e6. Release documentation125 is open at48df7ca
+      before this reconciliation. User authorized merging all existing PRs and the next five M4
+      implementations.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-06T17:30:14Z"
+  reviewed_at: "2026-12-07T10:27:31Z"
   reviewed_by: Codex
   evidence:
-    - command: Pinned current-v1 source lock; Rust/Cargo 1.85.1 focused source and extracted tests
-      outcome: passed
-      observed_at: "2026-12-06T17:26:02Z"
-      notes:
-        Three self, seven matrix, four pipeline and five planner tests pass independently in source and
-        extraction; zero failures/ignored/skips.
-    - command: Actual clean-source cargo package --locked and independent inventory/extraction
-      outcome: passed
-      observed_at: "2026-12-06T17:26:02Z"
-      notes:
-        250 files,25 release fixtures,248 source-identical payloads; transformed identity/MSRV/dependencies/lock
-        and exact clean VCS revision checked.
-    - command: Extracted CLI --workspace exact detached producer source validate
-      outcome: passed
-      observed_at: "2026-12-06T17:26:02Z"
-      notes:
-        Real self-consumer passes seven advisory release checks, complete validation, zero release findings,
-        native aggregate exit0/zero findings; no engine or publication runtime starts.
-    - command: Historical final heads and qualified implementation provider readback
-      outcome: limited
-      observed_at: "2026-12-06T17:26:02Z"
-      notes:
-        At 17:16:25Z old PR109/110/111/113 each return zero checks/Actions/status records; implementation7387
-        still has12 successes. No result is transferred to another head.
-    - command: Final candidate normal CI and Dogfood
-      outcome: not-run
-      observed_at: "2026-12-06T17:26:02Z"
-      notes:
-        Draft not yet opened at observation; exact final-head provider acceptance remains pending and will
-        be recorded separately. No manual dispatch is authorized or executed.
     - command:
-        Pinned continuity schema/URI/date-time controls, changed links and extracted native exact-base
-        continuity
+        Five source-planner Python controls, immutable source-pin validator and actual12a57c6e
+        native self inspection
       outcome: passed
-      observed_at: "2026-12-06T17:30:14Z"
       notes:
-        Twelve headings and size pass; malformed URI/time controls fail. Native continuity is valid with
-        the single expected unreleased-contract observe warning; actual API observation supplies explicit live-evidence
-        links. No required owner input is weakened.
+        All five planner controls and all seven advisory release checks pass, complete with zero
+        failed slots. No release workflow, task, registry or network operation is performed.
+      observed_at: "2026-12-07T10:27:31Z"
+    - command:
+        Canonical Markdown formatting/local links; historical receipt byte comparison to48df7ca;
+        source-only diff inspection
+      outcome: passed
+      notes:
+        The original31aa222 receipt stays byte-identical. Historical13 successful checks remain
+        attributed to48df7ca; no current hosted result is claimed. Changes remain release
+        docs/receipt plus continuity.
+      observed_at: "2026-12-07T10:27:31Z"
+    - command:
+        Pinned handoff schema/formats and exact-main native continuity using qualified12a57c6e
+      outcome: passed
+      notes:
+        Twelve sections and size/privacy budgets verified; current proposed/unreleased owner-policy
+        advisories remain visible.
+      observed_at: "2026-12-07T10:27:31Z"
   environment_limitations:
-    - Issue 29 remains open. Missing final-head records on historical checkpoint PRs are unavailable evidence;
-      later greens do not supply those runs or waive literal acceptance.
-    - This draft proposes cumulative final-head CI/Dogfood and owner review as an explicit reconciliation. No
-      owner disposition, merge or closure is inferred.
-    - Actual signed publication, protected release configuration, successful rehearsal of exact approved source,
-      registry acceptance and downstream digest-pinned adoption stay under issue 5.
-    - Native validation and local archive replay do not run MegaLinter, establish full-engine or installed-distribution
-      acceptance, expand supported platforms or lift Empathy 110 runtime repair hold.
+    - Issue29's literal historical checkpoint-green wording remains unresolved; merging docs does
+      not fabricate old evidence.
+    - Prior current-v1 source/package receipts and13 hosted checks keep their original source and
+      observation.
+    - No new hosted Actions/Dogfood, full-image/delta, non-Linux or installed-distribution
+      qualification.
+    - No release task, tag, signing, registry publication or downstream adoption occurs; issue5
+      retains those gates.
+    - Continuity owner inputs remain draft/proposed and observe-only.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
   redactions:
-    - Raw reports, credentials, private execution context and local filesystem details omitted.
+    - Private execution paths, credentials, raw logs and unrelated conversation context omitted.
   excluded:
     - secrets-and-credentials
     - private-conversation-text
@@ -171,50 +146,65 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime, scoped instructions, live evidence and canonical owner sources outrank this compact checkpoint.
+User/runtime instructions, scoped guidance, verified live state and canonical owners outrank this
+operational checkpoint.
 
 ## Resume protocol
 
-Read AGENTS, the final review handoff, receipt, existing acceptance ledger and live issue/PR state. Preserve source, package, provider and human disposition boundaries.
+Read AGENTS, the named implementation sources, issue acceptance and roadmap #42. Recheck main and
+all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare the final current-v1 release acceptance candidate with fresh clean-source, actual crate/extracted CLI and native self-consumer proof, preserving historical provider gaps.
+Merge the approved current-v1 release documentation while retaining historical acceptance
+boundaries.
 
 ## State snapshot
 
-Observed main `31aa222490c6849286cd1801c10f6b8b075698d8` at `2026-12-06T17:26:02Z`, issue 29 open and no open EgoLint PRs returned. This draft has no containing commit or PR yet; null metadata is intentional.
+At 2026-12-07T10:27:31.459963+00:00, main was `dd333e63b4b41aec83226a8233a449645d416838` and this
+issue was open. The candidate starts from `dd333e63b4b41aec83226a8233a449645d416838`; its containing
+revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Fresh local proof binds current clean source, an actual crate, independent extraction and its executable to the native self-consumer. The final handoff maps all original acceptance and proposes an explicit owner reconciliation; existing runtime, owner locks, profiles, fixtures, workflows and versions remain unchanged.
+Reconcile the approved cumulative release handoff against the merged audit/Rust adapters. Preserve
+immutable receipt bytes and original source/package proof, clarify approved documentation merge, and
+retain historical acceptance as open scope.
 
 ## Validation and review evidence
 
-Both source and extraction pass 14 focused Rust and five planner tests. Actual 250-file inventory and transformed package metadata qualify. Extracted CLI against the exact real self checkout passes all seven advisory release checks, native exit 0 and zero findings. Public receipt retains exact digests and normal argv; raw reports and private machine paths remain local.
-
-ADR not required: this change records existing current-v1 evidence and a review proposal without changing architecture, runtime semantics, policy or human disposition. Existing ADR0001/ADR0003 retain wrapper and evidence ownership.
+Five current planner controls, source pins and seven advisory native release checks pass.
+Markdown/links, receipt byte equality and exact-main continuity are verified. This documentation
+reconciliation changes no validator, provider, schema, lock, version or publication behavior.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Historical final-head provider records remain unavailable. Current final candidate CI/Dogfood and owner reconciliation remain pending; no old PR is called green. Native source/archive proof is not signed publication, installed consumer adoption or whole-engine conformance. Issue 5 and Empathy 110 retain their independent gates.
+No source-documentation merge blocker is observed. Historical acceptance reconciliation remains
+in29; full-image/rehearsal/publication/adoption remain in5. The five M4 implementations are
+authorized and isolated.
 
 ## Next dependency-ready work
 
-Review this draft and its actual final-head CI/Dogfood, then explicitly dispose of the original historical-PR-green wording; retain issue 29 open until its true acceptance is met.
+Finish issue47 alongside52,72,74 and77, then present the five new draft PRs for review.
 
 ## Parallel changes and reconciliation
 
-No open EgoLint PR was returned at observation. Preserve prior 7387/31aa source clocks, the original Mantle focused passes with aggregate findings, milestone sequencing and other actors' work. This batch prepares a draft only.
+The four audit/research/Rust PRs are merged; this125 documentation candidate is the last old open
+PR. Five M4 branches for47,52,72,74 and77 are in progress and will remain drafts for review.
+Audit126 remains future work.
 
 ## Privacy and redaction
 
-Public source identities and bounded results only. Keep raw reports, private context, machine paths, credentials and private consumer data outside source.
+Only necessary public source facts and bounded results are retained. Credentials, private paths,
+unrestricted logs and unrelated conversation details are excluded.
 
 ## Handoff update protocol
 
-After domain validation, reconcile live state and validate the pinned continuity schema/formats, twelve headings, size and native exact-base semantics before PR handoff.
+After domain checks, refresh the checkpoint and verify the pinned schema with registered formats,
+twelve sections, size limits, privacy and native exact-base continuity. Reconcile overlapping
+checkpoint edits by evidence.
 
 ## Compaction and supersession
 
-The acceptance ledger and Git retain historical receipts and dispositions. This compact handoff records the draft's current state; it does not rewrite old observations.
+Git, the linked issue/roadmap and canonical evidence keep detailed history. Replace this snapshot on
+the next authorized change; do not rewrite historical receipts.
