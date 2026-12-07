@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "audit_version": "1.0.0",
+  "observed_on": "2026-12-07",
+  "baseline_revision": "cf63700f9e56a014237d1fc5c5bb8688633fbac4",
+  "baseline_evidence": "evidence/tool-gap-audit/baseline.v1.json",
+  "decision_authority": "EgoLint-owned audit recommendations. Runtime adoption stays in existing selected implementation issues; upstream policy/human authority is unchanged.",
+  "overlap_rubric": {
+    "0": "Distinct missing responsibility; no replacement of current owner.",
+    "1": "Related evidence with limited intersecting diagnostics.",
+    "2": "Partially overlapping behavior; unique value needs a corpus comparison.",
+    "3": "Same baseline responsibility already has an owner; not proof of rule-for-rule parity."
+  },
+  "global_limits": [
+    "Upstream immutable source review is distinct from local provider execution.",
+    "Only cargo-machete has fresh bounded real-provider behavior probes in this audit.",
+    "No new runtime provider, default profile, executable registry, lockfile or image layer is added here.",
+    "Only #38 and #39 new-provider implementations are selected in the current user-authorized batch.",
+    "Unmeasured runtime, memory and image size are null/unavailable, not estimates or zero.",
+    "Full-engine/platform/distribution/adoption proof remains separately owned by #5."
+  ],
+  "tools": [
+    {
+      "tool": "cargo-machete",
+      "evaluated_version": "0.10.1",
+      "responsibility": "Heuristic unused Rust dependencies",
+      "applicability_predicates": [
+        "Cargo package/workspace",
+        "explicit dependency-debt or holistic selection",
+        "no fast profile activation"
+      ],
+      "current_owners": [
+        "cargo-deny 0.20.2: licenses/sources/bans",
+        "Clippy: compiler-aware Rust source lint"
+      ],
+      "overlap": {
+        "score": 0,
+        "rationale": "The existing owners do not detect likely unused direct dependencies. Its string/source heuristic is distinct evidence, not compilation or license adjudication."
+      },
+      "decision": "adapt",
+      "rationale": "The existing owners do not detect likely unused direct dependencies. Its string/source heuristic is distinct evidence, not compilation or license adjudication.",
+      "placement": "Explicit provisioned host executable; no full-image expansion",
+      "editor_hook_ci_implications": "Use existing capability and normalized JSON/SARIF/adoption interfaces; no new editor formatter or default hook.",
+      "output_formats": [
+        "JSON crates/package/manifest/unused/ignored_used fields; exit 0 clean,1 findings,2 error"
+      ],
+      "fix_safety": "Read-only --json; prohibit --with-metadata (may change Cargo.lock) and fix; reviewed per-dependency exceptions; generated/macro/feature uncertainty stays advisory.",
+      "cost": {
+        "runtime_measurement": "Three four-file synthetic fixtures, strace-instrumented; see committed receipt. Not representative scaling or precision proof.",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Official Linux x86_64 musl archive 2464918 bytes; executable 6170424 bytes. Three strace-instrumented tiny fixtures are measured separately; no project scaling, peak RSS or image build measured."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "MIT",
+        "observed_maintenance": "Release v0.10.1 published 2026-11-15; immutable source and official archive digest reviewed. MIT package declaration read.",
+        "pinning": "Upstream source 431e75731b681a69a4cfdeb1315b505778bb5c70; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/bnjbvr/cargo-machete/blob/431e75731b681a69a4cfdeb1315b505778bb5c70/README.md",
+        "https://github.com/bnjbvr/cargo-machete/blob/431e75731b681a69a4cfdeb1315b505778bb5c70/Cargo.toml"
+      ],
+      "upstream": {
+        "repository": "bnjbvr/cargo-machete",
+        "revision": "431e75731b681a69a4cfdeb1315b505778bb5c70"
+      },
+      "follow_up": "egohygiene/egolint#38",
+      "execution_status": "three bounded real-provider probes",
+      "new_provider_implementation_authorized": true,
+      "evidence": "evidence/tool-gap-audit/cargo-machete-probes.v1.json",
+      "artifact": {
+        "url": "https://github.com/bnjbvr/cargo-machete/releases/download/v0.10.1/cargo-machete-v0.10.1-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "785d381985140ffa172246d82089adeb7f2eb9c774d961c48f77a4494023afb5",
+        "bytes": 2464918,
+        "executable_sha256": "f94495fdff51b1d669c286e60e768ed19df1acb9f6929a6f6b954433e375e9b5",
+        "executable_bytes": 6170424
+      },
+      "decision_status": "audit recommendation for review; not organization policy ratification"
+    },
+    {
+      "tool": "cargo-semver-checks",
+      "evaluated_version": "0.52.0",
+      "responsibility": "Public Rust API SemVer comparison",
+      "applicability_predicates": [
+        "explicit release lifecycle",
+        "declared publishable Rust library",
+        "immutable baseline and compatible rustdoc/provider tuple",
+        "explicit trust for builds or exact prebuilt rustdoc inputs"
+      ],
+      "current_owners": [
+        "#29 static declaration/version/changelog conformance",
+        "Clippy source lint"
+      ],
+      "overlap": {
+        "score": 0,
+        "rationale": "Static release conformance cannot compare public API graphs or infer required SemVer changes. Baseline API evidence adds a separate release-only responsibility."
+      },
+      "decision": "adapt",
+      "rationale": "Static release conformance cannot compare public API graphs or infer required SemVer changes. Baseline API evidence adds a separate release-only responsibility.",
+      "placement": "Separate explicit host release adapter; never universal fast/holistic autoactivation",
+      "editor_hook_ci_implications": "Reuse #29 applicability/evidence and existing registry/report ports; no second release/commit validator. No default hook.",
+      "output_formats": [
+        "Human diagnostics and provider-specific rustdoc/query evidence; exact machine output must be qualified by #39"
+      ],
+      "fix_safety": "No fixes. Immutable disposable inputs; offline builds alone do not sandbox build scripts. Require trusted-build selection or exact prebuilt rustdoc, bounded resources and unchanged consumer bytes.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Official Linux x86_64 musl archive 8648240 bytes. Cargo/rustdoc and cache/dependency cost can dominate binary size; no API-comparison timing, peak RSS or image delta measured in this audit."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "Apache-2.0 OR MIT",
+        "observed_maintenance": "Release v0.52.0 published 2026-12-02; Cargo.toml build MSRV1.93 and supported rustdoc formats are version-coupled. Do not silently replace EgoLint1.85.1.",
+        "pinning": "Upstream source 7b38a16f0c5d5b51d2bf1f8b0e84d57359bd78f5; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/obi1kenobi/cargo-semver-checks/blob/7b38a16f0c5d5b51d2bf1f8b0e84d57359bd78f5/README.md",
+        "https://github.com/obi1kenobi/cargo-semver-checks/blob/7b38a16f0c5d5b51d2bf1f8b0e84d57359bd78f5/Cargo.toml"
+      ],
+      "upstream": {
+        "repository": "obi1kenobi/cargo-semver-checks",
+        "revision": "7b38a16f0c5d5b51d2bf1f8b0e84d57359bd78f5"
+      },
+      "follow_up": "egohygiene/egolint#39",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": true,
+      "artifact": {
+        "url": "https://github.com/obi1kenobi/cargo-semver-checks/releases/download/v0.52.0/cargo-semver-checks-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "4fc67b86b97db25d0bb8b0b0b90210cdf59289c19af5b2ab75e1f6b6c2afc771",
+        "bytes": 8648240
+      },
+      "decision_status": "audit recommendation for review; not organization policy ratification"
+    },
+    {
+      "tool": "flynt",
+      "evaluated_version": "1.0.6",
+      "responsibility": "Python string-expression modernization/refactoring",
+      "applicability_predicates": [
+        "explicit Python modernization request",
+        "supported Python source and behavior tests"
+      ],
+      "current_owners": [
+        "Ruff 0.16.2 UP modernization rules",
+        "Ruff Python formatter"
+      ],
+      "overlap": {
+        "score": 2,
+        "rationale": "Ruff already selects UP rules, including overlapping string modernization. Flynt adds transformation behavior, not a missing default formatting responsibility; its own README documents conversion differences."
+      },
+      "decision": "defer",
+      "rationale": "Ruff already selects UP rules, including overlapping string modernization. Flynt adds transformation behavior, not a missing default formatting responsibility; its own README documents conversion differences.",
+      "placement": "No new adapter; optional research only after a concrete Ruff coverage gap",
+      "editor_hook_ci_implications": "Keep out of format-on-save/staged/default CI. Future opt-in refactor preview must not replace Ruff.",
+      "output_formats": [
+        "Human diff via --dry-run and --fail-on-change",
+        "--stdout transformed source",
+        "Text --report; no JSON diagnostic option in reviewed CLI"
+      ],
+      "fix_safety": "Default CLI changes files; any later use must require dry-run/digest-bound preview and behavior tests. Percent formatting tuple/exception differences and aggressive mode are not safe universal fixes.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Python>=3.9; package dependency and interpreter cost, not a new image budget. No runtime, RSS, artifact-size or image measurements."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "MIT",
+        "observed_maintenance": "Pinned PyPI/tag1.0.6 inspected; project metadata declares Python>=3.9 and MIT. Latest-release API absence is not inactivity evidence.",
+        "pinning": "Upstream source 97be693bf18bc2f050667dd282d243e2824b81e2; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/ikamensh/flynt/blob/97be693bf18bc2f050667dd282d243e2824b81e2/README.md",
+        "https://github.com/ikamensh/flynt/blob/97be693bf18bc2f050667dd282d243e2824b81e2/pyproject.toml",
+        "https://github.com/ikamensh/flynt/blob/97be693bf18bc2f050667dd282d243e2824b81e2/LICENSE",
+        "https://github.com/ikamensh/flynt/blob/97be693bf18bc2f050667dd282d243e2824b81e2/src/flynt/cli.py"
+      ],
+      "upstream": {
+        "repository": "ikamensh/flynt",
+        "revision": "97be693bf18bc2f050667dd282d243e2824b81e2"
+      },
+      "follow_up": "Revisit in #126 only for demonstrated modernization gap; no implementation authorized.",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": false,
+      "decision_status": "audit recommendation for review; not organization policy ratification",
+      "documented_provider_semantics": "Converts percent-format/.format calls to f-strings; default rewrites files. --dry-run and --stdout are non-writing modes; --fail-on-change is available for checks. --report is textual; reviewed CLI has no JSON diagnostics option. Semantic rewrite requires review; overlaps Ruff modernization."
+    },
+    {
+      "tool": "shellharden",
+      "evaluated_version": "4.3.2",
+      "responsibility": "Shell quote/hardening transformations",
+      "applicability_predicates": [
+        "explicit supported shell/dialect source",
+        "behavior-sensitive modernization request"
+      ],
+      "current_owners": [
+        "ShellCheck 0.11.0 diagnostic owner",
+        "shfmt 3.13.1 formatting owner"
+      ],
+      "overlap": {
+        "score": 2,
+        "rationale": "Upstream explicitly describes rewriting toward ShellCheck conformance. It changes splitting/globbing behavior and does not replace shell diagnostics or formatting; a distinct default role is unproven."
+      },
+      "decision": "defer",
+      "rationale": "Upstream explicitly describes rewriting toward ShellCheck conformance. It changes splitting/globbing behavior and does not replace shell diagnostics or formatting; a distinct default role is unproven. Its check exit2 conflates change and syntax-error states, adding adapter classification cost.",
+      "placement": "No default integration; deferred modernization experiment",
+      "editor_hook_ci_implications": "Do not compete with shfmt editor ownership or introduce independent CI quote rules.",
+      "output_formats": [
+        "Terminal syntax highlighting",
+        "--suggest diff",
+        "--transform stdout; --replace writes",
+        "--check exit2 represents both suggested changes and syntax failures; no JSON diagnostics in reviewed CLI"
+      ],
+      "fix_safety": "Default highlighting is non-mutating; transformations require reviewed diff and shell behavior fixtures. Never run blind --transform/replace on consumers.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Rust standalone CLI; pinned manifest has no dependency entries. No binary size, runtime, RSS or image cost measured."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "MPL-2.0",
+        "observed_maintenance": "Release v4.3.2 published2026-06-27; Cargo.toml license MPL-2.0 inspected. Any redistribution requires its actual license obligations, not MIT assumptions.",
+        "pinning": "Upstream source 3496db4f59837f24002a364f52325e92954161f9; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/anordal/shellharden/blob/3496db4f59837f24002a364f52325e92954161f9/README.md",
+        "https://github.com/anordal/shellharden/blob/3496db4f59837f24002a364f52325e92954161f9/Cargo.toml",
+        "https://github.com/anordal/shellharden/blob/3496db4f59837f24002a364f52325e92954161f9/src/main.rs"
+      ],
+      "upstream": {
+        "repository": "anordal/shellharden",
+        "revision": "3496db4f59837f24002a364f52325e92954161f9"
+      },
+      "follow_up": "Revisit #126 only with a concrete safely previewable gap.",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": false,
+      "decision_status": "audit recommendation for review; not organization policy ratification",
+      "documented_provider_semantics": "Default is syntax-suggest colored output. --check is silent and exits2 on suggested change; syntax failures in check mode also map2, so finding/error distinction is limited. --suggest diff; --transform stdout; --replace writes. Changes disable unquoted word splitting/globbing and may alter intentional behavior. No JSON output flag in reviewed CLI."
+    },
+    {
+      "tool": "shfmt",
+      "evaluated_version": "3.13.1",
+      "responsibility": "Existing shell formatter",
+      "applicability_predicates": [
+        "supported shell file class",
+        "existing #53 exclusions/dialect behavior"
+      ],
+      "current_owners": [
+        "shfmt3.13.1 already owns BASH_SHFMT and host formatter routing"
+      ],
+      "overlap": {
+        "score": 3,
+        "rationale": "The proposed shell-formatting capability is already the owner. Retaining it avoids a second formatter; no version upgrade or source-policy change is warranted."
+      },
+      "decision": "adopt",
+      "rationale": "The proposed shell-formatting capability is already the owner. Retaining it avoids a second formatter; no version upgrade or source-policy change is warranted.",
+      "placement": "Retain current engine/host placement unchanged",
+      "editor_hook_ci_implications": "Current generated editor mapping and canonical hooks/tasks remain authoritative.",
+      "output_formats": [
+        "Formatted stdout",
+        "check/diff output; JSON syntax tree is not normalized lint evidence"
+      ],
+      "fix_safety": "Retain stdin/check-only ownership, explicit local writes and existing isolated fix previews; no CI mutation.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Incremental provider count0. Audit measures no new package/image cost and does not re-run older formatter receipts."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "BSD-3-Clause",
+        "observed_maintenance": "Baseline pin3.13.1 source/license reviewed. Newer3.15.0 exists at observation; this audit is not an upgrade request.",
+        "pinning": "Upstream source 2f3f5e36d9b0f8f14c998d50aa20a28832205ae8; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/mvdan/sh/blob/2f3f5e36d9b0f8f14c998d50aa20a28832205ae8/LICENSE",
+        "https://github.com/mvdan/sh/blob/2f3f5e36d9b0f8f14c998d50aa20a28832205ae8/cmd/shfmt/main.go"
+      ],
+      "upstream": {
+        "repository": "mvdan/sh",
+        "revision": "2f3f5e36d9b0f8f14c998d50aa20a28832205ae8"
+      },
+      "follow_up": "Existing #53 contract; gaps flow into #126.",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": false,
+      "existing_owner": true,
+      "decision_status": "audit recommendation for review; not organization policy ratification",
+      "documented_provider_semantics": "Existing canonical shell formatter retained. Exact stable tag dereferenced to full commit; prior installed actual3.13.1 check/write/check qualification exists."
+    },
+    {
+      "tool": "taplo",
+      "evaluated_version": "0.10.0",
+      "responsibility": "Additional TOML formatter/linter/language server",
+      "applicability_predicates": [
+        "TOML source and schema-aware configuration"
+      ],
+      "current_owners": ["Tombi1.2.10 declared canonical TOML owner"],
+      "overlap": {
+        "score": 3,
+        "rationale": "Adding another TOML owner duplicates the declared Tombi role without a demonstrated syntax/schema/editor gap. Missing host TOML routing is an integration gap, not evidence a second provider is necessary."
+      },
+      "decision": "reject",
+      "rationale": "Adding another TOML owner duplicates the declared Tombi role without a demonstrated syntax/schema/editor gap. Missing host TOML routing is an integration gap, not evidence a second provider is necessary.",
+      "placement": "Reject as an additional default; no new dependency",
+      "editor_hook_ci_implications": "Avoid competing TOML format-on-save/language server and parallel hook/CI policy.",
+      "output_formats": [
+        "Text TOML validation diagnostics",
+        "format --check read-only status and --diff patch output",
+        "get --output-format JSON extracts values, not formatter diagnostics"
+      ],
+      "fix_safety": "No adopted fix mode. Any comparison must isolate formatting writes and prove semantic/schema compatibility.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Adds Rust CLI/language-server/configuration surface. No runtime, RSS or image cost measured."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "MIT",
+        "observed_maintenance": "Pinned0.10.0 release published2025-05-23; MIT LICENSE reviewed. Release age alone does not prove abandonment.",
+        "pinning": "Upstream source 20a9145169437bb1a5629577094f20c01e83369b; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/tamasfe/taplo/blob/20a9145169437bb1a5629577094f20c01e83369b/LICENSE",
+        "https://github.com/tamasfe/taplo/blob/20a9145169437bb1a5629577094f20c01e83369b/README.md",
+        "https://github.com/tamasfe/taplo/blob/20a9145169437bb1a5629577094f20c01e83369b/crates/taplo-cli/src/args.rs"
+      ],
+      "upstream": {
+        "repository": "tamasfe/taplo",
+        "revision": "20a9145169437bb1a5629577094f20c01e83369b"
+      },
+      "follow_up": "Reopen only for a reproducible Tombi gap and explicit migration comparison.",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": false,
+      "decision_status": "audit recommendation for review; not organization policy ratification",
+      "documented_provider_semantics": "format/fmt defaults to modifying files; stdin writes stdout. format --check is dry-run and --diff produces patch-style stdout. lint/check/validate validates TOML. get --output-format JSON is value extraction, not formatter diagnostics. Schema fetching/cache must be separately bounded. Duplicates retained Tombi TOML ownership."
+    },
+    {
+      "tool": "tombi",
+      "evaluated_version": "1.2.10",
+      "responsibility": "Retain existing TOML lint/schema/format authority",
+      "applicability_predicates": [
+        "applicable TOML files",
+        "explicit offline lint behavior",
+        "formatter routing separately declared"
+      ],
+      "current_owners": ["Tombi1.2.10 complementary catalog owner"],
+      "overlap": {
+        "score": 3,
+        "rationale": "Current catalog already declares TOML ownership. The formatter matrix puts .toml in its lint-only class with formatter:null, so adapt the existing owner interface in a future scoped change rather than silently claim complete host routing or add Taplo."
+      },
+      "decision": "adapt",
+      "rationale": "Current catalog already declares TOML ownership. The formatter matrix puts .toml in its lint-only class with formatter:null, so adapt the existing owner interface in a future scoped change rather than silently claim complete host routing or add Taplo.",
+      "placement": "Retain current catalog; no routing implementation in this audit",
+      "editor_hook_ci_implications": "Document absent host TOML format route; future #53/#126 change must derive settings/hooks from same owner.",
+      "output_formats": [
+        "Existing lint diagnostics; language-server support; any new normalized formatting interface remains unqualified"
+      ],
+      "fix_safety": "Keep current lint path non-mutating/offline. Formatting needs an explicit host route, check/preview parity and consumer-preservation proof.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Incremental provider count0. Existing uvx command requires explicit provisioning/cache to establish no-install offline behavior; no runtime/image measurement."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "MIT",
+        "observed_maintenance": "Pinned1.2.10 Cargo.toml declares MIT; preserve exact selected version rather than opportunistic upgrade.",
+        "pinning": "Upstream source 7f7da7a7bd831226c3df36cbff5e91fb270f9f4d; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/tombi-toml/tombi/blob/7f7da7a7bd831226c3df36cbff5e91fb270f9f4d/Cargo.toml",
+        "https://github.com/tombi-toml/tombi/blob/7f7da7a7bd831226c3df36cbff5e91fb270f9f4d/README.md",
+        "https://github.com/tombi-toml/tombi/blob/7f7da7a7bd831226c3df36cbff5e91fb270f9f4d/LICENSE"
+      ],
+      "upstream": {
+        "repository": "tombi-toml/tombi",
+        "revision": "7f7da7a7bd831226c3df36cbff5e91fb270f9f4d"
+      },
+      "follow_up": "Existing #53 contract and #126 audit observation; no new implementation authorized.",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": false,
+      "existing_owner": true,
+      "decision_status": "audit recommendation for review; not organization policy ratification",
+      "documented_provider_semantics": "Existing TOML lint/format owner retained; exact PyPI lockfiles and stable tag verified. No new runtime qualification in this helper."
+    },
+    {
+      "tool": "dprint",
+      "evaluated_version": "0.66.2",
+      "responsibility": "Additional multi-language formatter runner/plugins",
+      "applicability_predicates": [
+        "files supported by separately pinned formatter plugins"
+      ],
+      "current_owners": [
+        "Ruff",
+        "Biome",
+        "Prettier",
+        "shfmt",
+        "native formatters selected by #53"
+      ],
+      "overlap": {
+        "score": 3,
+        "rationale": "No missing supported file class is demonstrated. A second runner plus independently versioned plugins increases supply-chain/configuration surface while duplicating the exact responsibility already governed."
+      },
+      "decision": "reject",
+      "rationale": "No missing supported file class is demonstrated. A second runner plus independently versioned plugins increases supply-chain/configuration surface while duplicating the exact responsibility already governed.",
+      "placement": "Reject as additional default; no runtime dependency",
+      "editor_hook_ci_implications": "Do not introduce another editor formatter, hook runner or CI style policy.",
+      "output_formats": [
+        "check --json machine-readable output",
+        "check --list-different filenames",
+        "fmt --stdin transformed source; fmt writes files"
+      ],
+      "fix_safety": "No new write path. WASM/process plugins need independent pins/trust/cache and reviewed check/preview behavior before any future evaluation.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Runner plus every selected plugin/cache must be budgeted separately. Cold downloads/config/plugin execution are unmeasured; no runtime/RSS/image claims."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "MIT",
+        "observed_maintenance": "Release0.66.2 published2026-12-06; MIT license source reviewed. Recent release is maintenance evidence, not adoption justification.",
+        "pinning": "Upstream source 67fb55ce7fdd1d1127a1a6baa7f277bf389181ae; no runtime installation or lockfile change by this audit. DPRINT_AUTO_INSTALL=0 is required to disable automatic plugin installation; every plugin/config remains a distinct pin and trust boundary."
+      },
+      "sources": [
+        "https://github.com/dprint/dprint/blob/67fb55ce7fdd1d1127a1a6baa7f277bf389181ae/LICENSE",
+        "https://github.com/dprint/dprint/blob/67fb55ce7fdd1d1127a1a6baa7f277bf389181ae/README.md",
+        "https://github.com/dprint/dprint/blob/67fb55ce7fdd1d1127a1a6baa7f277bf389181ae/crates/dprint/src/arg_parser.rs"
+      ],
+      "upstream": {
+        "repository": "dprint/dprint",
+        "revision": "67fb55ce7fdd1d1127a1a6baa7f277bf389181ae"
+      },
+      "follow_up": "Reopen #126 only for a measured missing-class or replacement benefit.",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": false,
+      "decision_status": "audit recommendation for review; not organization policy ratification",
+      "documented_provider_semantics": "Plugin-driven formatting; fmt writes, fmt --stdin prints transformed stdin, check --json is machine-readable and check --list-different exists. Core pin does not pin plugins: independently version/checksum WASM/process plugins and their licenses. CLI auto-installs plugins/remote config unless DPRINT_AUTO_INSTALL=0; cache/global discovery are explicit boundary costs. Duplicates retained Biome/Prettier owners."
+    },
+    {
+      "tool": "ty",
+      "evaluated_version": "1.2.0",
+      "responsibility": "Alternative Python project type analysis",
+      "applicability_predicates": [
+        "real Python project",
+        "declared interpreter/import/stub environment",
+        "isolated comparison corpus"
+      ],
+      "current_owners": [
+        "Mypy1.19.1 blocking project type owner",
+        "Pyright1.1.411 advisory supplemental type evidence"
+      ],
+      "overlap": {
+        "score": 2,
+        "rationale": "Different analysis implementation may add diagnostics, but no baseline fixture proves a unique correctness gap or sufficient runtime gain. Preserve existing type ownership until precision and migration costs are measured."
+      },
+      "decision": "defer",
+      "rationale": "Different analysis implementation may add diagnostics, but no baseline fixture proves a unique correctness gap or sufficient runtime gain. Preserve existing type ownership until precision and migration costs are measured.",
+      "placement": "No additional default checker; defer isolated benchmark",
+      "editor_hook_ci_implications": "No second required gate or language server until error/stub/version controls justify migration.",
+      "output_formats": [
+        "full/concise human diagnostics",
+        "gitlab JSON, github annotations, junit and sarif; no generic json output choice in pinned CLI reference"
+      ],
+      "fix_safety": "Check-only if ever compared; explicitly prohibit --fix in validation. Preserve unknown/missing-import evidence; exact interpreter/stub environment affects diagnostics.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Native executable still requires project/stub/environment setup. Advertised speed is unverified here; no measured runtime,RSS,image cost."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "MIT",
+        "observed_maintenance": "Release1.2.0 published2026-12-05; MIT source reviewed. No unmeasured performance claim is adopted.",
+        "pinning": "Upstream source 540d14e838b1dab1d098e40892816699bf9b33d4; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/astral-sh/ty/blob/540d14e838b1dab1d098e40892816699bf9b33d4/LICENSE",
+        "https://github.com/astral-sh/ty/blob/540d14e838b1dab1d098e40892816699bf9b33d4/README.md",
+        "https://github.com/astral-sh/ty/blob/540d14e838b1dab1d098e40892816699bf9b33d4/docs/reference/cli.md"
+      ],
+      "upstream": {
+        "repository": "astral-sh/ty",
+        "revision": "540d14e838b1dab1d098e40892816699bf9b33d4"
+      },
+      "follow_up": "Existing Python owners/#126 comparison when a concrete gap exists.",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": false,
+      "decision_status": "audit recommendation for review; not organization policy ratification",
+      "documented_provider_semantics": "Python type checker/language server. check is checking operation; --fix explicitly applies fixes. Diagnostic output formats full,concise,gitlab(JSON),github,junit,sarif; no generic json value in reviewed CLI list. Project discovery/interpreter/import resolution affect results. Separate type-analysis lane from Ruff format/lint; overlaps existing Mypy/Pyright."
+    },
+    {
+      "tool": "basedpyright",
+      "evaluated_version": "1.40.2",
+      "responsibility": "Pyright-derived Python checker/language server",
+      "applicability_predicates": [
+        "Python project and explicit stub/import settings",
+        "corpus comparison against current Mypy/Pyright"
+      ],
+      "current_owners": [
+        "Pyright1.1.411 advisory type evidence",
+        "Mypy1.19.1 blocking type gate"
+      ],
+      "overlap": {
+        "score": 3,
+        "rationale": "A Pyright-derived checker overlaps the existing supplemental owner directly. Additional rules/baselines and editor conveniences do not justify another default without measured unique diagnostics and false-positive controls."
+      },
+      "decision": "defer",
+      "rationale": "A Pyright-derived checker overlaps the existing supplemental owner directly. Additional rules/baselines and editor conveniences do not justify another default without measured unique diagnostics and false-positive controls.",
+      "placement": "No second default type checker or editor extension",
+      "editor_hook_ci_implications": "Avoid duplicate diagnostics and competing language servers; any migration must retain unique existing checks.",
+      "output_formats": [
+        "--outputjson machine diagnostics",
+        "text diagnostics; flags confirmed in pinned CLI source"
+      ],
+      "fix_safety": "Retain check-only comparison if revisited. Baseline-writing/stub-creation modes must not execute in validation.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Node-distributed analysis/language-server and Python typing/stub environment cost. No actual project benchmark, binary/image delta or peak-memory measurement."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "MIT",
+        "observed_maintenance": "Releasev1.40.2 published2026-10-04; inherited LICENSE.txt MIT reviewed, not nonexistent LICENSE path.",
+        "pinning": "Upstream source 344759687c2fff3bd0a7d6a83a9d1847f806b795; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/DetachHead/basedpyright/blob/344759687c2fff3bd0a7d6a83a9d1847f806b795/LICENSE.txt",
+        "https://github.com/DetachHead/basedpyright/blob/344759687c2fff3bd0a7d6a83a9d1847f806b795/README.md",
+        "https://github.com/DetachHead/basedpyright/blob/344759687c2fff3bd0a7d6a83a9d1847f806b795/packages/pyright-internal/src/pyright.ts"
+      ],
+      "upstream": {
+        "repository": "DetachHead/basedpyright",
+        "revision": "344759687c2fff3bd0a7d6a83a9d1847f806b795"
+      },
+      "follow_up": "Existing type owners/#126; no implementation authorized.",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": false,
+      "decision_status": "audit recommendation for review; not organization policy ratification",
+      "documented_provider_semantics": "Python static type checker. --outputjson protocol documents version,time,generalDiagnostics,summary; exits0 clean,1 diagnostics,2 fatal,3 configparse,4 parametererror. Normal check does not rewrite source; --writebaseline explicitly changes baseline evidence. --verifytypes checks typed-package completeness. Overlaps existing Pyright/Mypy; no formatter ownership."
+    },
+    {
+      "tool": "biome",
+      "evaluated_version": "2.5.9",
+      "responsibility": "Retain delivered package formatting/import-assist ownership",
+      "applicability_predicates": [
+        "validated package-quality manifest/package_path",
+        "same existing ignores and #53 precedence"
+      ],
+      "current_owners": [
+        "#13 Biome formatter; Oxlint1.79 semantic lint; publint0.3.24 public npm layout"
+      ],
+      "overlap": {
+        "score": 3,
+        "rationale": "Consume the existing #13 separation: Biome lint disabled, bounded formatting/import assists retained. No duplicated evaluation or default scope expansion."
+      },
+      "decision": "adopt",
+      "rationale": "Consume the existing #13 separation: Biome lint disabled, bounded formatting/import assists retained. No duplicated evaluation or default scope expansion.",
+      "placement": "Retain existing pinned provider; no new adoption",
+      "editor_hook_ci_implications": "Current editor/hooks/Task/CI consumers use existing owner matrix.",
+      "output_formats": [
+        "Existing normalized JSON/SARIF adapters and formatter stdout"
+      ],
+      "fix_safety": "Retain existing read-only lint and reviewed isolated fix/apply contract; no additional fix runner.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "Incremental provider count0; existing exact-source provider receipts remain attributed to their original heads. No fresh cost measurement."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "MIT OR Apache-2.0 (declared @biomejs/biome 2.5.9 package expression)",
+        "observed_maintenance": "Closed #13 and current source pin consumed, rather than assuming closed state proves every unsupported runtime.",
+        "pinning": "Upstream source cf63700f9e56a014237d1fc5c5bb8688633fbac4; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/egohygiene/egolint/blob/cf63700f9e56a014237d1fc5c5bb8688633fbac4/docs/javascript-package-quality.md",
+        "https://github.com/egohygiene/egolint/blob/cf63700f9e56a014237d1fc5c5bb8688633fbac4/.config/lint/javascript/biome.package-quality.json",
+        "https://github.com/egohygiene/egolint/blob/cf63700f9e56a014237d1fc5c5bb8688633fbac4/.config/formatters/ownership.v1.json",
+        "https://registry.npmjs.org/@biomejs/biome/2.5.9"
+      ],
+      "upstream": {
+        "repository": "egohygiene/egolint",
+        "revision": "cf63700f9e56a014237d1fc5c5bb8688633fbac4"
+      },
+      "follow_up": "Existing #13/#53 ownership; #126 final audit.",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": false,
+      "existing_owner": true,
+      "decision_status": "audit recommendation for review; not organization policy ratification"
+    },
+    {
+      "tool": "betterleaks",
+      "evaluated_version": "1.7.3",
+      "responsibility": "Defer secret-scanner replacement/precision changes to dedicated evaluation",
+      "applicability_predicates": [
+        "existing declared secret-scan profiles",
+        "no new network-backed verification",
+        "explicit privacy/redaction boundaries"
+      ],
+      "current_owners": [
+        "Betterleaks1.7.3 current engine selection",
+        "Secretlint13.0.4 working-tree checks",
+        "TruffleHog3.96.0 history/verification surface"
+      ],
+      "overlap": {
+        "score": 2,
+        "rationale": "The tool is already selected in the accepted baseline, but #52 comparison/redaction/offline/compatibility acceptance is still open. Configuration presence is not proof of precision or an approved replacement."
+      },
+      "decision": "defer",
+      "rationale": "The tool is already selected in the accepted baseline, but #52 comparison/redaction/offline/compatibility acceptance is still open. Configuration presence is not proof of precision or an approved replacement.",
+      "placement": "Retain selection; defer changes and dedicated comparison",
+      "editor_hook_ci_implications": "Do not add an independent scanner hook or another secret policy. Reconcile scanner-ownership severity versus profile before final adoption claims.",
+      "output_formats": [
+        "Existing normalized scanner evidence; raw scanner payloads private"
+      ],
+      "fix_safety": "No scanner swap, mutable rule drift or network validation by this audit. Keep existing source/suppressions and surface severity conflict for #52.",
+      "cost": {
+        "runtime_measurement": "not measured",
+        "peak_memory_bytes": null,
+        "image_delta_bytes": null,
+        "notes": "No new scanner/image addition; current image acquisition/runtime/precision not requalified here."
+      },
+      "maintenance_license_supply_chain": {
+        "license": "Existing provider license not re-evaluated by #54; #52 owns review",
+        "observed_maintenance": "Live #52 OPEN observed2026-12-07; current MegaLinter catalog pins1.7.3. Dedicated source/license/supply-chain comparison is intentionally not duplicated.",
+        "pinning": "Upstream source cf63700f9e56a014237d1fc5c5bb8688633fbac4; no runtime installation or lockfile change by this audit."
+      },
+      "sources": [
+        "https://github.com/egohygiene/egolint/blob/cf63700f9e56a014237d1fc5c5bb8688633fbac4/.config/megalinter/tool-matrix.json",
+        "https://github.com/egohygiene/egolint/blob/cf63700f9e56a014237d1fc5c5bb8688633fbac4/.config/security/scanner-ownership.json"
+      ],
+      "upstream": {
+        "repository": "egohygiene/egolint",
+        "revision": "cf63700f9e56a014237d1fc5c5bb8688633fbac4"
+      },
+      "follow_up": "egohygiene/egolint#52; no implementation authorized.",
+      "execution_status": "source review only",
+      "new_provider_implementation_authorized": false,
+      "existing_owner": true,
+      "decision_status": "audit recommendation for review; not organization policy ratification"
+    }
+  ]
+}

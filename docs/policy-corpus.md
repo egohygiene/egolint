@@ -71,6 +71,10 @@ signed artifacts or publication. After this baseline,
 [#54](https://github.com/egohygiene/egolint/issues/54) owns the overlap/gap audit before additional
 tool adoption.
 
+The dated [post-baseline tool-gap audit](tool-gap-audit.md) and its versioned decision matrix
+consume this inventory before further provider work. Audit recommendations do not replace these
+source catalogs or claim execution of every configured tool.
+
 ## Source consumer versus reusable image
 
 The source profiles also lint EgoLint itself. Its exact owner snapshots, generated schemas, negative
