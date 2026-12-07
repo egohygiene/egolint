@@ -177,6 +177,10 @@ tasks:
         schemas/issue-title-report.schema.json
       - cargo run --quiet --locked -- schema issue-title-proposal >
         schemas/issue-title-proposal.schema.json
+      - cargo run --quiet --locked -- schema rust-semver-input >
+        schemas/rust-semver-input.schema.json
+      - cargo run --quiet --locked -- schema rust-semver-report >
+        schemas/rust-semver-report.schema.json
 
   schemas:check:
     desc: "Fail when checked-in JSON Schemas differ from the Rust types"
@@ -210,6 +214,8 @@ tasks:
           repository-gitignore \
           repository-gitignore-report \
           repository-release-report \
+          rust-semver-input \
+          rust-semver-report \
           issue-title-snapshot \
           issue-title-report \
           issue-title-proposal; do

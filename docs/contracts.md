@@ -36,6 +36,10 @@ The focused [issue-title interface](issue-titles.md) exposes `issue-title-snapsh
 consume an immutable organization contract candidate; title conformance does not imply contract
 acceptance, repository adoption, or provider enforcement.
 
+The [Rust API comparison interface](rust-semver.md) exposes `rust-semver-input` and
+`rust-semver-report` schemas. Its normalized findings retain hash-bound focused evidence in SARIF
+properties; baseline spans are not presented as current-source primary locations.
+
 ## Profile scope
 
 The fast profile records `changed_files_with_repository_policy`: MegaLinter targets changed files

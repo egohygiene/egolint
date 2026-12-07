@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SemverReport",
+  "type": "object",
+  "properties": {
+    "comparison_mode": {
+      "type": "string"
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PackageResult"
+      }
+    },
+    "producer_attestation": {
+      "type": "string"
+    },
+    "provider_sha256": {
+      "type": "string"
+    },
+    "provider_source_commit": {
+      "type": "string"
+    },
+    "provider_version": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provider_version",
+    "provider_sha256",
+    "provider_source_commit",
+    "comparison_mode",
+    "producer_attestation",
+    "packages"
+  ],
+  "$defs": {
+    "ApiSpan": {
+      "type": "object",
+      "properties": {
+        "end_line": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "path": {
+          "type": "string"
+        },
+        "side": {
+          "type": "string"
+        },
+        "start_line": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "side",
+        "path",
+        "start_line",
+        "end_line"
+      ]
+    },
+    "Artifact": {
+      "description": "Hashes and JSON metadata are verified; producer/compiler/source association is declared.",
+      "type": "object",
+      "properties": {
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "format_version": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "package": {
+          "type": "string"
+        },
+        "rustc": {
+          "type": "string"
+        },
+        "rustc_commit": {
+          "type": "string"
+        },
+        "rustdoc": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "source_commit": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "version",
+        "source_commit",
+        "rustdoc",
+        "sha256",
+        "rustc",
+        "rustc_commit",
+        "target",
+        "features",
+        "format_version"
+      ]
+    },
+    "Diagnostic": {
+      "type": "object",
+      "properties": {
+        "api": {
+          "type": "string"
+        },
+        "required_bump": {
+          "type": "string"
+        },
+        "rule_id": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "source_span": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ApiSpan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "api",
+        "severity",
+        "required_bump"
+      ]
+    },
+    "PackageResult": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "current": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          }
+        },
+        "manifest": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "manifest",
+        "state",
+        "diagnostics"
+      ]
+    },
+    "Severity": {
+      "description": "Normalized finding severity.",
+      "oneOf": [
+        {
+          "description": "Informational observation.",
+          "type": "string",
+          "const": "info"
+        },
+        {
+          "description": "Nonblocking warning.",
+          "type": "string",
+          "const": "warning"
+        },
+        {
+          "description": "Blocking correctness or policy failure.",
+          "type": "string",
+          "const": "error"
+        },
+        {
+          "description": "Urgent high-impact security or safety failure.",
+          "type": "string",
+          "const": "critical"
+        }
+      ]
+    }
+  }
+}

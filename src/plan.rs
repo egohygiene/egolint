@@ -50,6 +50,7 @@ const RUN_OWNED_ARTIFACTS: &[&str] = &[
     "repository-release.json",
     "repository-gitignore.json",
     "cargo-machete.json",
+    "rust-semver.json",
 ];
 
 /// Requested lint operation and its workspace write capability.
@@ -65,6 +66,12 @@ pub enum Operation {
 /// Per-run options that do not belong in persistent configuration.
 #[derive(Debug, Clone, Default)]
 pub struct PlanOptions {
+    /// Explicit artifact comparison selection; validation happens before execution.
+    pub release_comparison: bool,
+    /// Semantic comparison policy captured before execution, excluding candidate bytes.
+    pub cargo_semver_policy: Option<String>,
+    /// Exact per-run selection freshness, deliberately excluded from policy identity.
+    pub cargo_semver_input_sha256: Option<String>,
     /// Native-only validation does not select or require external formatting.
     pub native_only: bool,
     /// Explicit policy inputs whose reviewed bytes bind a ratchet comparison.
@@ -130,6 +137,8 @@ pub struct ExecutionPlan {
     report_path: PathBuf,
     formatter: Option<crate::formatters::PackageFormatting>,
     cargo_machete: Option<crate::cargo_projects::CargoSnapshot>,
+    cargo_semver_policy: Option<String>,
+    cargo_semver_input_sha256: Option<String>,
 }
 
 impl ExecutionPlan {
@@ -234,6 +243,8 @@ impl ExecutionPlan {
         };
 
         Ok(Self {
+            cargo_semver_policy: options.cargo_semver_policy.clone(),
+            cargo_semver_input_sha256: options.cargo_semver_input_sha256.clone(),
             view,
             argv,
             report_path,
@@ -357,6 +368,18 @@ impl ExecutionPlan {
         validate_report_directory(&self.view.workspace, &self.report_path)?;
         make_report_directory_container_writable(&self.view.workspace, &self.report_path)?;
         clear_run_artifacts(&self.view.workspace, &self.report_path)
+    }
+
+    /// Captured semantic API comparison policy, excluding mutable candidate source.
+    #[must_use]
+    pub fn cargo_semver_policy(&self) -> Option<&str> {
+        self.cargo_semver_policy.as_deref()
+    }
+
+    /// Exact descriptor selected for this run, independent of ratchet policy.
+    #[must_use]
+    pub fn cargo_semver_input_sha256(&self) -> Option<&str> {
+        self.cargo_semver_input_sha256.as_deref()
     }
 
     /// Return the fixed host report directory used by this plan.
@@ -637,6 +660,7 @@ fn resolve_capabilities(
                 .extend(options.declared_capabilities.iter().cloned());
             context.network_allowed = resolved.config.network == crate::config::NetworkMode::Bridge;
             context.invocation = options.invocation;
+            context.release_comparison = options.release_comparison;
             let decisions = registry.decide(
                 workspace,
                 &resolved.config.capabilities,

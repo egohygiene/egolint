@@ -3,6 +3,7 @@
 pub mod capabilities;
 pub mod cargo_machete;
 pub mod cargo_projects;
+pub mod cargo_semver;
 pub mod config;
 pub mod contracts;
 pub mod debt;

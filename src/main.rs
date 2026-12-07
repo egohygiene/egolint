@@ -174,6 +174,9 @@ struct RunArgs {
     /// Run pinned, check-only advisory structural rules on applicable source.
     #[arg(long)]
     ast_grep: bool,
+    /// Compare SHA-bound prebuilt Rust API artifacts during explicit release/manual work.
+    #[arg(long)]
+    cargo_semver_checks: Option<PathBuf>,
     /// Adoption mode; configuration and execution failures remain blocking.
     #[arg(long, value_enum)]
     enforcement: Option<egolint::enforcement::EnforcementMode>,
@@ -352,6 +355,8 @@ enum SchemaKind {
     RepositoryGitignore,
     RepositoryGitignoreReport,
     RepositoryReleaseReport,
+    RustSemverInput,
+    RustSemverReport,
     IssueTitleSnapshot,
     IssueTitleReport,
     IssueTitleProposal,
@@ -468,6 +473,32 @@ fn evaluate_structural(
         return Ok(None);
     }
     let result = egolint::structural::run(&plan.view.workspace)?;
+    findings.extend(result.findings);
+    Ok(Some(result.tool))
+}
+
+fn evaluate_semver(
+    plan: &ExecutionPlan,
+    arguments: &RunArgs,
+    findings: &mut Vec<Finding>,
+) -> Result<Option<ToolResult>, EgolintError> {
+    let Some(path) = &arguments.cargo_semver_checks else {
+        return Ok(None);
+    };
+    let selected = plan.view.capabilities.iter().any(|c| {
+        c.id == egolint::cargo_semver::TOOL_ID
+            && c.applicable
+            && matches!(
+                c.state,
+                egolint::capabilities::CapabilityState::Selected
+                    | egolint::capabilities::CapabilityState::Unavailable
+            )
+    });
+    if !selected {
+        return Ok(None);
+    }
+    plan.validate_report_path()?;
+    let result = egolint::cargo_semver::run(plan, path)?;
     findings.extend(result.findings);
     Ok(Some(result.tool))
 }
@@ -660,7 +691,7 @@ fn build(
     };
     let resolved = Config::resolve(workspace, config_path, &overrides)?;
     validate_native_selection(&resolved, arguments)?;
-    let mut options = plan_options(arguments)?;
+    let mut options = plan_options(workspace, arguments)?;
     options.native_only = native_only;
     let plan = ExecutionPlan::build(workspace, &resolved, operation, &options, require_runtime)?;
     Ok((resolved, plan))
@@ -671,9 +702,18 @@ fn validate_native_selection(
     arguments: &RunArgs,
 ) -> Result<(), EgolintError> {
     if !resolved.config.capabilities.enabled {
+        if arguments.cargo_semver_checks.is_some() {
+            return Err(EgolintError::Configuration(
+                "--cargo-semver-checks requires capabilities.enabled=true".to_owned(),
+            ));
+        }
         return Ok(());
     }
     for (id, requested) in [
+        (
+            egolint::cargo_semver::TOOL_ID,
+            arguments.cargo_semver_checks.is_some(),
+        ),
         (
             "EGOLINT_REPOSITORY_RELEASE",
             arguments.release_adoption_state.is_some(),
@@ -726,7 +766,7 @@ fn native_capability_selected(plan: &ExecutionPlan, id: &str) -> bool {
         })
 }
 
-fn plan_options(arguments: &RunArgs) -> Result<PlanOptions, EgolintError> {
+fn plan_options(workspace: &Path, arguments: &RunArgs) -> Result<PlanOptions, EgolintError> {
     let mut enabled = arguments.enable_linters.clone();
     let mut disabled = arguments.disable_linters.clone();
     if !arguments.only_linters.is_empty() {
@@ -758,7 +798,18 @@ fn plan_options(arguments: &RunArgs) -> Result<PlanOptions, EgolintError> {
         enabled = selected.iter().cloned().collect();
         disabled.extend(known.difference(&selected).cloned());
     }
+    let semver_policy = arguments
+        .cargo_semver_checks
+        .as_ref()
+        .map(|path| {
+            egolint::cargo_semver::ComparisonInput::load_bound(workspace, path)
+                .map(|(input, digest)| (input.policy_identity(), digest))
+        })
+        .transpose()?;
     Ok(PlanOptions {
+        release_comparison: arguments.cargo_semver_checks.is_some(),
+        cargo_semver_policy: semver_policy.as_ref().map(|(policy, _)| policy.clone()),
+        cargo_semver_input_sha256: semver_policy.as_ref().map(|(_, digest)| digest.clone()),
         native_only: false,
         policy_inputs: arguments
             .repository_contracts
@@ -775,10 +826,16 @@ fn plan_options(arguments: &RunArgs) -> Result<PlanOptions, EgolintError> {
                 .flatten(),
             )
             .collect(),
-        policy_overrides: vec![format!(
-            "release-adoption:{:?}",
-            arguments.release_adoption_state
-        )],
+        policy_overrides: [
+            Some(format!(
+                "release-adoption:{:?}",
+                arguments.release_adoption_state
+            )),
+            semver_policy.map(|(hash, _)| format!("rust-semver:{hash}")),
+        ]
+        .into_iter()
+        .flatten()
+        .collect(),
         invocation: arguments
             .invocation
             .unwrap_or_else(egolint::enforcement::Invocation::from_environment),
@@ -787,6 +844,10 @@ fn plan_options(arguments: &RunArgs) -> Result<PlanOptions, EgolintError> {
         disable_linters: disabled,
         declared_capabilities: [
             arguments.ast_grep.then_some("AST_GREP"),
+            arguments
+                .cargo_semver_checks
+                .as_ref()
+                .map(|_| egolint::cargo_semver::TOOL_ID),
             (!arguments.repository_contracts.is_empty()).then_some("EGOLINT_REPOSITORY_CONTRACT"),
             arguments
                 .repository_continuity
@@ -900,6 +961,31 @@ fn begin_native_run(
             }
         }
     }
+    // Protect declared nested artifacts before run-owned output invalidation.
+    // Shape validation remains the resolver's responsibility, after cleanup.
+    if let Some(path) = &arguments.cargo_semver_checks {
+        protect_report_input(workspace, path)?;
+        let candidate = workspace.join(path);
+        if std::fs::metadata(&candidate).is_ok_and(|m| m.is_file() && m.len() <= 256 * 1024) {
+            if let Ok(file) = std::fs::File::open(candidate) {
+                let mut bytes = Vec::new();
+                let bounded = file.take(256 * 1024 + 1).read_to_end(&mut bytes).is_ok()
+                    && bytes.len() <= 256 * 1024;
+                if let Some(value) = bounded
+                    .then(|| serde_json::from_slice::<serde_json::Value>(&bytes).ok())
+                    .flatten()
+                {
+                    for comparison in value["comparisons"].as_array().into_iter().flatten() {
+                        for side in ["current", "baseline"] {
+                            if let Some(artifact) = comparison[side]["rustdoc"].as_str() {
+                                protect_report_input(workspace, Path::new(artifact))?;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
     let inputs = arguments
         .repository_contracts
         .iter()
@@ -907,6 +993,7 @@ fn begin_native_run(
         .map(PathBuf::as_path)
         .chain(
             [
+                arguments.cargo_semver_checks.as_deref(),
                 arguments.megalinter_config.as_deref(),
                 arguments.repository_continuity.as_deref(),
                 arguments.repository_intelligence.as_deref(),
@@ -967,6 +1054,7 @@ fn execute_lint(
     let formatting_failed = evaluate_formatting(&plan, &mut tool_results, &mut findings);
     let machete_failed = evaluate_machete(&plan, &mut tool_results, &mut findings)?;
     let structural_tool = evaluate_structural(&plan, &mut findings)?;
+    let semver_tool = evaluate_semver(&plan, arguments, &mut findings)?;
     let mut evidence = native.evidence;
     let continuity_report = native.continuity_report;
     let continuity_rollout = native.continuity_rollout;
@@ -987,7 +1075,7 @@ fn execute_lint(
     if !matches!(status, Some(exit_code::CLEAN | exit_code::FINDINGS)) {
         completeness = ReportCompleteness::Partial;
     }
-    if formatting_failed || machete_failed {
+    if formatting_failed || machete_failed || tool_execution_failed(semver_tool.as_ref()) {
         completeness = ReportCompleteness::Partial;
     }
     add_runtime_failure(status, &mut tool_results);
@@ -1008,9 +1096,8 @@ fn execute_lint(
         &plan,
     );
     reconcile_suppressed_tool_results(&mut tool_results, &findings);
-    if let Some(tool) = structural_tool {
-        tool_results.push(tool);
-    }
+    tool_results.extend(structural_tool);
+    tool_results.extend(semver_tool);
 
     let mut report = RunReport::from_plan(&plan.view, status);
     report.set_normalized(tool_results, findings, suppressions, evidence, completeness)?;
@@ -1035,6 +1122,18 @@ fn execute_lint(
         println!("{}", release_report.render_text());
     }
     Ok(report.egolint_exit_code)
+}
+
+fn tool_execution_failed(tool: Option<&ToolResult>) -> bool {
+    tool.is_some_and(|t| {
+        matches!(
+            t.status,
+            ToolStatus::ExecutionError
+                | ToolStatus::TimedOut
+                | ToolStatus::ConfigurationError
+                | ToolStatus::MissingFromImage
+        )
+    })
 }
 
 fn evaluate_formatting(
@@ -1124,6 +1223,7 @@ fn execute_validate(
     let structural_tool = evaluate_structural(&plan, &mut findings)?;
     let mut tool_results = Vec::new();
     let machete_failed = evaluate_machete(&plan, &mut tool_results, &mut findings)?;
+    let semver_tool = evaluate_semver(&plan, arguments, &mut findings)?;
     let continuity_report = native.continuity_report;
     let continuity_rollout = native.continuity_rollout;
     let intelligence_report = native.intelligence_report;
@@ -1148,16 +1248,16 @@ fn execute_validate(
         !suppressions.is_empty(),
         &plan,
     );
-    if let Some(tool) = structural_tool {
-        tool_results.push(tool);
-    }
+    tool_results.extend(structural_tool);
+    let semver_failed = tool_execution_failed(semver_tool.as_ref());
+    tool_results.extend(semver_tool);
     let mut report = RunReport::from_plan(&plan.view, Some(exit_code::CLEAN));
     report.set_normalized(
         tool_results,
         findings,
         suppressions,
         native.evidence,
-        if machete_failed
+        if machete_failed || semver_failed
             || (plan.view.profile == Profile::DependencyDebt
                 && plan
                     .view
@@ -1279,7 +1379,7 @@ fn execute_fix_preview(
         false,
         false,
     )?;
-    let outcome = run_isolated_fix(workspace, &resolved, &plan_options(arguments)?)?;
+    let outcome = run_isolated_fix(workspace, &resolved, &plan_options(workspace, arguments)?)?;
     let native = evaluate_native(workspace, arguments, &plan)?;
     let mut findings = native.findings;
     let continuity_report = native.continuity_report;
@@ -2093,6 +2193,10 @@ fn print_config(resolved: &ResolvedConfig, format: OutputFormat) -> Result<(), E
 fn print_schema(kind: SchemaKind) -> Result<(), EgolintError> {
     let schema = match kind {
         SchemaKind::Config => schemars::schema_for!(Config),
+        SchemaKind::RustSemverInput => {
+            schemars::schema_for!(egolint::cargo_semver::ComparisonInput)
+        }
+        SchemaKind::RustSemverReport => schemars::schema_for!(egolint::cargo_semver::SemverReport),
         SchemaKind::CapabilityRegistry => {
             schemars::schema_for!(egolint::capabilities::CapabilityRegistry)
         }

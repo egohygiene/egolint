@@ -13,6 +13,8 @@ use Semantic Versioning once its public contracts stabilize.
 - Sourced-shell exception guidance and executable-role regression controls that preserve default
   policy.
 - Evidence-backed tool-gap audit with a versioned overlap matrix and scoped host-adapter decisions.
+- Explicit release/manual Rust API comparisons using SHA-bound prebuilt rustdoc artifacts and pinned
+  cargo-semver-checks, with first-release/unavailable states, baseline-side evidence and JSON/SARIF.
 - Immutable policy-corpus provenance and owned asset inventory, thin polyglot consumer guidance, and
   exact single-tool selection through `--only-linter`.
 - Canonical formatter ownership, generated editor and staged-check projections, safe local previews,
