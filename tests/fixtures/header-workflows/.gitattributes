@@ -1,0 +1,3 @@
+# Preserve intentional byte-oriented qualification inputs across Git checkouts.
+sources/crlf.fixture -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+sources/binary.fixture -text
