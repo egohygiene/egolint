@@ -919,6 +919,20 @@ fn begin_native_run(
     begin_report_run(workspace, config_path, &inputs)
 }
 
+fn execute_selected_engine(plan: &ExecutionPlan) -> Result<(Option<i32>, bool), EgolintError> {
+    let selected = plan.view.capabilities.is_empty()
+        || plan.view.capabilities.iter().any(|capability| {
+            capability.provider == "megalinter"
+                && capability.state == egolint::capabilities::CapabilityState::Selected
+        });
+    if selected {
+        Ok((plan.execute()?.code(), true))
+    } else {
+        plan.prepare_report_directory()?;
+        Ok((Some(0), false))
+    }
+}
+
 fn execute_lint(
     workspace: &Path,
     config_path: Option<&Path>,
@@ -942,17 +956,7 @@ fn execute_lint(
     // from selecting a different contract for post-processing.
     let native = evaluate_native(workspace, arguments, &plan)?;
     let mut suppressions = load_suppressions(workspace, arguments)?;
-    let engine_selected = plan.view.capabilities.is_empty()
-        || plan.view.capabilities.iter().any(|c| {
-            c.provider == "megalinter"
-                && c.state == egolint::capabilities::CapabilityState::Selected
-        });
-    let status = if engine_selected {
-        plan.execute()?.code()
-    } else {
-        plan.prepare_report_directory()?;
-        Some(0)
-    };
+    let (status, engine_selected) = execute_selected_engine(&plan)?;
     plan.validate_report_path()?;
 
     let adapter = normalize_workspace(workspace, plan.view.profile)?;
