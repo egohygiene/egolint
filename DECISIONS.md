@@ -91,10 +91,10 @@ do not change meaning; supersede it with a new record when the decision changes 
   bounded policy/path inventory, isolated actual Git matching, and separate tracked-file checks.
   Reuse normalized reports and findings. Keep unavailable evidence and exact reviewed exceptions
   explicit. Do not fetch sources, generate policy, or change the consumer during validation.
-- **Consequences:** Callers supply a reviewed source export, composition, selection, and date.
-  Git is required; finite probes and supported topology limit coverage. The general `validate`
-  and lint-engine paths do not implicitly enable this capability. Future Relay adapters invoke
-  the focused command after acceptance; source reconciliation remains Empathy #92.
+- **Consequences:** Callers supply a reviewed source export, composition, selection, and date. Git
+  is required; finite probes and supported topology limit coverage. The general `validate` and
+  lint-engine paths do not implicitly enable this capability. Future Relay adapters invoke the
+  focused command after acceptance; source reconciliation remains Empathy #92.
 - **Reconsider when:** The native inventory gains an equivalent metadata-only boundary or a new
   accepted composition version needs a separately reviewed adapter.
 
@@ -114,9 +114,9 @@ do not change meaning; supersede it with a new record when the decision changes 
   graph from content-addressed archives and forbid network and non-fragment reference resolution.
 - **Consequences:** The full image gains a bounded Ruby adapter and six pinned gem archives; the
   lightweight image does not. EgoLint owns selection, configuration, timeout, path, redaction,
-  diagnostics, and maintenance. Fixtures prove valid, invalid, non-Ruby, schema-absent, enabled,
-  and disabled behavior. Global MegaLinter hooks remain forbidden; issue #35 owns automatic
-  selection through the general versioned capability registry and normalized execution plan.
+  diagnostics, and maintenance. Fixtures prove valid, invalid, non-Ruby, schema-absent, enabled, and
+  disabled behavior. Global MegaLinter hooks remain forbidden; issue #35 owns automatic selection
+  through the general versioned capability registry and normalized execution plan.
 - **Evidence:** See [the JSONSkooma capability evaluation](docs/json-skooma-evaluation.md).
 - **Reconsider when:** JSONSkooma drops required drafts, the packaging/runtime budget is exceeded,
   or a language-neutral validator can prove equivalent Ruby application-parity behavior.

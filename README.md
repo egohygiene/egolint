@@ -170,6 +170,7 @@ variables, and CLI options. User and local files are skipped when `CI` is truthy
 - [Dogfooding and self-consumer proof](docs/dogfooding.md)
 - [Adaptive JSONSkooma capability](docs/json-skooma-evaluation.md)
 - [Pinned Rust dependency-usage review](docs/cargo-machete.md)
+- [Governed copyright and SPDX header workflow](docs/header-workflows.md)
 - [Versioned consumer integrations](integrations/README.md)
 - [Machine-readable contracts](docs/contracts.md)
 - [Canonical issue-title validation and formatting](docs/issue-titles.md)

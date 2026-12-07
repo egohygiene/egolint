@@ -61,7 +61,7 @@
     },
     "sources/shebang.fixture": {
       "sha256": "8b9929277e998c7487f0540eab28aad057093ba96c2a122aa62441bb4a8fa129",
-      "executable": false
+      "executable": true
     },
     "sources/space.fixture": {
       "sha256": "7bcbb2630c4a79ca67d395a5f2deb913cc63dc0c947a263d6fb7242626aa4ef7",

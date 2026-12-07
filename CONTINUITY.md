@@ -7,19 +7,18 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T10:27:31Z"
+  updated_at: "2026-12-07T10:49:02Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose:
-    Merge the approved current-v1 release documentation while retaining historical acceptance
-    boundaries.
+  purpose: Prepare the governed file-header evaluation as the first new M4 review draft.
   includes:
-    - Current release handoff, immutable original receipt and scoped source documentation
-      reconciliation.
-    - Fresh local source-planner/release checks, historical attribution and next M4 work.
+    - Proposed ADR-0006 and supported REUSE-native checks, explicit-rights previews, exclusions and
+      recovery.
+    - Pinned provider evaluation and authored fixture qualification without a new runtime or live
+      header rewrite.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -32,33 +31,34 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - docs/repository-release-final-review.md
-    - docs/repository-release-acceptance.md
-    - docs/evidence/2026-12-06-release-current-v1.json
-    - docs/releasing.md
-    - .egohygiene/release.json
-    - scripts/repository_release_plan.py
-    - vendor/hygiene/repository-release-policy.v1.json
+    - DECISIONS.md
+    - docs/header-workflows.md
+    - scripts/qualify_header_workflows.py
+    - evidence/header-workflows/providers.v1.json
+    - evidence/header-workflows/qualification.v1.json
+    - tests/fixtures/header-workflows/cases.json
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/29
+    - https://github.com/egohygiene/egolint/issues/47
 work:
-  objective:
-    Merge the approved current-v1 release documentation while retaining historical acceptance
-    boundaries.
+  objective: Prepare the governed file-header evaluation as the first new M4 review draft.
   success_conditions:
-    - Preserve original source/artifact clocks and receipt bytes; do not invent historical greens.
-    - Keep source validation separate from publication/adoption and unresolved literal acceptance.
-    - Verify the current source planner, seven advisory release checks, links and handoff.
-    - Finish all existing approved PR merges and continue the five new M4 drafts.
+    - Compare Copywrite against existing REUSE/Addlicense and alternatives before adding another
+      writer.
+    - Keep holder/year/license declarations explicit; preserve imported notices and sidecar
+      ownership.
+    - Prove read-only checks, reviewed previews, unusual paths, historical owners and byte/mode
+      recovery.
+    - Leave the proposed decision for review and preserve platform/rights/publication boundaries.
   active_issue:
     provider: github
-    id: egohygiene/egolint#29
-    url: https://github.com/egohygiene/egolint/issues/29
+    id: egohygiene/egolint#47
+    url: https://github.com/egohygiene/egolint/issues/47
   next:
     kind: action
-    id: finish-m4-five-drafts
+    id: review-five-m4-drafts
     description:
-      Finish issue47 alongside52,72,74 and77, then present the five new draft PRs for review.
+      Review this header proposal, then the secret-scanner, CSpell, diagram and EPUB drafts as the
+      five-issue batch.
     readiness: ready
     references:
       - https://github.com/egohygiene/egolint/issues/47
@@ -66,67 +66,64 @@ work:
     depends_on: []
 state:
   base:
-    revision: dd333e63b4b41aec83226a8233a449645d416838
+    revision: 89b5e586d02a522289144a3f02fbf0841314541c
     ref: refs/heads/main
-    verified_at: "2026-12-07T10:27:31.459963+00:00"
+    verified_at: "2026-12-07T10:45:55Z"
   candidate:
-    branch: docs/release-acceptance-current-v1-20261206
+    branch: codex/m4-47-review-dec7
     revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/egolint#125
-      url: https://github.com/egohygiene/egolint/pull/125
+    pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T10:27:31.459963+00:00"
-    default_branch_revision: dd333e63b4b41aec83226a8233a449645d416838
+    observed_at: "2026-12-07T10:45:55Z"
+    default_branch_revision: 89b5e586d02a522289144a3f02fbf0841314541c
     issue_state: open
-    pull_request_state: draft
+    pull_request_state: not-applicable
     notes:
-      Verified129,130,131 and132 merged; main is dd333e6. Release documentation125 is open at48df7ca
-      before this reconciliation. User authorized merging all existing PRs and the next five M4
-      implementations.
+      Verified all five prior PRs125/129/130/131/132 merged; main is89b5e58. Issue47 is open and
+      this candidate has no PR yet. Four other M4 implementations remain isolated for draft review.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-07T10:27:31Z"
+  reviewed_at: "2026-12-07T10:49:02Z"
   reviewed_by: Codex
   evidence:
     - command:
-        Five source-planner Python controls, immutable source-pin validator and actual12a57c6e
-        native self inspection
+        Pinned REUSE6.2.0/Copywrite0.25.3 qualifier:22 actual controls and fresh receipt replay
       outcome: passed
       notes:
-        All five planner controls and all seven advisory release checks pass, complete with zero
-        failed slots. No release workflow, task, registry or network operation is performed.
-      observed_at: "2026-12-07T10:27:31Z"
+        Read-only/positive lint, explicit/idempotent annotation, multiowner/history,
+        sidecars/exclusions, unusual paths and preview/rollback pass. Fixture modes are regenerated
+        after executable-mode correction; no maintained consumer is written.
+      observed_at: "2026-12-07T10:49:02Z"
     - command:
-        Canonical Markdown formatting/local links; historical receipt byte comparison to48df7ca;
-        source-only diff inspection
+        Configured Ruff/Prettier/canonical ownership checks; native fast self inspection; historical
+        ADR semantic comparison
       outcome: passed
       notes:
-        The original31aa222 receipt stays byte-identical. Historical13 successful checks remain
-        attributed to48df7ca; no current hosted result is claimed. Changes remain release
-        docs/receipt plus continuity.
-      observed_at: "2026-12-07T10:27:31Z"
+        Native exit0 with seven advisory release checks. Qualifier and shebang fixture use
+        tracked755. Two pre-existing historical paragraphs are canonically rewrapped; ADR
+        text/IDs/dispositions stay unchanged.
+      observed_at: "2026-12-07T10:49:02Z"
     - command:
         Pinned handoff schema/formats and exact-main native continuity using qualified12a57c6e
       outcome: passed
       notes:
-        Twelve sections and size/privacy budgets verified; current proposed/unreleased owner-policy
-        advisories remain visible.
-      observed_at: "2026-12-07T10:27:31Z"
+        Twelve sections, size/privacy budgets, source links and current proposed-owner advisories
+        verified before draft publication.
+      observed_at: "2026-12-07T10:49:02Z"
   environment_limitations:
-    - Issue29's literal historical checkpoint-green wording remains unresolved; merging docs does
-      not fabricate old evidence.
-    - Prior current-v1 source/package receipts and13 hosted checks keep their original source and
-      observation.
-    - No new hosted Actions/Dogfood, full-image/delta, non-Linux or installed-distribution
-      qualification.
-    - No release task, tag, signing, registry publication or downstream adoption occurs; issue5
-      retains those gates.
-    - Continuity owner inputs remain draft/proposed and observe-only.
+    - Actual provider coverage is Linux x86_64 only; macOS/Windows and image-size impact are
+      unqualified.
+    - ADR-0006 is proposed; no organization policy, rights determination or fleet write
+      authorization is conferred.
+    - No new runtime adapter, scanner contract, automatic ownership/year inference or live-source
+      header rewrite.
+    - Existing REUSE/Addlicense checks retain their owners; current outcomes do not establish legal
+      correctness.
+    - No hosted Actions, image build, signing, publication or adoption qualification; issue29/5
+      retain their gates.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -156,42 +153,41 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Merge the approved current-v1 release documentation while retaining historical acceptance
-boundaries.
+Prepare the governed file-header evaluation as the first new M4 review draft.
 
 ## State snapshot
 
-At 2026-12-07T10:27:31.459963+00:00, main was `dd333e63b4b41aec83226a8233a449645d416838` and this
-issue was open. The candidate starts from `dd333e63b4b41aec83226a8233a449645d416838`; its containing
-revision is intentionally null. Review references are recorded when available.
+At 2026-12-07T10:45:55Z, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this issue was
+open. The candidate starts from `89b5e586d02a522289144a3f02fbf0841314541c`; its containing revision
+is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Reconcile the approved cumulative release handoff against the merged audit/Rust adapters. Preserve
-immutable receipt bytes and original source/package proof, clarify approved documentation merge, and
-retain historical acceptance as open scope.
+Propose rejecting an additional Copywrite runtime in favor of existing REUSE-native checks and
+explicit-rights previews. Add pinned evidence, recovery guidance and authored controls; preserve
+historical ADR meaning. Correct executable input modes and expose the guide in README.
 
 ## Validation and review evidence
 
-Five current planner controls, source pins and seven advisory native release checks pass.
-Markdown/links, receipt byte equality and exact-main continuity are verified. This documentation
-reconciliation changes no validator, provider, schema, lock, version or publication behavior.
+Fresh22 actual-provider controls, canonical Python/Markdown/JSON formatting, native fast self
+inspection and historical semantic preservation pass. The regenerated receipt records current
+fixture modes. Exact-main continuity is verified before publication.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No source-documentation merge blocker is observed. Historical acceptance reconciliation remains
-in29; full-image/rehearsal/publication/adoption remain in5. The five M4 implementations are
-authorized and isolated.
+No observed source-review blocker remains. The decision and explicit rights inputs await their
+normal owner review; Linux-only qualification is not a cross-platform or fleet claim.
 
 ## Next dependency-ready work
 
-Finish issue47 alongside52,72,74 and77, then present the five new draft PRs for review.
+Review this header proposal, then the secret-scanner, CSpell, diagram and EPUB drafts as the
+five-issue batch.
 
 ## Parallel changes and reconciliation
 
-The four audit/research/Rust PRs are merged; this125 documentation candidate is the last old open
-PR. Five M4 branches for47,52,72,74 and77 are in progress and will remain drafts for review.
-Audit126 remains future work.
+All old open PRs are merged. This is the first of five new M4 review drafts;52/72/74/77 are
+implemented or in final validation on separate branches. The comprehensive audit126 remains future
+work;29 and38 keep their explicit qualification gaps.
 
 ## Privacy and redaction
 
