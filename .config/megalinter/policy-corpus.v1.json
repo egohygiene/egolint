@@ -1,0 +1,4167 @@
+{
+  "asset_hash_scope": "source-checkout-before-image-projection",
+  "assets": [
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/dogfood/consumer-exceptions.json",
+      "sha256": "aedef643427652ddb48cd179cb0c42011084a65d4167b2823cb16001f89c5cd1",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/formatters/ownership.v1.json",
+      "sha256": "88f87d774b188a6e64b7efad27e434a8827e2bed5e6a4af695bec9e2497b137f",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/README.md",
+      "sha256": "7aa90327a4bf321678dec2414841abbe974740175eee5f862f122228b7296d16",
+      "source_paths": [
+        ".config/lint/README.md"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/actions/actionlint.yml",
+      "sha256": "f7f7b03c80993002088086da621b7d2fa70159b1fce9b1d5fecda7fcd5394c42",
+      "source_paths": [
+        ".config/lint/actions/actionlint.yml"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/actions/zizmor.yml",
+      "sha256": "2deee308d80fc6993f29b7fe0fc68df430d15549da7ba7d2dd3f0fc6213a4bf3",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/ansible/ansible-lint.yml",
+      "sha256": "57e23bbae9f471e9707db3a404f9051ba21373341a27aaa1de36e546cc4b92de",
+      "source_paths": [
+        ".config/lint/ansible/ansible-lint.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/api/spectral.yaml",
+      "sha256": "5e03953cd923bc41e36e10defb9f189ec1195d8ff33381f939b9ef0179db7dad",
+      "source_paths": [
+        ".config/lint/api/spectral.yaml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/arm/arm-ttk.psd1",
+      "sha256": "92911f247902063c1fcb798fcf06e39a4850770b94fab659a6bbe0f013b71d88",
+      "source_paths": [
+        ".config/lint/arm/arm-ttk.psd1"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/clojure/.clj-kondo/config.edn",
+      "sha256": "c6bf8cfd68e7a9457883a9408dfeb04376d9afea6d87f38635aa67d0d6c59dae",
+      "source_paths": [
+        ".config/lint/clojure/.clj-kondo/config.edn"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/clojure/cljstyle.edn",
+      "sha256": "f23ef73f22a23b7fca32ad758bb844b9a4d3848ee8bb7fb6932f912a842950c2",
+      "source_paths": [
+        ".config/lint/clojure/cljstyle.edn"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/cloudformation/cfnlint.yml",
+      "sha256": "c3cf628338bae69d9d85dd3e4fa648e8365827eddd531ddd28d754e5c4152b0c",
+      "source_paths": [
+        ".config/lint/cloudformation/cfnlint.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/coffee/coffeelint.json",
+      "sha256": "1fac6b83456218a06dab11ea60b1154f26077710587f23a87d3cd0f9b4adc918",
+      "source_paths": [
+        ".config/lint/coffee/coffeelint.json"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/commits/commit-policy.cjs",
+      "sha256": "d632f4c6928a15a27a0cacca17e6a816577b21835bd9d29429fff51f4cab06f1",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/commits/commitlint.config.mjs",
+      "sha256": "c8dd5691b1480202b87e4bd05a6f529c12837e0795962f9eca74d04e9747d266",
+      "source_paths": [
+        ".config/lint/commits/commitlint.config.cjs"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/commits/commitlint.emoji.config.cjs",
+      "sha256": "31ccb486c32d101d16246e533e43bc292765052a38942f5ad0a804cf5acf4c27",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/commits/lint-staged.config.mjs",
+      "sha256": "59ce61126d42b400c93b83c707a366aee47360897525db6c0a2846587a75b46d",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/copypaste/jscpd.json",
+      "sha256": "8ae29d906b51547abcdf78370660c9640fe044e14e23c600c09cc84e88e10023",
+      "source_paths": [
+        ".config/lint/copypaste/jscpd.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/cpp/.clang-format",
+      "sha256": "ac8478347c610357fa1799babec58e425ad3f03788853b5ea370ddd42c531852",
+      "source_paths": [
+        ".config/lint/cpp/.clang-format"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/css/stylelint.json",
+      "sha256": "9680477529ef8e6b17df1658baf1e2d65ca81c7f87af0305b4ba416300443b26",
+      "source_paths": [
+        ".config/lint/css/stylelint.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/css/stylelintignore",
+      "sha256": "a8a12870c2f6dcc05ceb8e47e4c77d1ed88f650a41244c14d9b4ce052a203dad",
+      "source_paths": [
+        ".config/lint/css/stylelintignore"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/dart/analysis_options.yaml",
+      "sha256": "ec6926ad87b0108a4950dbc44e7b0629f3571cb910c4d5144903dada3ee8ca2b",
+      "source_paths": [
+        ".config/lint/dart/analysis_options.yaml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/dockerfile/hadolint.yaml",
+      "sha256": "6123cd63a51130c2cba692514bca98c3d3867bdb72a218587cffc8217b63cc57",
+      "source_paths": [
+        ".config/lint/dockerfile/hadolint.yaml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/editorconfig/editorconfig-checker.json",
+      "sha256": "b331405661c2a6c13bd2e4adfc9b3dcf0dbd3bd1a6147a61feb31d2261aeb221",
+      "source_paths": [
+        ".config/lint/editorconfig/editorconfig-checker.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/gherkin/gherkin-lint.json",
+      "sha256": "c64059ef400a01cc919161a25131bbd46ad669b3ff0213f097ec7835682a7464",
+      "source_paths": [
+        ".config/lint/gherkin/gherkin-lint.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/go/golangci-lint.yml",
+      "sha256": "557200ca6b2b5d9f353a65202e0a485c21e932274af83e8a99360f79c5fbda5d",
+      "source_paths": [
+        ".config/lint/go/golangci-lint.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/go/revive.toml",
+      "sha256": "64b90c7efe382d731eb613d742594a29d1db394b8b2216dd68274437391db648",
+      "source_paths": [
+        ".config/lint/go/revive.toml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/graphql/.graphql-schema-linterrc",
+      "sha256": "45bbbe2bb5977ab222a2b50e48c854507448110f6fe56a290406f3cea9ede099",
+      "source_paths": [
+        ".config/lint/graphql/.graphql-schema-linterrc"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/groovy/.groovylintrc.json",
+      "sha256": "137dbae0de931909d2457db193bc0bd6f007ce95c523553ab3f222e00c9a4484",
+      "source_paths": [
+        ".config/lint/groovy/.groovylintrc.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/html/htmlhint.json",
+      "sha256": "e483fd4776e79c3497329605e4bf350506c831dcb043cd17ec4282d1742fc9ce",
+      "source_paths": [
+        ".config/lint/html/htmlhint.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/java/checkstyle/checkstyle.xml",
+      "sha256": "92b615899c1b9113a9855297a8d1e0a01dd651a5f4b4b37dba0486e65c7f54bd",
+      "source_paths": [
+        ".config/lint/java/checkstyle/checkstyle.xml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/java/pmd/java-pmd-ruleset.xml",
+      "sha256": "82874240927749fa3edac9cecf869283eac6064be47304677ec48fddfbdb654d",
+      "source_paths": [
+        ".config/lint/java/pmd/java-pmd-ruleset.xml"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/javascript/biome.package-quality.json",
+      "sha256": "c4f7086d6f8a402ad58c27bfce03530b611cbb3316c6f011fad4d1267b5da022",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/javascript/eslint.config.mjs",
+      "sha256": "5f9a5774ccf7d4b928be8dff4f4b9339f93fbd9a2ccfcfabe97dc09b9966cfeb",
+      "source_paths": [
+        ".config/lint/javascript/eslint.config.mjs"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/javascript/knip.json",
+      "sha256": "a0fc75777d5e29312cea751a71a079e35ff5c7ae620d0d719dcf4e4ed670f677",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/javascript/oxlint.base.json",
+      "sha256": "3ab31445f32753cca9cb8992ca28ec44e0edae55d9aa74be7dca418a1df65613",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/javascript/oxlint.react-library.json",
+      "sha256": "f50d6fc2504c5caba9968c85ae06b8fd89f9d6cb4ce5ea9f359abef297b98612",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/javascript/prettier.config.mjs",
+      "sha256": "914cdc33d0bc063a027da45e81416e40e54c7123633df2ee30ea444005b1b1de",
+      "source_paths": [
+        ".config/lint/javascript/prettier.config.mjs"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/json/.npmpackagejsonlintrc.json",
+      "sha256": "e371ad316b0bd5615ae0172495aa07b53b51e1b8d5618a0e2cef48548e1ef4e7",
+      "source_paths": [
+        ".config/lint/json/.npmpackagejsonlintrc.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/json/jsonlint.json",
+      "sha256": "25597f9bd6200e1b49bb2c414939ee9875700514a1fcad6d6cbb0a5f4836dc2a",
+      "source_paths": [
+        ".config/lint/json/jsonlint.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/latex/.chktexrc",
+      "sha256": "ac3ae3ffb095d0c2d84867439e2aa542f4add7b917a8c1af4e0d8104e5e594fe",
+      "source_paths": [
+        ".config/lint/latex/.chktexrc"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/latex/latexindent.yml",
+      "sha256": "a1b0c806a10d2c7351f9f60f094be6ac85e891b762fcb44e6d23fe8de6f6ce02",
+      "source_paths": [
+        ".config/lint/latex/latexindent.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/lua/.luacheckrc",
+      "sha256": "d2371f9f8c3e94189208b5277e2b0daae4fed42df26234409340f9c9a340414a",
+      "source_paths": [
+        ".config/lint/lua/.luacheckrc"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/makefile/.checkmake.ini",
+      "sha256": "b7dde6a2da96875c81c710ffbbe09f61fa11a044215c83359947d382f1f6c8f8",
+      "source_paths": [
+        ".config/lint/makefile/.checkmake.ini"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/markdown/.markdown-link-check.json",
+      "sha256": "b289449cae34e1fdd5bfd3e367ceba0131880ef89d379a9f8f82c541207da005",
+      "source_paths": [
+        ".config/lint/markdown/.markdown-link-check.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/markdown/.markdownlint.json",
+      "sha256": "f646ea23b897d3c673658a6321f08dfc4a39404301bfdfa1b97997b810dffedf",
+      "source_paths": [
+        ".config/lint/markdown/.markdownlint.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/markdown/.remarkrc.json",
+      "sha256": "25c4d0b9105da940f28df0aad90c044f8cdcff9c04196da75895376d4295007e",
+      "source_paths": [
+        ".config/lint/markdown/.remarkrc.json"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/markdown/.rumdl.toml",
+      "sha256": "f44543a783b9e25073ace91967b4507bc88e125fbfc71b4788b63c2bdb2ca47e",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/php/.phplint.yml",
+      "sha256": "a04b1cc3161db97a6a3aaa835738658a2c0e78e14c875ec9b09637a4d9fa424d",
+      "source_paths": [
+        ".config/lint/php/.phplint.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/php/phpcs.xml",
+      "sha256": "fd16cacd01dc7df58adc020c52fee5063ee4c4c63e7d29a2c0de885b54e99362",
+      "source_paths": [
+        ".config/lint/php/phpcs.xml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/php/phpstan.neon.dist",
+      "sha256": "bc72e301ba6746141847eb8f5ed9555c39350679d517156ea1e068b4690ce545",
+      "source_paths": [
+        ".config/lint/php/phpstan.neon.dist"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/php/psalm.xml",
+      "sha256": "4235123b3072634904ab57d6f8101d3ce46904c0cc2a48d0104668d73445460b",
+      "source_paths": [
+        ".config/lint/php/psalm.xml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/powershell/powershell-formatter.psd1",
+      "sha256": "d6dfdbb5ad14f78c8df99d95d9dbe9acbae67ea1b8e53f944d9cac01e64ae312",
+      "source_paths": [
+        ".config/lint/powershell/powershell-formatter.psd1"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/powershell/powershell-psscriptanalyzer.psd1",
+      "sha256": "78219e544fe58b897020104e9b64220da7d9838da9cdea1b8cd803cacd75d1cc",
+      "source_paths": [
+        ".config/lint/powershell/powershell-psscriptanalyzer.psd1"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/.proselintrc",
+      "sha256": "a66a01817fa2977ed8478ec093fb207d158aa4b87ccc3a76e0c6b4c7e255afea",
+      "source_paths": [
+        ".config/lint/prose/.proselintrc"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/.vale.ini",
+      "sha256": "9c250918d0a014676515f9f20311d43ff69bff58f0a89874648f0add07c4a38e",
+      "source_paths": [
+        ".config/lint/prose/.vale.ini"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/dictionaries/backend-terms.dictionary",
+      "sha256": "dfef678dc22b4c28bb34f7d9ca780b639b8f05ea78fde2c71a41a5867ebdeb77",
+      "source_paths": [
+        ".config/lint/prose/dictionaries/backend-terms.dictionary"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/dictionaries/devops-cloud-terms.dictionary",
+      "sha256": "e9f659364b2cddf43b53b1a5e3f5730d80eac17f9e7b0d335bbd335045a12662",
+      "source_paths": [
+        ".config/lint/prose/dictionaries/devops-cloud-terms.dictionary"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/dictionaries/frontend-terms.dictionary",
+      "sha256": "a5691d75163fc7420c5e04f154d3560eaf96e52b35652609e65383970f39d4ce",
+      "source_paths": [
+        ".config/lint/prose/dictionaries/frontend-terms.dictionary"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/dictionaries/programming-terms.dictionary",
+      "sha256": "f9e4203ab50f2abe3156a89f3b6e3fbe2f571000546b3776c791e07e1cebe686",
+      "source_paths": [
+        ".config/lint/prose/dictionaries/programming-terms.dictionary"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/dictionaries/project-words.dictionary",
+      "sha256": "1f27c454ad2a90e5f74c707acb215c2aca0712d7baec5811caca8bde9bbaa980",
+      "source_paths": [
+        ".config/lint/prose/dictionaries/project-words.dictionary"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/dictionaries/software-terms.dictionary",
+      "sha256": "82a23dbae7282f80a6fc33eb5719d9bf0ccea5d50cbd5d54abb0bd19d9cd92cd",
+      "source_paths": [
+        ".config/lint/prose/dictionaries/software-terms.dictionary"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/spell/.codespellrc",
+      "sha256": "6f73e92ee1d918b6408729c101e8f5291945cf96883837d6b248430fcbc7cf92",
+      "source_paths": [
+        ".config/lint/prose/spell/.codespellrc"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/spell/.spelling",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_paths": [
+        ".config/lint/prose/spell/.spelling"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/spell/cspell.json",
+      "sha256": "e079422aa11e3cae084ce3511bb6c39ab3e783b746b4f0b18b96e17b00796ab7",
+      "source_paths": [
+        ".config/lint/prose/spell/cspell.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/spell/cspell.megalinter.json",
+      "sha256": "b2ef92af14edacc3e6f38e108ae711f9be28e874569c80dfd8d8d30ee4012de8",
+      "source_paths": [
+        ".config/lint/prose/spell/cspell.megalinter.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/spell/lychee.toml",
+      "sha256": "36fb2782da2debb1379ec900b6011e5e996db604de09733fee5065934bbfe45a",
+      "source_paths": [
+        ".config/lint/prose/spell/lychee.toml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Airlinese.yml",
+      "sha256": "ff0126755cbd37ccf178cf761ef025278e348c9ac27ff00631cc7697bbdfe169",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Airlinese.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/AnimalLabels.yml",
+      "sha256": "1c450797d3049c5230c5610ab90c5567478201751c63ed942308843c41edb0b2",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/AnimalLabels.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Annotations.yml",
+      "sha256": "653742d284cd150a3bcd7b222c7fcd72dedf958ac8d6887dda2f0eb374eaf644",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Annotations.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Apologizing.yml",
+      "sha256": "519662ba5f02c1c71293728e0c4e4f1caea89c03f966bbf7c6370bef394edc58",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Apologizing.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Archaisms.yml",
+      "sha256": "d61c8f01c9436608018c2eaa16f8819b251fda3cf15fb32e9a81d517854c8644",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Archaisms.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/But.yml",
+      "sha256": "2c66b5a3ee35e37970ed350314a890b5124e310eff1139f49bec9bda71f2cf17",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/But.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Cliches.yml",
+      "sha256": "cbb35a04d97b65565c2da70d237a35a131da208ff97209ceccd4feae89ef9fb0",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Cliches.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/CorporateSpeak.yml",
+      "sha256": "6b3e26cafe8892a2b10817729346b1da5778412b80f0d777e01cd90134f8c93c",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/CorporateSpeak.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Currency.yml",
+      "sha256": "05feedd3af266d9b0a9657bcfc0ae0bc3103a157e9b1daa95bbad1fc26af3df9",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Currency.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Cursing.yml",
+      "sha256": "fb5d63dc4b72534549213e3f93193a9d2ef70fd083336e46c37ae19b7a3626f5",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Cursing.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/DateCase.yml",
+      "sha256": "91828b23fec851d04d2a2ece7251d4d1bd983d844bacb910b4d9d7155da0e7c3",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/DateCase.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/DateMidnight.yml",
+      "sha256": "d9ab45c095dee6bb5dc76551a3426cb170e9f616ebfe03a1f97bfdab85921f9d",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/DateMidnight.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/DateRedundancy.yml",
+      "sha256": "2456c21b70526f54c71f4cc9b7e4a4f49461694b4decf784f62e780d5873f822",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/DateRedundancy.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/DateSpacing.yml",
+      "sha256": "02c04b7a3261db46b25b929365b38d2ca3fbda28445205bf992f72e115db3783",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/DateSpacing.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/DenizenLabels.yml",
+      "sha256": "a64ee6088e34fd7943bf31eb7631345387adeedbf4b8df1c6d7b8bde4a2371bf",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/DenizenLabels.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Diacritical.yml",
+      "sha256": "8fd79754e67f2e3d5e64c995cfe51f55e4eca5146566876e8275f31d0b3de795",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Diacritical.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/GenderBias.yml",
+      "sha256": "23339d35ea6cb43aab2489921ba46db9d6c7122c7536794ffa16d270ce22b605",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/GenderBias.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/GroupTerms.yml",
+      "sha256": "1b46732b5d8c319f272cc806d234bf3db54e26f64cec6ba9f7be68e097a0e0f1",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/GroupTerms.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Hedging.yml",
+      "sha256": "1c4cbc6cb2fafc5a21da6fd89ef88ad19654b181c9d2a26a7450a85ddf8f1f98",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Hedging.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Hyperbole.yml",
+      "sha256": "aea0f4c371f308d0d90fa529e989d73fbafacb98516f4df788d044b35aa351c2",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Hyperbole.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Jargon.yml",
+      "sha256": "83b666dfcc820da071db98c900cd020fcac5848b70b1686b9c546e3f5453daeb",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Jargon.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/LGBTOffensive.yml",
+      "sha256": "314cd25f39d14453a8e32c001f521aafb602646dc6dea6b852a8cfd3f04e7d87",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/LGBTOffensive.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/LGBTTerms.yml",
+      "sha256": "b067149157404e0f34d8e4faf0610d00ea4767789d6400d141c65ce8b1eae44f",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/LGBTTerms.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Malapropisms.yml",
+      "sha256": "6a679fc43902eda41a8c2cfa375b05425026a8699ba294bd67077397c39b6e16",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Malapropisms.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Needless.yml",
+      "sha256": "4e87f13ffa9fc149097a0d78e5bce0db7543869dc26e734406f05ad0d96aa9cb",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Needless.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Nonwords.yml",
+      "sha256": "85111a2bd1534f6164aef7c93c6b79b2a9eb74eab1cefd5581e5023841e838ab",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Nonwords.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Oxymorons.yml",
+      "sha256": "7f42dd2a672502a3ece6899dcb9faaadaa078bfab76c2c1b9263852950236e25",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Oxymorons.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/P-Value.yml",
+      "sha256": "155a5d0a64a6a885680ea7d68a17992eff174070cf4665bad5ef8b60c20501b9",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/P-Value.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/RASSyndrome.yml",
+      "sha256": "a9c1c5674c056da4498fc3bfd1b6d3dfb8d0d6df84abbce14dd7ede81f7c8a50",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/RASSyndrome.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/README.md",
+      "sha256": "68c4a0ae34ab71810c7d3e9d2f1414ce54fb412c58e9535e0d4c46b0030ded33",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/README.md"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Skunked.yml",
+      "sha256": "d79d00342abfcbef4838474883824fb3e9f4331f0eeab84ea8a7d9b49a61a67b",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Skunked.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Spelling.yml",
+      "sha256": "8fe0bc5c0721feabc3e2b3b77a0639942cc210c71e32e6997b081ec5f4b3a407",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Spelling.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Typography.yml",
+      "sha256": "64771018a7801078b35277366b7b7e7b0624fb8b85f7be2046fd3034d951873c",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Typography.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Uncomparables.yml",
+      "sha256": "ae1fee6f0fa276e899ab6c293a0ef2e01930fd302eb93d6c25fa744918cd2686",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Uncomparables.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/Very.yml",
+      "sha256": "431b67451ce3a74a0fecba1b22d8898bc972613ee6f94381e2b676bf01b0bf64",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/Very.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/proselint/meta.json",
+      "sha256": "fce3efb9c1d9462b43ab97a03acb5feab039057a558886cd718b35ab1d268a11",
+      "source_paths": [
+        ".config/lint/prose/styles/proselint/meta.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/write-good/Cliches.yml",
+      "sha256": "8889c96b78c96a0ea7b05f514dd3035d87f9670d21d7a9422cf0b0f582e336a1",
+      "source_paths": [
+        ".config/lint/prose/styles/write-good/Cliches.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/write-good/E-Prime.yml",
+      "sha256": "5f0cb504a9adaa6dbcb535f60b5a806e6a1517017a0dc66a4c15f4e90e827896",
+      "source_paths": [
+        ".config/lint/prose/styles/write-good/E-Prime.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/write-good/Illusions.yml",
+      "sha256": "6c362d8d6a960928e4465756e6b093182d06ba3e2b59005281a5dfebb5bff07b",
+      "source_paths": [
+        ".config/lint/prose/styles/write-good/Illusions.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/write-good/Passive.yml",
+      "sha256": "c0d702236dc8b128f9ce7c26bde0754f17c962798744379f2d2113e98834f012",
+      "source_paths": [
+        ".config/lint/prose/styles/write-good/Passive.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/write-good/README.md",
+      "sha256": "4d92b6ccbd09d151aa9e2502362bc6dbda6732e91734e5737a901a0d9e7913fa",
+      "source_paths": [
+        ".config/lint/prose/styles/write-good/README.md"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/write-good/So.yml",
+      "sha256": "ff7e8b290e0274d116c33f13d99e2b7c710068ee619f22926774f982b003c432",
+      "source_paths": [
+        ".config/lint/prose/styles/write-good/So.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/write-good/ThereIs.yml",
+      "sha256": "8877286f0efc806f0dbc6bd4127021c8ed71925fc88f485a044abfccacfeb829",
+      "source_paths": [
+        ".config/lint/prose/styles/write-good/ThereIs.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/write-good/TooWordy.yml",
+      "sha256": "79c423bef70b00186b71637dc64b964b3270272221febe836e49e2887ca40b40",
+      "source_paths": [
+        ".config/lint/prose/styles/write-good/TooWordy.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/write-good/Weasel.yml",
+      "sha256": "a5b5bc0de632dd09f3dee86c70d1f0bf5c607ec9b6462af8f992a14fcfe2a0fc",
+      "source_paths": [
+        ".config/lint/prose/styles/write-good/Weasel.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/prose/styles/write-good/meta.json",
+      "sha256": "52830ffa5868d3534b78475b576ba3eaba6f9f6f665f5aec5cf2e2c36a876391",
+      "source_paths": [
+        ".config/lint/prose/styles/write-good/meta.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/protobuf/.protolintrc.yml",
+      "sha256": "c46af3d8bf18b442f6b6e4aae6d9493812a44f356570307810c2afb9a5d4ecb2",
+      "source_paths": [
+        ".config/lint/protobuf/.protolintrc.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/puppet/.puppet-lint.rc",
+      "sha256": "b691aebb7626a7b14b8a2e30b9412733a226580063669cff760a92e27e07b420",
+      "source_paths": [
+        ".config/lint/puppet/.puppet-lint.rc"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/python/.bandit.yml",
+      "sha256": "e83a09db0b8c007963e882674ba3ab903239e3adec17f27368309ddc7d489675",
+      "source_paths": [
+        ".config/lint/python/.bandit.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/python/.flake8",
+      "sha256": "169f5a654735359273d497a8f248d8dbf4d3b63a7ffc67b7f6b6ee60c5cd53e8",
+      "source_paths": [
+        ".config/lint/python/.flake8"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/python/.isort.cfg",
+      "sha256": "733a9e9d9035be5c873193fa1f906e485df702e2fd4daed4484b2740f50b1a64",
+      "source_paths": [
+        ".config/lint/python/.isort.cfg"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/python/.mypy.ini",
+      "sha256": "24328111559a3d49de48b326f7da9a166c1d99cd73790f584cb4149ca98963e4",
+      "source_paths": [
+        ".config/lint/python/.mypy.ini"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/python/.pylintrc",
+      "sha256": "0fd0d76d478cc55cfe3efe103057d76932eb3461598dc13c43d34aacf1c10ebc",
+      "source_paths": [
+        ".config/lint/python/.pylintrc"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/python/complementary.toml",
+      "sha256": "b9c9a019eadef1159f73b135087c8d4cd62bc0aa9843a9a8fe3b89ae4a82cb45",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/python/pyproject.toml",
+      "sha256": "aa6e75087bed2e6dfde2ab3a6df45f282136e2932d857dcd5da739ef0caff430",
+      "source_paths": [
+        ".config/lint/python/pyproject.toml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/python/pyrightconfig.json",
+      "sha256": "85bc86db9cbc466b8a600d9cf01740d8949be586842af3fa94eac23aa3427a9c",
+      "source_paths": [
+        ".config/lint/python/pyrightconfig.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/python/ruff.toml",
+      "sha256": "ece353f06b25dc9608d8b8523ee6e189e758d6f7dffd97da6c28a36049cfa329",
+      "source_paths": [
+        ".config/lint/python/ruff.toml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/r/.lintr",
+      "sha256": "40e198e0ac7bc6c62f46e32b980dfbf19085a7f574e9bd3c1b61f3938056eeb7",
+      "source_paths": [
+        ".config/lint/r/.lintr"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/rego/conftest.toml",
+      "sha256": "8355d37199fd7b0167fc206817c3fdb40172743f725f282b85cc3477c66b386d",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/rego/regal.yml",
+      "sha256": "c8ca828c8bcfc0067cb232c8ea2095b4b7f99962f186fca2f7ef9be301b0e186",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/repo/.ls-lint.yml",
+      "sha256": "c10f89b45bed8fc569c39784463482eee8de13d753a939cc6cfc8b1c2cc5ab72",
+      "source_paths": [
+        ".config/lint/repo/.ls-lint.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/rst/.rstcheck.cfg",
+      "sha256": "f26c6f7c55675ec7de402e146d4f637e04807caddb2f6494671820adc4325890",
+      "source_paths": [
+        ".config/lint/rst/.rstcheck.cfg"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/ruby/.rubocop.yml",
+      "sha256": "1e323af8e570c055a44f85ffebe13bc63ff94064c5aacc0c932631681bf9c673",
+      "source_paths": [
+        ".config/lint/ruby/.rubocop.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/rust/.clippy.toml",
+      "sha256": "ec6aceb7911b827dc45fae379b219086c67a7ede7c0497a4d8a340a802db0ac0",
+      "source_paths": [
+        ".config/lint/rust/.clippy.toml"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/rust/deny.toml",
+      "sha256": "7a5e36660ff13fcb2359071a069d173e2fb720a29344dbbc0f59b8907891747e",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/lint/rust/rustfmt.toml",
+      "sha256": "67ed8596c10e17debff031a631e62cdde4df4a0419cc160d32071894dff4a6c0",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/salesforce/apex-pmd-ruleset.xml",
+      "sha256": "d4ebcc24ceec2b8333ee9fa0f5c1bd38734a0a7f39fa0a2b48c96e29b6f448eb",
+      "source_paths": [
+        ".config/lint/salesforce/apex-pmd-ruleset.xml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/salesforce/code-analyzer.yml",
+      "sha256": "d5256e3fabb00dc00a1574bdb5db1a7d39bb57cd04e3ac65b9db30f7482fcbd2",
+      "source_paths": [
+        ".config/lint/salesforce/code-analyzer.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/salesforce/flow-scanner.json",
+      "sha256": "046a81b48be95fc8ab2d532a7858c6228d48b66c88d06b504f0674cf398dc80f",
+      "source_paths": [
+        ".config/lint/salesforce/flow-scanner.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/scala/.scalafix.conf",
+      "sha256": "4a883432b55d708a96ba7e2329f57f5be43c52c2b07e014b05a7938ec221672f",
+      "source_paths": [
+        ".config/lint/scala/.scalafix.conf"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/shell/shellcheckrc",
+      "sha256": "6c5bf5b743b0232fa681c22352cc6321ad004184e0504907a1efb128934049da",
+      "source_paths": [
+        ".config/lint/shell/shellcheckrc"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/snakemake/.snakefmt.toml",
+      "sha256": "ddd914b0c72f7faa8952aba7fb247401395e04ec992b8c99bd8a1e043a8ce0ba",
+      "source_paths": [
+        ".config/lint/snakemake/.snakefmt.toml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/sql/.sqlfluff.ini",
+      "sha256": "68b34d129f03cbecb127662439f90433840513713d8a37a7b58c031aeeda719b",
+      "source_paths": [
+        ".config/lint/sql/.sqlfluff.ini"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/sql/.tsqllintignore",
+      "sha256": "137e78419d5aefb86fb6f20b000829b06170b05fba6174545caeb437161030bb",
+      "source_paths": [
+        ".config/lint/sql/.tsqllintignore"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/sql/.tsqllintrc.json",
+      "sha256": "bfcf22c65e343a5a5f5012e6be43644af77b75ea87956698b4fc67209419dfd8",
+      "source_paths": [
+        ".config/lint/sql/.tsqllintrc.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/swift/.swiftlint.yml",
+      "sha256": "e8f65b9f0a279d78206fe141611829f7842446b437c11e358f1dfcd95b5f8a04",
+      "source_paths": [
+        ".config/lint/swift/.swiftlint.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/tekton/.tektonlintrc.yaml",
+      "sha256": "8a6be1454a99f7ed8c61de0e0fe8ae10ed29e8d4f5a62ff79290db382d24fe09",
+      "source_paths": [
+        ".config/lint/tekton/.tektonlintrc.yaml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/terraform/.tflint.hcl",
+      "sha256": "2090f32e2395bc959f52098821752caf646de70e0e92db135fd2727a27054cc7",
+      "source_paths": [
+        ".config/lint/terraform/.tflint.hcl"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/terraform/terrascan-config.toml",
+      "sha256": "4b76f1d329238ed56ac349bd4a0452f4f9a808be70088d9de055ba88e4773b74",
+      "source_paths": [
+        ".config/lint/terraform/terrascan-config.toml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/yaml/.v8rrc.yml",
+      "sha256": "10d86e46255ebc49ea307fb880631a315cc3c25af8a2705353b7b8194eabcc55",
+      "source_paths": [
+        ".config/lint/yaml/.v8rrc.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/lint/yaml/.yamllint.yml",
+      "sha256": "830b69fbbea63ecbd5d453aa437f2b362e3b0e10949639987f11d7d9aa0d91ba",
+      "source_paths": [
+        ".config/lint/yaml/.yamllint.yml"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/megalinter/policy.yml",
+      "sha256": "59e5a5e77078d840ebc6cc089364763c94bd068bca70f0aa2cb19ba3545a2914",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/checkov/.checkov.yml",
+      "sha256": "9ec5f93467e4ec08083ed55357251884c0a066289a4b1e5f82e4e80c82a39c57",
+      "source_paths": [
+        ".config/security/checkov/.checkov.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/devskim/.devskim.json",
+      "sha256": "1edf73ca48d46e6f9035f4eda1e7aaa55a7fc8d6e296b92ea2663e4654c124dc",
+      "source_paths": [
+        ".config/security/devskim/.devskim.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/gitleaks/.gitleaks.toml",
+      "sha256": "60ebde6991d7556396a4680da15e2c965bf148ae8e234123523ddf628f8767c2",
+      "source_paths": [
+        ".config/security/gitleaks/.gitleaks.toml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/grype/.grype.yaml",
+      "sha256": "ec4f727044f17fdc5adea42831efbd3705982d3344ffd95f576d3edc0f5a4a13",
+      "source_paths": [
+        ".config/security/grype/.grype.yaml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/kics/.kics.config.json",
+      "sha256": "9b40e9f5e6d955326fc195dd75ac6eab6432a43ac0965d18511cca8f8ca7e3cf",
+      "source_paths": [
+        ".config/security/kics/.kics.config.json"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/lynis/profiles/custom.prf",
+      "sha256": "f421a5bec3517927a231f7e6e9d923d115c14f11849fca95ad5e634941d8dc74",
+      "source_paths": [
+        ".config/security/lynis/profiles/custom.prf"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/security/scanner-ownership.json",
+      "sha256": "55ca4c58befd39539748ab95a7e2588195b365d529d55313a457b05660b5d119",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/secretlint/.secretlintignore",
+      "sha256": "b874c4eafb163c8e7e1bc754418b36e4d1e7d00b76745a7d2760f291c600420c",
+      "source_paths": [
+        ".config/security/secretlint/.secretlintignore"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/secretlint/.secretlintrc.json",
+      "sha256": "1f5c0910327c798e06f9411f694a7089895672642920030d1c16bb2dc5838e46",
+      "source_paths": [
+        ".config/security/secretlint/.secretlintrc.json"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/security/semgrep/semgrep.yml",
+      "sha256": "b90275542816068ccc688207c6311e64ab2efb3adbdc3e60c02b12fa3ef415e4",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/syft/.syft.yaml",
+      "sha256": "0c41345ce114ad4ab63b54984001e17938b86e092dedc2f7abb1cca929a23ba2",
+      "source_paths": [
+        ".config/security/syft/.syft.yaml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/trivy/trivy-sbom.yaml",
+      "sha256": "14cebe0833d91f89b3fee33e3977ec9393a0333c09b7decaa1b345dd6d9fdbe9",
+      "source_paths": [
+        ".config/security/trivy/trivy-sbom.yaml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/trivy/trivy.yaml",
+      "sha256": "5d3bb8a799d49e3d3f0b63f117e701181a553fa9a67bbd1133e3f3a5d3a7fa9c",
+      "source_paths": [
+        ".config/security/trivy/trivy.yaml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/trufflehog/.trufflehog.yml",
+      "sha256": "a2ffc7563c6224adc65f1060fcee8ffe73c85a1b791802a36b9b228cca4d4847",
+      "source_paths": [
+        ".config/security/trufflehog/.trufflehog.yml"
+      ]
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".config/security/trufflehog/.trufflehogignore",
+      "sha256": "d78c9a099d729612d6454547379c992265de37c63af7e8ff81bafac3bfb48740",
+      "source_paths": [
+        ".config/security/trufflehog/.trufflehogignore"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/toolchain/complementary-tools.json",
+      "sha256": "5e32a56c90c6567d84b9d30a6e33a368a36bf3bc38487c5d00100319713bd1c7",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".markdownlintignore",
+      "sha256": "06e94c7cc3ab09730868d5f70a36af3d649ec9f5b83b1ff0aa7c0f714ba7065f",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".mega-linter.dependency-debt.yml",
+      "sha256": "7e6bd04af405276bfd781bbbbff5855f79008ebb361de81e7b18a1a66a09ac2b",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".mega-linter.fast.yml",
+      "sha256": "1f42888ffde0f8d7998fadb6961cec4842a8dd96d83448c716358683c9853178",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".mega-linter.security.yml",
+      "sha256": "690242f04d8938e96f9fa92c470441b24f52aa6d77b00cbd0606dcb1ec73f759",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": ".mega-linter.yml",
+      "sha256": "728772b0fe55e348e52a55c7a6ab10c98e6f1a8855d647a09f1fb6a314fd96cc",
+      "source_paths": [
+        ".mega-linter.yml"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": "egolint.formatters.json",
+      "sha256": "e8f9299173e7e1ec03e8f0c65b91515bf3474eaa7e54cf70f652094b1ac9219b",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": "scripts/megalinter.sh",
+      "sha256": "03bfcdf021bf3b5a39bc48d8d2dd3e5afa46ab74fc34d9f7d15cfa9b16eca98b",
+      "source_paths": [
+        "scripts/megalinter.sh"
+      ]
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": "scripts/render_image_profiles.py",
+      "sha256": "5a689cd956ea9e9e7df68af73b1dd3bdef570949cbb041a23f1d35f28548a55a",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": "scripts/validate_policy_corpus.py",
+      "sha256": "8e61cfca16ab055903e70895e647533aa71f295b0cc8322d1d4e093f3fe4f2e3",
+      "source_paths": []
+    },
+    {
+      "origin": "proving-ground-adaptation",
+      "owner": "egolint",
+      "path": "tasks/lint.yml",
+      "sha256": "6b14f907d626d418b3526dc5571ae29e27dc5adcc782cf34eab2b20b38ffa260",
+      "source_paths": [
+        ".engineering/tasks/lint.yml"
+      ]
+    }
+  ],
+  "consumer_boundary": ".config/dogfood/consumer-exceptions.json",
+  "follow_up": {
+    "baseline_overlap_audit": "egohygiene/egolint#54 precedes further tool adoption.",
+    "legal_and_sbom": "REUSE source compliance and configured SBOM generation do not establish dependency-license adjudication, complete inventory, signed release provenance or publication.",
+    "security_release": "egohygiene/egolint#5 owns immutable image/release and consumer acceptance; inventory is not a security pass."
+  },
+  "formatter_authority": ".config/formatters/ownership.v1.json",
+  "generated_from": [
+    "evidence/policy-corpus/proving-ground.v1.json",
+    ".config/megalinter/tool-matrix.json",
+    ".config/toolchain/complementary-tools.json"
+  ],
+  "megalinter_release": "v10.0.0",
+  "qualification": "Inventory and source integrity are separate from native or full-engine execution evidence.",
+  "schema_version": 1,
+  "security_authority": ".config/security/scanner-ownership.json",
+  "source_revision": "4318f4097f1f216ad625fd8573028babc0ded8d1",
+  "tools": [
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/actions/actionlint.yml",
+      "id": "ACTION_ACTIONLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        ".github/workflows/*.yml",
+        ".github/workflows/*.yaml"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": ".config/lint/actions/zizmor.yml",
+      "id": "ACTION_ZIZMOR",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "ansible/**/*.yml",
+        "ansible/**/*.yaml",
+        ".ansible/**/*.yml",
+        ".ansible/**/*.yaml"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/ansible/ansible-lint.yml",
+      "id": "ANSIBLE_ANSIBLE_LINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/arm/arm-ttk.psd1",
+      "id": "ARM_ARM_TTK",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "BASH_EXEC",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/shell/shellcheckrc",
+      "id": "BASH_SHELLCHECK",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "BASH_SHFMT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "BICEP_BICEP_LINTER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/clojure/cljstyle.edn",
+      "id": "CLOJURE_CLJSTYLE",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/clojure/.clj-kondo/config.edn",
+      "id": "CLOJURE_CLJ_KONDO",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/cloudformation/cfnlint.yml",
+      "id": "CLOUDFORMATION_CFN_LINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/coffee/coffeelint.json",
+      "id": "COFFEE_COFFEELINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/copypaste/jscpd.json",
+      "id": "COPYPASTE_JSCPD",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/cpp/.clang-format",
+      "id": "CPP_CLANG_FORMAT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.cpp",
+        "**/*.hpp"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "CPP_CPPCHECK",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "CPP_CPPLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "CSHARP_CSHARPIER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "compatibility-only",
+      "configuration": null,
+      "id": "CSHARP_DOTNET_FORMAT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "CSHARP_ROSLYNATOR",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/css/stylelint.json",
+      "id": "CSS_STYLELINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/cpp/.clang-format",
+      "id": "C_CLANG_FORMAT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.c",
+        "**/*.h"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "C_CPPCHECK",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "C_CPPLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/dart/analysis_options.yaml",
+      "id": "DART_DARTANALYZER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/dockerfile/hadolint.yaml",
+      "id": "DOCKERFILE_HADOLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/editorconfig/editorconfig-checker.json",
+      "id": "EDITORCONFIG_EDITORCONFIG_CHECKER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.env"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "ENV_DOTENV_LINTER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/gherkin/gherkin-lint.json",
+      "id": "GHERKIN_GHERKIN_LINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "go.mod",
+        "**/*.go"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": ".config/lint/go/golangci-lint.yml",
+      "id": "GO_GOLANGCI_LINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/go/revive.toml",
+      "id": "GO_REVIVE",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/graphql/.graphql-schema-linterrc",
+      "id": "GRAPHQL_GRAPHQL_SCHEMA_LINTER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/groovy/.groovylintrc.json",
+      "id": "GROOVY_NPM_GROOVY_LINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.html",
+        "**/*.htm"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": null,
+      "id": "HTML_DJLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/html/htmlhint.json",
+      "id": "HTML_HTMLHINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/javascript/eslint.config.mjs",
+      "id": "JAVASCRIPT_ES",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/javascript/prettier.config.mjs",
+      "id": "JAVASCRIPT_PRETTIER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "compatibility-only",
+      "configuration": null,
+      "id": "JAVASCRIPT_STANDARD",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/java/checkstyle/checkstyle.xml",
+      "id": "JAVA_CHECKSTYLE",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/java/pmd/java-pmd-ruleset.xml",
+      "id": "JAVA_PMD",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/json/jsonlint.json",
+      "id": "JSON_JSONLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/json/.npmpackagejsonlintrc.json",
+      "id": "JSON_NPM_PACKAGE_JSON_LINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/javascript/prettier.config.mjs",
+      "id": "JSON_PRETTIER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.json"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/yaml/.v8rrc.yml",
+      "id": "JSON_V8R",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "disabled-deferred",
+      "configuration": ".config/lint/javascript/eslint.config.mjs",
+      "id": "JSX_ESLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "KOTLIN_DETEKT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "KOTLIN_KTLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/Chart.yaml"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": null,
+      "id": "KUBERNETES_HELM",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "kubernetes/**/*.yml",
+        "kubernetes/**/*.yaml"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": null,
+      "id": "KUBERNETES_KUBECONFORM",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/Chart.yaml",
+        "kubernetes/**/*.yml",
+        "kubernetes/**/*.yaml"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": null,
+      "id": "KUBERNETES_KUBESCAPE",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/latex/.chktexrc",
+      "id": "LATEX_CHKTEX",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/lua/.luacheckrc",
+      "id": "LUA_LUACHECK",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "LUA_STYLUA",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/markdown/.markdownlint.json",
+      "id": "MARKDOWN_MARKDOWNLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "compatibility-only",
+      "configuration": null,
+      "id": "MARKDOWN_MARKDOWN_TABLE_FORMATTER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.md"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": ".config/lint/markdown/.rumdl.toml",
+      "id": "MARKDOWN_RUMDL",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "PERL_PERLCRITIC",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/php/phpcs.xml",
+      "id": "PHP_PHPCS",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "PHP_PHPCSFIXER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/php/.phplint.yml",
+      "id": "PHP_PHPLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/php/phpstan.neon.dist",
+      "id": "PHP_PHPSTAN",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/php/psalm.xml",
+      "id": "PHP_PSALM",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/powershell/powershell-psscriptanalyzer.psd1",
+      "id": "POWERSHELL_POWERSHELL",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/powershell/powershell-formatter.psd1",
+      "id": "POWERSHELL_POWERSHELL_FORMATTER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/protobuf/.protolintrc.yml",
+      "id": "PROTOBUF_PROTOLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/python/.bandit.yml",
+      "id": "PYTHON_BANDIT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "selected"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "compatibility-only",
+      "configuration": ".config/lint/python/pyproject.toml",
+      "id": "PYTHON_BLACK",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "compatibility-only",
+      "configuration": ".config/lint/python/.flake8",
+      "id": "PYTHON_FLAKE8",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "compatibility-only",
+      "configuration": ".config/lint/python/.isort.cfg",
+      "id": "PYTHON_ISORT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/python/.mypy.ini",
+      "id": "PYTHON_MYPY",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.ipynb"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": ".config/lint/python/.mypy.ini",
+      "id": "PYTHON_NBQA_MYPY",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/python/.pylintrc",
+      "id": "PYTHON_PYLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/python/pyrightconfig.json",
+      "id": "PYTHON_PYRIGHT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/python/ruff.toml",
+      "id": "PYTHON_RUFF",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.py",
+        "**/*.pyi",
+        "**/*.ipynb"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/python/ruff.toml",
+      "id": "PYTHON_RUFF_FORMAT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "RAKU_RAKU",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "complete-repository"
+      ],
+      "classification": "universal-default",
+      "configuration": ".config/security/gitleaks/.gitleaks.toml",
+      "id": "REPOSITORY_BETTERLEAKS",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "selected"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "infrastructure-as-code"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/security/checkov/.checkov.yml",
+      "id": "REPOSITORY_CHECKOV",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "selected"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "disabled-deferred",
+      "configuration": ".config/security/devskim/.devskim.json",
+      "id": "REPOSITORY_DEVSKIM",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "REPOSITORY_DUSTILOCK",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "selected",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "disabled-deferred",
+      "configuration": null,
+      "id": "REPOSITORY_GIT_DIFF",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "dependency-manifests"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/security/grype/.grype.yaml",
+      "id": "REPOSITORY_GRYPE",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "selected",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "complete-repository"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": null,
+      "id": "REPOSITORY_KINGFISHER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/repo/.ls-lint.yml",
+      "id": "REPOSITORY_LS_LINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "dependency-manifests"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "REPOSITORY_OSV_SCANNER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "selected",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "complete-repository"
+      ],
+      "classification": "universal-default",
+      "configuration": ".config/security/secretlint/.secretlintrc.json",
+      "id": "REPOSITORY_SECRETLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "selected"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "source-files"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": ".config/security/semgrep/semgrep.yml",
+      "id": "REPOSITORY_SEMGREP",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "dependency-manifests"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/security/syft/.syft.yaml",
+      "id": "REPOSITORY_SYFT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "selected",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "complete-repository"
+      ],
+      "classification": "universal-default",
+      "configuration": ".config/security/trivy/trivy.yaml",
+      "id": "REPOSITORY_TRIVY",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "selected",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "selected"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "dependency-manifests"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/security/trivy/trivy-sbom.yaml",
+      "id": "REPOSITORY_TRIVY_SBOM",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "selected",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/security/trufflehog/.trufflehog.yml",
+      "id": "REPOSITORY_TRUFFLEHOG",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "selected"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "ROBOTFRAMEWORK_ROBOCOP",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/rst/.rstcheck.cfg",
+      "id": "RST_RSTCHECK",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "RST_RSTFMT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "RST_RST_LINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/ruby/.rubocop.yml",
+      "id": "RUBY_RUBOCOP",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/rust/.clippy.toml",
+      "id": "RUST_CLIPPY",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/r/.lintr",
+      "id": "R_LINTR",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/salesforce/code-analyzer.yml",
+      "id": "SALESFORCE_CODE_ANALYZER_APEX",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "SALESFORCE_CODE_ANALYZER_AURA",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "SALESFORCE_CODE_ANALYZER_FLOW",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "SALESFORCE_CODE_ANALYZER_LWC",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/scala/.scalafix.conf",
+      "id": "SCALA_SCALAFIX",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "SNAKEMAKE_LINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/snakemake/.snakefmt.toml",
+      "id": "SNAKEMAKE_SNAKEFMT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.md",
+        "**/*.rst",
+        "**/*.txt"
+      ],
+      "classification": "disabled-deferred",
+      "configuration": ".config/lint/prose/spell/.codespellrc",
+      "id": "SPELL_CODESPELL",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/prose/spell/cspell.megalinter.json",
+      "id": "SPELL_CSPELL",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/prose/spell/lychee.toml",
+      "id": "SPELL_LYCHEE",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/prose/.proselintrc",
+      "id": "SPELL_PROSELINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/prose/.vale.ini",
+      "id": "SPELL_VALE",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/sql/.sqlfluff.ini",
+      "id": "SQL_SQLFLUFF",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/swift/.swiftlint.yml",
+      "id": "SWIFT_SWIFTLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/tekton/.tektonlintrc.yaml",
+      "id": "TEKTON_TEKTON_LINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.tf",
+        "**/*.tfvars"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "TERRAFORM_TERRAFORM_FMT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "TERRAFORM_TERRAGRUNT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/terraform/.tflint.hcl",
+      "id": "TERRAFORM_TFLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/javascript/eslint.config.mjs",
+      "id": "TSX_ESLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/javascript/eslint.config.mjs",
+      "id": "TYPESCRIPT_ES",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/javascript/prettier.config.mjs",
+      "id": "TYPESCRIPT_PRETTIER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "compatibility-only",
+      "configuration": null,
+      "id": "TYPESCRIPT_STANDARD",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "VBDOTNET_DOTNET_FORMAT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": null,
+      "id": "XML_XMLLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/javascript/prettier.config.mjs",
+      "id": "YAML_PRETTIER",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [
+        "**/*.yml",
+        "**/*.yaml"
+      ],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/yaml/.v8rrc.yml",
+      "id": "YAML_V8R",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "disabled_by_profile",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": [],
+      "classification": "adaptive-profile-specific",
+      "configuration": ".config/lint/yaml/.yamllint.yml",
+      "id": "YAML_YAMLLINT",
+      "owner": "egolint",
+      "policy_source": ".config/megalinter/policy.yml",
+      "profiles": {
+        "dependency-debt": "disabled_by_profile",
+        "fast": "selected",
+        "holistic": "selected",
+        "security": "disabled_by_profile"
+      },
+      "provider": "megalinter",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": []
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".pre-commit-config.yaml",
+      "declared_state": "enabled",
+      "id": "addlicense",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "buf.yaml",
+            "**/buf.yaml"
+          ],
+          [
+            "**/*.proto"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": null,
+      "declared_state": "conditional",
+      "id": "buf",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "Cargo.toml",
+            "**/Cargo.toml"
+          ],
+          [
+            "src/**/*.rs"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".config/lint/rust/deny.toml",
+      "declared_state": "conditional",
+      "id": "cargo-deny",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": []
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".config/lint/commits/commitlint.emoji.config.cjs",
+      "declared_state": "enabled",
+      "id": "commitlint",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "pyproject.toml"
+          ],
+          [
+            "src/**/*.py"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": null,
+      "declared_state": "conditional",
+      "id": "complexipy",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "policy/**/*.rego",
+            "**/policy/**/*.rego"
+          ],
+          [
+            "policy-inputs/**/*.json",
+            "policy-inputs/**/*.yml",
+            "policy-inputs/**/*.yaml"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".config/lint/rego/conftest.toml",
+      "declared_state": "conditional",
+      "id": "conftest",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "pyproject.toml"
+          ],
+          [
+            "src/**/*.py"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": null,
+      "declared_state": "conditional",
+      "id": "deptry",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            ".secrets.baseline"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".secrets.baseline",
+      "declared_state": "enabled",
+      "id": "detect-secrets",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "go.mod",
+            "**/go.mod"
+          ],
+          [
+            "**/*.go"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": null,
+      "declared_state": "conditional",
+      "id": "govulncheck",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "pyproject.toml"
+          ],
+          [
+            "src/**/*.py"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".config/lint/python/complementary.toml",
+      "declared_state": "conditional",
+      "id": "interrogate",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "Gemfile",
+            ".ruby-version",
+            "*.gemspec"
+          ],
+          [
+            ".egolint/json-skooma.json"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": null,
+      "declared_state": "conditional",
+      "id": "json-skooma",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "package.json",
+            "**/package.json"
+          ],
+          [
+            "src/**/*.js",
+            "src/**/*.jsx",
+            "src/**/*.ts",
+            "src/**/*.tsx"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".config/lint/javascript/knip.json",
+      "declared_state": "conditional",
+      "id": "knip",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "**/*.tex",
+            "**/*.sty",
+            "**/*.cls",
+            "**/*.bib"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".config/lint/latex/latexindent.yml",
+      "declared_state": "conditional",
+      "id": "latexindent",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "**/*.rego"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".config/lint/rego/regal.yml",
+      "declared_state": "conditional",
+      "id": "regal",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "REUSE.toml"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": "REUSE.toml",
+      "declared_state": "enabled",
+      "id": "reuse",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "**/*.toml"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".config/tombi.toml",
+      "declared_state": "enabled",
+      "id": "tombi",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": []
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".typos.toml",
+      "declared_state": "enabled",
+      "id": "typos",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "**/openapi*.yml",
+            "**/openapi*.yaml",
+            "**/openapi*.json",
+            "**/asyncapi*.yml",
+            "**/asyncapi*.yaml"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".config/lint/api/spectral.yaml",
+      "declared_state": "conditional",
+      "id": "vacuum",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "applicability": {
+        "marker_groups": [
+          [
+            "pyproject.toml"
+          ],
+          [
+            "src/**/*.py"
+          ]
+        ]
+      },
+      "classification": "native-adapter-only",
+      "configuration": ".config/lint/python/complementary.toml",
+      "declared_state": "conditional",
+      "id": "vulture",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/complementary-tools.json",
+      "provider": "native-catalog",
+      "qualification": "declared-not-executed"
+    },
+    {
+      "classification": "deprecated",
+      "id": "API_SPECTRAL",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "CREDENTIALS_SECRETLINT",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "CSS_SCSS_LINT",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "DOCKERFILE_DOCKERFILELINT",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "GIT_GIT_DIFF",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "JSON_ESLINT_PLUGIN_JSONC",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "KUBERNETES_KUBEVAL",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "LUA_SELENE",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "MAKEFILE_CHECKMAKE",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "MARKDOWN_MARKDOWN_LINK_CHECK",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "MARKDOWN_REMARK_LINT",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "OPENAPI_SPECTRAL",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "PHP_BUILTIN",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "PUPPET_PUPPET_LINT",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "REPOSITORY_GITLEAKS",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "REPOSITORY_GOODCHECK",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "REPOSITORY_KICS",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "SALESFORCE_LIGHTNING_FLOW_SCANNER",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "SALESFORCE_SFDX_SCANNER_APEX",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "SALESFORCE_SFDX_SCANNER_AURA",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "SALESFORCE_SFDX_SCANNER_LWC",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "SPELL_MISSPELL",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "SQL_SQL_LINT",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "SQL_TSQLLINT",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "TERRAFORM_CHECKOV",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "TERRAFORM_KICS",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    },
+    {
+      "classification": "deprecated",
+      "id": "TERRAFORM_TERRASCAN",
+      "owner": "oxsecurity/megalinter",
+      "policy_source": ".config/megalinter/v10-catalog.json",
+      "provider": "upstream-history",
+      "qualification": "removed-not-executable"
+    }
+  ]
+}

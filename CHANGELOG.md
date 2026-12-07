@@ -7,6 +7,8 @@ use Semantic Versioning once its public contracts stabilize.
 
 ### Added
 
+- Immutable policy-corpus provenance and owned asset inventory, thin polyglot consumer guidance, and
+  exact single-tool selection through `--only-linter`.
 - Canonical formatter ownership, generated editor and staged-check projections, safe local previews,
   and actual pinned Biome checks for declared package formatting.
 - Manual release requests bound to exact reviewed main, a successful rehearsal and matching
@@ -26,6 +28,8 @@ use Semantic Versioning once its public contracts stabilize.
 
 ### Fixed
 
+- Keep self-consumer exceptions out of reusable image policy and route tool-specific fix tasks
+  through isolated, reviewable previews.
 - Align adaptive plans with actual native execution, authorized network checks, typed project
   metadata, and bounded input discovery.
 - Require complete producing-executable evidence for reviewed ratchet baselines and preserve

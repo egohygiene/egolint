@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "owner": "egohygiene/egolint",
+  "purpose": "EgoLint's source profiles are its own consumer configuration. Remove these self-only exceptions when producing the reusable image policy.",
+  "profile_overrides": {
+    "FILTER_REGEX_EXCLUDE": "(?x)( (?:^|/)(?:\\.reports|node_modules|vendor|generated|build|dist|coverage|\\.cache)/ | \\.(?:db|sqlite|sqlite3|7z|gz|jar|rar|tar|tgz|war|zip)$ | \\.min\\.[^/]+$ )",
+    "SPELL_CSPELL_FILE_EXTENSIONS": [
+      ".md",
+      ".rst",
+      ".txt"
+    ],
+    "ENV_DOTENV_LINTER_FILTER_REGEX_EXCLUDE": "(^|/)(node_modules|vendor|build|dist|coverage|generated|\\.cache|\\.reports)/",
+    "JSON_V8R_FILTER_REGEX_EXCLUDE": "(^|/)(node_modules|vendor|build|dist|coverage|generated|\\.cache|\\.reports)/",
+    "SPELL_CODESPELL_FILTER_REGEX_EXCLUDE": "(^|/)(node_modules|vendor|build|dist|coverage|generated|\\.cache|\\.reports)/",
+    "TERRAFORM_TERRAFORM_FMT_FILTER_REGEX_EXCLUDE": "(^|/)(node_modules|vendor|build|dist|coverage|generated|\\.cache|\\.reports)/",
+    "SQL_SQLFLUFF_FILTER_REGEX_EXCLUDE": "(^|/)(node_modules|vendor|build|dist|coverage|generated|\\.cache|\\.reports)/"
+  },
+  "profile_remove": [
+    "SPELL_CSPELL_FILTER_REGEX_INCLUDE",
+    "JSON_NPM_PACKAGE_JSON_LINT_FILTER_REGEX_EXCLUDE"
+  ],
+  "native_exceptions": {
+    ".config/lint/python/ruff.toml": "Remove the source consumer's entire lint.per-file-ignores table and negative-fixture exclusion. Repositories may deliberately add their own justified exceptions.",
+    ".config/lint/python/.mypy.ini": "Remove EgoLint negative-fixture and tests/__init__.py exclusions.",
+    ".config/lint/javascript/knip.json": "Remove the source consumer's tests/fixtures exclusion; package-aware native execution still owns its actual entry/project selection.",
+    ".config/lint/rego/regal.yml": "Remove the source consumer's tests/fixtures/negative exclusion.",
+    ".markdownlintignore": "Remove EgoLint continuity/context and fixture exclusions; retain common dependency/cache/output exclusions.",
+    ".config/lint/markdown/.rumdl.toml": "Remove the EgoLint negative-fixture exception; consumer tests must remain in ordinary scan scope.",
+    ".config/security/gitleaks/.gitleaks.toml": "Remove the EgoLint negative-fixture exception; consumer tests must remain in ordinary scan scope.",
+    ".config/security/secretlint/.secretlintignore": "Remove the EgoLint negative-fixture exception; consumer tests must remain in ordinary scan scope.",
+    ".config/security/trufflehog/.trufflehogignore": "Remove the EgoLint negative-fixture exception; consumer tests must remain in ordinary scan scope.",
+    ".config/lint/javascript/biome.package-quality.json": "Remove exact EgoLint generated repository-presentation schema exclusions; consumer-authored schemas remain in scope."
+  }
+}

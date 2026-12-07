@@ -1,0 +1,5 @@
+.reports/
+target/
+node_modules/
+vendor/
+generated/
