@@ -7,8 +7,8 @@ compares a public Rust API against an explicitly selected previous release. Neit
 publication.
 
 Holistic Cargo runs also select [Cargo Machete](cargo-machete.md), which has its own explicit setup
-step. For an API-only invocation, add `--only-linter CARGO_SEMVER_CHECKS` alongside the comparison
-input.
+step. Add `--disable-linter CARGO_MACHETE` when explicitly omitting dependency-usage analysis; the
+other selected checks retain their normal behavior.
 
 The adapter is excluded from the default fast profile. It selects only for local,
 `workflow_dispatch`, or release invocation, with a selected Cargo project and an explicit comparison

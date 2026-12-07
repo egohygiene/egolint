@@ -625,3 +625,91 @@ fn actual_provider_supports_explicit_library_name_independent_of_package_name() 
     assert_eq!(cli(root.path(), &[]).status.code(), Some(0));
     assert_eq!(state(root.path()), "passed");
 }
+
+#[test]
+#[ignore = "requires separately provisioned SHA-pinned cargo-semver-checks0.52.0 in PATH"]
+fn actual_provider_api_only_lint_creates_fresh_reports_without_machete() {
+    let root = consumer("breaking");
+    let mut disabled: Vec<_> = egolint::capabilities::CapabilityRegistry::built_in()
+        .unwrap()
+        .capabilities
+        .into_iter()
+        .filter(|tool| tool.provider == "megalinter")
+        .map(|tool| tool.id)
+        .collect();
+    disabled.push("CARGO_MACHETE".to_owned());
+    write(
+        root.path(),
+        "config.toml",
+        format!("config-version = 1\n[capabilities]\ndisable = {disabled:?}\n"),
+    );
+    commit(root.path());
+    descriptor(root.path(), "breaking");
+    let report_directory = root.path().join(".reports/egolint");
+    assert!(!report_directory.exists());
+    let tracked_tree = git(root.path(), &["write-tree"]);
+    let tracked_bytes: Vec<_> = ["Cargo.toml", "src/lib.rs", ".gitignore", "config.toml"]
+        .into_iter()
+        .map(|path| (path, std::fs::read(root.path().join(path)).unwrap()))
+        .collect();
+
+    // Engine tools and Machete are explicitly disabled; native policy remains.
+    // No command double supplies findings: the SHA-pinned real provider runs.
+    let output = Command::new(env!("CARGO_BIN_EXE_egolint"))
+        .arg("--workspace")
+        .arg(root.path())
+        .args([
+            "--config",
+            "config.toml",
+            "lint",
+            "--profile",
+            "holistic",
+            "--cargo-semver-checks",
+            "evidence/comparison.json",
+        ])
+        .env_remove("CI")
+        .env_remove("GITHUB_EVENT_NAME")
+        .output()
+        .unwrap();
+    assert_eq!(
+        output.status.code(),
+        Some(1),
+        "{}\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    assert_eq!(state(root.path()), "findings");
+    let run: Value =
+        serde_json::from_slice(&std::fs::read(report_directory.join("run.json")).unwrap()).unwrap();
+    assert_eq!(run["status"], "findings");
+    assert_eq!(run["completeness"], "normalized");
+    let tools = run["tool_results"].as_array().unwrap();
+    let semver = tools
+        .iter()
+        .find(|tool| tool["tool_id"] == "CARGO_SEMVER_CHECKS")
+        .unwrap();
+    assert_eq!(semver["status"], "failed_findings");
+    assert!(tools.iter().all(|tool| tool["tool_id"] != "CARGO_MACHETE"));
+    assert!(!report_directory.join("cargo-machete.json").exists());
+    assert!(!report_directory.join("mega-linter-adapter.log").exists());
+    let focused_bytes = std::fs::read(report_directory.join("rust-semver.json")).unwrap();
+    let focused_sha = format!("{:x}", Sha256::digest(focused_bytes));
+    assert!(
+        semver["evidence"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|evidence| {
+                evidence["path"] == ".reports/egolint/rust-semver.json"
+                    && evidence["sha256"] == focused_sha
+            })
+    );
+    let sarif = std::fs::read_to_string(report_directory.join("egolint.sarif")).unwrap();
+    assert!(sarif.contains("function_missing"));
+    assert!(sarif.contains("rust-semver.json"));
+    assert_eq!(git(root.path(), &["write-tree"]), tracked_tree);
+    for (path, bytes) in tracked_bytes {
+        assert_eq!(std::fs::read(root.path().join(path)).unwrap(), bytes);
+    }
+    assert!(git(root.path(), &["status", "--porcelain"]).is_empty());
+}
