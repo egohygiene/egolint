@@ -1,0 +1,11 @@
+# Copyright 2026 Ego Hygiene
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "fixture_generated_code"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+prost = "0.14"

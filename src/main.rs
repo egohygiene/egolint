@@ -357,6 +357,7 @@ enum SchemaKind {
     IssueTitleProposal,
     CapabilityRegistry,
     CapabilityDecision,
+    CargoMacheteReport,
     Baseline,
     Enforcement,
 }
@@ -872,6 +873,33 @@ fn begin_native_run(
     config_path: Option<&Path>,
     arguments: &RunArgs,
 ) -> Result<(), EgolintError> {
+    // A provider review document is an input capability, never a managed output.
+    // Protect it and any declared local evidence before stale report cleanup.
+    let review = Path::new(egolint::cargo_machete::REVIEW_FILE);
+    protect_report_input(workspace, review)?;
+    protect_report_input(workspace, Path::new("Cargo.toml"))?;
+    let review_path = workspace.join(review);
+    if review_path.symlink_metadata().is_ok_and(|metadata| {
+        metadata.is_file()
+            && !metadata.file_type().is_symlink()
+            && metadata.len() <= 4 * 1024 * 1024
+    }) {
+        if let Ok(bytes) = std::fs::read(&review_path) {
+            if let Ok(value) = serde_json::from_slice::<serde_json::Value>(&bytes) {
+                for record in value["exceptions"].as_array().into_iter().flatten() {
+                    if let Some(evidence) = record["evidence"]
+                        .as_str()
+                        .filter(|s| !s.starts_with("https://"))
+                    {
+                        protect_report_input(
+                            workspace,
+                            Path::new(evidence.split('#').next().unwrap_or("")),
+                        )?;
+                    }
+                }
+            }
+        }
+    }
     let inputs = arguments
         .repository_contracts
         .iter()
@@ -889,6 +917,20 @@ fn begin_native_run(
         )
         .collect::<Vec<_>>();
     begin_report_run(workspace, config_path, &inputs)
+}
+
+fn execute_selected_engine(plan: &ExecutionPlan) -> Result<(Option<i32>, bool), EgolintError> {
+    let selected = plan.view.capabilities.is_empty()
+        || plan.view.capabilities.iter().any(|capability| {
+            capability.provider == "megalinter"
+                && capability.state == egolint::capabilities::CapabilityState::Selected
+        });
+    if selected {
+        Ok((plan.execute()?.code(), true))
+    } else {
+        plan.prepare_report_directory()?;
+        Ok((Some(0), false))
+    }
 }
 
 fn execute_lint(
@@ -914,16 +956,7 @@ fn execute_lint(
     // from selecting a different contract for post-processing.
     let native = evaluate_native(workspace, arguments, &plan)?;
     let mut suppressions = load_suppressions(workspace, arguments)?;
-    let engine_selected = plan.view.capabilities.is_empty()
-        || plan.view.capabilities.iter().any(|c| {
-            c.provider == "megalinter"
-                && c.state == egolint::capabilities::CapabilityState::Selected
-        });
-    let status = if engine_selected {
-        plan.execute()?.code()
-    } else {
-        Some(0)
-    };
+    let (status, engine_selected) = execute_selected_engine(&plan)?;
     plan.validate_report_path()?;
 
     let adapter = normalize_workspace(workspace, plan.view.profile)?;
@@ -932,6 +965,7 @@ fn execute_lint(
         .map_or_else(Vec::new, |normalized| normalized.tool_results.clone());
     let mut findings = native.findings;
     let formatting_failed = evaluate_formatting(&plan, &mut tool_results, &mut findings);
+    let machete_failed = evaluate_machete(&plan, &mut tool_results, &mut findings)?;
     let structural_tool = evaluate_structural(&plan, &mut findings)?;
     let mut evidence = native.evidence;
     let continuity_report = native.continuity_report;
@@ -953,7 +987,7 @@ fn execute_lint(
     if !matches!(status, Some(exit_code::CLEAN | exit_code::FINDINGS)) {
         completeness = ReportCompleteness::Partial;
     }
-    if formatting_failed {
+    if formatting_failed || machete_failed {
         completeness = ReportCompleteness::Partial;
     }
     add_runtime_failure(status, &mut tool_results);
@@ -1020,6 +1054,38 @@ fn evaluate_formatting(
     failed
 }
 
+fn evaluate_machete(
+    plan: &ExecutionPlan,
+    tools: &mut Vec<ToolResult>,
+    findings: &mut Vec<Finding>,
+) -> Result<bool, EgolintError> {
+    use sha2::{Digest, Sha256};
+    let Some(mut result) = plan.run_cargo_machete() else {
+        return Ok(false);
+    };
+    plan.validate_report_path()?;
+    let target = plan.report_path().join(egolint::cargo_machete::REPORT_FILE);
+    egolint::sarif::write_json_atomic(&serde_json::to_value(&result.report)?, &target)?;
+    let bytes = std::fs::read(&target).map_err(|source| EgolintError::Filesystem {
+        path: target,
+        source,
+    })?;
+    result.tool.evidence.push(EvidenceReference {
+        schema_version: 1,
+        kind: EvidenceKind::AdapterReport,
+        path: PathBuf::from(".reports/egolint/cargo-machete.json"),
+        sha256: Some(format!("{:x}", Sha256::digest(bytes))),
+        description: Some(result.report.reason),
+    });
+    let failed = !matches!(
+        result.tool.status,
+        ToolStatus::Passed | ToolStatus::PassedWithWarnings | ToolStatus::NotApplicable
+    );
+    findings.extend(result.findings);
+    tools.push(result.tool);
+    Ok(failed)
+}
+
 fn execute_validate(
     workspace: &Path,
     config_path: Option<&Path>,
@@ -1056,6 +1122,8 @@ fn execute_validate(
     let native = evaluate_native(workspace, arguments, &plan)?;
     let mut findings = native.findings;
     let structural_tool = evaluate_structural(&plan, &mut findings)?;
+    let mut tool_results = Vec::new();
+    let machete_failed = evaluate_machete(&plan, &mut tool_results, &mut findings)?;
     let continuity_report = native.continuity_report;
     let continuity_rollout = native.continuity_rollout;
     let intelligence_report = native.intelligence_report;
@@ -1069,7 +1137,6 @@ fn execute_validate(
         &mut suppressions,
         arguments.evaluation_date.as_deref(),
     )?;
-    let mut tool_results = Vec::new();
     add_native_tool_results(
         &mut tool_results,
         &findings,
@@ -1090,7 +1157,18 @@ fn execute_validate(
         findings,
         suppressions,
         native.evidence,
-        ReportCompleteness::Normalized,
+        if machete_failed
+            || (plan.view.profile == Profile::DependencyDebt
+                && plan
+                    .view
+                    .capabilities
+                    .iter()
+                    .any(|cap| cap.reason == "not_executed_by_native_validation"))
+        {
+            ReportCompleteness::Partial
+        } else {
+            ReportCompleteness::Normalized
+        },
     )?;
     apply_adoption(
         workspace,
@@ -1102,7 +1180,7 @@ fn execute_validate(
     write_run_outputs(
         &plan,
         &report,
-        false,
+        plan.view.profile == Profile::DependencyDebt,
         continuity_report.as_ref(),
         intelligence_report.as_ref(),
         presentation_report.as_ref(),
@@ -2020,6 +2098,9 @@ fn print_schema(kind: SchemaKind) -> Result<(), EgolintError> {
         }
         SchemaKind::CapabilityDecision => {
             schemars::schema_for!(egolint::capabilities::CapabilityDecision)
+        }
+        SchemaKind::CargoMacheteReport => {
+            schemars::schema_for!(egolint::cargo_machete::MacheteReport)
         }
         SchemaKind::Baseline => schemars::schema_for!(egolint::enforcement::Baseline),
         SchemaKind::Enforcement => schemars::schema_for!(egolint::enforcement::EnforcementDecision),

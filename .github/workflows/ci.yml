@@ -140,6 +140,7 @@ jobs:
             plan \
             report \
             capability-registry \
+            cargo-machete-report \
             capability-decision \
             baseline \
             enforcement \

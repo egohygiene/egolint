@@ -197,6 +197,23 @@ def build_inventory(root: Path, ledger: dict[str, Any]) -> dict[str, Any]:
         }
         for identifier in catalog["removed_linters"]
     )
+    for pin in sorted((root / ".config/toolchain").glob("*.v1.json")):
+        provider = read_json(root, pin.relative_to(root))
+        if "id" not in provider:
+            continue
+        tools.append(
+            {
+                "id": provider["id"],
+                "provider": "host-adapter",
+                "classification": "native-adapter-only",
+                "owner": provider.get("owner", "egolint"),
+                "policy_source": pin.relative_to(root).as_posix(),
+                "configuration": pin.relative_to(root).as_posix(),
+                "version": provider["version"],
+                "profiles": provider.get("profiles", []),
+                "qualification": "declared-not-executed",
+            }
+        )
     migrated = {}
     for entry in ledger["files"]:
         if entry["canonical_path"]:
@@ -222,6 +239,11 @@ def build_inventory(root: Path, ledger: dict[str, Any]) -> dict[str, Any]:
     for optional in (".config/formatters/ownership.v1.json", "egolint.formatters.json"):
         if local_path(root, optional).is_file():
             paths.add(optional)
+    paths.update(
+        p.relative_to(root).as_posix() for p in (root / ".config/toolchain").glob("*.v1.json")
+    )
+    if (root / "scripts/install_cargo_machete.py").is_file():
+        paths.add("scripts/install_cargo_machete.py")
     assets = []
     for path in sorted(paths):
         content = local_path(root, path).read_bytes()

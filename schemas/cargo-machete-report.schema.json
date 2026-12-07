@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MacheteReport",
+  "description": "Source-bound native observation. A host source result is not an image qualification.",
+  "type": "object",
+  "properties": {
+    "cargo_executed": {
+      "type": "boolean"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/DependencyObservation"
+      }
+    },
+    "duration_ms": {
+      "type": "integer",
+      "format": "uint64",
+      "minimum": 0
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ReviewedException"
+      }
+    },
+    "executable_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manifests": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "network_isolation": {
+      "type": "string"
+    },
+    "policy_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider_exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "int32"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "source_snapshot_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "$ref": "#/$defs/ToolStatus"
+    },
+    "tool_version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tool_version",
+    "status",
+    "reason",
+    "manifests",
+    "exceptions",
+    "dependencies",
+    "duration_ms",
+    "cargo_executed",
+    "network_isolation"
+  ],
+  "$defs": {
+    "DependencyObservation": {
+      "description": "Structured dependency evidence; consumers never need to parse the human diagnostic.",
+      "type": "object",
+      "properties": {
+        "dependency": {
+          "type": "string"
+        },
+        "fingerprint": {
+          "type": "string"
+        },
+        "manifest": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        },
+        "remediation": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        },
+        "tool_version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "manifest",
+        "dependency",
+        "tool_version",
+        "rule",
+        "remediation",
+        "fingerprint"
+      ]
+    },
+    "ReviewedException": {
+      "description": "Supplied review evidence for one exact native metadata exception.",
+      "type": "object",
+      "properties": {
+        "dependency": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "manifest": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": "string"
+        },
+        "reviewed_by": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "manifest",
+        "dependency",
+        "reason",
+        "evidence",
+        "reviewed_by",
+        "reviewed_at"
+      ]
+    },
+    "ToolStatus": {
+      "description": "Precise normalized state for one tool.",
+      "oneOf": [
+        {
+          "description": "Selected but not yet executed.",
+          "type": "string",
+          "const": "selected"
+        },
+        {
+          "description": "Not relevant to the inspected repository.",
+          "type": "string",
+          "const": "not_applicable"
+        },
+        {
+          "description": "Excluded by the selected profile.",
+          "type": "string",
+          "const": "disabled_by_profile"
+        },
+        {
+          "description": "Deliberately disabled by policy configuration.",
+          "type": "string",
+          "const": "disabled_by_configuration"
+        },
+        {
+          "description": "Selected but absent from the adapter image.",
+          "type": "string",
+          "const": "missing_from_image"
+        },
+        {
+          "description": "Tool configuration could not be loaded.",
+          "type": "string",
+          "const": "configuration_error"
+        },
+        {
+          "description": "Completed without findings or warnings.",
+          "type": "string",
+          "const": "passed"
+        },
+        {
+          "description": "Completed with nonblocking warnings.",
+          "type": "string",
+          "const": "passed_with_warnings"
+        },
+        {
+          "description": "Completed with lint findings.",
+          "type": "string",
+          "const": "failed_findings"
+        },
+        {
+          "description": "Failed to execute normally.",
+          "type": "string",
+          "const": "execution_error"
+        },
+        {
+          "description": "Exceeded its execution budget.",
+          "type": "string",
+          "const": "timed_out"
+        }
+      ]
+    }
+  }
+}

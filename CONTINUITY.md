@@ -7,18 +7,18 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T10:16:11Z"
+  updated_at: "2026-12-07T10:19:18Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Reconcile the approved sourced-shell research candidate against merged audit main.
+  purpose: Reconcile the approved Cargo Machete host adapter against merged research main.
   includes:
-    - Existing Suppression v1 decision, immutable Mantle role evidence and conditional migration
-      guidance.
-    - Nine actual native/Git/Bash controls without policy, fingerprint or maintained consumer
-      changes.
+    - Bounded Cargo selection and host capture, exact reviewed exceptions, normalized native/debt
+      evidence.
+    - Explicit pin-driven setup, future Dogfood prerequisites and generated-inventory formatter
+      ownership.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -31,63 +31,60 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - docs/shell-entrypoint-roles.md
-    - tests/shell_entrypoint_pipeline.rs
-    - tests/fixtures/shell-entrypoints/cases.v1.json
-    - tests/fixtures/shell-entrypoints/source-only.suppression.v1.json
-    - schemas/suppression.schema.json
+    - src/cargo_machete.rs
+    - src/cargo_projects.rs
+    - src/host_tools.rs
+    - .config/toolchain/cargo-machete.v1.json
+    - docs/cargo-machete.md
+    - tests/cargo_machete_pipeline.rs
+    - tests/cargo_source_pipeline.rs
+    - evidence/cargo-machete/qualification.v1.json
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/124
+    - https://github.com/egohygiene/egolint/issues/38
 work:
-  objective: Reconcile the approved sourced-shell research candidate against merged audit main.
+  objective: Reconcile the approved Cargo Machete host adapter against merged research main.
   success_conditions:
-    - Distinguish sourced, command and unknown roles through explicit evidence without automatic
-      exemptions.
-    - Keep the default executable rule and independent owner requirements unchanged.
-    - Prove exact exception selection, expiry, selector and source-content limitations honestly.
-    - Preserve release checks and conditional future Mantle adoption as independent scope.
+    - Select Cargo projects only in holistic/dependency-debt; keep heuristic findings advisory.
+    - Require exact reviewed ignores and preserve sources, lockfiles and process boundaries.
+    - Keep incomplete providers/output blocking and preserve separate Clippy/cargo-deny ownership.
+    - Provide reproducible source assets, fixture replay and explicit host/image limits.
   active_issue:
     provider: github
-    id: egohygiene/egolint#124
-    url: https://github.com/egohygiene/egolint/issues/124
+    id: egohygiene/egolint#38
+    url: https://github.com/egohygiene/egolint/issues/38
   next:
     kind: action
-    id: review-issue-124-draft
+    id: review-issue-38-draft
     description:
-      Merge this approved research candidate, then reconcile adapters131/132 and release handoff125;
-      prepare five new M4 drafts.
+      Merge this approved adapter, then132 and125, while the five M4 implementation drafts progress.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/124
+      - https://github.com/egohygiene/egolint/issues/38
       - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: 70da776ba52b62eac6cebc4c69a1a173ec4c6e36
+    revision: e7a4d8f8672ebf544f6b93a26656e0e48bb6ad37
     ref: refs/heads/main
-    verified_at: "2026-12-07T10:16:11.321141+00:00"
+    verified_at: "2026-12-07T10:19:18.733935+00:00"
   candidate:
-    branch: codex/124-shell-roles-dec7
+    branch: codex/38-cargo-machete-review-dec7
     revision: null
     pull_request:
       provider: github
-      id: egohygiene/egolint#130
-      url: https://github.com/egohygiene/egolint/pull/130
+      id: egohygiene/egolint#131
+      url: https://github.com/egohygiene/egolint/pull/131
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T10:16:11.321141+00:00"
-    default_branch_revision: 70da776ba52b62eac6cebc4c69a1a173ec4c6e36
+    observed_at: "2026-12-07T10:19:18.733935+00:00"
+    default_branch_revision: e7a4d8f8672ebf544f6b93a26656e0e48bb6ad37
     issue_state: open
     pull_request_state: draft
     notes:
-      Verified audit129 merged at70da776. Research130 is open atfbbf625 before this metadata
-      reconciliation;131,132 and125 remain open. User authorized all existing PR merges and the next
-      five M4 implementations.
+      Verified129 and130 merged; main is e7a4d8f. Adapter131 remains open at2e276a7 before this
+      reconciliation;132 and125 remain open. User authorized all existing PR merges.
   parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#131
-      url: https://github.com/egohygiene/egolint/pull/131
     - provider: github
       id: egohygiene/egolint#132
       url: https://github.com/egohygiene/egolint/pull/132
@@ -96,40 +93,44 @@ state:
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-07T10:16:11Z"
+  reviewed_at: "2026-12-07T10:19:18Z"
   reviewed_by: Codex
   evidence:
-    - command: Nine actual native/Git/Bash controls and independent replay
-      outcome: passed
-      notes:
-        "Earlier source-qualified proof atfbbf625: Narrow selected exceptions, unknown/command
-        findings, expiry/config errors, legacy fingerprints, unchanged source and seven release
-        checks are exercised. Same-path/mode content changes can still match the old fingerprint; no
-        automatic source-drift claim."
-      observed_at: "2026-12-07T00:54:19Z"
     - command:
-        Focused strict Clippy/format, 15 portability plus three suppression unit controls,
-        schema/style/link review
+        Rust1.85.1 formatting/strict all-target Clippy; 18 source/provider/Git/Bash controls with
+        ignored provider tests included
       outcome: passed
       notes:
-        "Earlier source-qualified proof atfbbf625: Suppression fixture matches the existing schema.
-        No runtime/catalog/schema policy behavior changes. Immutable Mantle README and
-        shell-entrypoint Git blobs independently match the guide."
-      observed_at: "2026-12-07T00:54:19Z"
+        "Earlier qualified source81d39cd/2e276a7: Fresh18 pass, including actual Machete plus an
+        explicit engine command double preserving JSON/SARIF/log/hash references, host-only lint
+        initialization and hook/filter/index preservation. Earlier24 existing integrations and10
+        focused/common units also passed."
+      observed_at: "2026-12-07T01:31:28Z"
+    - command:
+        Clean317-file crate compile/extracted18 controls; earlier eight Python setup/corpus
+        controls, real setup, formatting, corpus and28 native schemas
+      outcome: passed
+      notes:
+        "Earlier qualified source81d39cd/2e276a7: Crate
+        source81d39cd66778f487c0e44567d1623c01d640000f is clean and retains fixture assets. Earlier
+        byte-layout checks preserve JSON values and historical f6 receipt attribution; no image
+        execution is inferred."
+      observed_at: "2026-12-07T01:31:28Z"
     - command:
         Pinned handoff schema/formats and source-qualified12a57c6e native exact-main continuity
       outcome: passed
       notes:
-        Only continuity is reconciled; no runtime, policy, fixture or package change. Previous
-        native/package proof remains attributed to its original source.
-      observed_at: "2026-12-07T10:16:11Z"
+        Only continuity and ancestry are reconciled. Runtime/provider bytes, tests and original
+        receipts remain identical to the qualified candidate.
+      observed_at: "2026-12-07T10:19:18Z"
   environment_limitations:
-    - No maintained Mantle file/configuration change, initialization or adoption/requalification
-      occurred.
-    - Evidence digests are asserted provenance; current suppression fingerprints are not
-      source-content hashes.
-    - No new role registry, role schema, automatic chmod or generic evidence verifier is introduced.
-    - No hosted Actions, full-image, non-Linux, signing, publication or fleet qualification.
+    - The engine evidence-preservation control uses an explicit command double; it is not a
+      MegaLinter engine qualification.
+    - Only Linux x86_64 host0.10.1 is qualified; no OS network/descendant sandbox is claimed.
+    - Native-only debt evidence remains partial when engine scanners have not executed.
+    - Host byte costs and fixture timings are measured; image-size delta/full-image execution remain
+      unmeasured under issue5.
+    - No hosted Actions, non-Linux, signing, publication or fleet adoption qualification.
     - Continuity owner inputs remain draft/proposed and observe-only; PR125 remains separate.
 privacy:
   classification: public-repository
@@ -160,42 +161,41 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Reconcile the approved sourced-shell research candidate against merged audit main.
+Reconcile the approved Cargo Machete host adapter against merged research main.
 
 ## State snapshot
 
-At 2026-12-07T10:16:11.321141+00:00, main was `70da776ba52b62eac6cebc4c69a1a173ec4c6e36` and this
-issue was open. The candidate starts from `70da776ba52b62eac6cebc4c69a1a173ec4c6e36`; its containing
+At 2026-12-07T10:19:18.733935+00:00, main was `e7a4d8f8672ebf544f6b93a26656e0e48bb6ad37` and this
+issue was open. The candidate starts from `e7a4d8f8672ebf544f6b93a26656e0e48bb6ad37`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-The source-role guide records the reviewed exception decision in the existing suppression contract.
-Synthetic fixtures and native controls retain the unchanged default and independent owner/release
-requirements. No consumer policy is silently adopted.
+Add advisory Machete host coverage with bounded declarative Cargo selection, copied verified
+provider/source inputs, exact reviewed exceptions, truthful failure normalization and explicit
+setup. Reuse hardened Git inspection and avoid clean filters or optional index writes. Keep existing
+formatter/corpus owners consistent. Initialize the report boundary before engine/host execution;
+provider publication validates without clearing fresh engine reports or logs.
 
 ## Validation and review evidence
 
-Nine real native/Git/Bash controls and independent replay pass, alongside focused strict source
-checks and 18 existing unit controls. The actual source-content limitation is tested and documented;
-rule fingerprints are not described as file hashes.
+Fresh18 source/provider controls and strict Rust checks pass; the clean317-file crate compiles and
+replays18 controls from extraction. Earlier Python/schema/formatting checks remain attributed. Fresh
+exact-parent continuity is verified before updating the draft.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed blocker remains for research draft review. A future consumer must select its own
-reviewed exact exception and check current evidence; Mantle adoption is not performed here.
-Full-image/platform/release scope stays separate.
+No observed source blocker remains for draft review. Execution checkpoint3 retains an unmeasured
+image-cost portion; actual full-engine/platform/release qualification stays under issue5.
 
 ## Next dependency-ready work
 
-Merge this approved research candidate, then reconcile adapters131/132 and release handoff125;
-prepare five new M4 drafts.
+Merge this approved adapter, then132 and125, while the five M4 implementation drafts progress.
 
 ## Parallel changes and reconciliation
 
-Audit129 is merged. This approved130 candidate is being retargeted to main;131/132 follow in order
-and125 is the separately approved release documentation handoff. Five new M4 implementations remain
-isolated.
+Audit129 and research130 are merged. This approved131 candidate is retargeted to main;132 and125
+follow. Five M4 implementations remain isolated; no new draft is merged.
 
 ## Privacy and redaction
 

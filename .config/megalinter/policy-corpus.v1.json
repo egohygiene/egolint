@@ -1357,7 +1357,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/security/scanner-ownership.json",
-      "sha256": "55ca4c58befd39539748ab95a7e2588195b365d529d55313a457b05660b5d119",
+      "sha256": "1eab503772126e81dd0c7cd8e549ff0a4ba4c95c224fa9af96e297a004e47b3c",
       "source_paths": []
     },
     {
@@ -1433,6 +1433,13 @@
     {
       "origin": "egolint-native",
       "owner": "egolint",
+      "path": ".config/toolchain/cargo-machete.v1.json",
+      "sha256": "a8377597f6f50a86dc966403f7fe8de4171b2f7db92ebe56829d5fc6cd289e23",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
       "path": ".config/toolchain/complementary-tools.json",
       "sha256": "5e32a56c90c6567d84b9d30a6e33a368a36bf3bc38487c5d00100319713bd1c7",
       "source_paths": []
@@ -1478,7 +1485,14 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": "egolint.formatters.json",
-      "sha256": "e8f9299173e7e1ec03e8f0c65b91515bf3474eaa7e54cf70f652094b1ac9219b",
+      "sha256": "bda3df150a191d00d8054394666004a5c297424eb3afb62706e008961221ef59",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": "scripts/install_cargo_machete.py",
+      "sha256": "3634cdb0af97c565f6755dca971d4e060e04aaace58996820ddfe990efb66818",
       "source_paths": []
     },
     {
@@ -1501,7 +1515,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": "scripts/validate_policy_corpus.py",
-      "sha256": "8e61cfca16ab055903e70895e647533aa71f295b0cc8322d1d4e093f3fe4f2e3",
+      "sha256": "2571882ebc9597c7daa036eaee61fe8ed333456e3482676e930b2a05d99b70e2",
       "source_paths": []
     },
     {
@@ -1532,6 +1546,20 @@
   "security_authority": ".config/security/scanner-ownership.json",
   "source_revision": "4318f4097f1f216ad625fd8573028babc0ded8d1",
   "tools": [
+    {
+      "classification": "native-adapter-only",
+      "configuration": ".config/toolchain/cargo-machete.v1.json",
+      "id": "CARGO_MACHETE",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/cargo-machete.v1.json",
+      "profiles": [
+        "holistic",
+        "dependency-debt"
+      ],
+      "provider": "host-adapter",
+      "qualification": "declared-not-executed",
+      "version": "0.10.1"
+    },
     {
       "applicability": [],
       "classification": "adaptive-profile-specific",

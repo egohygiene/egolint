@@ -58,6 +58,10 @@ and enforce modes without hiding execution errors. The optional
 `egolint validate --ast-grep`. See [capability selection](docs/adaptive-capabilities.md) for
 migration and the explicit legacy selection switch.
 
+Applicable Cargo projects also receive pinned, advisory
+[dependency-usage review](docs/cargo-machete.md) in `holistic` and `dependency-debt`, with
+normalized findings and reviewed dependency exceptions.
+
 `check` remains an alias for `lint`, and `config explain` remains available for compatibility with
 the first alpha surface.
 
@@ -123,9 +127,11 @@ content, nested-policy, tracked-file, and effective-behavior evidence separately
 ## Dogfood the complete architecture
 
 Egolint is also its own reference consumer. With Docker, Node.js, pnpm, Rust, and Task available,
-run:
+provision the pinned host adapter, then run:
 
 ```sh
+task cargo:machete:install PREFIX=.cache/egolint/tools/bin
+export PATH="$PWD/.cache/egolint/tools/bin:$PATH"
 task dogfood
 ```
 
@@ -163,6 +169,7 @@ variables, and CLI options. User and local files are skipped when `CI` is truthy
 - [Sourced shell entrypoints and executable-mode review](docs/shell-entrypoint-roles.md)
 - [Dogfooding and self-consumer proof](docs/dogfooding.md)
 - [Adaptive JSONSkooma capability](docs/json-skooma-evaluation.md)
+- [Pinned Rust dependency-usage review](docs/cargo-machete.md)
 - [Versioned consumer integrations](integrations/README.md)
 - [Machine-readable contracts](docs/contracts.md)
 - [Canonical issue-title validation and formatting](docs/issue-titles.md)

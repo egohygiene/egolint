@@ -24,6 +24,13 @@ includes:
     flatten: false
 
 tasks:
+  cargo:machete:install:
+    desc: "Explicitly provision the reviewed host analyzer before native dogfood"
+    env:
+      EGOLINT_MACHETE_PREFIX: '{{default ".cache/egolint/tools/bin" .PREFIX}}'
+    cmds:
+      - python3 scripts/install_cargo_machete.py --prefix "$EGOLINT_MACHETE_PREFIX"
+
   default:
     desc: "Validate the standalone Egolint source and policy contracts"
     cmds:
@@ -135,6 +142,8 @@ tasks:
       - cargo run --quiet --locked -- schema report > schemas/report.schema.json
       - cargo run --quiet --locked -- schema capability-registry >
         schemas/capability-registry.schema.json
+      - cargo run --quiet --locked -- schema cargo-machete-report >
+        schemas/cargo-machete-report.schema.json
       - cargo run --quiet --locked -- schema capability-decision >
         schemas/capability-decision.schema.json
       - cargo run --quiet --locked -- schema baseline > schemas/baseline.schema.json
@@ -185,6 +194,7 @@ tasks:
           plan \
           report \
           capability-registry \
+          cargo-machete-report \
           capability-decision \
           baseline \
           enforcement \
