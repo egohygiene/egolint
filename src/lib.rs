@@ -1,6 +1,7 @@
 //! Core configuration, planning, and execution primitives for Egolint.
 
 pub mod capabilities;
+pub mod cargo_machete;
 pub mod cargo_projects;
 pub mod config;
 pub mod contracts;

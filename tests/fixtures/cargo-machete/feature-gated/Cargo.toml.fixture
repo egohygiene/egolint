@@ -1,0 +1,14 @@
+# Copyright 2026 Ego Hygiene
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "fixture_feature_gated"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+regex = { version = "1", optional = true }
+
+[features]
+text = ["dep:regex"]

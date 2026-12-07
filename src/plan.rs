@@ -49,6 +49,7 @@ const RUN_OWNED_ARTIFACTS: &[&str] = &[
     "repository-presentation.json",
     "repository-release.json",
     "repository-gitignore.json",
+    "cargo-machete.json",
 ];
 
 /// Requested lint operation and its workspace write capability.
@@ -128,6 +129,7 @@ pub struct ExecutionPlan {
     argv: Vec<OsString>,
     report_path: PathBuf,
     formatter: Option<crate::formatters::PackageFormatting>,
+    cargo_machete: Option<crate::cargo_projects::CargoSnapshot>,
 }
 
 impl ExecutionPlan {
@@ -178,6 +180,7 @@ impl ExecutionPlan {
         if let Some(formatter) = &formatter {
             capabilities.push(formatter.decision());
         }
+        let cargo_machete = configure_cargo_machete(&workspace, operation, &capabilities)?;
         if require_runtime
             && !resolved.config.enforcement.should_skip(options.invocation)
             && (capabilities.is_empty()
@@ -219,6 +222,7 @@ impl ExecutionPlan {
                 options,
                 &capabilities,
                 formatter.as_ref(),
+                cargo_machete.as_ref(),
             )?,
             workspace,
             report_directory: report_relative,
@@ -234,6 +238,7 @@ impl ExecutionPlan {
             argv,
             report_path,
             formatter,
+            cargo_machete,
         })
     }
 
@@ -243,6 +248,14 @@ impl ExecutionPlan {
         self.formatter
             .as_ref()
             .map(|selection| selection.run(&self.view.workspace))
+    }
+
+    /// Execute the captured host Cargo check without source writes or mutable selection.
+    #[must_use]
+    pub fn run_cargo_machete(&self) -> Option<crate::cargo_machete::MacheteResult> {
+        self.cargo_machete
+            .as_ref()
+            .map(|source| crate::cargo_machete::run_selected(&self.view.workspace, source))
     }
 
     /// Execute the exact argv plan and return its status.
@@ -449,12 +462,34 @@ fn configure_formatters(
     )
 }
 
+fn configure_cargo_machete(
+    workspace: &Path,
+    operation: Operation,
+    capabilities: &[CapabilityDecision],
+) -> Result<Option<crate::cargo_projects::CargoSnapshot>> {
+    if operation == Operation::Check
+        && capabilities.iter().any(|decision| {
+            decision.id == crate::cargo_machete::TOOL_ID
+                && decision.applicable
+                && matches!(
+                    decision.state,
+                    CapabilityState::Selected | CapabilityState::Unavailable
+                )
+        })
+    {
+        crate::cargo_machete::select(workspace)
+    } else {
+        Ok(None)
+    }
+}
+
 fn effective_policy_hash(
     workspace: &Path,
     resolved: &ResolvedConfig,
     options: &PlanOptions,
     capabilities: &[CapabilityDecision],
     formatter: Option<&crate::formatters::PackageFormatting>,
+    cargo_machete: Option<&crate::cargo_projects::CargoSnapshot>,
 ) -> Result<String> {
     use sha2::{Digest, Sha256};
     let mut config = serde_json::to_value(&resolved.config)?;
@@ -467,6 +502,9 @@ fn effective_policy_hash(
     hash.update(crate::formatters::OWNERSHIP.as_bytes());
     if let Some(formatter) = formatter {
         hash.update(formatter.policy_sha256());
+    }
+    if let Some(source) = cargo_machete {
+        hash.update(crate::cargo_machete::policy_sha256(source)?);
     }
     hash.update(serde_json::to_vec(&config)?);
     hash.update(serde_json::to_vec(&options.enable_linters)?);

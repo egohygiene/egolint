@@ -306,6 +306,7 @@ impl CapabilityRegistry {
             policy_source: "egolint/structural/v1".to_owned(),
             runtime: Some("ast-grep".to_owned()),
         });
+        capabilities.push(cargo_machete_capability());
         capabilities.sort_by(|a, b| a.id.cmp(&b.id));
         Ok(Self {
             schema_version: 1,
@@ -404,10 +405,27 @@ fn registry_policy_hash(capabilities: &[CapabilityDefinition]) -> Result<String>
         MATRIX,
         CATALOG,
         COMPLEMENTARY,
+        crate::cargo_machete::PROVIDER,
     ] {
         hash.update(source);
     }
     Ok(format!("{:x}", hash.finalize()))
+}
+
+fn cargo_machete_capability() -> CapabilityDefinition {
+    CapabilityDefinition {
+        id: crate::cargo_machete::TOOL_ID.to_owned(),
+        version: crate::cargo_machete::VERSION.to_owned(),
+        provider: "egolint".to_owned(),
+        placement: Placement::HostAdapter,
+        predicate: Predicate::CargoProject,
+        profiles: ["holistic", "dependency-debt"]
+            .into_iter()
+            .map(str::to_owned)
+            .collect(),
+        policy_source: ".config/toolchain/cargo-machete.v1.json".to_owned(),
+        runtime: Some("cargo-machete".to_owned()),
+    }
 }
 
 fn append_complementary(

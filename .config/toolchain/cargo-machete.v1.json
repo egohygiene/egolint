@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "CARGO_MACHETE",
+  "version": "0.10.1",
+  "owner": "egolint",
+  "placement": "host-adapter",
+  "profiles": [
+    "holistic",
+    "dependency-debt"
+  ],
+  "source": {
+    "repository": "https://github.com/bnjbvr/cargo-machete",
+    "revision": "431e75731b681a69a4cfdeb1315b505778bb5c70",
+    "license": "MIT"
+  },
+  "artifacts": [
+    {
+      "os": "linux",
+      "arch": "x86_64",
+      "url": "https://github.com/bnjbvr/cargo-machete/releases/download/v0.10.1/cargo-machete-v0.10.1-x86_64-unknown-linux-musl.tar.gz",
+      "archive_sha256": "785d381985140ffa172246d82089adeb7f2eb9c774d961c48f77a4494023afb5",
+      "archive_bytes": 2464918,
+      "executable_sha256": "f94495fdff51b1d669c286e60e768ed19df1acb9f6929a6f6b954433e375e9b5",
+      "executable_bytes": 6170424
+    }
+  ],
+  "selection_evidence": "egohygiene/egolint#54",
+  "execution": {
+    "arguments": [
+      "--json",
+      "--no-ignore",
+      "--skip-target-dir"
+    ],
+    "with_metadata": false,
+    "fix": false,
+    "source": "bounded-disposable-copy",
+    "timeout_seconds": 30,
+    "output_bytes": 2097152,
+    "network": "no network requested; no OS network sandbox claimed",
+    "worker_threads": 2
+  },
+  "review_file": "egolint.cargo-machete.json",
+  "ownership": "Likely unused dependency heuristics. Clippy owns Rust code analysis; cargo-deny owns dependency license/source/advisory policy."
+}
