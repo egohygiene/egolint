@@ -642,9 +642,9 @@
       "applicability": [],
       "cli_lint_mode": "project",
       "configuration_path": null,
-      "configuration_state": "enabled",
+      "configuration_state": "disabled",
       "descriptor": "CSHARP",
-      "enforcement": "blocking",
+      "enforcement": "disabled",
       "evidence": {
         "configuration": null,
         "fixtures": {},
@@ -658,16 +658,16 @@
       "profile_enforcement": {
         "dependency-debt": "disabled",
         "fast": "disabled",
-        "holistic": "blocking",
+        "holistic": "disabled",
         "security": "disabled"
       },
       "profiles": {
-        "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
-        "holistic": "selected",
-        "security": "disabled_by_profile"
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
       },
-      "reason": "Selected by the holistic MegaLinter profile.",
+      "reason": "Compatibility-only; CSharpier owns C Sharp layout.",
       "report_path": ".reports/egolint/linters_logs/CSHARP_DOTNET_FORMAT.log",
       "version": "10.0.302"
     },
@@ -1344,9 +1344,9 @@
       "applicability": [],
       "cli_lint_mode": "list_of_files",
       "configuration_path": null,
-      "configuration_state": "enabled",
+      "configuration_state": "disabled",
       "descriptor": "JAVASCRIPT",
-      "enforcement": "blocking",
+      "enforcement": "disabled",
       "evidence": {
         "configuration": null,
         "fixtures": {},
@@ -1360,16 +1360,16 @@
       "profile_enforcement": {
         "dependency-debt": "disabled",
         "fast": "disabled",
-        "holistic": "blocking",
+        "holistic": "disabled",
         "security": "disabled"
       },
       "profiles": {
-        "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
-        "holistic": "selected",
-        "security": "disabled_by_profile"
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
       },
-      "reason": "Selected by the holistic MegaLinter profile.",
+      "reason": "Compatibility-only; canonical layout is Biome in declared packages or Prettier.",
       "report_path": ".reports/egolint/linters_logs/JAVASCRIPT_STANDARD.log",
       "version": "17.1.2"
     },
@@ -1972,9 +1972,9 @@
       "applicability": [],
       "cli_lint_mode": "list_of_files",
       "configuration_path": null,
-      "configuration_state": "enabled",
+      "configuration_state": "disabled",
       "descriptor": "MARKDOWN",
-      "enforcement": "advisory",
+      "enforcement": "disabled",
       "evidence": {
         "configuration": null,
         "fixtures": {},
@@ -1988,16 +1988,16 @@
       "profile_enforcement": {
         "dependency-debt": "disabled",
         "fast": "disabled",
-        "holistic": "advisory",
+        "holistic": "disabled",
         "security": "disabled"
       },
       "profiles": {
-        "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
-        "holistic": "selected",
-        "security": "disabled_by_profile"
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
       },
-      "reason": "Markdownlint and Prettier own blocking Markdown format policy.",
+      "reason": "Compatibility-only; Prettier owns Markdown layout.",
       "report_path": ".reports/egolint/linters_logs/MARKDOWN_MARKDOWN_TABLE_FORMATTER.log",
       "version": "1.7.0"
     },
@@ -2703,13 +2703,13 @@
       "policy_source": ".config/megalinter/policy.yml",
       "profile_enforcement": {
         "dependency-debt": "disabled",
-        "fast": "disabled",
+        "fast": "blocking",
         "holistic": "blocking",
         "security": "disabled"
       },
       "profiles": {
         "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
+        "fast": "selected",
         "holistic": "selected",
         "security": "disabled_by_profile"
       },
@@ -4289,7 +4289,7 @@
         "holistic": "disabled_by_configuration",
         "security": "disabled_by_configuration"
       },
-      "reason": "ESLint and Prettier own TypeScript analysis and formatting.",
+      "reason": "Compatibility-only; canonical layout is Biome in declared packages or Prettier.",
       "report_path": ".reports/egolint/linters_logs/TYPESCRIPT_STANDARD.log",
       "version": "12.0.2"
     },

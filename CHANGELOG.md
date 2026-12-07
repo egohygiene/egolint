@@ -7,6 +7,8 @@ use Semantic Versioning once its public contracts stabilize.
 
 ### Added
 
+- Canonical formatter ownership, generated editor and staged-check projections, safe local previews,
+  and actual pinned Biome checks for declared package formatting.
 - Manual release requests bound to exact reviewed main, a successful rehearsal and matching
   immutable version tag; protected signing/promotion remains separate.
 - Adaptive capability registry and per-tool plan/report explanations, preserving profile defaults

@@ -94,7 +94,7 @@ fn empathy_v1_provenance_and_profile_resolution_remain_compatible() {
 }
 
 #[test]
-fn empathy_v1_policy_inventory_and_normalized_examples_are_stable() {
+fn empathy_v1_inventory_retains_its_immutable_baseline_and_explicit_formatter_migration() {
     let fixture = fixture_root();
     let manifest: CompatibilityManifest = read_json(&fixture.join("manifest.json"));
     let matrix: serde_json::Value = read_json(
@@ -111,8 +111,24 @@ fn empathy_v1_policy_inventory_and_normalized_examples_are_stable() {
         .count();
 
     assert_eq!(tools.len(), manifest.expected.catalog_tools);
-    assert_eq!(fast, manifest.expected.fast_tools);
-    assert_eq!(holistic, manifest.expected.holistic_tools);
+    // Keep the imported Empathy receipt immutable. Ownership v1 intentionally
+    // adds the missing fast Ruff formatter and removes three competing
+    // holistic formatters; these are explicit policy deltas, not fixture edits.
+    assert!(tools.iter().any(|tool| {
+        tool["id"] == "PYTHON_RUFF_FORMAT" && tool["profiles"]["fast"] == "selected"
+    }));
+    let replaced = [
+        "JAVASCRIPT_STANDARD",
+        "MARKDOWN_MARKDOWN_TABLE_FORMATTER",
+        "CSHARP_DOTNET_FORMAT",
+    ];
+    for id in replaced {
+        assert!(tools.iter().any(|tool| {
+            tool["id"] == id && tool["profiles"]["holistic"] == "disabled_by_configuration"
+        }));
+    }
+    assert_eq!(fast, manifest.expected.fast_tools + 1);
+    assert_eq!(holistic + replaced.len(), manifest.expected.holistic_tools);
 
     let finding: Finding = read_json(&fixture.join("finding.json"));
     let suppression: Suppression = read_json(&fixture.join("suppression.json"));

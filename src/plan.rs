@@ -43,6 +43,7 @@ const RUN_OWNED_ARTIFACTS: &[&str] = &[
     "debt.json",
     "debt.md",
     "fixes.patch",
+    "formatter-preview.json",
     "repository-continuity.json",
     "repository-intelligence.json",
     "repository-presentation.json",
@@ -63,6 +64,8 @@ pub enum Operation {
 /// Per-run options that do not belong in persistent configuration.
 #[derive(Debug, Clone, Default)]
 pub struct PlanOptions {
+    /// Native-only validation does not select or require external formatting.
+    pub native_only: bool,
     /// Explicit policy inputs whose reviewed bytes bind a ratchet comparison.
     pub policy_inputs: Vec<PathBuf>,
     /// Typed policy decisions independent of mutable source or evaluation dates.
@@ -124,6 +127,7 @@ pub struct ExecutionPlan {
     pub view: PlanView,
     argv: Vec<OsString>,
     report_path: PathBuf,
+    formatter: Option<crate::formatters::PackageFormatting>,
 }
 
 impl ExecutionPlan {
@@ -167,8 +171,13 @@ impl ExecutionPlan {
             megalinter_config,
             &container_report,
         )?;
-        let capabilities =
+        let mut capabilities =
             resolve_capabilities(&workspace, resolved, operation, options, &mut environment)?;
+        let formatter =
+            configure_formatters(&workspace, resolved, operation, options, &mut environment)?;
+        if let Some(formatter) = &formatter {
+            capabilities.push(formatter.decision());
+        }
         if require_runtime
             && !resolved.config.enforcement.should_skip(options.invocation)
             && (capabilities.is_empty()
@@ -204,7 +213,13 @@ impl ExecutionPlan {
             runtime: runtime.to_owned(),
             image: resolved.config.image.clone(),
             source: crate::enforcement::SourceSnapshot::discover(&workspace),
-            policy_sha256: effective_policy_hash(&workspace, resolved, options, &capabilities)?,
+            policy_sha256: effective_policy_hash(
+                &workspace,
+                resolved,
+                options,
+                &capabilities,
+                formatter.as_ref(),
+            )?,
             workspace,
             report_directory: report_relative,
             config_sources: resolved.sources.clone(),
@@ -218,7 +233,16 @@ impl ExecutionPlan {
             view,
             argv,
             report_path,
+            formatter,
         })
+    }
+
+    /// Execute selected native formatting after planning, without source writes.
+    #[must_use]
+    pub fn run_formatter_check(&self) -> Option<crate::formatters::FormatterResult> {
+        self.formatter
+            .as_ref()
+            .map(|selection| selection.run(&self.view.workspace))
     }
 
     /// Execute the exact argv plan and return its status.
@@ -399,11 +423,38 @@ fn join_capture(
         })
 }
 
+fn configure_formatters(
+    workspace: &Path,
+    resolved: &ResolvedConfig,
+    operation: Operation,
+    options: &PlanOptions,
+    environment: &mut BTreeMap<String, String>,
+) -> Result<Option<crate::formatters::PackageFormatting>> {
+    if resolved.config.megalinter_config.is_none() && !environment.contains_key("ENABLE_LINTERS") {
+        environment.insert(
+            "ENABLE_LINTERS".to_owned(),
+            built_in_profile_selection(resolved.config.profile)?
+                .into_iter()
+                .collect::<Vec<_>>()
+                .join(","),
+        );
+    }
+    crate::formatters::configure(
+        workspace,
+        operation,
+        &options.enable_linters,
+        resolved.config.megalinter_config.is_none(),
+        options.native_only,
+        environment,
+    )
+}
+
 fn effective_policy_hash(
     workspace: &Path,
     resolved: &ResolvedConfig,
     options: &PlanOptions,
     capabilities: &[CapabilityDecision],
+    formatter: Option<&crate::formatters::PackageFormatting>,
 ) -> Result<String> {
     use sha2::{Digest, Sha256};
     let mut config = serde_json::to_value(&resolved.config)?;
@@ -413,6 +464,10 @@ fn effective_policy_hash(
         .remove("enforcement");
     let mut hash = Sha256::new();
     hash.update(CapabilityRegistry::built_in()?.policy_sha256);
+    hash.update(crate::formatters::OWNERSHIP.as_bytes());
+    if let Some(formatter) = formatter {
+        hash.update(formatter.policy_sha256());
+    }
     hash.update(serde_json::to_vec(&config)?);
     hash.update(serde_json::to_vec(&options.enable_linters)?);
     hash.update(serde_json::to_vec(&options.disable_linters)?);
@@ -1092,11 +1147,9 @@ mod tests {
         assert!(!selected.contains("JSON_V8R"));
         assert!(!selected.contains("PYTHON_FLAKE8"));
         assert!(!selected.contains("REPOSITORY_SEMGREP"));
-        assert!(!plan.argv.iter().any(|argument| {
-            argument
-                .to_str()
-                .is_some_and(|value| value.starts_with("DISABLE_LINTERS="))
-        }));
+        let disabled = environment_value(&plan, "DISABLE_LINTERS");
+        assert!(disabled.contains("PYTHON_BLACK"));
+        assert!(disabled.contains("JAVASCRIPT_STANDARD"));
     }
 
     #[test]

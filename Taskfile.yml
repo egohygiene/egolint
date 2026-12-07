@@ -87,6 +87,32 @@ tasks:
     cmds:
       - node --test tests/javascript-package-quality.test.mjs
 
+  formatters:ownership:validate:
+    desc: "Validate the canonical formatter matrix and default integration decisions"
+    cmds:
+      - python3 scripts/formatter_ownership.py policy
+      - python3 scripts/formatter_ownership.py vscode
+
+  formatters:check:
+    desc: "Check canonical formatting without writing source or applying import/lint fixes"
+    cmds:
+      - python3 scripts/formatter_ownership.py check
+
+  formatters:preview:
+    desc: "Create an isolated canonical formatting patch for explicit review and apply-fix"
+    cmds:
+      - python3 scripts/formatter_ownership.py preview
+
+  formatters:write:
+    desc: "Explicitly format local source; forbidden in CI, with no import or semantic fixes"
+    cmds:
+      - python3 scripts/formatter_ownership.py write
+
+  formatters:vscode:generate:
+    desc: "Regenerate editor mappings and exclusion projections from canonical ownership"
+    cmds:
+      - python3 scripts/formatter_ownership.py vscode --generate
+
   contracts:
     desc: "Validate imported MegaLinter and complementary-tool contracts"
     cmds:
@@ -94,6 +120,7 @@ tasks:
       - task: lint:contracts
       - task: complementary:contracts
       - task: javascript-quality:test
+      - task: formatters:ownership:validate
 
   schemas:write:
     desc: "Regenerate checked-in JSON Schemas from the Rust types"

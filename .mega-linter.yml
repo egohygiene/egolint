@@ -58,6 +58,9 @@ DISABLE_LINTERS:
   - REPOSITORY_SEMGREP
   - SPELL_CODESPELL
   - TYPESCRIPT_STANDARD
+  - JAVASCRIPT_STANDARD
+  - MARKDOWN_MARKDOWN_TABLE_FORMATTER
+  - CSHARP_DOTNET_FORMAT
 
   # DevSkim is currently excluded while its configuration and responsibility
   # within the wider security pipeline are reviewed.
@@ -78,7 +81,6 @@ DISABLE_LINTERS:
 # formatting, configuration, and secret-scanning checks remain blocking.
 DISABLE_ERRORS_LINTERS:
   - COPYPASTE_JSCPD
-  - MARKDOWN_MARKDOWN_TABLE_FORMATTER
   - PYTHON_PYLINT
   - PYTHON_PYRIGHT
   - REPOSITORY_CHECKOV

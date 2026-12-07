@@ -26,7 +26,10 @@
     },
     "vscode": {
       "tasks": "integrations/vscode/tasks.json",
-      "check_only": true
+      "check_only": true,
+      "settings": "integrations/vscode/settings.json",
+      "recommendations": "integrations/vscode/extensions.json",
+      "formatter_ownership": ".config/formatters/ownership.v1.json"
     }
   },
   "canonical_reports": {
@@ -47,15 +50,33 @@
     "source_worktree_write_during_preview": false
   },
   "bundle_files": [
+    ".config/formatters/ownership.v1.json",
+    ".config/lint/cpp/.clang-format",
+    ".config/lint/javascript/biome.package-quality.json",
+    ".config/lint/javascript/prettier.config.mjs",
+    ".config/lint/python/ruff.toml",
+    ".config/lint/rust/rustfmt.toml",
+    ".egolint-biome.json",
+    ".egolint-prettierignore",
     ".pre-commit-hooks.yaml",
     "action.yml",
+    "docs/formatter-ownership.md",
     "integrations/README.md",
     "integrations/contract.json",
     "integrations/github/action.example.yml",
     "integrations/github/egolint-problem-matcher.json",
     "integrations/megalinter/adapter.json",
     "integrations/pre-commit.example.yaml",
+    "integrations/vscode/extensions.json",
+    "integrations/vscode/formatting.tasks.json",
+    "integrations/vscode/settings.json",
     "integrations/vscode/tasks.json",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "schemas/formatter-overlay.schema.json",
+    "schemas/formatter-ownership.schema.json",
+    "scripts/formatter_ownership.py",
     "scripts/github-action.sh"
   ]
 }

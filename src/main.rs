@@ -407,6 +407,7 @@ fn run(cli: Cli) -> Result<i32, EgolintError> {
                 Operation::Check,
                 &arguments,
                 false,
+                false,
             )?;
             print_plan(&plan, arguments.format)?;
             Ok(0)
@@ -428,6 +429,7 @@ fn run(cli: Cli) -> Result<i32, EgolintError> {
                 Operation::Check,
                 &arguments,
                 true,
+                false,
             )?;
             plan.doctor()?;
             print_plan(&plan, arguments.format)?;
@@ -640,6 +642,7 @@ fn build(
     operation: Operation,
     arguments: &RunArgs,
     require_runtime: bool,
+    native_only: bool,
 ) -> Result<(ResolvedConfig, ExecutionPlan), EgolintError> {
     let overrides = ConfigOverrides {
         enforcement_mode: arguments.enforcement,
@@ -652,7 +655,8 @@ fn build(
     };
     let resolved = Config::resolve(workspace, config_path, &overrides)?;
     validate_native_selection(&resolved, arguments)?;
-    let options = plan_options(arguments);
+    let mut options = plan_options(arguments);
+    options.native_only = native_only;
     let plan = ExecutionPlan::build(workspace, &resolved, operation, &options, require_runtime)?;
     Ok((resolved, plan))
 }
@@ -719,6 +723,7 @@ fn native_capability_selected(plan: &ExecutionPlan, id: &str) -> bool {
 
 fn plan_options(arguments: &RunArgs) -> PlanOptions {
     PlanOptions {
+        native_only: false,
         policy_inputs: arguments
             .repository_contracts
             .iter()
@@ -857,7 +862,14 @@ fn execute_lint(
     arguments: &RunArgs,
 ) -> Result<i32, EgolintError> {
     begin_native_run(workspace, config_path, arguments)?;
-    let (resolved, plan) = build(workspace, config_path, Operation::Check, arguments, true)?;
+    let (resolved, plan) = build(
+        workspace,
+        config_path,
+        Operation::Check,
+        arguments,
+        true,
+        false,
+    )?;
     if skip_automatic_manual(workspace, &resolved, &plan)? {
         return Ok(0);
     }
@@ -884,6 +896,7 @@ fn execute_lint(
         .as_ref()
         .map_or_else(Vec::new, |normalized| normalized.tool_results.clone());
     let mut findings = native.findings;
+    let formatting_failed = evaluate_formatting(&plan, &mut tool_results, &mut findings);
     let structural_tool = evaluate_structural(&plan, &mut findings)?;
     let mut evidence = native.evidence;
     let continuity_report = native.continuity_report;
@@ -903,6 +916,9 @@ fn execute_lint(
         ReportCompleteness::Normalized
     };
     if !matches!(status, Some(exit_code::CLEAN | exit_code::FINDINGS)) {
+        completeness = ReportCompleteness::Partial;
+    }
+    if formatting_failed {
         completeness = ReportCompleteness::Partial;
     }
     add_runtime_failure(status, &mut tool_results);
@@ -952,13 +968,37 @@ fn execute_lint(
     Ok(report.egolint_exit_code)
 }
 
+fn evaluate_formatting(
+    plan: &ExecutionPlan,
+    tools: &mut Vec<ToolResult>,
+    findings: &mut Vec<Finding>,
+) -> bool {
+    let Some(formatting) = plan.run_formatter_check() else {
+        return false;
+    };
+    let failed = matches!(
+        formatting.tool.status,
+        ToolStatus::ExecutionError | ToolStatus::TimedOut
+    );
+    findings.extend(formatting.findings);
+    tools.push(formatting.tool);
+    failed
+}
+
 fn execute_validate(
     workspace: &Path,
     config_path: Option<&Path>,
     arguments: &RunArgs,
 ) -> Result<i32, EgolintError> {
     begin_native_run(workspace, config_path, arguments)?;
-    let (resolved, mut plan) = build(workspace, config_path, Operation::Check, arguments, false)?;
+    let (resolved, mut plan) = build(
+        workspace,
+        config_path,
+        Operation::Check,
+        arguments,
+        false,
+        true,
+    )?;
     if skip_automatic_manual(workspace, &resolved, &plan)? {
         return Ok(0);
     }
@@ -1053,6 +1093,7 @@ fn execute_gitignore(
         Operation::Check,
         &RunArgs::default(),
         false,
+        true,
     )?;
     if skip_automatic_manual(workspace, &resolved, &plan)? {
         return Ok(0);
@@ -1117,7 +1158,14 @@ fn execute_fix_preview(
         ));
     }
     begin_native_run(workspace, config_path, arguments)?;
-    let (resolved, plan) = build(workspace, config_path, Operation::Fix, arguments, false)?;
+    let (resolved, plan) = build(
+        workspace,
+        config_path,
+        Operation::Fix,
+        arguments,
+        false,
+        false,
+    )?;
     let outcome = run_isolated_fix(workspace, &resolved, &plan_options(arguments))?;
     let native = evaluate_native(workspace, arguments, &plan)?;
     let mut findings = native.findings;
