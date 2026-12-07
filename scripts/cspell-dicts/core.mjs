@@ -219,9 +219,20 @@ export async function engine() {
 
 export async function loadProject(context, workspace, config) {
     const { loader, lib } = context;
-    const url = config
-        ? pathToFileURL(resolve(workspace, config))
-        : await loader.searchForConfigFileLocation(pathToFileURL(`${workspace}${sep}`));
+    let url;
+    if (config) url = pathToFileURL(resolve(workspace, config));
+    else {
+        // Location-only native discovery reads directory metadata/package JSON;
+        // it never imports a candidate script. Include scripted candidates here
+        // so they fail explicitly rather than silently selecting a parent JSON.
+        // The readConfigFile guard remains installed throughout this operation.
+        loader.setIsTrusted(true);
+        try {
+            url = await loader.searchForConfigFileLocation(pathToFileURL(`${workspace}${sep}`));
+        } finally {
+            loader.setIsTrusted(false);
+        }
+    }
     if (!url)
         fail(
             "config_not_found",

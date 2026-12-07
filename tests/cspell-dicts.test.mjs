@@ -369,6 +369,32 @@ test("missing imports/dictionaries and scripted/PnP/global configuration never b
     assert.equal(await lstat(marker).catch(() => null), null);
 });
 
+test("discovery reports a selected scripted config instead of silently auditing a parent JSON", async (t) => {
+    const root = await fixture(t);
+    const marker = join(root.root, "EXECUTED");
+    await rm(join(root.workspace, "cspell.jsonc"));
+    await writeFile(
+        join(root.root, "cspell.json"),
+        JSON.stringify({ version: "0.2", loadDefaultConfiguration: false, words: ["parentword"] }),
+    );
+    await writeFile(
+        join(root.workspace, "cspell.config.mjs"),
+        `import fs from 'node:fs';fs.writeFileSync(${JSON.stringify(marker)},'bad');export default {};`,
+    );
+    const unsupported = invoke(root, ["audit"]);
+    assert.equal(unsupported.status, 2);
+    assert.equal(unsupported.report.error.code, "unsupported_configuration");
+    assert.equal(await lstat(marker).catch(() => null), null);
+    await writeFile(
+        join(root.workspace, "cspell.jsonc"),
+        JSON.stringify({ version: "0.2", loadDefaultConfiguration: false, words: ["localword"] }),
+    );
+    const supported = invoke(root, ["audit"]);
+    assert.equal(supported.status, 0);
+    assert.equal(supported.report.config.path, "cspell.jsonc");
+    assert.equal(await lstat(marker).catch(() => null), null);
+});
+
 test("offline audit rejects HTTP config/dictionary resources without contacting a local server", async (t) => {
     const root = await fixture(t);
     let requests = 0;
