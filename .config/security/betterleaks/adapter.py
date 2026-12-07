@@ -32,9 +32,12 @@ MAX_FINDINGS = 20_000
 MAX_PATH_LENGTH = 2048
 MIN_PRINTABLE = 32
 MAX_POSITION = 10_000_000
-MESSAGE = (
-    "Potential credential detected. Rotate it and remove it from the referenced source."
-)
+PUBLIC_SOURCE_RULE = "aws-amazon-bedrock-api-key-short-lived"
+PUBLIC_SOURCE_PINS = {
+    ".config/security/betterleaks/.betterleaks.toml": "canonical_rules_sha256",
+    ".config/security/betterleaks/upstream.v1.7.3.toml": "upstream_rules_sha256",
+}
+MESSAGE = "Potential credential detected. Rotate it and remove it from the referenced source."
 
 
 class BoundaryError(Exception):
@@ -50,6 +53,15 @@ class Request:
     report_format: str | None
     report_path: str | None
     log_options: str | None
+
+
+@dataclass(frozen=True)
+class SourceEvidence:
+    workspace: Path
+    mode: str
+    before: dict
+    home: Path
+    deadline: float
 
 
 def _value(arguments: list[str], index: int) -> tuple[str, int]:
@@ -77,11 +89,7 @@ def _parse(arguments: list[str]) -> Request:  # noqa: PLR0912 -- Explicit allowl
             "--ignore-gitleaks-allow",
         }:
             index += 1
-            if (
-                argument == "--redact"
-                and index < len(arguments)
-                and arguments[index].isdigit()
-            ):
+            if argument == "--redact" and index < len(arguments) and arguments[index].isdigit():
                 index += 1
         elif flag in {
             "-c",
@@ -133,9 +141,7 @@ def _parse(arguments: list[str]) -> Request:  # noqa: PLR0912 -- Explicit allowl
         resolved = Path(target).resolve()
         if not resolved.is_relative_to(workspace) or not resolved.exists():
             raise BoundaryError("unsupported_source")
-    return Request(
-        mode, tuple(targets or ["."]), report_format, report_path, log_options
-    )
+    return Request(mode, tuple(targets or ["."]), report_format, report_path, log_options)
 
 
 def _git_options(options: str | None) -> str:
@@ -148,7 +154,7 @@ def _git_options(options: str | None) -> str:
         )
         if not values or any(not allowed.fullmatch(value) for value in values):
             raise BoundaryError("unsupported_history_scope")
-    return " ".join([*values, "--no-ext-diff", "--no-textconv"])
+    return " ".join([*values, "--no-ext-diff", "--no-textconv", "--no-show-signature"])
 
 
 def _capture(
@@ -165,11 +171,14 @@ def _capture(
         "GIT_OPTIONAL_LOCKS": "0",
         "GIT_TERMINAL_PROMPT": "0",
         "GIT_NO_REPLACE_OBJECTS": "1",
-        "GIT_CONFIG_COUNT": "2",
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_CONFIG_COUNT": "3",
         "GIT_CONFIG_KEY_0": "core.fsmonitor",
         "GIT_CONFIG_VALUE_0": "false",
         "GIT_CONFIG_KEY_1": "core.hooksPath",
         "GIT_CONFIG_VALUE_1": "/dev/null",
+        "GIT_CONFIG_KEY_2": "log.showSignature",
+        "GIT_CONFIG_VALUE_2": "false",
     }
     process = subprocess.Popen(  # noqa: S603 -- Direct owned executable and validated argv; no shell.
         command,
@@ -190,11 +199,7 @@ def _capture(
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
                     raise BoundaryError("provider_timeout")
-                if (
-                    report is not None
-                    and report.exists()
-                    and report.stat().st_size > REPORT_LIMIT
-                ):
+                if report is not None and report.exists() and report.stat().st_size > REPORT_LIMIT:
                     raise BoundaryError("provider_output_limit")
                 for key, _ in selector.select(min(remaining, 0.05)):
                     chunk = os.read(key.fileobj.fileno(), 65536)
@@ -238,16 +243,10 @@ def _location(finding: dict, workspace: Path) -> dict:
     relative = absolute.relative_to(workspace).as_posix()
     if relative.startswith((".git/", ".reports/")):
         raise BoundaryError("invalid_provider_location")
-    numbers = [
-        finding.get(key) for key in ["StartLine", "EndLine", "StartColumn", "EndColumn"]
-    ]
-    if any(
-        type(number) is not int or not 1 <= number <= MAX_POSITION for number in numbers
-    ):
+    numbers = [finding.get(key) for key in ["StartLine", "EndLine", "StartColumn", "EndColumn"]]
+    if any(type(number) is not int or not 1 <= number <= MAX_POSITION for number in numbers):
         raise BoundaryError("invalid_provider_location")
-    if numbers[1] < numbers[0] or (
-        numbers[1] == numbers[0] and numbers[3] < numbers[2]
-    ):
+    if numbers[1] < numbers[0] or (numbers[1] == numbers[0] and numbers[3] < numbers[2]):
         raise BoundaryError("invalid_provider_location")
     return {
         "path": relative,
@@ -258,9 +257,7 @@ def _location(finding: dict, workspace: Path) -> dict:
     }
 
 
-def _normalize(
-    payload: bytes, code: int, rules: set[str], workspace: Path
-) -> list[dict]:
+def _normalize(payload: bytes, code: int, rules: set[str], workspace: Path) -> list[dict]:
     raw = json.loads(payload)
     # The pinned provider serializes its nil finding slice as JSON null on clean scans.
     if raw is None:
@@ -278,14 +275,10 @@ def _normalize(
         row = {"rule_id": finding["RuleID"], **_location(finding, workspace)}
         commit = finding.get("Commit", "")
         if commit:
-            if not isinstance(commit, str) or not re.fullmatch(
-                r"[0-9a-f]{40,64}", commit
-            ):
+            if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40,64}", commit):
                 raise BoundaryError("invalid_provider_report")
             row["commit"] = commit
-        row["fingerprint"] = hashlib.sha256(
-            json.dumps(row, sort_keys=True).encode()
-        ).hexdigest()
+        row["fingerprint"] = hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest()
         normalized[row["fingerprint"]] = row
     if code not in {0, 1} or bool(raw) != (code == 1):
         raise BoundaryError("incomplete_provider_execution")
@@ -293,6 +286,75 @@ def _normalize(
         normalized.values(),
         key=lambda row: (row["path"], row["line"], row["rule_id"], row["fingerprint"]),
     )
+
+
+def _source_identity(path: Path) -> tuple[str, tuple] | None:
+    if not path.is_file() or any(part.is_symlink() for part in [path, *path.parents]):
+        return None
+    before = path.stat()
+    if before.st_size > CAPTURE_LIMIT:
+        return None
+    with path.open("rb") as source:
+        contents = source.read(CAPTURE_LIMIT + 1)
+    after = path.stat()
+    fields = ("st_dev", "st_ino", "st_mode", "st_size", "st_mtime_ns", "st_ctime_ns")
+    identity = tuple(getattr(before, field) for field in fields)
+    if len(contents) > CAPTURE_LIMIT or identity != tuple(
+        getattr(after, field) for field in fields
+    ):
+        return None
+    return hashlib.sha256(contents).hexdigest(), identity
+
+
+def _public_sources(
+    findings: list[dict],
+    pin: dict,
+    evidence: SourceEvidence,
+) -> tuple[list[dict], list[dict]]:
+    """Recognize one public regex literal only in two exact, content-addressed source files."""
+    retained, public = [], []
+    blobs = {}
+    for finding in findings:
+        path = finding["path"]
+        field = PUBLIC_SOURCE_PINS.get(path)
+        expected = pin.get(field) if field else None
+        observed = None
+        if finding["rule_id"] == PUBLIC_SOURCE_RULE and expected:
+            if evidence.mode == "git":
+                commit = finding.get("commit")
+                if not commit:
+                    raise BoundaryError("public_source_commit_missing")
+                identity = (commit, path)
+                if identity not in blobs:
+                    code, contents, stderr = _capture(
+                        [
+                            "/usr/bin/git",
+                            "--no-lazy-fetch",
+                            "-C",
+                            str(evidence.workspace),
+                            "cat-file",
+                            "blob",
+                            f"{commit}:{path}",
+                        ],
+                        evidence.home,
+                        evidence.deadline,
+                    )
+                    if code != 0 or stderr:
+                        raise BoundaryError("public_source_blob_unavailable")
+                    blobs[identity] = hashlib.sha256(contents).hexdigest()
+                observed = blobs[identity]
+            else:
+                after = _source_identity(evidence.workspace / path)
+                if after is not None and after == evidence.before.get(path):
+                    observed = after[0]
+        if observed == expected and observed is not None:
+            row = {"path": path, "rule_id": finding["rule_id"], "content_sha256": observed}
+            if "commit" in finding:
+                row["commit"] = finding["commit"]
+            public.append(row)
+        else:
+            retained.append(finding)
+    return retained, public
 
 
 def _sarif(findings: list[dict], version: str, mode: str) -> dict:
@@ -315,16 +377,12 @@ def _sarif(findings: list[dict], version: str, mode: str) -> dict:
                 "locations": [
                     {
                         "physicalLocation": {
-                            "artifactLocation": {
-                                "uri": quote(finding["path"], safe="/")
-                            },
+                            "artifactLocation": {"uri": quote(finding["path"], safe="/")},
                             "region": region,
                         }
                     }
                 ],
-                "partialFingerprints": {
-                    "egolintSecretLocation/v1": finding["fingerprint"]
-                },
+                "partialFingerprints": {"egolintSecretLocation/v1": finding["fingerprint"]},
                 "properties": properties,
             }
         )
@@ -338,9 +396,7 @@ def _sarif(findings: list[dict], version: str, mode: str) -> dict:
                         "version": version,
                         "rules": [
                             {"id": rule}
-                            for rule in sorted(
-                                {finding["rule_id"] for finding in findings}
-                            )
+                            for rule in sorted({finding["rule_id"] for finding in findings})
                         ],
                     }
                 },
@@ -362,9 +418,7 @@ def _report_target(path: str | None) -> Path | None:
     if ".." in target.parts or not target.is_relative_to(boundary):
         raise BoundaryError("unsafe_report_destination")
     for part in [*target.parents, target]:
-        if part.is_symlink() or (
-            part.exists() and part != target and not part.is_dir()
-        ):
+        if part.is_symlink() or (part.exists() and part != target and not part.is_dir()):
             raise BoundaryError("unsafe_report_destination")
     if target.exists() and not target.is_file():
         raise BoundaryError("unsafe_report_destination")
@@ -400,7 +454,7 @@ def _owned_rules(pin: dict) -> tuple[Path, set[str]]:
     return configuration, {rule["id"] for rule in policy["rules"]}
 
 
-def _run(arguments: list[str], executable: Path) -> int:
+def _run(arguments: list[str], executable: Path) -> int:  # noqa: PLR0912 -- Linear help/version, source-safety and publication boundaries.
     version_only = arguments in [["version"], ["--version"]]
     if not version_only and arguments != ["--help"]:
         request = _parse(arguments)
@@ -409,9 +463,7 @@ def _run(arguments: list[str], executable: Path) -> int:
             target.unlink(missing_ok=True)
     pin = json.loads((DIRECTORY / "provider.v1.json").read_bytes())
     version = pin["version"]
-    if not isinstance(version, str) or not re.fullmatch(
-        r"[0-9]+\.[0-9]+\.[0-9]+", version
-    ):
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise BoundaryError("invalid_owned_policy")
     if arguments == ["--help"]:
         sys.stdout.write(
@@ -431,6 +483,18 @@ def _run(arguments: list[str], executable: Path) -> int:
         if version_only:
             sys.stdout.write(version + "\n")
             return 0
+        workspace = Path.cwd().resolve()
+        source_identities = (
+            {path: _source_identity(workspace / path) for path in PUBLIC_SOURCE_PINS}
+            if request.mode == "dir"
+            else {}
+        )
+        if request.mode == "git":
+            code, stdout, stderr = _capture(
+                ["/usr/bin/git", "--no-lazy-fetch", "--version"], home, deadline
+            )
+            if code != 0 or not stdout.startswith(b"git version ") or stderr:
+                raise BoundaryError("git_no_lazy_fetch_unavailable")
         raw = home / "raw.json"
         ignored = home / "empty.ignore"
         ignored.write_bytes(b"")
@@ -461,7 +525,12 @@ def _run(arguments: list[str], executable: Path) -> int:
         code, stdout, stderr = _capture(command, home, deadline, raw)
         if stdout or stderr or not raw.is_file() or raw.stat().st_size > REPORT_LIMIT:
             raise BoundaryError("incomplete_provider_execution")
-        findings = _normalize(raw.read_bytes(), code, rules, Path.cwd().resolve())
+        findings = _normalize(raw.read_bytes(), code, rules, workspace)
+        findings, public = _public_sources(
+            findings,
+            pin,
+            SourceEvidence(workspace, request.mode, source_identities, home, deadline),
+        )
         if request.report_path is not None:
             document = (
                 _sarif(findings, version, request.mode)
@@ -474,8 +543,11 @@ def _run(arguments: list[str], executable: Path) -> int:
                     "verification": "not_requested",
                     "finding_count": len(findings),
                     "findings": findings,
+                    "known_public_source_matches": public,
                 }
             )
+            if request.report_format == "sarif":
+                document["runs"][0]["properties"] = {"known_public_source_matches": public}
             _publish(request.report_path, document)
         sys.stderr.write(f"leaks found: {len(findings)}\n")
         return int(bool(findings))
@@ -524,9 +596,7 @@ def _publish_failure(arguments: list[str]) -> None:
                                             "id": "egolint.betterleaks.execution_incomplete"
                                         },
                                         "level": "error",
-                                        "message": {
-                                            "text": "Secret detection did not complete."
-                                        },
+                                        "message": {"text": "Secret detection did not complete."},
                                     }
                                 ],
                             }

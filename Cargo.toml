@@ -106,6 +106,7 @@ include = [
   "/tests/secret_scanner_pipeline.rs",
   "/tests/test_secret_scanner_policy.py",
   "/tests/test_betterleaks_adapter.py",
+  "/tests/test_betterleaks_public_sources.py",
   "/.config/security/betterleaks/.betterleaks.toml",
   "/.config/security/betterleaks/.gitattributes",
   "/.config/security/betterleaks/LICENSE.upstream",

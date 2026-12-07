@@ -4,17 +4,44 @@
   "source_base": "6e881def7abb9924fe259cbda6ff483f43087ce1",
   "decision": "adapt-existing-full-image-owner",
   "scope": "Bounded source, actual host-provider and native-normalization qualification; no full-image execution.",
-  "inputs": {
-    ".config/security/betterleaks/adapter.py": "5f2b83b03cef8d1c3261a108970a6fe89e177110f7854a5db8b687f349b090c0",
-    ".config/security/betterleaks/provider.v1.json": "2d6f71ee3087be3a867561be0ccb73f2569bb4b258dc9df2eb204f90a165cb8f",
-    ".config/security/betterleaks/.betterleaks.toml": "aa9d52985ded366d8b98f3b2e7cae7e8d2ed9446abfbbfe80b893f8c35d23ba0",
-    ".config/security/betterleaks/upstream.v1.7.3.toml": "99afafc72ab1e644c0ba7c667a5e8fdc1261ca5723f810fcde2615c8c946ee2f",
-    "scripts/qualify_secret_scanners.py": "21eac4025c56179b8e087546439fd804e35476906669dd4b167fc1a5ce5417c5",
-    "tests/test_betterleaks_adapter.py": "1f93d62ded278fd3f2f6cf1938c67083751661195034b47bac59707e598d4d78",
-    "tests/secret_scanner_pipeline.rs": "d079da09c41f4a5387430fb3de211ef31cca75ff95f49b0e09ca51d5fc3364aa",
-    "src/megalinter.rs": "dc28a164f3b7c46f4dce681dcb83d2ace190cbf03abf19e9d8a868cf8f52e53c",
-    "scripts/validate_policy_corpus.py": "f93d90825fc54c0ed0a31cbfcf4f2f3d64f56f6807b9d4d971b5e8c15c336871"
-  },
+  "inputs": [
+    {
+      "path": ".config/security/betterleaks/adapter.py",
+      "content_sha256": "5f2b83b03cef8d1c3261a108970a6fe89e177110f7854a5db8b687f349b090c0"
+    },
+    {
+      "path": ".config/security/betterleaks/provider.v1.json",
+      "content_sha256": "2d6f71ee3087be3a867561be0ccb73f2569bb4b258dc9df2eb204f90a165cb8f"
+    },
+    {
+      "path": ".config/security/betterleaks/.betterleaks.toml",
+      "content_sha256": "aa9d52985ded366d8b98f3b2e7cae7e8d2ed9446abfbbfe80b893f8c35d23ba0"
+    },
+    {
+      "path": ".config/security/betterleaks/upstream.v1.7.3.toml",
+      "content_sha256": "99afafc72ab1e644c0ba7c667a5e8fdc1261ca5723f810fcde2615c8c946ee2f"
+    },
+    {
+      "path": "scripts/qualify_secret_scanners.py",
+      "content_sha256": "21eac4025c56179b8e087546439fd804e35476906669dd4b167fc1a5ce5417c5"
+    },
+    {
+      "path": "tests/test_betterleaks_adapter.py",
+      "content_sha256": "1f93d62ded278fd3f2f6cf1938c67083751661195034b47bac59707e598d4d78"
+    },
+    {
+      "path": "tests/secret_scanner_pipeline.rs",
+      "content_sha256": "d079da09c41f4a5387430fb3de211ef31cca75ff95f49b0e09ca51d5fc3364aa"
+    },
+    {
+      "path": "src/megalinter.rs",
+      "content_sha256": "dc28a164f3b7c46f4dce681dcb83d2ace190cbf03abf19e9d8a868cf8f52e53c"
+    },
+    {
+      "path": "scripts/validate_policy_corpus.py",
+      "content_sha256": "f93d90825fc54c0ed0a31cbfcf4f2f3d64f56f6807b9d4d971b5e8c15c336871"
+    }
+  ],
   "checks": [
     {
       "command": "EGOLINT_TEST_BETTERLEAKS_EXECUTABLE=<pinned-1.7.3> EGOLINT_REQUIRE_BETTERLEAKS=1 python3 -m unittest discover -s tests -p test_betterleaks_adapter.py -v",
@@ -98,5 +125,6 @@
     "Small authored fixtures do not establish detection recall, general false-positive rates or production runtime.",
     "Optional Secretlint/TruffleHog raw artifacts remain private and may contain values/source.",
     "ADR-0007 remains proposed with no human approval; canonical ADR migration remains separate."
-  ]
+  ],
+  "digest_presentation": "Input fingerprints are typed records rather than credential-like map assignments; source qualification and original digest values are unchanged."
 }

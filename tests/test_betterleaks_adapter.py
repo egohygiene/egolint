@@ -17,6 +17,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
@@ -38,9 +39,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         self.workspace = self.root / "consumer"
         self.workspace.mkdir()
-        (self.workspace / "source.txt").write_text(
-            "synthetic source\n", encoding="utf-8"
-        )
+        (self.workspace / "source.txt").write_text("synthetic source\n", encoding="utf-8")
         self.policy = self.root / "owned-policy"
         self.policy.mkdir()
         (self.policy / ".betterleaks.toml").write_text(
@@ -126,9 +125,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
         provider = self.fake_provider([self.finding()], code=1)
         for report_format in ["json", "sarif"]:
             with self.subTest(report_format=report_format):
-                code, stdout, stderr = self.invoke(
-                    provider, report_format=report_format
-                )
+                code, stdout, stderr = self.invoke(provider, report_format=report_format)
                 self.assertEqual(code, 1)
                 self.assertEqual(stdout, "")
                 self.assertEqual(stderr, "leaks found: 1\n")
@@ -139,9 +136,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
                 self.assertNotIn('"Secret"', report)
                 document = json.loads(report)
                 if report_format == "sarif":
-                    self.assertEqual(
-                        document["runs"][0]["results"][0]["ruleId"], "synthetic-token"
-                    )
+                    self.assertEqual(document["runs"][0]["results"][0]["ruleId"], "synthetic-token")
                 else:
                     self.assertEqual(document["finding_count"], 1)
                 private = Path((self.root / "private-directory").read_text())
@@ -152,9 +147,9 @@ class BetterleaksAdapterTests(unittest.TestCase):
         code, _, stderr = self.invoke(provider)
         self.assertEqual((code, stderr), (0, "leaks found: 0\n"))
         self.assertTrue(
-            json.loads((self.workspace / ".reports/egolint/safe.json").read_bytes())[
-                "runs"
-            ][0]["invocations"][0]["executionSuccessful"]
+            json.loads((self.workspace / ".reports/egolint/safe.json").read_bytes())["runs"][0][
+                "invocations"
+            ][0]["executionSuccessful"]
         )
         stdout = io.StringIO()
         with contextlib.redirect_stdout(stdout):
@@ -172,9 +167,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
             (None, 1, ""),
             ([self.finding()], 1, CANARY),
         ]:
-            with self.subTest(
-                shape=type(rows).__name__, code=code, diagnostic=bool(stderr)
-            ):
+            with self.subTest(shape=type(rows).__name__, code=code, diagnostic=bool(stderr)):
                 status, stdout, diagnostic = self.invoke(
                     self.fake_provider(rows, code=code, stderr=stderr)
                 )
@@ -188,9 +181,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
         code, _, _ = self.invoke(provider, extra=["--validation=true"])
         self.assertEqual(code, 2)
         self.assertFalse((self.root / "private-directory").exists())
-        code, _, _ = self.invoke(
-            provider, extra=["--config", str(self.workspace / "unowned.toml")]
-        )
+        code, _, _ = self.invoke(provider, extra=["--config", str(self.workspace / "unowned.toml")])
         self.assertEqual(code, 2)
         code, _, _ = self.invoke(self.fake_provider(version="9.9.9"))
         self.assertEqual(code, 2)
@@ -228,9 +219,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
                     provider = self.fake_provider([{}], code=1)
                 self.assertEqual(self.invoke(provider)[0], 2)
                 self.assert_failed_artifact()
-                self.assertEqual(
-                    (self.workspace / "source.txt").read_text(), "synthetic source\n"
-                )
+                self.assertEqual((self.workspace / "source.txt").read_text(), "synthetic source\n")
 
     def assert_failed_artifact(self):
         safe = (self.workspace / ".reports/egolint/safe.json").read_text()
@@ -245,9 +234,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
         code, stdout, _ = self.invoke(provider, report_format="json")
         self.assertEqual(code, 2)
         self.assertEqual(stdout, "")
-        document = json.loads(
-            (self.workspace / ".reports/egolint/safe.json").read_bytes()
-        )
+        document = json.loads((self.workspace / ".reports/egolint/safe.json").read_bytes())
         self.assertEqual(document["status"], "execution_error")
         self.assertEqual(document["finding_count"], 0)
         stdout, stderr = io.StringIO(), io.StringIO()
@@ -262,9 +249,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
             )
         self.assertEqual(code, 2)
         self.assertFalse(
-            json.loads(stdout.getvalue())["runs"][0]["invocations"][0][
-                "executionSuccessful"
-            ]
+            json.loads(stdout.getvalue())["runs"][0]["invocations"][0]["executionSuccessful"]
         )
 
     def test_capture_and_deadline_are_bounded_without_diagnostic_disclosure(self):
@@ -274,9 +259,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
                 ADAPTER.DEADLINE_SECONDS = 0.15
                 started = time.monotonic()
                 try:
-                    status, stdout, diagnostic = self.invoke(
-                        self.fake_provider(body=body)
-                    )
+                    status, stdout, diagnostic = self.invoke(self.fake_provider(body=body))
                 finally:
                     ADAPTER.DEADLINE_SECONDS = previous
                 self.assertEqual(status, 2)
@@ -289,9 +272,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
         if not executable:
             if os.environ.get("EGOLINT_REQUIRE_BETTERLEAKS") == "1":
                 self.fail("EGOLINT_TEST_BETTERLEAKS_EXECUTABLE is required")
-            self.skipTest(
-                "requires the separately provisioned Betterleaks 1.7.3 artifact"
-            )
+            self.skipTest("requires the separately provisioned Betterleaks 1.7.3 artifact")
         return Path(executable)
 
     def direct_report(self, provider):
@@ -336,16 +317,159 @@ class BetterleaksAdapterTests(unittest.TestCase):
         self.assertEqual(self.direct_report(provider)[0], 0)
         self.assertEqual(self.invoke(provider)[0], 1)
 
-    def fixture_git(self, arguments):
+    def fixture_git(self, arguments, *, input_bytes=None):
         outcome = subprocess.run(  # noqa: S603 -- Explicit Git fixture only; captured output remains private.
-            ["git", "-C", str(self.workspace), *arguments],  # noqa: S607 -- Known fixture Git tool.
+            ["git", "-c", "core.hooksPath=/dev/null", "-C", str(self.workspace), *arguments],  # noqa: S607 -- Known fixture Git tool.
+            input=input_bytes,
             check=False,
             capture_output=True,
             timeout=5,
         )
-        self.assertEqual(
-            outcome.returncode, 0, "synthetic Git fixture operation failed"
+        self.assertEqual(outcome.returncode, 0, "synthetic Git fixture operation failed")
+        return outcome.stdout
+
+    def test_actual_history_never_executes_repository_signature_verifier(self):
+        provider = self.actual_provider()
+        self.fixture_git(["init", "--quiet"])
+        self.fixture_git(["add", "source.txt"])
+        tree = self.fixture_git(["write-tree"]).decode().strip()
+        commit = (
+            f"tree {tree}\n"
+            "author Synthetic <synthetic@example.invalid> 1700000000 +0000\n"
+            "committer Synthetic <synthetic@example.invalid> 1700000000 +0000\n"
+            "gpgsig -----BEGIN PGP SIGNATURE-----\n \n aW52YWxpZA==\n"
+            " -----END PGP SIGNATURE-----\n\nSynthetic signature fixture\n"
+        ).encode()
+        revision = (
+            self.fixture_git(["hash-object", "-w", "-t", "commit", "--stdin"], input_bytes=commit)
+            .decode()
+            .strip()
         )
+        self.fixture_git(["update-ref", "HEAD", revision])
+        marker = self.root / "signature-executed"
+        verifier = self.root / "signature-verifier.sh"
+        verifier.write_text(f'#!/bin/sh\nprintf yes > "{marker}"\nexit 1\n', encoding="utf-8")
+        verifier.chmod(0o755)
+        self.fixture_git(["config", "log.showSignature", "true"])
+        self.fixture_git(["config", "gpg.program", str(verifier)])
+        self.fixture_git(["log", "-1", "--format=%H"])
+        self.assertTrue(marker.exists(), "positive control must execute signature verifier")
+        marker.unlink()
+        source = self.workspace / "source.txt"
+        before = (
+            source.read_bytes(),
+            source.stat().st_mode,
+            (self.workspace / ".git/index").read_bytes(),
+        )
+        status, stdout, diagnostic = self.invoke(provider, mode="git")
+        self.assertEqual(status, 0, diagnostic)
+        self.assertEqual(stdout, "")
+        self.assertFalse(marker.exists())
+        self.assertEqual(
+            (
+                source.read_bytes(),
+                source.stat().st_mode,
+                (self.workspace / ".git/index").read_bytes(),
+            ),
+            before,
+        )
+        safe = json.loads((self.workspace / ".reports/egolint/safe.json").read_bytes())
+        self.assertTrue(safe["runs"][0]["invocations"][0]["executionSuccessful"])
+
+    def test_actual_promisor_missing_blob_never_executes_ssh_or_becomes_clean(self):
+        provider = self.actual_provider()
+        self.fixture_git(["init", "--quiet"])
+        self.fixture_git(["add", "source.txt"])
+        self.fixture_git(
+            [
+                "-c",
+                "user.name=Synthetic",
+                "-c",
+                "user.email=synthetic@example.invalid",
+                "-c",
+                "commit.gpgsign=false",
+                "commit",
+                "--quiet",
+                "-m",
+                "Synthetic missing blob fixture",
+            ]
+        )
+        blob = self.fixture_git(["rev-parse", "HEAD:source.txt"]).decode().strip()
+        (self.workspace / ".git/objects" / blob[:2] / blob[2:]).unlink()
+        marker = self.root / "lazy-fetch-executed"
+        transport = self.root / "ssh-marker.sh"
+        transport.write_text(f'#!/bin/sh\nprintf yes > "{marker}"\nexit 1\n', encoding="utf-8")
+        transport.chmod(0o755)
+        for key, value in [
+            ("core.repositoryFormatVersion", "1"),
+            ("extensions.partialClone", "origin"),
+            ("remote.origin.url", "ssh://synthetic-offline.invalid/repository"),
+            ("remote.origin.promisor", "true"),
+            ("remote.origin.partialCloneFilter", "blob:none"),
+            ("core.sshCommand", str(transport)),
+        ]:
+            self.fixture_git(["config", key, value])
+        environment = {
+            key: value for key, value in os.environ.items() if not key.startswith("GIT_")
+        }
+        control = subprocess.run(  # noqa: S603 -- Authored missing-object control; SSH marker performs no network I/O.
+            [  # noqa: S607 -- Known fixture Git tool.
+                "git",
+                "-C",
+                str(self.workspace),
+                "log",
+                "-p",
+                "--all",
+                "--no-ext-diff",
+                "--no-textconv",
+            ],
+            env=environment,
+            capture_output=True,
+            check=False,
+            timeout=5,
+        )
+        self.assertNotEqual(control.returncode, 0)
+        self.assertTrue(marker.exists(), "positive control must execute lazy-fetch transport")
+        marker.unlink()
+        source = self.workspace / "source.txt"
+        before = (
+            source.read_bytes(),
+            source.stat().st_mode,
+            (self.workspace / ".git/index").read_bytes(),
+        )
+        status, stdout, diagnostic = self.invoke(provider, mode="git")
+        self.assertEqual(status, 2)
+        self.assertEqual(stdout, "")
+        self.assertFalse(marker.exists())
+        self.assertNotIn("synthetic-offline.invalid", diagnostic)
+        self.assertEqual(
+            (
+                source.read_bytes(),
+                source.stat().st_mode,
+                (self.workspace / ".git/index").read_bytes(),
+            ),
+            before,
+        )
+        self.assert_failed_artifact()
+
+    def test_unsupported_git_feature_probe_cannot_launch_provider_scan(self):
+        original = ADAPTER._capture
+        probes = []
+
+        def unsupported(command, *arguments):
+            if command[0] == "/usr/bin/git" and "--no-lazy-fetch" in command:
+                probes.append(command)
+                return 129, b"", CANARY.encode()
+            return original(command, *arguments)
+
+        with patch.object(ADAPTER, "_capture", side_effect=unsupported):
+            status, stdout, diagnostic = self.invoke(self.fake_provider(), mode="git")
+        self.assertTrue(probes)
+        self.assertEqual(status, 2)
+        self.assertEqual(stdout, "")
+        self.assertNotIn(CANARY, diagnostic)
+        self.assertFalse((self.root / "private-directory").exists())
+        self.assert_failed_artifact()
 
     def assert_history_commands_are_isolated(self, provider):
         textconv_marker, external_marker = (
@@ -357,9 +481,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
             f'#!/bin/sh\nprintf yes >> "{textconv_marker}"\ncat "$1"\n',
             encoding="utf-8",
         )
-        external.write_text(
-            f'#!/bin/sh\nprintf yes >> "{external_marker}"\n', encoding="utf-8"
-        )
+        external.write_text(f'#!/bin/sh\nprintf yes >> "{external_marker}"\n', encoding="utf-8")
         textconv.chmod(0o755)
         external.chmod(0o755)
         (self.workspace / ".gitattributes").write_text(
@@ -368,13 +490,9 @@ class BetterleaksAdapterTests(unittest.TestCase):
         self.fixture_git(["config", "diff.synthetic.textconv", str(textconv)])
         self.fixture_git(["config", "diff.external", str(external)])
         self.fixture_git(["log", "-p", "--all", "--no-ext-diff"])
-        self.assertTrue(
-            textconv_marker.exists(), "positive control must execute textconv"
-        )
+        self.assertTrue(textconv_marker.exists(), "positive control must execute textconv")
         self.fixture_git(["log", "-p", "--all", "--ext-diff", "--no-textconv"])
-        self.assertTrue(
-            external_marker.exists(), "positive control must execute external diff"
-        )
+        self.assertTrue(external_marker.exists(), "positive control must execute external diff")
         textconv_marker.unlink()
         external_marker.unlink()
         index = (self.workspace / ".git/index").read_bytes()
@@ -383,8 +501,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
             for path in self.workspace.rglob("*")
             if path.is_file()
             and not any(
-                part in {".git", ".reports"}
-                for part in path.relative_to(self.workspace).parts
+                part in {".git", ".reports"} for part in path.relative_to(self.workspace).parts
             )
         }
         result = self.invoke(provider, mode="git")
@@ -397,8 +514,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
                 for path in self.workspace.rglob("*")
                 if path.is_file()
                 and not any(
-                    part in {".git", ".reports"}
-                    for part in path.relative_to(self.workspace).parts
+                    part in {".git", ".reports"} for part in path.relative_to(self.workspace).parts
                 )
             },
             source,
@@ -416,9 +532,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
         self.assertEqual(code, 1, stderr)
         self.assertNotIn(
             secret,
-            stdout
-            + stderr
-            + (self.workspace / ".reports/egolint/safe.json").read_text(),
+            stdout + stderr + (self.workspace / ".reports/egolint/safe.json").read_text(),
         )
         commands = [
             ["init", "--quiet"],
@@ -442,9 +556,7 @@ class BetterleaksAdapterTests(unittest.TestCase):
                 check=True,
                 capture_output=True,
             )
-        (self.workspace / "source.txt").write_text(
-            "removed synthetic token\n", encoding="utf-8"
-        )
+        (self.workspace / "source.txt").write_text("removed synthetic token\n", encoding="utf-8")
         subprocess.run(  # noqa: S603 -- Explicit test Git fixture argv; no shell.
             [  # noqa: S607 -- Git fixture.
                 "git",

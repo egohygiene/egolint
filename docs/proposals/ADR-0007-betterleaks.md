@@ -78,6 +78,11 @@ See [the scope and migration guide](../secret-scanning.md),
 secret-scanner controls. Exact source commits and artifact sizes/digests are recorded in the pins.
 No approval URL or unrun hosted/image evidence is supplied.
 
+The [2026-12-07 Git-boundary follow-up](../../evidence/secret-scanners/git-boundary.v1.json) adds
+actual signature-verifier and promisor-fetch regressions. The wrapper disables signature display and
+requires demonstrated no-lazy-fetch support before Git scans. Unsupported Git remains an explicit
+execution failure; no image upgrade or expanded verification authority is inferred.
+
 ## Replacement or exit strategy
 
 Disable the selected capability and replace it with a reviewed immutable provider/policy tuple.

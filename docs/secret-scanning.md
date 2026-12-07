@@ -64,6 +64,14 @@ separate integration. A mutable consumer default catalog cannot silently change 
 
 ## Working tree, history and verification
 
+One known-public exception recognizes the Bedrock detector's own regex literal, only for its rule
+and the exact canonical/upstream detector-source paths with their complete pinned byte hashes.
+Directory scans require the same source identity before and after execution. Git scans hash the blob
+at the finding's actual commit; restoring the current worktree cannot hide a historical finding.
+Changed bytes, other paths and other rules remain reportable. Safe reports retain these
+`known_public_source_matches` explicitly. Provenance digests use neutral typed records rather than
+credential-like map assignments. These controls add no blanket fixture, vendor or rule exclusions.
+
 MegaLinter's pinned default invokes Betterleaks in `dir` mode. It inspects available working-tree
 files, including untracked files; a successful directory scan is not Git-history coverage. The fast
 profile still uses this project scanner, alongside other changed-file tools. MegaLinter's explicit
@@ -76,12 +84,16 @@ python3 .config/security/betterleaks/adapter.py git . \
 ```
 
 The fixed `/usr/bin/betterleaks` executable must be the reviewed 1.7.3 engine installation. A source
-checkout does not install it automatically. Git mode disables external diffs and text conversion,
-hooks, fsmonitor, global/system configuration and replacement objects. Only supported local revision
-ranges are accepted. Available refs and the bounded scan determine history coverage; shallow clones
-and timeouts never establish complete history. No remote source backend is exposed by this adapter.
-Upstream supports additional remote adapters, including GitHub, GitLab, S3 and Hugging Face; those
-are outside this local contract.
+checkout does not install it automatically. Git mode disables external diffs, text conversion and
+signature display, plus hooks, fsmonitor, global/system configuration and replacement objects. It
+fixes `GIT_NO_LAZY_FETCH=1` and first requires a successful `/usr/bin/git --no-lazy-fetch --version`
+feature probe. Unsupported Git fails with explicit execution evidence before scanning; it cannot
+fall back to fetching missing promisor objects or invoking a consumer SSH command. Git 2.52.0 is the
+qualified host implementation; the unbuilt image's Git feature remains unqualified. Only supported
+local revision ranges are accepted. Available refs and the bounded scan determine history coverage;
+shallow clones and timeouts never establish complete history. No remote source backend is exposed by
+this adapter. Upstream supports additional remote adapters, including GitHub, GitLab, S3 and Hugging
+Face; those are outside this local contract.
 
 Betterleaks live validation is opt-in upstream and is explicitly forbidden here, even if a caller
 passes a validation flag. Retained rule validation expressions are inert in this mode. TruffleHog
@@ -94,6 +106,11 @@ does not install an OS network sandbox. Its cleared environment and disabled val
 controls, not a general network prohibition.
 
 ## Qualification and cost
+
+The [Git-boundary follow-up receipt](../evidence/secret-scanners/git-boundary.v1.json) records the
+fresh wrapper identity and actual signature-verifier/promisor-fetch regressions, entrypoint modes
+and owned-source scan. Earlier comparison and qualification receipts retain their original source
+attribution; they do not establish this later wrapper identity.
 
 The [comparison receipt](../evidence/secret-scanners/comparison.v1.json) contains 24 bounded
 observations: invented positive, placeholder, documented-regex false-positive, lockfile, nested-test
