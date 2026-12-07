@@ -2,7 +2,6 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -56,26 +55,42 @@ pub enum Placement {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Predicate {
+    CargoProject,
     /// At least one inventoried regular file matches a portable glob.
-    Path { pattern: String },
+    Path {
+        pattern: String,
+    },
     /// A bounded JSON/TOML manifest contains a nonempty top-level metadata key.
-    Metadata { pattern: String, key: String },
+    Metadata {
+        pattern: String,
+        key: String,
+    },
     /// Caller declared a named service.
-    Service { id: String },
+    Service {
+        id: String,
+    },
     /// Caller authorized this optional capability.
-    Declaration { id: String },
+    Declaration {
+        id: String,
+    },
     /// The observed caller event must match; this grants no external authority.
     Lifecycle {
         event: crate::enforcement::Invocation,
     },
     /// A required host runtime must be available without executing it.
-    Runtime { executable: String },
+    Runtime {
+        executable: String,
+    },
     /// Release work needs both an explicit lifecycle and a locally verified comparison.
     ReleaseComparison,
     /// All nested requirements must hold.
-    All { predicates: Vec<Self> },
+    All {
+        predicates: Vec<Self>,
+    },
     /// At least one nested requirement must hold.
-    Any { predicates: Vec<Self> },
+    Any {
+        predicates: Vec<Self>,
+    },
     /// Safe repository-wide metadata/static inspection.
     Repository,
 }
@@ -147,18 +162,30 @@ impl CapabilityContext {
     /// # Errors
     /// Returns an error for unsafe paths, unreadable metadata or inventory limits.
     pub fn discover(workspace: &Path, config: &CapabilityConfig) -> Result<Self> {
-        let output = Command::new("git")
-            .args([
-                "ls-files",
-                "--cached",
-                "--others",
-                "--exclude-standard",
-                "-z",
-            ])
-            .current_dir(workspace)
-            .output();
+        let mut command = crate::fix::hardened_git_command(workspace);
+        command.args([
+            "ls-files",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+            "-z",
+        ]);
+        let output = crate::host_tools::capture(
+            command,
+            std::time::Instant::now() + std::time::Duration::from_secs(10),
+            8 * 1024 * 1024,
+        );
         let mut paths = BTreeSet::new();
-        if let Some(output) = output.ok().filter(|output| output.status.success()) {
+        if matches!(
+            output,
+            Err(crate::host_tools::CaptureFailure::TimedOut
+                | crate::host_tools::CaptureFailure::OutputLimit)
+        ) {
+            return Err(invalid(
+                "Git source discovery exceeded its execution/output bound",
+            ));
+        }
+        if let Some(output) = output.ok().filter(|output| output.code == Some(0)) {
             for raw in output
                 .stdout
                 .split(|byte| *byte == 0)
@@ -280,14 +307,9 @@ impl CapabilityRegistry {
             runtime: Some("ast-grep".to_owned()),
         });
         capabilities.sort_by(|a, b| a.id.cmp(&b.id));
-        let mut hash = Sha256::new();
-        hash.update(serde_json::to_vec(&capabilities)?);
-        hash.update(MATRIX);
-        hash.update(CATALOG);
-        hash.update(COMPLEMENTARY);
         Ok(Self {
             schema_version: 1,
-            policy_sha256: format!("{:x}", hash.finalize()),
+            policy_sha256: registry_policy_hash(&capabilities)?,
             capabilities,
         })
     }
@@ -373,6 +395,19 @@ impl CapabilityRegistry {
             })
             .collect()
     }
+}
+
+fn registry_policy_hash(capabilities: &[CapabilityDefinition]) -> Result<String> {
+    let mut hash = Sha256::new();
+    hash.update(serde_json::to_vec(&capabilities)?);
+    for source in [
+        MATRIX,
+        CATALOG,
+        COMPLEMENTARY,
+    ] {
+        hash.update(source);
+    }
+    Ok(format!("{:x}", hash.finalize()))
 }
 
 fn append_complementary(
@@ -494,6 +529,7 @@ fn matches_predicate(
     context: &CapabilityContext,
 ) -> Result<bool> {
     Ok(match predicate {
+        Predicate::CargoProject => crate::cargo_projects::applicable(workspace, context)?,
         Predicate::Repository => true,
         Predicate::Path { pattern } => context.paths.iter().any(|p| glob_matches(pattern, p)),
         Predicate::Declaration { id } => context.declarations.contains(id),
@@ -752,6 +788,7 @@ fn invalid(message: &str) -> EgolintError {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::process::Command;
     #[test]
     fn globs_match_root_nested_and_directory_boundaries() {
         assert!(glob_matches("**/*.rs", "src/main.rs"));

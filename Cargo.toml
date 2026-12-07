@@ -56,6 +56,7 @@ include = [
   "/tests/empathy_compatibility.rs",
   "/tests/fix_pipeline.rs",
   "/tests/shell_entrypoint_pipeline.rs",
+  "/tests/cargo_source_pipeline.rs",
   "/tests/repository_gitignore_pipeline.rs",
   "/tests/repository_presentation_pipeline.rs",
   "/tests/repository_release_pipeline.rs",

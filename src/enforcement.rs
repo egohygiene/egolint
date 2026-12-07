@@ -3,7 +3,6 @@
 use std::collections::BTreeMap;
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::Command;
 
 use clap::ValueEnum;
 use schemars::JsonSchema;
@@ -131,7 +130,27 @@ impl SourceSnapshot {
     pub fn discover(workspace: &Path) -> Option<Self> {
         let commit = git_text(workspace, &["rev-parse", "--verify", "HEAD^{commit}"])?;
         let tree = git_text(workspace, &["rev-parse", "--verify", "HEAD^{tree}"])?;
-        let status = Command::new("git")
+        // Git status may invoke repository-defined clean/process filters while
+        // refreshing tracked paths. Unavailable source identity is preferable
+        // to executing consumer code during a read-only observation.
+        let mut filters = crate::fix::hardened_git_command(workspace);
+        filters.args([
+            "config",
+            "--null",
+            "--name-only",
+            "--get-regexp",
+            "^filter\\.",
+        ]);
+        let filters = crate::host_tools::capture(
+            filters,
+            std::time::Instant::now() + std::time::Duration::from_secs(2),
+            64 * 1024,
+        )
+        .ok()?;
+        if filters.code != Some(1) || !filters.stdout.is_empty() || !filters.stderr.is_empty() {
+            return None;
+        }
+        let status = crate::fix::hardened_git_command(workspace)
             .args(["status", "--porcelain=v1", "--untracked-files=all", "-z"])
             .current_dir(workspace)
             .output()
@@ -688,7 +707,7 @@ fn load_baseline(workspace: &Path, config: &EnforcementConfig) -> Result<(Baseli
             &format!("{}^{{tree}}", baseline.represented_commit),
         ],
     );
-    let ancestor = Command::new("git")
+    let ancestor = crate::fix::hardened_git_command(workspace)
         .args([
             "merge-base",
             "--is-ancestor",
@@ -824,7 +843,7 @@ fn executable_digest() -> Option<&'static String> {
 }
 
 fn git_text(workspace: &Path, args: &[&str]) -> Option<String> {
-    let output = Command::new("git")
+    let output = crate::fix::hardened_git_command(workspace)
         .args(args)
         .current_dir(workspace)
         .output()
@@ -905,6 +924,7 @@ mod tests {
         Enforcement, Profile, ReportCompleteness, RuleIdentity, RuleOwnership, SourceLocation,
         ToolResult,
     };
+    use std::process::Command;
 
     fn repository() -> tempfile::TempDir {
         let root = tempfile::tempdir().unwrap();
