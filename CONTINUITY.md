@@ -7,13 +7,14 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T01:36:51Z"
+  updated_at: "2026-12-07T10:20:45Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare explicit Rust API release comparisons and the complete four-draft review handoff.
+  purpose:
+    Reconcile the approved Rust API comparison adapter against merged dependency-adapter main.
   includes:
     - Pinned artifact-only SemVer comparisons, bounded publishable-library selection and exact
       comparison evidence.
@@ -43,7 +44,7 @@ scope:
     - https://github.com/egohygiene/egolint/issues/39
 work:
   objective:
-    Prepare explicit Rust API release comparisons and the complete four-draft review handoff.
+    Reconcile the approved Rust API comparison adapter against merged dependency-adapter main.
   success_conditions:
     - Require explicit SHA-bound baseline/current artifacts and a clean committed current source.
     - Keep missing/invalid comparisons blocking; distinguish first-release/private/application
@@ -60,8 +61,8 @@ work:
     kind: action
     id: review-issue-39-draft
     description:
-      Review the four drafts in order129,130,131,then this SemVer candidate; merge only after
-      maintainer review.
+      Merge this approved API adapter and release handoff125, then finish the five isolated M4
+      drafts for morning review.
     readiness: ready
     references:
       - https://github.com/egohygiene/egolint/issues/39
@@ -69,39 +70,34 @@ work:
     depends_on: []
 state:
   base:
-    revision: 2e276a7e84372a42943f082d27b3cc86f70384a8
-    ref: refs/heads/codex/38-cargo-machete-review-dec7
-    verified_at: "2026-12-07T01:35:24Z"
+    revision: be1156e748c128e820a1a5d3fc053412a87cf6b4
+    ref: refs/heads/main
+    verified_at: "2026-12-07T10:20:45.312871+00:00"
   candidate:
     branch: codex/39-cargo-semver-review-dec7
     revision: null
-    pull_request: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#132
+      url: https://github.com/egohygiene/egolint/pull/132
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T01:35:24Z"
-    default_branch_revision: cf63700f9e56a014237d1fc5c5bb8688633fbac4
+    observed_at: "2026-12-07T10:20:45.312871+00:00"
+    default_branch_revision: be1156e748c128e820a1a5d3fc053412a87cf6b4
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: draft
     notes:
-      Verified main cf63700 and open issue39. Draft131 now contains its lifecycle fix
-      at2e276a7;129/130 and release125 remain open drafts. This SemVer candidate has no PR yet.
+      Verified129,130 and131 merged; main is be1156e. Adapter132 is open at6e881de before this
+      reconciliation, with125 still open. User authorized all existing PR merges and five new M4
+      drafts.
   parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#129
-      url: https://github.com/egohygiene/egolint/pull/129
-    - provider: github
-      id: egohygiene/egolint#130
-      url: https://github.com/egohygiene/egolint/pull/130
-    - provider: github
-      id: egohygiene/egolint#131
-      url: https://github.com/egohygiene/egolint/pull/131
     - provider: github
       id: egohygiene/egolint#125
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-07T01:36:51Z"
+  reviewed_at: "2026-12-07T10:20:45Z"
   reviewed_by: Codex
   evidence:
     - command:
@@ -109,28 +105,28 @@ review:
         --all-features --locked --offline -- --include-ignored
       outcome: passed
       notes:
-        All349 Rust controls pass with zero ignored, including pinned providers, adoption/Ratchet,
-        engine-evidence preservation and both host-only lint paths. Source-qualified candidate is
-        e7c92e506d4b03c4447b904f207afcca0d58f6fa.
+        "Earlier source-qualified e7c92e5/6e881de proof: All349 Rust controls pass with zero
+        ignored, including pinned providers, adoption/Ratchet, engine-evidence preservation and both
+        host-only lint paths. Source-qualified candidate is
+        e7c92e506d4b03c4447b904f207afcca0d58f6fa."
       observed_at: "2026-12-07T01:36:51Z"
     - command:
         Required real-formatter Python suite137; Node suite140;30 native schema comparisons;
         canonical formatting/corpus; independent actual Git-filter probe
       outcome: passed
       notes:
-        Zero Python/Node skips. Inventory binds177 assets and172 tool classifications. Final copied
-        CLI12a57c6e passes the filter/index boundary replay; fixture provenance and original
-        receipts remain attributed.
+        "Earlier source-qualified e7c92e5/6e881de proof: Zero Python/Node skips. Inventory binds177
+        assets and172 tool classifications. Final copied CLI12a57c6e passes the filter/index
+        boundary replay; fixture provenance and original receipts remain attributed."
       observed_at: "2026-12-07T01:36:51Z"
     - command:
-        Clean352-file cargo package/extracted27 controls; pinned handoff schema/formats and fresh
-        exact-parent native continuity
+        Pinned handoff schema/formats and source-qualified12a57c6e exact-main native continuity;
+        prior352-file package/extracted27 controls
       outcome: passed
       notes:
-        Both provider pins, native tests and all six rustdoc fixture triples survive packaging.
-        Twelve sections, size budgets and exact-parent continuity are verified before draft
-        publication.
-      observed_at: "2026-12-07T01:36:51Z"
+        Fresh metadata/ancestry reconciliation changes no other tracked bytes. Earlier clean package
+        and27 extracted controls retain their e7c92e5/6e881de source attribution.
+      observed_at: "2026-12-07T10:20:45Z"
   environment_limitations:
     - Linux x86_64 provider tuple only; no OS network or descendant-process sandbox is claimed.
     - Artifact hashes/metadata are verified, while declared source/compiler/features association has
@@ -170,13 +166,13 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare explicit Rust API release comparisons and the complete four-draft review handoff.
+Reconcile the approved Rust API comparison adapter against merged dependency-adapter main.
 
 ## State snapshot
 
-At 2026-12-07T01:35:24Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
-open. The candidate starts from `2e276a7e84372a42943f082d27b3cc86f70384a8`; its containing revision
-is intentionally null. Review references are recorded when available.
+At 2026-12-07T10:20:45.312871+00:00, main was `be1156e748c128e820a1a5d3fc053412a87cf6b4` and this
+issue was open. The candidate starts from `be1156e748c128e820a1a5d3fc053412a87cf6b4`; its containing
+revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
@@ -199,14 +195,14 @@ Full-image/platform/publication gates remain separate.
 
 ## Next dependency-ready work
 
-Review the four drafts in order129,130,131,then this SemVer candidate; merge only after maintainer
-review.
+Merge this approved API adapter and release handoff125, then finish the five isolated M4 drafts for
+morning review.
 
 ## Parallel changes and reconciliation
 
-This candidate stacks on131, then130 and129. All four remain review drafts; issues54,124,38 and39
-stay open for review/merge, with38 image-cost scope explicit. Release125 remains separate.
-Comprehensive polish audit126 remains future work.
+Audit129, research130 and dependency adapter131 are merged. This approved132 candidate is retargeted
+to main;125 follows. Five new M4 implementation branches remain isolated and will be draft for
+review.
 
 ## Privacy and redaction
 
