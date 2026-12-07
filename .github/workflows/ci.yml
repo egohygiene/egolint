@@ -141,6 +141,7 @@ jobs:
             report \
             capability-registry \
             cargo-machete-report \
+            epubcheck-report \
             capability-decision \
             baseline \
             enforcement \

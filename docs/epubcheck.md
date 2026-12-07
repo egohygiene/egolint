@@ -83,7 +83,8 @@ make the result an execution error. EgoLint does not restore concurrent edits.
 
 `run.json` and `egolint.sarif` use the existing normalized contracts. The focused
 `.reports/egolint/epubcheck.json` has schema version 1 (export it with
-`egolint schema epubcheck-report`), the distribution/source/pin identity,
+`egolint schema epubcheck-report`; checked in as
+[`epubcheck-report.schema.json`](../schemas/epubcheck-report.schema.json)), the distribution/source/pin identity,
 checked artifact hashes, runtime launcher/tool hashes, and upstream diagnostic
 codes and severity. Runtime hashes identify the observed launchers, not every
 JVM library. Internal ZIP member locations are retained only if safe and relative;

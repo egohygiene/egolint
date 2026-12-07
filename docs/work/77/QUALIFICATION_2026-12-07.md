@@ -77,3 +77,18 @@ These limits qualified against the real provider. No machine-wide/cgroup memory
 quota, general hostile-code execution boundary, EPUB generation, publishing,
 rights approval, full JVM-library attestation, macOS/Windows qualification,
 hosted GitHub Actions or container-image qualification is claimed.
+
+## Build and schema integration follow-up
+
+The CLI Docker builder now copies the pinned provider manifest and embedded
+Python supervisor. A local staging check of builder `COPY` inputs resolves all
+41 production literal Rust embedded-file references, including both new files;
+no image was built. The schema is named `epubcheck-report.schema.json` to match
+the existing generic release loop and CLI kind, registered in Task write/check
+and the explicit CI schema loop, and documented in the schema/contract guides.
+The exported CLI schema is byte-identical to the renamed checked-in file, and
+the package inventory includes that name and excludes the former `.v1` name.
+All four new Python entry points have shebangs and executable Git modes. Direct
+execution of the fixture recipe produces the exact previously qualified valid
+EPUB SHA-256. Scoped Ruff/format and diff checks pass. This follow-up changes
+packaging, schema registration and script metadata; native behavior is unchanged.

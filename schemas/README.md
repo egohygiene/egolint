@@ -42,6 +42,11 @@ equivalent semantic validation.
 - `rust-semver-report.schema.json` records provider-qualified API diagnostics, declared producer
   provenance, exact artifact hashes and unavailable/not-applicable states.
 
+- `epubcheck-report.schema.json` records optional, explicitly selected built EPUBs,
+  provider and artifact hashes, safe upstream diagnostic codes/member locations,
+  execution state, and enforced offline route evidence. Export it with
+  `egolint schema epubcheck-report`; see [offline EPUB validation](../docs/epubcheck.md).
+
 Every contract version is constrained to exactly `1` in its generated schema.
 The report declares whether it contains adapter-exit-only, partial, or complete
 normalized detail; empty finding arrays are never presented as complete adapter

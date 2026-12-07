@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Owned normalizer/setup controls; real provider qualification is explicit and offline."""
 
 # Use the repository's stdlib unittest runner without adding a pytest dependency.

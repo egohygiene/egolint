@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Owned, bounded Linux EPUBCheck supervisor. Never installs or downloads tools."""
 
 # Boundary validation intentionally keeps stable sanitized error reasons at the

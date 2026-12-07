@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Deterministic synthetic EPUB test data; no user/publication assets."""
 
 import pathlib
