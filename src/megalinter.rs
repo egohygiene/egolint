@@ -146,9 +146,13 @@ pub fn normalize_workspace(
             let errors = raw_linter.total_number_errors.unwrap_or_default();
             let warnings = raw_linter.total_number_warnings.unwrap_or_default();
             let detailed = detailed_by_tool.get(&tool_id).copied().unwrap_or_default();
+            let secret_execution_incomplete = tool_id == "REPOSITORY_BETTERLEAKS"
+                && (detailed.runs != 1 || detailed.execution_failed);
             let counts_present = raw_linter.total_number_errors.is_some()
                 && raw_linter.total_number_warnings.is_some();
-            if !counts_present
+            if secret_execution_incomplete {
+                fully_covered = false;
+            } else if !counts_present
                 || detailed.errors != errors
                 || detailed.warnings != warnings
                 || detailed.runs > 1
@@ -162,12 +166,13 @@ pub fn normalize_workspace(
                     warnings,
                 ));
             }
-            normalized.tool_results.push(normalize_tool_result(
-                &raw_linter,
-                &tool_id,
-                policy_entry,
-                profile,
-            ));
+            let mut tool = normalize_tool_result(&raw_linter, &tool_id, policy_entry, profile);
+            if secret_execution_incomplete {
+                tool.status = ToolStatus::ExecutionError;
+                tool.finding_count = 0;
+                tool.warning_count = 0;
+            }
+            normalized.tool_results.push(tool);
         }
         if detailed_by_tool
             .keys()
@@ -192,6 +197,20 @@ pub fn normalize_workspace(
         }
     } else {
         fully_covered = false;
+    }
+
+    if detailed_by_tool.contains_key("REPOSITORY_BETTERLEAKS")
+        && !normalized
+            .tool_results
+            .iter()
+            .any(|tool| tool.tool_id == "REPOSITORY_BETTERLEAKS")
+    {
+        // A SARIF failure cannot disappear when the JSON reporter omitted the
+        // linter, marked it inactive, or failed to write its own evidence.
+        fully_covered = false;
+        normalized
+            .tool_results
+            .push(missing_secret_execution_tool(&policy, profile));
     }
 
     uniquify_findings(&mut normalized.findings);
@@ -271,6 +290,7 @@ struct DetailedCounts {
     errors: u64,
     warnings: u64,
     runs: u64,
+    execution_failed: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -412,6 +432,26 @@ fn normalize_tool_result(
     }
 }
 
+fn missing_secret_execution_tool(policy: &PolicyIndex, profile: Profile) -> ToolResult {
+    let entry = policy.resolve("REPOSITORY_BETTERLEAKS");
+    let owner = ownership(entry);
+    ToolResult {
+        schema_version: CONTRACT_VERSION,
+        tool_id: "REPOSITORY_BETTERLEAKS".to_owned(),
+        owner: owner.owner,
+        policy_source: owner.policy_source,
+        status: ToolStatus::ExecutionError,
+        enforcement: effective_enforcement(entry, profile),
+        finding_count: 0,
+        warning_count: 0,
+        duration_ms: None,
+        evidence: vec![adapter_evidence(
+            RAW_SARIF_REPORT,
+            "Secret-scanner execution lacks a matching active JSON observation.",
+        )],
+    }
+}
+
 // Keep the bounded SARIF walk linear so every raw-field access is visibly
 // paired with its sanitization and count-reconciliation step.
 #[allow(clippy::too_many_lines)]
@@ -449,6 +489,20 @@ fn normalize_sarif(
         );
         let detailed_counts = detailed_by_tool.entry(tool_id.clone()).or_default();
         detailed_counts.runs = detailed_counts.runs.saturating_add(1);
+        if tool_id == "REPOSITORY_BETTERLEAKS" {
+            // MegaLinter flattens provider exit 2 into its ordinary finding exit.
+            // Our privacy adapter's standard SARIF invocation survives reporter
+            // aggregation and preserves the independent execution boundary.
+            detailed_counts.execution_failed |= run
+                .get("invocations")
+                .and_then(Value::as_array)
+                .is_none_or(|calls| {
+                    calls.is_empty()
+                        || calls.iter().any(|call| {
+                            call.get("executionSuccessful").and_then(Value::as_bool) != Some(true)
+                        })
+                });
+        }
         let results = match run.get("results") {
             Some(results) => results.as_array().map(Vec::as_slice).ok_or_else(|| {
                 EgolintError::RuntimeExecution("SARIF results must be an array".to_owned())
@@ -972,6 +1026,7 @@ mod tests {
                 errors: 1,
                 warnings: 0,
                 runs: 1,
+                execution_failed: false,
             })
         );
         assert_ne!(findings[0].rule.rule_id, "F401");
