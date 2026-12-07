@@ -71,7 +71,7 @@ class MegaLinterPolicyTests(unittest.TestCase):
         dependency_debt = json.loads(
             megalinter_policy.PROFILE_SNAPSHOT_PATHS["dependency-debt"].read_text(encoding="utf-8")
         )
-        self.assertEqual(len(fast["selected"]), 12)
+        self.assertEqual(len(fast["selected"]), 13)
         self.assertFalse(fast["validate_all_codebase"])
         self.assertTrue(holistic["validate_all_codebase"])
         self.assertIn("REPOSITORY_BETTERLEAKS", fast["selected"])
@@ -190,7 +190,7 @@ class MegaLinterPolicyTests(unittest.TestCase):
         )
         self.assertEqual(
             self.matrix_by_id["PYTHON_RUFF_FORMAT"]["profiles"]["fast"],
-            "disabled_by_profile",
+            "selected",
         )
         self.assertEqual(
             self.matrix_by_id["PYTHON_RUFF_FORMAT"]["profiles"]["holistic"],
@@ -228,7 +228,7 @@ class MegaLinterPolicyTests(unittest.TestCase):
         self.assertNotIn("PRE_COMMANDS", configuration)
         self.assertNotIn("POST_COMMANDS", configuration)
 
-    def test_fix_tasks_request_wrapper_write_capability_explicitly(self) -> None:
+    def test_fix_tasks_delegate_to_the_native_isolated_preview(self) -> None:
         taskfile = megalinter_policy.load_yaml(REPOSITORY_ROOT / "tasks" / "lint.yml")
         fix_tasks = {
             name: task
@@ -238,8 +238,15 @@ class MegaLinterPolicyTests(unittest.TestCase):
         self.assertGreater(len(fix_tasks), 1)
         for name, task in fix_tasks.items():
             self.assertNotIn("APPLY_FIXES", task.get("env", {}), name)
-            command = "\n".join(str(value) for value in task.get("cmds", []))
-            self.assertIn("--fix", command, name)
+            self.assertEqual(task["cmds"][0]["task"], "fix:preview", name)
+            self.assertIn("LINTER", task["cmds"][0]["vars"], name)
+        preview = taskfile["tasks"]["fix:preview"]
+        self.assertIn("LINTER", preview["requires"]["vars"])
+        self.assertEqual(preview["env"]["EGOLINT_SELECTED_LINTER"], "{{.LINTER}}")
+        command = "\n".join(preview["cmds"])
+        self.assertIn('--bin egolint -- fix --enable-linter "$EGOLINT_SELECTED_LINTER"', command)
+        self.assertNotIn("{{.LINTER}}", command)
+        self.assertNotIn("MEGALINTER_SCRIPT", command)
 
     def test_runtime_writes_stay_under_the_writable_report_mount(self) -> None:
         configuration = megalinter_policy.resolve_extended_configuration(

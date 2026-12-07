@@ -46,7 +46,8 @@
         "advisory": ["REPOSITORY_GRYPE", "REPOSITORY_TRIVY"],
         "evidence_only": ["REPOSITORY_SYFT", "REPOSITORY_TRIVY_SBOM"]
       },
-      "network_contract": "Fresh OSV, Grype, and Trivy data requires explicit network access or a reviewed, pre-seeded database whose timestamp is captured in evidence. Offline execution alone is not proof of freshness."
+      "network_contract": "Fresh OSV, Grype, and Trivy data requires explicit network access or a reviewed, pre-seeded database whose timestamp is captured in evidence. Offline execution alone is not proof of freshness.",
+      "native_tools": ["CARGO_MACHETE"]
     }
   },
   "capabilities": {
@@ -69,6 +70,12 @@
       "primary": ["PYTHON_BANDIT", "REPOSITORY_CHECKOV"],
       "advisory": ["REPOSITORY_TRIVY"],
       "delegated": []
+    },
+    "dependency_usage": {
+      "primary": [],
+      "advisory": ["CARGO_MACHETE"],
+      "delegated": [],
+      "scope": "Likely unused Rust dependencies; heuristic source analysis, not vulnerability, license or Clippy coverage."
     }
   },
   "evidence": {

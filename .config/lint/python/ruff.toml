@@ -205,6 +205,13 @@ task-tags = [
   "TRY003",
 ]
 
+"tests/test_formatter_ownership.py" = [
+  # These focused controls use the repository's unittest framework, including
+  # exception contexts and the dynamic module-load diagnostic.
+  "PT027",
+  "TRY003",
+]
+
 "tests/fixtures/**/*.py" = [
   # Cross-tool fixtures are intentionally standalone source files, not Python
   # packages that should gain synthetic __init__.py modules.

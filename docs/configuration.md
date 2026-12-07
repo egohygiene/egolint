@@ -108,5 +108,11 @@ versioned suppression JSON document. Suppression evaluation deliberately require
 `--evaluation-date "YYYY-MM-DD"`, making expiry decisions reproducible rather than dependent on an
 implicit workstation clock.
 
+Repeatable `--only-linter` selects exactly the named MegaLinter tools while
+retaining native policy and applicability/formatter ownership checks. It
+cannot be combined with `--enable-linter` or disable the same selected tool.
+See [the canonical corpus](policy-corpus.md) for thin consumers and isolated
+fix-preview commands; the existing `--enable-linter` remains a profile overlay.
+
 Prefer a digest-qualified `image` in protected CI. Tags are convenient for local alpha development
 but are mutable.

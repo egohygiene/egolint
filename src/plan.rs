@@ -43,11 +43,14 @@ const RUN_OWNED_ARTIFACTS: &[&str] = &[
     "debt.json",
     "debt.md",
     "fixes.patch",
+    "formatter-preview.json",
     "repository-continuity.json",
     "repository-intelligence.json",
     "repository-presentation.json",
     "repository-release.json",
     "repository-gitignore.json",
+    "cargo-machete.json",
+    "rust-semver.json",
 ];
 
 /// Requested lint operation and its workspace write capability.
@@ -63,6 +66,14 @@ pub enum Operation {
 /// Per-run options that do not belong in persistent configuration.
 #[derive(Debug, Clone, Default)]
 pub struct PlanOptions {
+    /// Explicit artifact comparison selection; validation happens before execution.
+    pub release_comparison: bool,
+    /// Semantic comparison policy captured before execution, excluding candidate bytes.
+    pub cargo_semver_policy: Option<String>,
+    /// Exact per-run selection freshness, deliberately excluded from policy identity.
+    pub cargo_semver_input_sha256: Option<String>,
+    /// Native-only validation does not select or require external formatting.
+    pub native_only: bool,
     /// Explicit policy inputs whose reviewed bytes bind a ratchet comparison.
     pub policy_inputs: Vec<PathBuf>,
     /// Typed policy decisions independent of mutable source or evaluation dates.
@@ -124,6 +135,10 @@ pub struct ExecutionPlan {
     pub view: PlanView,
     argv: Vec<OsString>,
     report_path: PathBuf,
+    formatter: Option<crate::formatters::PackageFormatting>,
+    cargo_machete: Option<crate::cargo_projects::CargoSnapshot>,
+    cargo_semver_policy: Option<String>,
+    cargo_semver_input_sha256: Option<String>,
 }
 
 impl ExecutionPlan {
@@ -167,8 +182,14 @@ impl ExecutionPlan {
             megalinter_config,
             &container_report,
         )?;
-        let capabilities =
+        let mut capabilities =
             resolve_capabilities(&workspace, resolved, operation, options, &mut environment)?;
+        let formatter =
+            configure_formatters(&workspace, resolved, operation, options, &mut environment)?;
+        if let Some(formatter) = &formatter {
+            capabilities.push(formatter.decision());
+        }
+        let cargo_machete = configure_cargo_machete(&workspace, operation, &capabilities)?;
         if require_runtime
             && !resolved.config.enforcement.should_skip(options.invocation)
             && (capabilities.is_empty()
@@ -204,7 +225,14 @@ impl ExecutionPlan {
             runtime: runtime.to_owned(),
             image: resolved.config.image.clone(),
             source: crate::enforcement::SourceSnapshot::discover(&workspace),
-            policy_sha256: effective_policy_hash(&workspace, resolved, options, &capabilities)?,
+            policy_sha256: effective_policy_hash(
+                &workspace,
+                resolved,
+                options,
+                &capabilities,
+                formatter.as_ref(),
+                cargo_machete.as_ref(),
+            )?,
             workspace,
             report_directory: report_relative,
             config_sources: resolved.sources.clone(),
@@ -215,10 +243,30 @@ impl ExecutionPlan {
         };
 
         Ok(Self {
+            cargo_semver_policy: options.cargo_semver_policy.clone(),
+            cargo_semver_input_sha256: options.cargo_semver_input_sha256.clone(),
             view,
             argv,
             report_path,
+            formatter,
+            cargo_machete,
         })
+    }
+
+    /// Execute selected native formatting after planning, without source writes.
+    #[must_use]
+    pub fn run_formatter_check(&self) -> Option<crate::formatters::FormatterResult> {
+        self.formatter
+            .as_ref()
+            .map(|selection| selection.run(&self.view.workspace))
+    }
+
+    /// Execute the captured host Cargo check without source writes or mutable selection.
+    #[must_use]
+    pub fn run_cargo_machete(&self) -> Option<crate::cargo_machete::MacheteResult> {
+        self.cargo_machete
+            .as_ref()
+            .map(|source| crate::cargo_machete::run_selected(&self.view.workspace, source))
     }
 
     /// Execute the exact argv plan and return its status.
@@ -322,6 +370,18 @@ impl ExecutionPlan {
         clear_run_artifacts(&self.view.workspace, &self.report_path)
     }
 
+    /// Captured semantic API comparison policy, excluding mutable candidate source.
+    #[must_use]
+    pub fn cargo_semver_policy(&self) -> Option<&str> {
+        self.cargo_semver_policy.as_deref()
+    }
+
+    /// Exact descriptor selected for this run, independent of ratchet policy.
+    #[must_use]
+    pub fn cargo_semver_input_sha256(&self) -> Option<&str> {
+        self.cargo_semver_input_sha256.as_deref()
+    }
+
     /// Return the fixed host report directory used by this plan.
     #[must_use]
     pub fn report_path(&self) -> &Path {
@@ -399,11 +459,60 @@ fn join_capture(
         })
 }
 
+fn configure_formatters(
+    workspace: &Path,
+    resolved: &ResolvedConfig,
+    operation: Operation,
+    options: &PlanOptions,
+    environment: &mut BTreeMap<String, String>,
+) -> Result<Option<crate::formatters::PackageFormatting>> {
+    if resolved.config.megalinter_config.is_none() && !environment.contains_key("ENABLE_LINTERS") {
+        environment.insert(
+            "ENABLE_LINTERS".to_owned(),
+            built_in_profile_selection(resolved.config.profile)?
+                .into_iter()
+                .collect::<Vec<_>>()
+                .join(","),
+        );
+    }
+    crate::formatters::configure(
+        workspace,
+        operation,
+        &options.enable_linters,
+        resolved.config.megalinter_config.is_none(),
+        options.native_only,
+        environment,
+    )
+}
+
+fn configure_cargo_machete(
+    workspace: &Path,
+    operation: Operation,
+    capabilities: &[CapabilityDecision],
+) -> Result<Option<crate::cargo_projects::CargoSnapshot>> {
+    if operation == Operation::Check
+        && capabilities.iter().any(|decision| {
+            decision.id == crate::cargo_machete::TOOL_ID
+                && decision.applicable
+                && matches!(
+                    decision.state,
+                    CapabilityState::Selected | CapabilityState::Unavailable
+                )
+        })
+    {
+        crate::cargo_machete::select(workspace)
+    } else {
+        Ok(None)
+    }
+}
+
 fn effective_policy_hash(
     workspace: &Path,
     resolved: &ResolvedConfig,
     options: &PlanOptions,
     capabilities: &[CapabilityDecision],
+    formatter: Option<&crate::formatters::PackageFormatting>,
+    cargo_machete: Option<&crate::cargo_projects::CargoSnapshot>,
 ) -> Result<String> {
     use sha2::{Digest, Sha256};
     let mut config = serde_json::to_value(&resolved.config)?;
@@ -413,6 +522,13 @@ fn effective_policy_hash(
         .remove("enforcement");
     let mut hash = Sha256::new();
     hash.update(CapabilityRegistry::built_in()?.policy_sha256);
+    hash.update(crate::formatters::OWNERSHIP.as_bytes());
+    if let Some(formatter) = formatter {
+        hash.update(formatter.policy_sha256());
+    }
+    if let Some(source) = cargo_machete {
+        hash.update(crate::cargo_machete::policy_sha256(source)?);
+    }
     hash.update(serde_json::to_vec(&config)?);
     hash.update(serde_json::to_vec(&options.enable_linters)?);
     hash.update(serde_json::to_vec(&options.disable_linters)?);
@@ -544,6 +660,7 @@ fn resolve_capabilities(
                 .extend(options.declared_capabilities.iter().cloned());
             context.network_allowed = resolved.config.network == crate::config::NetworkMode::Bridge;
             context.invocation = options.invocation;
+            context.release_comparison = options.release_comparison;
             let decisions = registry.decide(
                 workspace,
                 &resolved.config.capabilities,
@@ -1092,11 +1209,9 @@ mod tests {
         assert!(!selected.contains("JSON_V8R"));
         assert!(!selected.contains("PYTHON_FLAKE8"));
         assert!(!selected.contains("REPOSITORY_SEMGREP"));
-        assert!(!plan.argv.iter().any(|argument| {
-            argument
-                .to_str()
-                .is_some_and(|value| value.starts_with("DISABLE_LINTERS="))
-        }));
+        let disabled = environment_value(&plan, "DISABLE_LINTERS");
+        assert!(disabled.contains("PYTHON_BLACK"));
+        assert!(disabled.contains("JAVASCRIPT_STANDARD"));
     }
 
     #[test]

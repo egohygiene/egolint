@@ -1,0 +1,11 @@
+# Copyright 2026 Ego Hygiene
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "fixture_renamed"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+renamed_serde = { package = "serde", version = "1" }

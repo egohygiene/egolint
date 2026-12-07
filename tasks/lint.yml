@@ -176,9 +176,24 @@ tasks:
       - task: fast
 
   fix:
-    desc: "Apply fixes from all supported linters"
+    desc: "Preview fixes for an explicitly selected linter; review before apply-fix"
+    requires:
+      vars: [LINTER]
     cmds:
-      - '"{{.MEGALINTER_SCRIPT}}" --fix'
+      - task: fix:preview
+        vars:
+          LINTER: "{{.LINTER}}"
+
+  fix:preview:
+    desc: "Create a bounded native patch preview without editing source"
+    requires:
+      vars: [LINTER]
+    env:
+      EGOLINT_SELECTED_LINTER: "{{.LINTER}}"
+    cmds:
+      - >-
+        cargo run --quiet --locked --manifest-path "{{.EGOLINT_ROOT}}/Cargo.toml"
+        --bin egolint -- fix --enable-linter "$EGOLINT_SELECTED_LINTER"
 
   debug:
     desc: "Run MegaLinter with diagnostic output"
@@ -252,10 +267,11 @@ tasks:
         "{{.MEGALINTER_SCRIPT}}" --linters "CSS_STYLELINT"
 
   stylelint:fix:
-    desc: "Fix supported CSS findings with Stylelint"
+    desc: "Preview fixes for supported CSS findings with Stylelint"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "CSS_STYLELINT" --fix="CSS_STYLELINT"
+      - task: fix:preview
+        vars:
+          LINTER: "CSS_STYLELINT"
 
   dart-analyze:
     desc: "Analyze Dart and Flutter source with Dart Analyzer"
@@ -326,8 +342,9 @@ tasks:
   prettier:fix:
     desc: "Format supported files with Prettier"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "JAVASCRIPT_PRETTIER" --fix="JAVASCRIPT_PRETTIER"
+      - task: fix:preview
+        vars:
+          LINTER: "JAVASCRIPT_PRETTIER"
 
   checkstyle:
     desc: "Analyze Java source with Checkstyle"
@@ -362,8 +379,9 @@ tasks:
   prettier-json:fix:
     desc: "Format JSON files with Prettier"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "JSON_PRETTIER" --fix="JSON_PRETTIER"
+      - task: fix:preview
+        vars:
+          LINTER: "JSON_PRETTIER"
 
   eslint-jsx:
     desc: "Analyze JSX source with the repository ESLint toolchain"
@@ -433,10 +451,11 @@ tasks:
         "{{.MEGALINTER_SCRIPT}}" --linters "MARKDOWN_MARKDOWNLINT"
 
   markdownlint:fix:
-    desc: "Fix supported Markdown findings with markdownlint"
+    desc: "Preview fixes for supported Markdown findings with markdownlint"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "MARKDOWN_MARKDOWNLINT" --fix="MARKDOWN_MARKDOWNLINT"
+      - task: fix:preview
+        vars:
+          LINTER: "MARKDOWN_MARKDOWNLINT"
 
   markdown-link-check:
     desc: "Validate links in Markdown files"
@@ -457,10 +476,11 @@ tasks:
         "{{.MEGALINTER_SCRIPT}}" --linters "PHP_PHPCS"
 
   phpcs:fix:
-    desc: "Fix supported PHP coding-standard findings with PHPCBF"
+    desc: "Preview fixes for supported PHP coding-standard findings with PHPCBF"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "PHP_PHPCS" --fix="PHP_PHPCS"
+      - task: fix:preview
+        vars:
+          LINTER: "PHP_PHPCS"
 
   phplint:
     desc: "Validate PHP syntax with PHPLint"
@@ -503,9 +523,9 @@ tasks:
   powershell-formatter:fix:
     desc: "Format PowerShell source with PSScriptAnalyzer"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "POWERSHELL_POWERSHELL_FORMATTER"
-        --fix="POWERSHELL_POWERSHELL_FORMATTER"
+      - task: fix:preview
+        vars:
+          LINTER: "POWERSHELL_POWERSHELL_FORMATTER"
 
   powershell-all:
     desc: "Run PowerShell analysis and formatting checks"
@@ -520,10 +540,11 @@ tasks:
         "{{.MEGALINTER_SCRIPT}}" --linters "PROTOBUF_PROTOLINT"
 
   protolint:fix:
-    desc: "Fix supported Protocol Buffer style findings with protolint"
+    desc: "Preview fixes for supported Protocol Buffer style findings with protolint"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "PROTOBUF_PROTOLINT" --fix="PROTOBUF_PROTOLINT"
+      - task: fix:preview
+        vars:
+          LINTER: "PROTOBUF_PROTOLINT"
 
   puppet-lint:
     desc: "Analyze Puppet manifests with puppet-lint"
@@ -602,8 +623,9 @@ tasks:
   rubocop:fix:
     desc: "Apply safe RuboCop autocorrections"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "RUBY_RUBOCOP" --fix="RUBY_RUBOCOP"
+      - task: fix:preview
+        vars:
+          LINTER: "RUBY_RUBOCOP"
 
   clippy:
     desc: "Analyze Rust crates with Clippy"
@@ -614,8 +636,9 @@ tasks:
   clippy:fix:
     desc: "Apply supported Clippy fixes"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "RUST_CLIPPY" --fix="RUST_CLIPPY"
+      - task: fix:preview
+        vars:
+          LINTER: "RUST_CLIPPY"
 
   lintr:
     desc: "Analyze R and R Markdown source with lintr"
@@ -676,8 +699,9 @@ tasks:
   prettier-typescript:fix:
     desc: "Format TypeScript files with Prettier"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "TYPESCRIPT_PRETTIER" --fix="TYPESCRIPT_PRETTIER"
+      - task: fix:preview
+        vars:
+          LINTER: "TYPESCRIPT_PRETTIER"
 
   prettier-yaml:
     desc: "Validate YAML formatting with Prettier"
@@ -688,8 +712,9 @@ tasks:
   prettier-yaml:fix:
     desc: "Format YAML files with Prettier"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "YAML_PRETTIER" --fix="YAML_PRETTIER"
+      - task: fix:preview
+        vars:
+          LINTER: "YAML_PRETTIER"
 
   terrascan:
     desc: "Run deprecated Terrascan compatibility analysis"
@@ -712,8 +737,9 @@ tasks:
   terragrunt:fix:
     desc: "Format Terragrunt HCL files"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "TERRAFORM_TERRAGRUNT" --fix="TERRAFORM_TERRAGRUNT"
+      - task: fix:preview
+        vars:
+          LINTER: "TERRAFORM_TERRAGRUNT"
 
   tekton-lint:
     desc: "Analyze Tekton Tasks and Pipelines with tekton-lint"
@@ -742,8 +768,9 @@ tasks:
   swiftlint:fix:
     desc: "Apply supported SwiftLint corrections"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "SWIFT_SWIFTLINT" --fix="SWIFT_SWIFTLINT"
+      - task: fix:preview
+        vars:
+          LINTER: "SWIFT_SWIFTLINT"
 
   scalafix:
     desc: "Analyze and rewrite Scala syntax with Scalafix"
@@ -754,8 +781,9 @@ tasks:
   scalafix:fix:
     desc: "Apply supported Scalafix syntactic rewrites"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "SCALA_SCALAFIX" --fix="SCALA_SCALAFIX"
+      - task: fix:preview
+        vars:
+          LINTER: "SCALA_SCALAFIX"
 
   salesforce-apex:
     desc: "Analyze Salesforce Apex with Code Analyzer"
@@ -772,8 +800,9 @@ tasks:
   snakefmt:fix:
     desc: "Format Snakemake files with Snakefmt"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "SNAKEMAKE_SNAKEFMT" --fix="SNAKEMAKE_SNAKEFMT"
+      - task: fix:preview
+        vars:
+          LINTER: "SNAKEMAKE_SNAKEFMT"
 
   gitleaks:
     desc: "Scan Git history for committed credentials with Gitleaks"
@@ -790,8 +819,9 @@ tasks:
   tsqllint:fix:
     desc: "Apply supported TSQLLint fixes"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "SQL_TSQLLINT" --fix="SQL_TSQLLINT"
+      - task: fix:preview
+        vars:
+          LINTER: "SQL_TSQLLINT"
 
   sqlfluff:
     desc: "Analyze SQL syntax and style with SQLFluff"
@@ -802,8 +832,9 @@ tasks:
   sqlfluff:fix:
     desc: "Apply supported SQLFluff formatting fixes"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "SQL_SQLFLUFF" --fix="SQL_SQLFLUFF"
+      - task: fix:preview
+        vars:
+          LINTER: "SQL_SQLFLUFF"
 
   proselint:
     desc: "Analyze technical prose with Proselint"
@@ -906,8 +937,9 @@ tasks:
   black:fix:
     desc: "Format Python source with Black"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "PYTHON_BLACK" --fix="PYTHON_BLACK"
+      - task: fix:preview
+        vars:
+          LINTER: "PYTHON_BLACK"
 
   flake8:
     desc: "Analyze Python compatibility policy with Flake8"
@@ -924,8 +956,9 @@ tasks:
   isort:fix:
     desc: "Sort Python imports with isort"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "PYTHON_ISORT" --fix="PYTHON_ISORT"
+      - task: fix:preview
+        vars:
+          LINTER: "PYTHON_ISORT"
 
   mypy:
     desc: "Type-check Python source with Mypy"
@@ -954,8 +987,9 @@ tasks:
   ruff:fix:
     desc: "Apply supported Ruff lint and formatting fixes"
     cmds:
-      - >-
-        "{{.MEGALINTER_SCRIPT}}" --linters "PYTHON_RUFF" --fix="PYTHON_RUFF"
+      - task: fix:preview
+        vars:
+          LINTER: "PYTHON_RUFF"
 
   python:
     desc: "Run the active Python quality suite"

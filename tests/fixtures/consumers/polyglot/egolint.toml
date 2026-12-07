@@ -1,0 +1,3 @@
+config-version = 1
+profile = "fast"
+network = "none"

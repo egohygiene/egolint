@@ -25,6 +25,16 @@ default_language_version:
   python: python3.12
 
 repos:
+  - repo: local
+    hooks:
+      - id: canonical-formatting-check
+        name: "formatting · check staged canonical owners without writing source"
+        entry: python3 scripts/formatter_ownership.py check --workspace . --
+        language: system
+        require_serial: true
+        stages:
+          - pre-commit
+
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1
     hooks:

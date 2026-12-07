@@ -2,7 +2,6 @@
 
 use std::collections::BTreeMap;
 use std::path::{Component, Path, PathBuf};
-use std::process::Command;
 
 use crate::error::{EgolintError, Result};
 
@@ -243,7 +242,7 @@ fn tracked_modes(workspace: &Path) -> Result<BTreeMap<String, u32>> {
 }
 
 fn run_git(workspace: &Path, arguments: &[&str]) -> Result<Vec<u8>> {
-    let output = Command::new("git")
+    let output = crate::fix::hardened_git_command(workspace)
         .arg("-c")
         .arg("core.quotepath=false")
         .arg("-C")
@@ -293,6 +292,7 @@ fn validate_relative_path(path: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::process::Command;
 
     #[test]
     fn inventory_sorts_entries_and_preserves_git_modes() {

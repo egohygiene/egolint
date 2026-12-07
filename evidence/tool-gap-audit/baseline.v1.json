@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-07",
+  "repository": "egohygiene/egolint",
+  "source_revision": "cf63700f9e56a014237d1fc5c5bb8688633fbac4",
+  "inputs": [
+    {
+      "path": ".config/megalinter/tool-matrix.json",
+      "sha256": "9bce634c26065f494dde828de98bfb9f64e6f8de7bedd5d53d62387e72cb56c4"
+    },
+    {
+      "path": ".config/toolchain/tool-matrix.json",
+      "sha256": "d8aee77d2968a6c9757dc938b2bd91432f2880bd140d3253a7fed780b244047e"
+    },
+    {
+      "path": ".config/megalinter/policy-corpus.v1.json",
+      "sha256": "5ab4c680deb43202b8f009c44d0b26f82aba21665a52184296b0f04b3d606325"
+    },
+    {
+      "path": ".config/formatters/ownership.v1.json",
+      "sha256": "88f87d774b188a6e64b7efad27e434a8827e2bed5e6a4af695bec9e2497b137f"
+    },
+    {
+      "path": ".config/security/scanner-ownership.json",
+      "sha256": "55ca4c58befd39539748ab95a7e2588195b365d529d55313a457b05660b5d119"
+    },
+    {
+      "path": ".config/megalinter/policy.yml",
+      "sha256": "59e5a5e77078d840ebc6cc089364763c94bd068bca70f0aa2cb19ba3545a2914"
+    },
+    {
+      "path": "docs/javascript-package-quality.md",
+      "sha256": "cf2f14ccc28ab265ff35da591bdc3f499da717ce6e83f550e383609bcad1b26d"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "564fbd6a124cb1f3661a809cfadbfb1135826e5b160cc2708a135ff3755e41ea"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "sha256": "24e1453b4e314d5d4407c1da60e7c7eac3914e7483b5098efd436cdd5978fccd"
+    }
+  ],
+  "counts": {
+    "megalinter_tools": 124,
+    "megalinter_states": {
+      "conditional": 12,
+      "disabled": 22,
+      "enabled": 90
+    },
+    "native_complementary_tools": 19,
+    "corpus_assets": 174,
+    "corpus_tools_including_removed": 170,
+    "corpus_classifications": {
+      "adaptive-profile-specific": 100,
+      "compatibility-only": 7,
+      "deprecated": 27,
+      "disabled-deferred": 14,
+      "native-adapter-only": 19,
+      "universal-default": 3
+    },
+    "formatter_file_classes": 29
+  },
+  "selected_baseline_owners": [
+    {
+      "id": "BASH_SHELLCHECK",
+      "version": "0.11.0",
+      "owner": "egolint",
+      "configuration_state": "enabled",
+      "enforcement": "blocking",
+      "profile_enforcement": {
+        "dependency-debt": "disabled",
+        "fast": "blocking",
+        "holistic": "blocking",
+        "security": "disabled"
+      },
+      "configuration_path": ".config/lint/shell/shellcheckrc",
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "BASH_SHFMT",
+      "version": "3.13.1",
+      "owner": "egolint",
+      "configuration_state": "enabled",
+      "enforcement": "blocking",
+      "profile_enforcement": {
+        "dependency-debt": "disabled",
+        "fast": "blocking",
+        "holistic": "blocking",
+        "security": "disabled"
+      },
+      "configuration_path": null,
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "PYTHON_MYPY",
+      "version": "1.19.1",
+      "owner": "egolint",
+      "configuration_state": "enabled",
+      "enforcement": "blocking",
+      "profile_enforcement": {
+        "dependency-debt": "disabled",
+        "fast": "disabled",
+        "holistic": "blocking",
+        "security": "disabled"
+      },
+      "configuration_path": ".config/lint/python/.mypy.ini",
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "PYTHON_PYLINT",
+      "version": "4.0.6",
+      "owner": "egolint",
+      "configuration_state": "enabled",
+      "enforcement": "advisory",
+      "profile_enforcement": {
+        "dependency-debt": "disabled",
+        "fast": "disabled",
+        "holistic": "advisory",
+        "security": "disabled"
+      },
+      "configuration_path": ".config/lint/python/.pylintrc",
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "PYTHON_PYRIGHT",
+      "version": "1.1.411",
+      "owner": "egolint",
+      "configuration_state": "enabled",
+      "enforcement": "advisory",
+      "profile_enforcement": {
+        "dependency-debt": "disabled",
+        "fast": "disabled",
+        "holistic": "advisory",
+        "security": "disabled"
+      },
+      "configuration_path": ".config/lint/python/pyrightconfig.json",
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "PYTHON_RUFF",
+      "version": "0.16.2",
+      "owner": "egolint",
+      "configuration_state": "enabled",
+      "enforcement": "blocking",
+      "profile_enforcement": {
+        "dependency-debt": "disabled",
+        "fast": "blocking",
+        "holistic": "blocking",
+        "security": "disabled"
+      },
+      "configuration_path": ".config/lint/python/ruff.toml",
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "PYTHON_RUFF_FORMAT",
+      "version": "0.16.2",
+      "owner": "egolint",
+      "configuration_state": "conditional",
+      "enforcement": "blocking",
+      "profile_enforcement": {
+        "dependency-debt": "disabled",
+        "fast": "blocking",
+        "holistic": "blocking",
+        "security": "disabled"
+      },
+      "configuration_path": ".config/lint/python/ruff.toml",
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "REPOSITORY_BETTERLEAKS",
+      "version": "1.7.3",
+      "owner": "egolint",
+      "configuration_state": "enabled",
+      "enforcement": "blocking",
+      "profile_enforcement": {
+        "dependency-debt": "disabled",
+        "fast": "blocking",
+        "holistic": "blocking",
+        "security": "blocking"
+      },
+      "configuration_path": ".config/security/gitleaks/.gitleaks.toml",
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "REPOSITORY_OSV_SCANNER",
+      "version": "2.3.8",
+      "owner": "egolint",
+      "configuration_state": "disabled",
+      "enforcement": "disabled",
+      "profile_enforcement": {
+        "dependency-debt": "blocking",
+        "fast": "disabled",
+        "holistic": "disabled",
+        "security": "disabled"
+      },
+      "configuration_path": null,
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "REPOSITORY_SECRETLINT",
+      "version": "13.0.4",
+      "owner": "egolint",
+      "configuration_state": "enabled",
+      "enforcement": "blocking",
+      "profile_enforcement": {
+        "dependency-debt": "disabled",
+        "fast": "disabled",
+        "holistic": "blocking",
+        "security": "blocking"
+      },
+      "configuration_path": ".config/security/secretlint/.secretlintrc.json",
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "REPOSITORY_SYFT",
+      "version": "1.50.0",
+      "owner": "egolint",
+      "configuration_state": "conditional",
+      "enforcement": "blocking",
+      "profile_enforcement": {
+        "dependency-debt": "blocking",
+        "fast": "disabled",
+        "holistic": "blocking",
+        "security": "disabled"
+      },
+      "configuration_path": ".config/security/syft/.syft.yaml",
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "REPOSITORY_TRUFFLEHOG",
+      "version": "3.96.0",
+      "owner": "egolint",
+      "configuration_state": "enabled",
+      "enforcement": "blocking",
+      "profile_enforcement": {
+        "dependency-debt": "disabled",
+        "fast": "disabled",
+        "holistic": "blocking",
+        "security": "blocking"
+      },
+      "configuration_path": ".config/security/trufflehog/.trufflehog.yml",
+      "policy_source": ".config/megalinter/policy.yml"
+    },
+    {
+      "id": "cargo-deny",
+      "version": "0.20.2",
+      "owner": "egolint",
+      "declared_state": "conditional",
+      "configuration_path": ".config/lint/rust/deny.toml",
+      "reason": "Rust dependency license, source, and duplicate-version policy."
+    },
+    {
+      "id": "reuse",
+      "version": "6.2.0",
+      "owner": "egolint",
+      "declared_state": "enabled",
+      "configuration_path": "REUSE.toml",
+      "reason": "Canonical source-file copyright and license authority."
+    },
+    {
+      "id": "tombi",
+      "version": "1.2.10",
+      "owner": "egolint",
+      "declared_state": "enabled",
+      "configuration_path": ".config/tombi.toml",
+      "reason": "Canonical TOML parser, linter, formatter, and language server."
+    }
+  ],
+  "package_quality_owners": [
+    {
+      "id": "oxlint",
+      "version": "1.79.0",
+      "responsibility": "JavaScript/TypeScript semantic lint"
+    },
+    {
+      "id": "oxlint-tsgolint",
+      "version": "7.0.2001",
+      "responsibility": "type-aware Oxlint analysis"
+    },
+    {
+      "id": "biome",
+      "version": "2.5.9",
+      "responsibility": "explicit package formatting and import assists; linter disabled"
+    },
+    {
+      "id": "prettier",
+      "version": "3.9.6",
+      "responsibility": "non-package and unsupported-class formatting"
+    },
+    {
+      "id": "publint",
+      "version": "0.3.24",
+      "responsibility": "declared public npm package publishability"
+    }
+  ],
+  "scope_notes": [
+    "Counts, configured versions and profile states are source inventory, not provider execution or image-contents evidence.",
+    "All 170 corpus classifications already mark declared-not-executed or removed-not-executable. Existing exact-scope formatter/native receipts remain in PR127/128, not restated as a fresh all-tool run.",
+    "Tombi is declared canonical TOML provider in the complementary catalog, but current .toml lint-only class selects formatter:null.",
+    "Security ownership capability marks TruffleHog advisory while profile/matrix selections still make it blocking. Preserve evidence for dedicated issue52 review; this audit changes neither policy."
+  ]
+}

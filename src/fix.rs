@@ -1044,7 +1044,7 @@ fn git_output_bounded(
     )))
 }
 
-fn hardened_git_command(workspace: &Path) -> Command {
+pub(crate) fn hardened_git_command(workspace: &Path) -> Command {
     let mut command = Command::new("git");
     for (name, _) in std::env::vars_os() {
         if name.to_string_lossy().starts_with("GIT_") {
@@ -1074,6 +1074,7 @@ fn hardened_git_command(workspace: &Path) -> Command {
         .env("GIT_CONFIG_GLOBAL", null_device())
         .env("GIT_ATTR_NOSYSTEM", "1")
         .env("GIT_NO_REPLACE_OBJECTS", "1");
+    command.env("GIT_OPTIONAL_LOCKS", "0");
     command
 }
 

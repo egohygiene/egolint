@@ -43,6 +43,12 @@ jobs:
           "$(go env GOPATH)/bin/task" --version
           printf '%s\n' "$(go env GOPATH)/bin" >> "${GITHUB_PATH}"
 
+      - name: Install reviewed Cargo dependency analyzer
+        run: |
+          set -euo pipefail
+          python3 scripts/install_cargo_machete.py --prefix "${RUNNER_TEMP}/egolint-native-tools"
+          printf '%s\n' "${RUNNER_TEMP}/egolint-native-tools" >> "${GITHUB_PATH}"
+
       - name: Dogfood Egolint
         env:
           # Keep host-owned Cargo artifacts outside the read-only consumer mount so

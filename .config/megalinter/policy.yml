@@ -60,11 +60,13 @@ disabled_reasons:
   REPOSITORY_OSV_SCANNER: The dedicated OSV workflow owns this signal.
   REPOSITORY_SEMGREP: Awaiting review of the initial local semantic-security ruleset.
   SPELL_CODESPELL: Awaiting repository spelling-baseline classification.
-  TYPESCRIPT_STANDARD: ESLint and Prettier own TypeScript analysis and formatting.
+  TYPESCRIPT_STANDARD: Compatibility-only; canonical layout is Biome in declared packages or Prettier.
+  JAVASCRIPT_STANDARD: Compatibility-only; canonical layout is Biome in declared packages or Prettier.
+  MARKDOWN_MARKDOWN_TABLE_FORMATTER: Compatibility-only; Prettier owns Markdown layout.
+  CSHARP_DOTNET_FORMAT: Compatibility-only; CSharpier owns C Sharp layout.
 
 advisory_reasons:
   COPYPASTE_JSCPD: Duplication is tracked as a refactoring metric, not a correctness gate.
-  MARKDOWN_MARKDOWN_TABLE_FORMATTER: Markdownlint and Prettier own blocking Markdown format policy.
   PYTHON_PYLINT:
     Supplemental maintainability findings remain visible while Ruff owns blocking lint policy.
   PYTHON_PYRIGHT: Strict cross-package typing remains visible while its dependency baseline matures.

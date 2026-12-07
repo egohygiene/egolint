@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "provider": "cargo-machete",
+  "version": "0.10.1",
+  "executable_sha256": "f94495fdff51b1d669c286e60e768ed19df1acb9f6929a6f6b954433e375e9b5",
+  "executable_bytes": 6170424,
+  "probe_source_sha256": "1ed7bebc846525951ab55654471e9e2e5f70c5359bed641f64c0d413a8204d6e",
+  "platform": "linux/amd64",
+  "invocation": ["cargo-machete", "--json", "<synthetic-consumer>"],
+  "network_observation": "strace network syscalls",
+  "network_isolation": "not established by this probe",
+  "cases": [
+    {
+      "id": "used-dependency",
+      "process_exit": 0,
+      "unused_dependencies": [],
+      "fixture_file_count": 4,
+      "fixture_contents_unchanged": true,
+      "lockfile_created": false,
+      "elapsed_ms": 20.295,
+      "network_syscalls_observed": 0,
+      "stdout_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "unused-dependency",
+      "process_exit": 1,
+      "unused_dependencies": ["audit-dependency"],
+      "fixture_file_count": 4,
+      "fixture_contents_unchanged": true,
+      "lockfile_created": false,
+      "elapsed_ms": 18.779,
+      "network_syscalls_observed": 0,
+      "stdout_sha256": "2dcaa553504fffaeb157ca75eff7f283ace243210647dc1942b04c2810d2b965",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "reviewed-ignore",
+      "process_exit": 0,
+      "unused_dependencies": [],
+      "fixture_file_count": 4,
+      "fixture_contents_unchanged": true,
+      "lockfile_created": false,
+      "elapsed_ms": 19.093,
+      "network_syscalls_observed": 0,
+      "stdout_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "limits": [
+    "Three small path-dependency fixtures; not broad precision or scaling proof.",
+    "No --with-metadata, build, fix, registry baseline or consumer code execution.",
+    "Observed network absence is distinct from enforced network isolation.",
+    "No image, non-Linux, release or adoption qualification."
+  ]
+}

@@ -4,6 +4,11 @@ Each directory owns the native configuration for one language, file format, or q
 `.mega-linter.yml` maps MegaLinter descriptor keys to these files explicitly, while `tasks/lint.yml`
 exposes focused commands for local use.
 
+The [canonical extraction ledger and consumer guide](../../docs/policy-corpus.md)
+record immutable proving-ground provenance, ownership/applicability, and the
+source-self exceptions removed from reusable image policy. Consumers select
+embedded profiles rather than copying this configuration tree.
+
 Keep rules tool-native whenever possible. MegaLinter should orchestrate a linter, not redefine its
 policy through opaque command-line overrides.
 

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "SUP-SOURCE-ONLY-CONTROL",
+  "rule": {
+    "tool_id": "EGOLINT_PORTABILITY",
+    "rule_id": "EGO-PORT-EXEC-001"
+  },
+  "path": ".shellrc",
+  "fingerprint": "portability-v1-b241f39dbb6a18eb",
+  "owner": "egohygiene/egolint-test-fixture",
+  "justification": "Synthetic source-only fixture qualification. This is not Mantle policy or approval; a real consumer must review its exact source and recompute its own finding fingerprint.",
+  "expires_on": "2027-03-07",
+  "state": "unmatched",
+  "evidence": [
+    {
+      "schema_version": 1,
+      "kind": "fixture",
+      "path": ".shellrc",
+      "sha256": "9f8f494caf6639c2c5f344bc7c21996626743f8c9ce12e0f1e1ff23db6dba1cd",
+      "description": "Reviewed synthetic source-only control. Digest is review metadata, not automatic source-drift enforcement."
+    }
+  ]
+}

@@ -140,6 +140,7 @@ jobs:
             plan \
             report \
             capability-registry \
+            cargo-machete-report \
             capability-decision \
             baseline \
             enforcement \
@@ -155,6 +156,8 @@ jobs:
             repository-gitignore \
             repository-gitignore-report \
             repository-release-report \
+            rust-semver-input \
+            rust-semver-report \
             issue-title-snapshot \
             issue-title-report \
             issue-title-proposal; do

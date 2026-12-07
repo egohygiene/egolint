@@ -18,9 +18,14 @@ COPY .config/rules/repository-release-sources.v1.json .config/rules/repository-r
 COPY .config/rules/issue-title-sources.v1.json .config/rules/issue-title-sources.v1.json
 COPY .config/rules/repository-intelligence-coverage-sources.v1.json .config/rules/repository-intelligence-coverage-sources.v1.json
 COPY .config/rules/javascript-architecture.v1.json .config/rules/javascript-architecture.v1.json
+COPY .config/rules/javascript-package-quality.v1.json .config/rules/javascript-package-quality.v1.json
+COPY .config/formatters/ownership.v1.json .config/formatters/ownership.v1.json
+COPY .config/lint/javascript/biome.package-quality.json .config/lint/javascript/biome.package-quality.json
 COPY .config/megalinter/tool-matrix.json .config/megalinter/tool-matrix.json
 COPY .config/megalinter/v10-catalog.json .config/megalinter/v10-catalog.json
 COPY .config/toolchain/complementary-tools.json .config/toolchain/complementary-tools.json
+COPY .config/toolchain/cargo-machete.v1.json .config/toolchain/cargo-machete.v1.json
+COPY .config/toolchain/cargo-semver-checks.v1.json .config/toolchain/cargo-semver-checks.v1.json
 COPY .config/structural/ .config/structural/
 COPY .config/megalinter/snapshots/ .config/megalinter/snapshots/
 COPY .config/security/scanner-ownership.json .config/security/scanner-ownership.json

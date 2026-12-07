@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ComparisonInput",
+  "description": "Explicit comparison inputs. Missing baselines are execution-unavailable, never clean.",
+  "type": "object",
+  "properties": {
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Comparison"
+      }
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "comparisons"
+  ],
+  "$defs": {
+    "Artifact": {
+      "description": "Hashes and JSON metadata are verified; producer/compiler/source association is declared.",
+      "type": "object",
+      "properties": {
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "format_version": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0
+        },
+        "package": {
+          "type": "string"
+        },
+        "rustc": {
+          "type": "string"
+        },
+        "rustc_commit": {
+          "type": "string"
+        },
+        "rustdoc": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "source_commit": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "version",
+        "source_commit",
+        "rustdoc",
+        "sha256",
+        "rustc",
+        "rustc_commit",
+        "target",
+        "features",
+        "format_version"
+      ]
+    },
+    "Comparison": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "current": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "first_release": {
+          "type": "boolean",
+          "default": false
+        },
+        "manifest": {
+          "type": "string"
+        },
+        "package": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "package",
+        "manifest"
+      ]
+    }
+  }
+}

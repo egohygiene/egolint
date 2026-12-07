@@ -1,0 +1,16 @@
+{
+  "recommendations": [
+    "GraphQL.vscode-graphql",
+    "Vue.volar",
+    "biomejs.biome",
+    "charliermarsh.ruff",
+    "esbenp.prettier-vscode",
+    "mkhl.shfmt",
+    "mrmlnc.vscode-json5",
+    "redhat.vscode-yaml",
+    "rust-lang.rust-analyzer",
+    "svelte.svelte-vscode",
+    "unifiedjs.vscode-mdx",
+    "xaver.clang-format"
+  ]
+}

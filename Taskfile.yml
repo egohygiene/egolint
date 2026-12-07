@@ -24,6 +24,13 @@ includes:
     flatten: false
 
 tasks:
+  cargo:machete:install:
+    desc: "Explicitly provision the reviewed host analyzer before native dogfood"
+    env:
+      EGOLINT_MACHETE_PREFIX: '{{default ".cache/egolint/tools/bin" .PREFIX}}'
+    cmds:
+      - python3 scripts/install_cargo_machete.py --prefix "$EGOLINT_MACHETE_PREFIX"
+
   default:
     desc: "Validate the standalone Egolint source and policy contracts"
     cmds:
@@ -87,6 +94,32 @@ tasks:
     cmds:
       - node --test tests/javascript-package-quality.test.mjs
 
+  formatters:ownership:validate:
+    desc: "Validate the canonical formatter matrix and default integration decisions"
+    cmds:
+      - python3 scripts/formatter_ownership.py policy
+      - python3 scripts/formatter_ownership.py vscode
+
+  formatters:check:
+    desc: "Check canonical formatting without writing source or applying import/lint fixes"
+    cmds:
+      - python3 scripts/formatter_ownership.py check
+
+  formatters:preview:
+    desc: "Create an isolated canonical formatting patch for explicit review and apply-fix"
+    cmds:
+      - python3 scripts/formatter_ownership.py preview
+
+  formatters:write:
+    desc: "Explicitly format local source; forbidden in CI, with no import or semantic fixes"
+    cmds:
+      - python3 scripts/formatter_ownership.py write
+
+  formatters:vscode:generate:
+    desc: "Regenerate editor mappings and exclusion projections from canonical ownership"
+    cmds:
+      - python3 scripts/formatter_ownership.py vscode --generate
+
   contracts:
     desc: "Validate imported MegaLinter and complementary-tool contracts"
     cmds:
@@ -94,6 +127,7 @@ tasks:
       - task: lint:contracts
       - task: complementary:contracts
       - task: javascript-quality:test
+      - task: formatters:ownership:validate
 
   schemas:write:
     desc: "Regenerate checked-in JSON Schemas from the Rust types"
@@ -108,6 +142,8 @@ tasks:
       - cargo run --quiet --locked -- schema report > schemas/report.schema.json
       - cargo run --quiet --locked -- schema capability-registry >
         schemas/capability-registry.schema.json
+      - cargo run --quiet --locked -- schema cargo-machete-report >
+        schemas/cargo-machete-report.schema.json
       - cargo run --quiet --locked -- schema capability-decision >
         schemas/capability-decision.schema.json
       - cargo run --quiet --locked -- schema baseline > schemas/baseline.schema.json
@@ -141,6 +177,10 @@ tasks:
         schemas/issue-title-report.schema.json
       - cargo run --quiet --locked -- schema issue-title-proposal >
         schemas/issue-title-proposal.schema.json
+      - cargo run --quiet --locked -- schema rust-semver-input >
+        schemas/rust-semver-input.schema.json
+      - cargo run --quiet --locked -- schema rust-semver-report >
+        schemas/rust-semver-report.schema.json
 
   schemas:check:
     desc: "Fail when checked-in JSON Schemas differ from the Rust types"
@@ -158,6 +198,7 @@ tasks:
           plan \
           report \
           capability-registry \
+          cargo-machete-report \
           capability-decision \
           baseline \
           enforcement \
@@ -173,6 +214,8 @@ tasks:
           repository-gitignore \
           repository-gitignore-report \
           repository-release-report \
+          rust-semver-input \
+          rust-semver-report \
           issue-title-snapshot \
           issue-title-report \
           issue-title-proposal; do

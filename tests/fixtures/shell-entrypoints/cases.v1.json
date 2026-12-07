@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "purpose": "Synthetic qualification inputs, not a role registry or consumer adoption declaration. Intent labels are test expectations and never supplied to the native evaluator.",
+  "producer_baseline": "cf63700f9e56a014237d1fc5c5bb8688633fbac4",
+  "evaluation_date": "2026-12-07",
+  "legacy_source_fingerprint": "portability-v1-b241f39dbb6a18eb",
+  "cases": [
+    {
+      "id": "reviewed-source-only",
+      "path": ".shellrc",
+      "git_mode": 100644,
+      "intent": "sourced",
+      "content": "#!/usr/bin/env bash\n# Synthetic source-only control; intent is independently reviewed, never inferred by EgoLint.\nif [[ \"${BASH_SOURCE[0]}\" == \"$0\" ]]; then\n    printf '%s\\n' 'control must be sourced' >&2\n    exit 64\nfi\nSOURCE_ONLY_CONTROL=ready\nreturn 0\n",
+      "executable_finding": true
+    },
+    {
+      "id": "direct-command-missing-mode",
+      "path": "bin/command.sh",
+      "git_mode": 100644,
+      "intent": "command",
+      "content": "#!/usr/bin/env bash\nprintf '%s\\n' 'command control'\n",
+      "executable_finding": true
+    },
+    {
+      "id": "unknown-role",
+      "path": "runtime/unknown.sh",
+      "git_mode": 100644,
+      "intent": "unknown",
+      "content": "#!/usr/bin/env bash\nprintf '%s\\n' 'unknown role'\n",
+      "executable_finding": true
+    },
+    {
+      "id": "direct-command-ready",
+      "path": "bin/ready.sh",
+      "git_mode": 100755,
+      "intent": "command",
+      "content": "#!/usr/bin/env bash\nprintf '%s\\n' 'ready control'\n",
+      "executable_finding": false
+    },
+    {
+      "id": "non-shell-unknown",
+      "path": "tools/control.py",
+      "git_mode": 100644,
+      "intent": "unknown",
+      "content": "#!/usr/bin/env python3\nprint(\"control\")\n",
+      "executable_finding": true
+    },
+    {
+      "id": "rust-inner-attribute",
+      "path": "src/main.rs",
+      "git_mode": 100644,
+      "intent": "not-an-interpreter-shebang",
+      "content": "#![allow(dead_code)]\nfn main() {}\n",
+      "executable_finding": false
+    }
+  ]
+}

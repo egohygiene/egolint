@@ -100,6 +100,19 @@
       "description": "Closed applicability predicates; no repository script is evaluated.",
       "oneOf": [
         {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "cargo_project"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ]
+        },
+        {
           "description": "At least one inventoried regular file matches a portable glob.",
           "type": "object",
           "properties": {
@@ -212,7 +225,7 @@
           ]
         },
         {
-          "description": "Release work needs both an explicit lifecycle and a locally verified comparison.",
+          "description": "Release work needs explicit comparison selection; execution verifies its artifacts.",
           "type": "object",
           "properties": {
             "kind": {

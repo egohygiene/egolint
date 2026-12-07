@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://egohygiene.io/schemas/egolint/formatter-ownership/v1.json",
+  "title": "EgoLint canonical formatter ownership",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "precedence",
+    "package_profile",
+    "exclusions",
+    "repository_overlay",
+    "tools",
+    "file_classes",
+    "behavior",
+    "megalinter",
+    "language_contributions"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "const": "egolint/formatter-ownership"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "precedence": {
+      "const": [
+        "excluded",
+        "package-profile",
+        "file-class",
+        "lint-only-or-unknown"
+      ]
+    },
+    "package_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest",
+        "field",
+        "formatter",
+        "scope"
+      ],
+      "properties": {
+        "manifest": {
+          "type": "string",
+          "minLength": 1
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "formatter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "patterns",
+          "reason"
+        ],
+        "properties": {
+          "patterns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "repository_overlay": {
+      "const": "egolint.formatters.json"
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "extension",
+          "adapter",
+          "argv"
+        ],
+        "properties": {
+          "extension": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adapter": {
+            "enum": [
+              "stdin",
+              "engine-only"
+            ]
+          },
+          "argv": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version_argv": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "version_prefix": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "file_classes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "extensions",
+          "formatter",
+          "package_formatter",
+          "compatibility",
+          "lint_only",
+          "safe_autofix",
+          "editor_language_ids",
+          "megalinter_ids",
+          "conditions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "formatter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "package_formatter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "compatibility": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "lint_only": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "safe_autofix": {
+            "type": "boolean"
+          },
+          "editor_language_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "megalinter_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "conditions": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default",
+        "staged",
+        "write",
+        "preview",
+        "code_actions"
+      ],
+      "properties": {
+        "default": {
+          "type": "string",
+          "minLength": 1
+        },
+        "staged": {
+          "type": "string",
+          "minLength": 1
+        },
+        "write": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preview": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code_actions": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "megalinter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "compatibility_only",
+        "package_scope_exclusions",
+        "header_owner",
+        "header_other",
+        "check_apply_fixes"
+      ],
+      "properties": {
+        "compatibility_only": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "package_scope_exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "header_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "header_other": {
+          "type": "string",
+          "minLength": 1
+        },
+        "check_apply_fixes": {
+          "const": "none"
+        }
+      }
+    },
+    "language_contributions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

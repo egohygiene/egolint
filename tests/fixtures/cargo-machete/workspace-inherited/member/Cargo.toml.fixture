@@ -1,0 +1,11 @@
+# Copyright 2026 Ego Hygiene
+# SPDX-License-Identifier: MIT
+
+[package]
+name = "fixture_workspace_member"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true

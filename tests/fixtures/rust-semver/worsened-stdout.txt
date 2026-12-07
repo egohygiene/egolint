@@ -1,0 +1,35 @@
+
+--- failure function_missing: pub fn removed or renamed ---
+
+Description:
+A publicly-visible function cannot be imported by its prior path. A `pub use` may have been removed, or the function itself may have been renamed or removed entirely.
+        ref: https://doc.rust-lang.org/cargo/reference/semver.html#item-remove
+       impl: https://github.com/obi1kenobi/cargo-semver-checks/tree/v0.52.0/src/lints/function_missing.ron
+
+Failed in:
+  function semver_fixture::retained, previously in file src/lib.rs:1
+	lint rule output values:
+    {
+      "name": "retained",
+      "path": [
+        "semver_fixture",
+        "retained"
+      ],
+      "span_begin_line": 1,
+      "span_end_line": 1,
+      "span_filename": "src/lib.rs",
+      "visibility_limit": "public"
+    }
+  function semver_fixture::removed, previously in file src/lib.rs:2
+	lint rule output values:
+    {
+      "name": "removed",
+      "path": [
+        "semver_fixture",
+        "removed"
+      ],
+      "span_begin_line": 2,
+      "span_end_line": 2,
+      "span_filename": "src/lib.rs",
+      "visibility_limit": "public"
+    }

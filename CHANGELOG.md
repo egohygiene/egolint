@@ -7,6 +7,18 @@ use Semantic Versioning once its public contracts stabilize.
 
 ### Added
 
+- Pinned Cargo Machete host execution for Cargo projects in holistic and dependency-debt runs,
+  advisory dependency-usage findings, exact reviewed exceptions, focused JSON/SARIF evidence, and
+  explicit checksum-verified local/CI provisioning.
+- Sourced-shell exception guidance and executable-role regression controls that preserve default
+  policy.
+- Evidence-backed tool-gap audit with a versioned overlap matrix and scoped host-adapter decisions.
+- Explicit release/manual Rust API comparisons using SHA-bound prebuilt rustdoc artifacts and pinned
+  cargo-semver-checks, with first-release/unavailable states, baseline-side evidence and JSON/SARIF.
+- Immutable policy-corpus provenance and owned asset inventory, thin polyglot consumer guidance, and
+  exact single-tool selection through `--only-linter`.
+- Canonical formatter ownership, generated editor and staged-check projections, safe local previews,
+  and actual pinned Biome checks for declared package formatting.
 - Manual release requests bound to exact reviewed main, a successful rehearsal and matching
   immutable version tag; protected signing/promotion remains separate.
 - Adaptive capability registry and per-tool plan/report explanations, preserving profile defaults
@@ -24,6 +36,10 @@ use Semantic Versioning once its public contracts stabilize.
 
 ### Fixed
 
+- Keep Cargo analysis read-only and bounded, neutralize consumer Git fsmonitor and clean-filter
+  execution during native discovery, and preserve report-backed inputs before output cleanup.
+- Keep self-consumer exceptions out of reusable image policy and route tool-specific fix tasks
+  through isolated, reviewable previews.
 - Align adaptive plans with actual native execution, authorized network checks, typed project
   metadata, and bounded input discovery.
 - Require complete producing-executable evidence for reviewed ratchet baselines and preserve

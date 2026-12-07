@@ -51,13 +51,16 @@ Egolint separates orchestration from the lint engine:
 | `egolint explain`      | Show effective configuration and ordered sources.                                                        |
 | `egolint schema`       | Emit a checked-in machine contract as JSON Schema.                                                       |
 
-Adaptive plans explain availability, applicability and selection for the pinned
-tool catalog. [Progressive enforcement](docs/enforcement.md) supports manual,
-observe, reviewed-baseline ratchet and enforce modes without hiding execution
-errors. The optional [ast-grep adapter](docs/ast-grep-evaluation.md) adds advisory
-structural checks through `egolint validate --ast-grep`. See
-[capability selection](docs/adaptive-capabilities.md) for migration and the
-explicit legacy selection switch.
+Adaptive plans explain availability, applicability and selection for the pinned tool catalog.
+[Progressive enforcement](docs/enforcement.md) supports manual, observe, reviewed-baseline ratchet
+and enforce modes without hiding execution errors. The optional
+[ast-grep adapter](docs/ast-grep-evaluation.md) adds advisory structural checks through
+`egolint validate --ast-grep`. See [capability selection](docs/adaptive-capabilities.md) for
+migration and the explicit legacy selection switch.
+
+Applicable Cargo projects also receive pinned, advisory
+[dependency-usage review](docs/cargo-machete.md) in `holistic` and `dependency-debt`, with
+normalized findings and reviewed dependency exceptions.
 
 `check` remains an alias for `lint`, and `config explain` remains available for compatibility with
 the first alpha surface.
@@ -124,9 +127,11 @@ content, nested-policy, tracked-file, and effective-behavior evidence separately
 ## Dogfood the complete architecture
 
 Egolint is also its own reference consumer. With Docker, Node.js, pnpm, Rust, and Task available,
-run:
+provision the pinned host adapter, then run:
 
 ```sh
+task cargo:machete:install PREFIX=.cache/egolint/tools/bin
+export PATH="$PWD/.cache/egolint/tools/bin:$PATH"
 task dogfood
 ```
 
@@ -157,10 +162,14 @@ variables, and CLI options. User and local files are skipped when `CI` is truthy
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Canonical policy corpus and thin consumer migration](docs/policy-corpus.md)
 - [Identity Brand Kit](docs/identity.md)
 - [Configuration](docs/configuration.md)
+- [Canonical formatter ownership and editor parity](docs/formatter-ownership.md)
+- [Sourced shell entrypoints and executable-mode review](docs/shell-entrypoint-roles.md)
 - [Dogfooding and self-consumer proof](docs/dogfooding.md)
 - [Adaptive JSONSkooma capability](docs/json-skooma-evaluation.md)
+- [Pinned Rust dependency-usage review](docs/cargo-machete.md)
 - [Versioned consumer integrations](integrations/README.md)
 - [Machine-readable contracts](docs/contracts.md)
 - [Canonical issue-title validation and formatting](docs/issue-titles.md)
@@ -170,6 +179,7 @@ variables, and CLI options. User and local files are skipped when `CI` is truthy
 - [Security model](docs/security.md)
 - [Release design](docs/releasing.md)
 - [Current-v1 release acceptance and consumer handoff](docs/repository-release-acceptance.md)
+- [Explicit Rust API SemVer comparisons](docs/rust-semver.md)
 - [Migration from Empathy](docs/migration-from-empathy.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
