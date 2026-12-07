@@ -7,16 +7,16 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-06T22:24:04Z"
+  updated_at: "2026-12-07T00:21:39Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare the reusable policy corpus as the second M3 draft stacked on formatter PR 127.
+  purpose: Integrate the reviewed M3 source baseline through PR 128 after parent PR 127 merged.
   includes:
-    - Immutable source provenance, current owner inventory and reusable image exception boundary.
-    - Exact single-tool selection, isolated fix tasks and a thin polyglot consumer with local proof.
+    - Reviewed source baseline, exact parent merge and the retargeted merge handoff.
+    - Retained local qualification, explicit image/release limits and next ready work.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -39,60 +39,60 @@ scope:
     - tests/policy_corpus_pipeline.rs
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/51
+    - https://github.com/egohygiene/egolint/pull/128
+    - https://github.com/egohygiene/egolint/issues/54
 work:
-  objective: Prepare the reusable policy corpus as the second M3 draft stacked on formatter PR 127.
+  objective: Integrate the reviewed M3 source baseline through PR 128 after parent PR 127 merged.
   success_conditions:
-    - Historical inputs retain exact provenance; reusable policy does not inherit source-consumer
-      exceptions.
-    - Single-tool and fix task interfaces retain capability, source and write safety boundaries.
-    - Local native, formatter, schema, package and mode evidence stays distinct from unrun engine
-      evidence.
-    - The second draft preserves parent review order and the separate release acceptance draft.
+    - Preserve every reviewed implementation byte outside the operational checkpoint.
+    - Reconcile PR 128 against actual merged main and retain dated qualification honestly.
+    - Finish the authorized merge and identify issue 54 without starting new implementation.
   active_issue:
     provider: github
     id: egohygiene/egolint#51
     url: https://github.com/egohygiene/egolint/issues/51
   next:
     kind: action
-    id: review-issue-51-draft
+    id: verify-policy-merge-and-next-issue
     description:
-      Review PR 127 first, then this stacked issue 51 draft. Begin issue 54 only after the baseline
-      is accepted.
+      Verify the authorized PR 128 merge; issue 54 is next after the accepted baseline, with issue
+      124 independently ready.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/51
-      - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/pull/128
+      - https://github.com/egohygiene/egolint/issues/54
+      - https://github.com/egohygiene/egolint/issues/124
     depends_on: []
 state:
   base:
-    revision: 97774faf4a37e4767901bb9dfd9a056e197f4143
-    ref: refs/heads/codex/53-formatter-ownership-dec6
-    verified_at: "2026-12-06T22:17:25Z"
+    revision: c109cdf262c70b57e58675d16f5b171775d4b84e
+    ref: refs/heads/main
+    verified_at: "2026-12-07T00:21:39Z"
   candidate:
     branch: codex/51-policy-corpus-dec6
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#128
+      url: https://github.com/egohygiene/egolint/pull/128
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: "2026-12-06T22:17:25Z"
-    default_branch_revision: 31aa222490c6849286cd1801c10f6b8b075698d8
+    observed_at: "2026-12-07T00:21:39Z"
+    default_branch_revision: c109cdf262c70b57e58675d16f5b171775d4b84e
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: open
     notes:
-      "Verified through authorized GitHub API and Git refs: main 31aa222, parent branch 97774fa and
-      issue 51 open. PR 127 and PR 125 were open drafts at observation. This candidate had no PR
-      yet; no merge or hosted execution is inferred."
+      "Verified GitHub merge response and Git refs: PR 127 is merged, main is
+      c109cdf262c70b57e58675d16f5b171775d4b84e, and PR 128 remains open for its authorized merge. PR
+      125 stays a separate draft. Source issue 51 remains open pending merge reconciliation."
   parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#127
-      url: https://github.com/egohygiene/egolint/pull/127
     - provider: github
       id: egohygiene/egolint#125
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-06T22:24:04Z"
+  reviewed_at: "2026-12-07T00:21:39Z"
   reviewed_by: Codex
   evidence:
     - command:
@@ -127,22 +127,23 @@ review:
         content preserved. All 7 native adoption cases pass with actual Biome and an explicit engine
         command double.
       observed_at: "2026-12-06T22:24:04Z"
-    - command: Pinned handoff schema/formats and native exact-parent continuity
+    - command:
+        Exact prior-head tree comparison, pinned continuity schema and native exact-main continuity
       outcome: passed
+      observed_at: "2026-12-07T00:22:41Z"
       notes:
-        "Parent 97774fa to working-tree, updated pull-request transition with verified public
-        evidence: valid, zero blocking diagnostics; expected provisional owner advisories remain."
-      observed_at: "2026-12-06T22:24:04Z"
+        All tracked bytes outside CONTINUITY.md match qualified source 854967c. Pinned
+        schema/formats and native exact-main continuity pass; only expected unreleased/provisional
+        owner advisories remain.
   environment_limitations:
-    - Local Linux evidence only; no hosted Actions, Docker image build, non-Linux or interactive VS
-      Code qualification.
-    - Full-image polyglot smoke is supplied but unrun; inventory and projection checks are not
-      full-engine evidence.
-    - Declared package formatting requires exact pinned host Biome; provider installation stays
-      explicit.
-    - Owner continuity inputs remain draft/proposed, unreleased and observe-only.
-    - PR 125 and release/adoption issues 29/5 remain independent; audit 126 and overlap 54 are
-      future work.
+    - Prior Linux source qualification remains attached to 854967c; runtime/configuration/fixture
+      bytes are unchanged.
+    - No fresh full suite, package, hosted Action, image build, non-Linux or interactive VS Code run
+      is claimed for this handoff-only change.
+    - Full-engine, signed publication and actual consumer adoption remain under issue 5; owner
+      continuity contracts remain draft/proposed and observe-only.
+    - PR 125 and issue 29 retain separate acceptance; issue 126 remains the later comprehensive
+      audit.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -172,44 +173,43 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare the reusable policy corpus as the second M3 draft stacked on formatter PR 127.
+Integrate the reviewed M3 source baseline through PR 128 after parent PR 127 merged.
 
 ## State snapshot
 
-At 2026-12-06T22:17:25Z, main was `31aa222490c6849286cd1801c10f6b8b075698d8` and this issue was
-open. The candidate starts from `97774faf4a37e4767901bb9dfd9a056e197f4143`; its own containing
-revision and pre-PR reference are intentionally null.
+At 2026-12-07T00:21:39Z, verified main is `c109cdf262c70b57e58675d16f5b171775d4b84e` after PR 127
+merged. PR 128 is open and authorized for merging. Its containing revision remains null; its known
+PR reference is recorded.
 
 ## Completed and material changes
 
-The 230-file source ledger owns provenance. The derived inventory names owners and current bytes.
-The renderer removes explicit self-consumer exceptions only in copied reusable policy. Exact
---only-linter selection and isolated fix tasks retain existing runtime authority. The polyglot
-fixture materializes its Rust manifest template so Cargo archives retain the complete consumer.
+PR 127 supplies the accepted formatter baseline. This candidate preserves the reviewed policy
+extraction and changes only this checkpoint after reconciling the parent merge. The source ledger
+and derived inventory retain their canonical owners.
 
 ## Validation and review evidence
 
-The combined stack passes recorded source suites and actual provider controls. A fresh
-seven-language fixture passes formatting and native validation without source changes. Adoption mode
-proof uses an explicit engine double. Clean packaging/extracted replay is qualified separately after
-the checkpoint commit.
+The retained source checks are dated qualification of 854967c, including native and actual provider
+controls. Fresh tree comparison and pinned schema/native continuity qualify this handoff only.
+Engine command doubles remain plumbing evidence.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed source blocker remains for draft review. Full-engine, supported-platform execution,
-actual consumer rollout and release authority remain separately evidenced. Issue54 waits for
-baseline acceptance.
+No observed source merge blocker remains. Full-image/platform execution, installed providers and
+release/adoption stay independently evidenced under issue 5. PR 125 and issue 29 are separate
+acceptance work.
 
 ## Next dependency-ready work
 
-Review PR 127 first, then this stacked issue 51 draft. Begin issue 54 only after the baseline is
-accepted.
+Finish and verify this authorized merge. Issue 54 is the next M3 tool-gap/overlap audit; issue 124
+is independent sourced-shell applicability research. M4 issues 38 and 39 follow the gap decisions.
+No new issue implementation begins in this merge task.
 
 ## Parallel changes and reconciliation
 
-This candidate stacks on open draft PR 127 at 97774fa. Draft PR 125 independently proposes release
-acceptance reconciliation. Preserve both reviews and reconcile the checkpoint after retarget or
-merge.
+PR 127 is merged and its main commit is the comparison base. PR 125 remains a separate draft. This
+PR 128 checkpoint records the actual parent state without changing runtime, policy, locks, fixtures
+or historical evidence.
 
 ## Privacy and redaction
 
