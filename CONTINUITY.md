@@ -7,16 +7,16 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T11:16:08Z"
+  updated_at: "2026-12-07T11:18:15Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare the explicit offline diagram syntax capability as the third M4 review draft.
+  purpose: Prepare explicit built-EPUB validation as the fourth M4 review draft.
   includes:
-    - Read-only explicit-file diagram syntax checking with a bounded isolated parser process.
-    - Immutable Relay handoff, provider/runtime closure and precise unsupported-format outcomes.
+    - Pinned official EPUBCheck with bounded offline artifact-only execution and normalized reports.
+    - Registered generated schema, compiled provider inputs, source closure and guides.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -29,28 +29,33 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - scripts/diagram_validation.py
-    - .config/diagrams/capability.v1.json
-    - .config/diagrams/relay-handoff.v1.json
-    - integrations/diagram-validation/worker.mjs
-    - docs/diagram-validation.md
-    - tests/test_diagram_validation.py
+    - src/epubcheck.rs
+    - scripts/epubcheck_adapter.py
+    - scripts/install_epubcheck.py
+    - .config/toolchain/epubcheck.v1.json
+    - docs/epubcheck.md
+    - tests/epubcheck_pipeline.rs
+    - Dockerfile
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/74
+    - https://github.com/egohygiene/egolint/issues/77
 work:
-  objective: Prepare the explicit offline diagram syntax capability as the third M4 review draft.
+  objective: Prepare explicit built-EPUB validation as the fourth M4 review draft.
   success_conditions:
-    - Keep consumer code, configuration, network and rendering outside the parser boundary.
-    - Accept only five qualified Mermaid grammar kinds; report all other syntax as incomplete.
-    - Bind the source and provider closure to immutable hashes and preserve source bytes.
+    - Validate only explicit built artifacts without building consumer projects or fetching
+      resources.
+    - Verify the complete official distribution and isolate provider execution with
+      resource/output/deadline limits.
+    - Normalize privacy-bounded findings into existing JSON/SARIF while preserving artifact bytes.
   active_issue:
     provider: github
-    id: egohygiene/egolint#74
-    url: https://github.com/egohygiene/egolint/issues/74
+    id: egohygiene/egolint#77
+    url: https://github.com/egohygiene/egolint/issues/77
   next:
     kind: action
     id: review-five-m4-drafts
-    description: Review drafts133,134 and this diagram draft; EPUB and the hardened scanner follow.
+    description:
+      Review drafts133 through this EPUB draft; the hardened secret-scanner default is the final
+      draft.
     readiness: ready
     references:
       - https://github.com/egohygiene/egolint/issues/72
@@ -58,23 +63,23 @@ work:
     depends_on: []
 state:
   base:
-    revision: 9f5a60faa0b23677c31590cccdaaea4c394c62f6
-    ref: refs/heads/codex/m4-72-review-dec7
-    verified_at: "2026-12-07T11:16:07.900519+00:00"
+    revision: 9fd702d675e61a1326686ea173f4f5670a6fcbe9
+    ref: refs/heads/codex/m4-74-review-dec7
+    verified_at: "2026-12-07T11:18:14.885751+00:00"
   candidate:
-    branch: codex/m4-74-review-dec7
+    branch: codex/m4-77-review-dec7
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T11:16:07.900519+00:00"
+    observed_at: "2026-12-07T11:18:14.885751+00:00"
     default_branch_revision: 89b5e586d02a522289144a3f02fbf0841314541c
     issue_state: open
     pull_request_state: not-applicable
     notes:
-      Main89b5e58 and drafts133/134 are verified. Issue74 remains open. The immutable
-      producer6a8676d is retained as an ancestor and its29 artifact hashes remain unchanged.
+      Main89b5e58 and drafts133/134/135 are verified. Issue77 remains open. This candidate is
+      stacked on diagram135.
   parallel_changes:
     - provider: github
       id: egohygiene/egolint#133
@@ -82,33 +87,37 @@ state:
     - provider: github
       id: egohygiene/egolint#134
       url: https://github.com/egohygiene/egolint/pull/134
+    - provider: github
+      id: egohygiene/egolint#135
+      url: https://github.com/egohygiene/egolint/pull/135
 review:
   status: partial
-  reviewed_at: "2026-12-07T11:16:08Z"
+  reviewed_at: "2026-12-07T11:18:15Z"
   reviewed_by: Codex
   evidence:
-    - command: Root actual diagram suite with required real frozen Node parser and OS sandbox
+    - command: Root fresh Rust1.85.1 build and actual EPUB pipeline integration
       outcome: passed
       notes:
-        18 tests passed with zero skips. Includes syntax/report outcomes, source preservation,
-        host-canary read denial, read-only provider denial, no host-loopback connection,
-        CPU/output/deadline boundaries.
-      observed_at: "2026-12-07T11:16:08Z"
+        5 tests passed, zero ignored. Real official EPUBCheck5.4.0 validates the authored fixture
+        and proves findings, normalized SARIF, missing-provider failure and deadline handling.
+      observed_at: "2026-12-07T11:18:15Z"
+    - command: Root actual EPUB provider/supervisor Python controls
+      outcome: passed
+      notes:
+        15 tests passed, zero skips. Installed49-file distribution hashes match the pin; isolated
+        filesystem/network controls and source preservation pass.
+      observed_at: "2026-12-07T11:18:15Z"
     - command:
-        Immutable Relay29-artifact byte identities, reachable producer commit and canonical
-        formatter check
+        Rustfmt, scoped Ruff, canonical formatting, policy/corpus and native fast self inspection
       outcome: passed
       notes:
-        All artifacts equal producer6a8676d and their manifest SHA256. Thirty exact Cargo include
-        paths package the handoff and source without generated node_modules.
-      observed_at: "2026-12-07T11:16:08Z"
+        Docker compile-time inputs and standard report schema are registered. Canonical Markdown
+        layout is refreshed; immutable provider distribution and runtime bytes are unchanged.
+      observed_at: "2026-12-07T11:18:15Z"
   environment_limitations:
-    - Qualified runtime is the pinned Linux x86_64 Node/bwrap/prlimit tuple only.
-    - Five named Mermaid kinds have syntax grammar coverage; flowcharts and other Mermaid syntax
-      remain unknown.
-    - PlantUML and Excalidraw are explicitly unavailable pending a qualified pure validator.
-    - No rendering, whole-document semantic guarantee, hosted Actions or full image build is
-      claimed.
+    - Actual qualification uses Linux x86_64, Java21 and the installed bwrap/prlimit route only.
+    - No consumer project is built; upstream findings do not establish publication readiness.
+    - No hosted Actions, Docker image build, release, tag or fleet rollout ran.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -138,37 +147,39 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare the explicit offline diagram syntax capability as the third M4 review draft.
+Prepare explicit built-EPUB validation as the fourth M4 review draft.
 
 ## State snapshot
 
-At 2026-12-07T11:16:07.900519+00:00, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this
-issue was open. The candidate starts from `9f5a60faa0b23677c31590cccdaaea4c394c62f6`; its containing
+At 2026-12-07T11:18:14.885751+00:00, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this
+issue was open. The candidate starts from `9fd702d675e61a1326686ea173f4f5670a6fcbe9`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Add an explicit-file, stdout-JSON diagram controller and isolated frozen parser worker. Preserve the
-immutable producer as an ancestor; add thirty exact package inputs and a discoverable guide.
+Add the explicit EPUB adapter, verified installer and normalized artifact report. Register the
+generated schema and all compiled/package inputs. Refresh discoverable documentation and the owned
+asset inventory.
 
 ## Validation and review evidence
 
-Root18 actual parser/sandbox controls and immutable29 artifact checks pass. Canonical formatting
-passes. Exact-parent native continuity is verified before publication.
+Root5 actual Rust integrations plus15 Python controls pass with zero skips. Formatting, policy and
+native self inspection pass; pinned exact-parent continuity is checked before publication.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed blocker in the supported syntax subset. Unsupported kinds and unqualified platforms
-remain explicit incomplete outcomes.
+No observed blocker on the qualified platform. Broader platforms and full image execution remain
+unqualified.
 
 ## Next dependency-ready work
 
-Review drafts133,134 and this diagram draft; EPUB and the hardened scanner follow.
+Review drafts133 through this EPUB draft; the hardened secret-scanner default is the final draft.
 
 ## Parallel changes and reconciliation
 
-Header133 and CSpell134 precede this draft. EPUB77 and scanner52 follow. All new drafts remain for
-user review; audit126 is future work.
+Header133, CSpell134 and diagrams135 precede this candidate. Scanner52 follows with its actual
+Git/public-source regression fixes. All five drafts remain for user review; audit126 remains future
+work.
 
 ## Privacy and redaction
 
