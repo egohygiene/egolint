@@ -7,18 +7,18 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T01:31:28Z"
+  updated_at: "2026-12-07T01:36:51Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare pinned advisory Rust dependency-usage coverage as the third review draft.
+  purpose: Prepare explicit Rust API release comparisons and the complete four-draft review handoff.
   includes:
-    - Bounded Cargo selection and host capture, exact reviewed exceptions, normalized native/debt
-      evidence.
-    - Explicit pin-driven setup, future Dogfood prerequisites and generated-inventory formatter
-      ownership.
+    - Pinned artifact-only SemVer comparisons, bounded publishable-library selection and exact
+      comparison evidence.
+    - Adoption/Ratchet controls, provider/source preservation, schemas, fixture qualification and
+      integration cleanup.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -31,60 +31,61 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - src/cargo_machete.rs
+    - src/cargo_semver.rs
     - src/cargo_projects.rs
     - src/host_tools.rs
-    - .config/toolchain/cargo-machete.v1.json
-    - docs/cargo-machete.md
-    - tests/cargo_machete_pipeline.rs
-    - tests/cargo_source_pipeline.rs
-    - evidence/cargo-machete/qualification.v1.json
+    - .config/toolchain/cargo-semver-checks.v1.json
+    - docs/rust-semver.md
+    - tests/rust_semver_pipeline.rs
+    - tests/fixtures/rust-semver/qualification.json
+    - scripts/qualify_rust_semver_fixtures.py
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/38
+    - https://github.com/egohygiene/egolint/issues/39
 work:
-  objective: Prepare pinned advisory Rust dependency-usage coverage as the third review draft.
+  objective:
+    Prepare explicit Rust API release comparisons and the complete four-draft review handoff.
   success_conditions:
-    - Select Cargo projects only in holistic/dependency-debt; keep heuristic findings advisory.
-    - Require exact reviewed ignores and preserve sources, lockfiles and process boundaries.
-    - Keep incomplete providers/output blocking and preserve separate Clippy/cargo-deny ownership.
-    - Provide reproducible source assets, fixture replay and explicit host/image limits.
+    - Require explicit SHA-bound baseline/current artifacts and a clean committed current source.
+    - Keep missing/invalid comparisons blocking; distinguish first-release/private/application
+      skips.
+    - Preserve API/lint/bump/span provenance and comparable Ratchet policy across ordinary source
+      changes.
+    - Retain both provider/report lifecycles and review drafts129,130,131 and this candidate in
+      order.
   active_issue:
     provider: github
-    id: egohygiene/egolint#38
-    url: https://github.com/egohygiene/egolint/issues/38
+    id: egohygiene/egolint#39
+    url: https://github.com/egohygiene/egolint/issues/39
   next:
     kind: action
-    id: review-issue-38-draft
+    id: review-issue-39-draft
     description:
-      Review drafts129 and130, then this adapter draft and the pending SemVer adapter draft; merge
-      only after maintainer review.
+      Review the four drafts in order129,130,131,then this SemVer candidate; merge only after
+      maintainer review.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/38
+      - https://github.com/egohygiene/egolint/issues/39
       - https://github.com/egohygiene/egolint/issues/42
     depends_on: []
 state:
   base:
-    revision: fbbf62513070396e07c625104cd8f8d2f653c50e
-    ref: refs/heads/codex/124-shell-roles-dec7
-    verified_at: "2026-12-07T01:29:00Z"
+    revision: 2e276a7e84372a42943f082d27b3cc86f70384a8
+    ref: refs/heads/codex/38-cargo-machete-review-dec7
+    verified_at: "2026-12-07T01:35:24Z"
   candidate:
-    branch: codex/38-cargo-machete-review-dec7
+    branch: codex/39-cargo-semver-review-dec7
     revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/egolint#131
-      url: https://github.com/egohygiene/egolint/pull/131
+    pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T01:29:00Z"
+    observed_at: "2026-12-07T01:35:24Z"
     default_branch_revision: cf63700f9e56a014237d1fc5c5bb8688633fbac4
     issue_state: open
-    pull_request_state: draft
+    pull_request_state: not-applicable
     notes:
-      Verified main cf63700, open issue38 and drafts129/130/131. PR131 was observed at3460284 before
-      this lifecycle correction; no merge occurred. PR125 remains separate.
+      Verified main cf63700 and open issue39. Draft131 now contains its lifecycle fix
+      at2e276a7;129/130 and release125 remain open drafts. This SemVer candidate has no PR yet.
   parallel_changes:
     - provider: github
       id: egohygiene/egolint#129
@@ -93,46 +94,53 @@ state:
       id: egohygiene/egolint#130
       url: https://github.com/egohygiene/egolint/pull/130
     - provider: github
+      id: egohygiene/egolint#131
+      url: https://github.com/egohygiene/egolint/pull/131
+    - provider: github
       id: egohygiene/egolint#125
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-07T01:31:28Z"
+  reviewed_at: "2026-12-07T01:36:51Z"
   reviewed_by: Codex
   evidence:
     - command:
-        Rust1.85.1 formatting/strict all-target Clippy; 18 source/provider/Git/Bash controls with
-        ignored provider tests included
+        cargo +1.85.1 fmt; strict all-target/all-feature Clippy; cargo test --all-targets
+        --all-features --locked --offline -- --include-ignored
       outcome: passed
       notes:
-        Fresh18 pass, including actual Machete plus an explicit engine command double preserving
-        JSON/SARIF/log/hash references, host-only lint initialization and hook/filter/index
-        preservation. Earlier24 existing integrations and10 focused/common units also passed.
-      observed_at: "2026-12-07T01:31:28Z"
+        All349 Rust controls pass with zero ignored, including pinned providers, adoption/Ratchet,
+        engine-evidence preservation and both host-only lint paths. Source-qualified candidate is
+        e7c92e506d4b03c4447b904f207afcca0d58f6fa.
+      observed_at: "2026-12-07T01:36:51Z"
     - command:
-        Clean317-file crate compile/extracted18 controls; earlier eight Python setup/corpus
-        controls, real setup, formatting, corpus and28 native schemas
+        Required real-formatter Python suite137; Node suite140;30 native schema comparisons;
+        canonical formatting/corpus; independent actual Git-filter probe
       outcome: passed
       notes:
-        Crate source81d39cd66778f487c0e44567d1623c01d640000f is clean and retains fixture assets.
-        Earlier byte-layout checks preserve JSON values and historical f6 receipt attribution; no
-        image execution is inferred.
-      observed_at: "2026-12-07T01:31:28Z"
-    - command: Pinned handoff schema/formats and fresh exact-parent native continuity
+        Zero Python/Node skips. Inventory binds177 assets and172 tool classifications. Final copied
+        CLI12a57c6e passes the filter/index boundary replay; fixture provenance and original
+        receipts remain attributed.
+      observed_at: "2026-12-07T01:36:51Z"
+    - command:
+        Clean352-file cargo package/extracted27 controls; pinned handoff schema/formats and fresh
+        exact-parent native continuity
       outcome: passed
       notes:
-        Twelve sections and size limits verified; provisional owner-policy advisories remain
-        visible.
-      observed_at: "2026-12-07T01:31:28Z"
+        Both provider pins, native tests and all six rustdoc fixture triples survive packaging.
+        Twelve sections, size budgets and exact-parent continuity are verified before draft
+        publication.
+      observed_at: "2026-12-07T01:36:51Z"
   environment_limitations:
-    - The engine evidence-preservation control uses an explicit command double; it is not a
-      MegaLinter engine qualification.
-    - Only Linux x86_64 host0.10.1 is qualified; no OS network/descendant sandbox is claimed.
-    - Native-only debt evidence remains partial when engine scanners have not executed.
-    - Host byte costs and fixture timings are measured; image-size delta/full-image execution remain
-      unmeasured under issue5.
-    - No hosted Actions, non-Linux, signing, publication or fleet adoption qualification.
-    - Continuity owner inputs remain draft/proposed and observe-only; PR125 remains separate.
+    - Linux x86_64 provider tuple only; no OS network or descendant-process sandbox is claimed.
+    - Artifact hashes/metadata are verified, while declared source/compiler/features association has
+      no producer attestation.
+    - The engine-preservation regression uses an explicit command double; it is not full MegaLinter
+      execution.
+    - No hosted Actions, full-image/delta, non-Linux, signing, publication or downstream adoption
+      qualification.
+    - Continuity owner inputs remain draft/proposed and observe-only; release125 and issue5 retain
+      their gates.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -162,42 +170,43 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare pinned advisory Rust dependency-usage coverage as the third review draft.
+Prepare explicit Rust API release comparisons and the complete four-draft review handoff.
 
 ## State snapshot
 
-At 2026-12-07T01:29:00Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
-open. The candidate starts from `fbbf62513070396e07c625104cd8f8d2f653c50e`; its containing revision
+At 2026-12-07T01:35:24Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
+open. The candidate starts from `2e276a7e84372a42943f082d27b3cc86f70384a8`; its containing revision
 is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Add advisory Machete host coverage with bounded declarative Cargo selection, copied verified
-provider/source inputs, exact reviewed exceptions, truthful failure normalization and explicit
-setup. Reuse hardened Git inspection and avoid clean filters or optional index writes. Keep existing
-formatter/corpus owners consistent. Initialize the report boundary before engine/host execution;
-provider publication validates without clearing fresh engine reports or logs.
+Add explicit artifact-only API comparisons for publishable Rust libraries, with bounded
+pin/version-qualified execution, safe provenance-linked JSON/SARIF and stable Ratchet policy.
+Preserve both input preflights and report lifecycles. Keep authored formatter schemas outside
+Rust-only release parity without changing publication guards.
 
 ## Validation and review evidence
 
-Fresh18 source/provider controls and strict Rust checks pass; the clean317-file crate compiles and
-replays18 controls from extraction. Earlier Python/schema/formatting checks remain attributed. Fresh
-exact-parent continuity is verified before updating the draft.
+Combined349 Rust,137 Python,140 Node and30 native-schema checks pass with actual optional providers
+included. The clean352-file source crate compiles and passes27 extracted controls. Fresh canonical
+inventory, Git-filter preservation and exact-parent handoff checks pass.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed source blocker remains for draft review. Execution checkpoint3 retains an unmeasured
-image-cost portion; actual full-engine/platform/release qualification stays under issue5.
+No observed source blocker remains for four-draft review. Source/compiler association stays
+declared/unattested; no external release or adoption acceptance is inferred.
+Full-image/platform/publication gates remain separate.
 
 ## Next dependency-ready work
 
-Review drafts129 and130, then this adapter draft and the pending SemVer adapter draft; merge only
-after maintainer review.
+Review the four drafts in order129,130,131,then this SemVer candidate; merge only after maintainer
+review.
 
 ## Parallel changes and reconciliation
 
-This draft stacks on research130 and audit129. The SemVer adapter consumes the same frozen
-source/process ports and will stack next. Release-acceptance125 remains separate.
+This candidate stacks on131, then130 and129. All four remain review drafts; issues54,124,38 and39
+stay open for review/merge, with38 image-cost scope explicit. Release125 remains separate.
+Comprehensive polish audit126 remains future work.
 
 ## Privacy and redaction
 
