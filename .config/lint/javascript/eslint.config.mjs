@@ -334,4 +334,12 @@ export default defineConfig([
             },
         },
     },
+
+    // Explicit ESM extensions retain module syntax even in tooling directories.
+    {
+        files: ["**/*.mjs", "**/*.mts"],
+        languageOptions: {
+            sourceType: "module",
+        },
+    },
 ]);

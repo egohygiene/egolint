@@ -1,0 +1,15 @@
+# Keep this heading exactly.
+coveredword
+coveredword
+domainonlyword
+!flaggedword
+compound+word
+coveredword # reviewed explanation stays
+CamelToken
+cameltoken
+rainbow
+plain
+craft
+crafts
+triecovered
+gzipcovered

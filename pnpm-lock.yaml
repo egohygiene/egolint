@@ -80,6 +80,12 @@ importers:
       cspell:
         specifier: ^10.0.1
         version: 10.0.1
+      cspell-config-lib:
+        specifier: 10.0.1
+        version: 10.0.1
+      cspell-lib:
+        specifier: 10.0.1
+        version: 10.0.1
       dependency-cruiser:
         specifier: 18.2.0
         version: 18.2.0

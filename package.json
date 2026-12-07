@@ -29,10 +29,15 @@
     "pnpm": ">=11.0.0"
   },
   "type": "module",
+  "bin": {
+    "cspell-dicts": "./scripts/cspell-dicts.mjs"
+  },
   "scripts": {
     "architecture:test": "cargo test --locked javascript_architecture",
     "commitlint": "commitlint --config .config/lint/commits/commitlint.emoji.config.cjs",
     "commitlint:test": "node --test tests/commit-policy.test.cjs",
+    "cspell-dicts": "node scripts/cspell-dicts.mjs",
+    "cspell-dicts:test": "node --test tests/cspell-dicts.test.mjs",
     "eslint-config:test": "node --test tests/eslint-config.test.mjs",
     "hooks:install": "husky .husky",
     "javascript-quality:check": "node scripts/javascript-package-quality.mjs",
@@ -65,6 +70,8 @@
     "@typescript-eslint/eslint-plugin": "^8.66.0",
     "@typescript-eslint/parser": "^8.66.0",
     "cspell": "^10.0.1",
+    "cspell-config-lib": "10.0.1",
+    "cspell-lib": "10.0.1",
     "dependency-cruiser": "18.2.0",
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",

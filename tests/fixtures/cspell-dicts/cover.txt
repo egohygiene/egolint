@@ -1,0 +1,4 @@
+coveredword
+CamelToken
+rain
+bow
