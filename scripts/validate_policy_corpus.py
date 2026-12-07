@@ -223,9 +223,7 @@ def build_inventory(root: Path, ledger: dict[str, Any]) -> dict[str, Any]:
         paths.update(
             p.relative_to(root).as_posix()
             for p in (root / prefix).rglob("*")
-            if p.is_file()
-            and "__pycache__" not in p.parts
-            and p.suffix not in {".pyc", ".pyo"}
+            if p.is_file() and "__pycache__" not in p.parts and p.suffix not in {".pyc", ".pyo"}
         )
     paths.update(p.relative_to(root).as_posix() for p in root.glob(".mega-linter*.yml"))
     paths.update(

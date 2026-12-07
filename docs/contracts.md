@@ -38,12 +38,11 @@ The [Rust API comparison interface](rust-semver.md) exposes `rust-semver-input` 
 `rust-semver-report` schemas. Its normalized findings retain hash-bound focused evidence in SARIF
 properties; baseline spans are not presented as current-source primary locations.
 
-The optional [EPUB validation interface](epubcheck.md) exposes `epubcheck-report`
-through [`epubcheck-report.schema.json`](../schemas/epubcheck-report.schema.json).
-Its focused report binds each explicitly declared built artifact and the pinned
-provider by hash, keeps safe internal member coordinates separate from the ZIP
-artifact location, and distinguishes findings from unavailable/failed execution.
-It uses the existing normalized run and SARIF contracts.
+The optional [EPUB validation interface](epubcheck.md) exposes `epubcheck-report` through
+[`epubcheck-report.schema.json`](../schemas/epubcheck-report.schema.json). Its focused report binds
+each explicitly declared built artifact and the pinned provider by hash, keeps safe internal member
+coordinates separate from the ZIP artifact location, and distinguishes findings from
+unavailable/failed execution. It uses the existing normalized run and SARIF contracts.
 
 ## Profile scope
 

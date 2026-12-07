@@ -59,11 +59,15 @@ disabled_reasons:
   REPOSITORY_KINGFISHER: Awaiting overlap analysis with Betterleaks and Secretlint.
   REPOSITORY_OSV_SCANNER: The dedicated OSV workflow owns this signal.
   REPOSITORY_SEMGREP: Awaiting review of the initial local semantic-security ruleset.
-  REPOSITORY_SECRETLINT: Optional file-context review; Betterleaks owns default offline token detection.
-  REPOSITORY_TRUFFLEHOG: Optional specialized discovery; live verification requires separate explicit authorization.
+  REPOSITORY_SECRETLINT:
+    Optional file-context review; Betterleaks owns default offline token detection.
+  REPOSITORY_TRUFFLEHOG:
+    Optional specialized discovery; live verification requires separate explicit authorization.
   SPELL_CODESPELL: Awaiting repository spelling-baseline classification.
-  TYPESCRIPT_STANDARD: Compatibility-only; canonical layout is Biome in declared packages or Prettier.
-  JAVASCRIPT_STANDARD: Compatibility-only; canonical layout is Biome in declared packages or Prettier.
+  TYPESCRIPT_STANDARD:
+    Compatibility-only; canonical layout is Biome in declared packages or Prettier.
+  JAVASCRIPT_STANDARD:
+    Compatibility-only; canonical layout is Biome in declared packages or Prettier.
   MARKDOWN_MARKDOWN_TABLE_FORMATTER: Compatibility-only; Prettier owns Markdown layout.
   CSHARP_DOTNET_FORMAT: Compatibility-only; CSharpier owns C Sharp layout.
 
@@ -311,7 +315,8 @@ tools:
     configuration: .config/security/betterleaks/.betterleaks.toml
     applicability:
       - complete-repository
-    ownership: Canonical offline token detection with pinned rules and secret-safe provider projection.
+    ownership:
+      Canonical offline token detection with pinned rules and secret-safe provider projection.
 
   REPOSITORY_CHECKOV:
     configuration: .config/security/checkov/.checkov.yml

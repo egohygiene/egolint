@@ -1296,7 +1296,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/megalinter/policy.yml",
-      "sha256": "c78443afb320e9ab35ff3eebb17519d0c02b7d551ae49aba17def2456d5f9bf3",
+      "sha256": "99f53c23797e2354724e663274a3659c82dfa85e92503a8edb2250890abce744",
       "source_paths": []
     },
     {
@@ -1406,7 +1406,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/security/scanner-ownership.json",
-      "sha256": "e0c64e0b8ba8b5f089706cb3b4a02e9b665e289197a12000069f803f9087759b",
+      "sha256": "bb5b52999e37cd0b47feeff0c6d54d5cc899d7add1335803d254840288ba1a90",
       "source_paths": []
     },
     {
@@ -1546,7 +1546,7 @@
       "origin": "proving-ground-adaptation",
       "owner": "egolint",
       "path": ".mega-linter.yml",
-      "sha256": "c58232c7f64b3a526eedbe076ee60e861a135ca57b8b1b78e2b0fcabd3a1eeec",
+      "sha256": "91f1afd18791f204154768b1466ed68e32f9b3db6a0a9b8440bb75e3ea09f061",
       "source_paths": [
         ".mega-linter.yml"
       ]
@@ -1585,7 +1585,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": "scripts/validate_policy_corpus.py",
-      "sha256": "f93d90825fc54c0ed0a31cbfcf4f2f3d64f56f6807b9d4d971b5e8c15c336871",
+      "sha256": "2f26e36a985ea39a2484505d182a5842ec9424782af0736c4cd17841df751fb7",
       "source_paths": []
     },
     {

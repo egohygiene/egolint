@@ -923,9 +923,9 @@ REPOSITORY_TRUFFLEHOG_RULES_PATH: .config/security/trufflehog
 REPOSITORY_TRUFFLEHOG_CONFIG_FILE: .trufflehog.yml
 
 REPOSITORY_TRUFFLEHOG_ARGUMENTS: >-
-  --no-verification --no-update
-  --exclude-paths=.config/security/trufflehog/.trufflehogignore --fail-on-scan-errors --no-color
-  --force-skip-binaries --archive-max-depth=1 --archive-max-size=100MB --archive-timeout=30s
+  --no-verification --no-update --exclude-paths=.config/security/trufflehog/.trufflehogignore
+  --fail-on-scan-errors --no-color --force-skip-binaries --archive-max-depth=1
+  --archive-max-size=100MB --archive-timeout=30s
 
 # ==============================================================================
 # Software Bill of Materials generation
