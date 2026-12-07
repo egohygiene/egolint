@@ -7,13 +7,13 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T01:31:28Z"
+  updated_at: "2026-12-07T10:19:18Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare pinned advisory Rust dependency-usage coverage as the third review draft.
+  purpose: Reconcile the approved Cargo Machete host adapter against merged research main.
   includes:
     - Bounded Cargo selection and host capture, exact reviewed exceptions, normalized native/debt
       evidence.
@@ -42,7 +42,7 @@ scope:
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/38
 work:
-  objective: Prepare pinned advisory Rust dependency-usage coverage as the third review draft.
+  objective: Reconcile the approved Cargo Machete host adapter against merged research main.
   success_conditions:
     - Select Cargo projects only in holistic/dependency-debt; keep heuristic findings advisory.
     - Require exact reviewed ignores and preserve sources, lockfiles and process boundaries.
@@ -56,8 +56,7 @@ work:
     kind: action
     id: review-issue-38-draft
     description:
-      Review drafts129 and130, then this adapter draft and the pending SemVer adapter draft; merge
-      only after maintainer review.
+      Merge this approved adapter, then132 and125, while the five M4 implementation drafts progress.
     readiness: ready
     references:
       - https://github.com/egohygiene/egolint/issues/38
@@ -65,9 +64,9 @@ work:
     depends_on: []
 state:
   base:
-    revision: fbbf62513070396e07c625104cd8f8d2f653c50e
-    ref: refs/heads/codex/124-shell-roles-dec7
-    verified_at: "2026-12-07T01:29:00Z"
+    revision: e7a4d8f8672ebf544f6b93a26656e0e48bb6ad37
+    ref: refs/heads/main
+    verified_at: "2026-12-07T10:19:18.733935+00:00"
   candidate:
     branch: codex/38-cargo-machete-review-dec7
     revision: null
@@ -78,26 +77,23 @@ state:
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T01:29:00Z"
-    default_branch_revision: cf63700f9e56a014237d1fc5c5bb8688633fbac4
+    observed_at: "2026-12-07T10:19:18.733935+00:00"
+    default_branch_revision: e7a4d8f8672ebf544f6b93a26656e0e48bb6ad37
     issue_state: open
     pull_request_state: draft
     notes:
-      Verified main cf63700, open issue38 and drafts129/130/131. PR131 was observed at3460284 before
-      this lifecycle correction; no merge occurred. PR125 remains separate.
+      Verified129 and130 merged; main is e7a4d8f. Adapter131 remains open at2e276a7 before this
+      reconciliation;132 and125 remain open. User authorized all existing PR merges.
   parallel_changes:
     - provider: github
-      id: egohygiene/egolint#129
-      url: https://github.com/egohygiene/egolint/pull/129
-    - provider: github
-      id: egohygiene/egolint#130
-      url: https://github.com/egohygiene/egolint/pull/130
+      id: egohygiene/egolint#132
+      url: https://github.com/egohygiene/egolint/pull/132
     - provider: github
       id: egohygiene/egolint#125
       url: https://github.com/egohygiene/egolint/pull/125
 review:
   status: partial
-  reviewed_at: "2026-12-07T01:31:28Z"
+  reviewed_at: "2026-12-07T10:19:18Z"
   reviewed_by: Codex
   evidence:
     - command:
@@ -105,25 +101,28 @@ review:
         ignored provider tests included
       outcome: passed
       notes:
-        Fresh18 pass, including actual Machete plus an explicit engine command double preserving
-        JSON/SARIF/log/hash references, host-only lint initialization and hook/filter/index
-        preservation. Earlier24 existing integrations and10 focused/common units also passed.
+        "Earlier qualified source81d39cd/2e276a7: Fresh18 pass, including actual Machete plus an
+        explicit engine command double preserving JSON/SARIF/log/hash references, host-only lint
+        initialization and hook/filter/index preservation. Earlier24 existing integrations and10
+        focused/common units also passed."
       observed_at: "2026-12-07T01:31:28Z"
     - command:
         Clean317-file crate compile/extracted18 controls; earlier eight Python setup/corpus
         controls, real setup, formatting, corpus and28 native schemas
       outcome: passed
       notes:
-        Crate source81d39cd66778f487c0e44567d1623c01d640000f is clean and retains fixture assets.
-        Earlier byte-layout checks preserve JSON values and historical f6 receipt attribution; no
-        image execution is inferred.
+        "Earlier qualified source81d39cd/2e276a7: Crate
+        source81d39cd66778f487c0e44567d1623c01d640000f is clean and retains fixture assets. Earlier
+        byte-layout checks preserve JSON values and historical f6 receipt attribution; no image
+        execution is inferred."
       observed_at: "2026-12-07T01:31:28Z"
-    - command: Pinned handoff schema/formats and fresh exact-parent native continuity
+    - command:
+        Pinned handoff schema/formats and source-qualified12a57c6e native exact-main continuity
       outcome: passed
       notes:
-        Twelve sections and size limits verified; provisional owner-policy advisories remain
-        visible.
-      observed_at: "2026-12-07T01:31:28Z"
+        Only continuity and ancestry are reconciled. Runtime/provider bytes, tests and original
+        receipts remain identical to the qualified candidate.
+      observed_at: "2026-12-07T10:19:18Z"
   environment_limitations:
     - The engine evidence-preservation control uses an explicit command double; it is not a
       MegaLinter engine qualification.
@@ -162,13 +161,13 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare pinned advisory Rust dependency-usage coverage as the third review draft.
+Reconcile the approved Cargo Machete host adapter against merged research main.
 
 ## State snapshot
 
-At 2026-12-07T01:29:00Z, main was `cf63700f9e56a014237d1fc5c5bb8688633fbac4` and this issue was
-open. The candidate starts from `fbbf62513070396e07c625104cd8f8d2f653c50e`; its containing revision
-is intentionally null. Review references are recorded when available.
+At 2026-12-07T10:19:18.733935+00:00, main was `e7a4d8f8672ebf544f6b93a26656e0e48bb6ad37` and this
+issue was open. The candidate starts from `e7a4d8f8672ebf544f6b93a26656e0e48bb6ad37`; its containing
+revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
@@ -191,13 +190,12 @@ image-cost portion; actual full-engine/platform/release qualification stays unde
 
 ## Next dependency-ready work
 
-Review drafts129 and130, then this adapter draft and the pending SemVer adapter draft; merge only
-after maintainer review.
+Merge this approved adapter, then132 and125, while the five M4 implementation drafts progress.
 
 ## Parallel changes and reconciliation
 
-This draft stacks on research130 and audit129. The SemVer adapter consumes the same frozen
-source/process ports and will stack next. Release-acceptance125 remains separate.
+Audit129 and research130 are merged. This approved131 candidate is retargeted to main;132 and125
+follow. Five M4 implementations remain isolated; no new draft is merged.
 
 ## Privacy and redaction
 
