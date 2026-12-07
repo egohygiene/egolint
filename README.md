@@ -183,6 +183,7 @@ variables, and CLI options. User and local files are skipped when `CI` is truthy
 - [Current-v1 release acceptance and consumer handoff](docs/repository-release-acceptance.md)
 - [Explicit Rust API SemVer comparisons](docs/rust-semver.md)
 - [Audit and safely clean custom CSpell dictionaries](docs/cspell-dicts.md)
+- [Offline built EPUB validation with pinned EPUBCheck](docs/epubcheck.md)
 - [Migration from Empathy](docs/migration-from-empathy.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)

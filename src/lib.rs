@@ -8,6 +8,7 @@ pub mod config;
 pub mod contracts;
 pub mod debt;
 pub mod enforcement;
+pub mod epubcheck;
 pub mod error;
 pub mod fix;
 pub mod formatters;
