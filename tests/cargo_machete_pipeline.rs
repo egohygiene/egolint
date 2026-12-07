@@ -323,3 +323,137 @@ fn actual_provider_partial_error_is_not_misreported_as_clean() {
     assert_eq!(receipt["status"], "execution_error");
     assert_eq!(read(root.path(), "run.json")["completeness"], "partial");
 }
+
+#[cfg(unix)]
+#[test]
+#[ignore = "requires the checksum-qualified cargo-machete 0.10.1 host artifact on PATH"]
+fn lint_preserves_fresh_engine_evidence_when_publishing_host_findings() {
+    use sha2::{Digest, Sha256};
+    use std::os::unix::fs::PermissionsExt;
+
+    let root = consumer("used");
+    let runtime = tempfile::tempdir().unwrap();
+    let reports = root.path().join(".reports/egolint");
+    let raw_json = br#"{"return_code":0,"status":"success","linters":[{"descriptor_id":"REPOSITORY","name":"REPOSITORY_SYFT","linter_name":"REPOSITORY_SYFT","is_active":true,"status":"success","return_code":0,"total_number_errors":0,"total_number_warnings":0}]}"#;
+    let raw_sarif = br#"{"version":"2.1.0","runs":[{"tool":{"driver":{"name":"REPOSITORY_SYFT"}},"results":[]}]}"#;
+    std::fs::write(runtime.path().join("engine.json"), raw_json).unwrap();
+    std::fs::write(runtime.path().join("engine.sarif"), raw_sarif).unwrap();
+    let docker = runtime.path().join("docker");
+    std::fs::write(
+        &docker,
+        "#!/bin/sh\nset -eu\ncat \"$EGOLINT_ENGINE_JSON\" >\"$EGOLINT_ENGINE_REPORTS/mega-linter-report.json\"\ncat \"$EGOLINT_ENGINE_SARIF\" >\"$EGOLINT_ENGINE_REPORTS/mega-linter-report.sarif\"\nprintf 'fresh engine output retained\\n'\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(&docker, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let path = std::env::join_paths(std::iter::once(runtime.path().to_path_buf()).chain(
+        std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()),
+    ))
+    .unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_egolint"))
+        .env_clear()
+        .env("CI", "true")
+        .env("PATH", path)
+        .env("EGOLINT_ENGINE_REPORTS", &reports)
+        .env("EGOLINT_ENGINE_JSON", runtime.path().join("engine.json"))
+        .env("EGOLINT_ENGINE_SARIF", runtime.path().join("engine.sarif"))
+        .arg("--workspace")
+        .arg(root.path())
+        .args([
+            "lint",
+            "--profile",
+            "dependency-debt",
+            "--runtime",
+            "docker",
+            "--image",
+            "egolint:explicit-engine-double",
+            "--pull-policy",
+            "never",
+            "--only-linter",
+            "REPOSITORY_SYFT",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(0), "{output:?}");
+    assert_eq!(
+        std::fs::read(reports.join("mega-linter-report.json")).unwrap(),
+        raw_json
+    );
+    assert_eq!(
+        std::fs::read(reports.join("mega-linter-report.sarif")).unwrap(),
+        raw_sarif
+    );
+    assert!(
+        std::fs::read_to_string(reports.join("mega-linter-adapter.log"))
+            .unwrap()
+            .contains("fresh engine output retained")
+    );
+    let run = read(root.path(), "run.json");
+    assert_eq!(run["completeness"], "normalized");
+    for id in ["REPOSITORY_SYFT", "CARGO_MACHETE"] {
+        assert_eq!(
+            run["tool_results"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|tool| tool["tool_id"] == id)
+                .unwrap()["status"],
+            "passed"
+        );
+    }
+    let engine_refs: Vec<_> = run["evidence"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|e| e["path"].as_str())
+        .collect();
+    assert!(engine_refs.contains(&".reports/egolint/mega-linter-report.json"));
+    assert!(engine_refs.contains(&".reports/egolint/mega-linter-report.sarif"));
+    let machete = run["tool_results"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|tool| tool["tool_id"] == "CARGO_MACHETE")
+        .unwrap();
+    let evidence = &machete["evidence"][0];
+    let focused = std::fs::read(root.path().join(evidence["path"].as_str().unwrap())).unwrap();
+    assert_eq!(evidence["sha256"], format!("{:x}", Sha256::digest(focused)));
+}
+
+#[test]
+#[ignore = "requires the checksum-qualified cargo-machete 0.10.1 host artifact on PATH"]
+fn host_only_lint_prepares_its_report_boundary_before_provider_publication() {
+    let root = consumer("used");
+    let disabled = [
+        "REPOSITORY_DUSTILOCK",
+        "REPOSITORY_GRYPE",
+        "REPOSITORY_OSV_SCANNER",
+        "REPOSITORY_SYFT",
+        "REPOSITORY_TRIVY",
+        "REPOSITORY_TRIVY_SBOM",
+    ];
+    std::fs::write(
+        root.path().join("config.toml"),
+        format!("config-version = 1\n[capabilities]\ndisable = {disabled:?}\n"),
+    )
+    .unwrap();
+    let output = cli(
+        root.path(),
+        &[
+            "--config",
+            "config.toml",
+            "lint",
+            "--profile",
+            "dependency-debt",
+        ],
+        None,
+    );
+    assert_eq!(output.status.code(), Some(0), "{output:?}");
+    assert_eq!(read(root.path(), "cargo-machete.json")["status"], "passed");
+    assert_eq!(read(root.path(), "run.json")["completeness"], "normalized");
+    assert!(
+        !root
+            .path()
+            .join(".reports/egolint/mega-linter-adapter.log")
+            .exists()
+    );
+}

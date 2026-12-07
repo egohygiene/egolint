@@ -950,6 +950,7 @@ fn execute_lint(
     let status = if engine_selected {
         plan.execute()?.code()
     } else {
+        plan.prepare_report_directory()?;
         Some(0)
     };
     plan.validate_report_path()?;
@@ -1058,7 +1059,7 @@ fn evaluate_machete(
     let Some(mut result) = plan.run_cargo_machete() else {
         return Ok(false);
     };
-    plan.prepare_report_directory()?;
+    plan.validate_report_path()?;
     let target = plan.report_path().join(egolint::cargo_machete::REPORT_FILE);
     egolint::sarif::write_json_atomic(&serde_json::to_value(&result.report)?, &target)?;
     let bytes = std::fs::read(&target).map_err(|source| EgolintError::Filesystem {
