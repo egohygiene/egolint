@@ -1,0 +1,107 @@
+{
+  "schema": "egohygiene.local.browser-identity-source-proof/v1",
+  "repository": "egohygiene/egolint",
+  "consumer_base_revision": "89b5e586d02a522289144a3f02fbf0841314541c",
+  "observed_at_utc": "2026-12-08T02:55:26.352089+00:00",
+  "producer": {
+    "repository": "egohygiene/identity",
+    "revision": "2501d5fc25d5216519be0dfdf211f1736c032b53",
+    "rust_version": "1.97.1",
+    "command": "cargo build --locked --release",
+    "binary_sha256_observed_linux": "c543e292cdf00bc543730f40ac92401d67529241176798da2df0b7b8269d3758",
+    "package_version": "1.0.0",
+    "new_release_created": false,
+    "runtime_repair": "Propagate existing fallible CSS/TypeScript serializers with ? at three caller sites; exact source compiles."
+  },
+  "native": {
+    "source_digest": "dfc4abfed4c0db7604c3db2b3f15f2e281dac472501d38c2dce1996bd166f87f",
+    "manifest_sha256": "08bb95119a14442eba66c4ba483f8a5fd1b3d94528fb72f7fba3e85672434761",
+    "model_sha256": "0f0c19f29c0f98a867ad21247dcc49b3c4bf5d30733130e80c629fd108834e67",
+    "outputs": 25,
+    "public_assets": 1,
+    "public_downloads": 8,
+    "public_web_downloads": [
+      "pwa-icon-192",
+      "pwa-icon-512",
+      "pwa-maskable-512",
+      "web-favicon-32",
+      "web-favicon-64",
+      "web-favicon-svg"
+    ],
+    "icon_checks": [
+      {
+        "target": "pwa-icon-192",
+        "size": [
+          192,
+          192
+        ],
+        "sha256": "71ce84799e10ecb03a164ea43f7099438424849d7a2e0691de29cb5ad446e62e"
+      },
+      {
+        "target": "pwa-icon-512",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "563ab6fb1dd30486f7d7ebce3c7150abd23ad09cac2fcb9189ac17f8cbe76f0b"
+      },
+      {
+        "target": "pwa-maskable-512",
+        "size": [
+          512,
+          512
+        ],
+        "sha256": "e99dbf87c12168afb145dedcc7aff7022a84d9e134c73106e781a0d82ae6e3d9"
+      },
+      {
+        "target": "web-favicon-32",
+        "size": [
+          32,
+          32
+        ],
+        "sha256": "0c3a6dc428c1ee24fb017fbe57d9d2555c81996520cf6eff32130b7966d9377f"
+      },
+      {
+        "target": "web-favicon-64",
+        "size": [
+          64,
+          64
+        ],
+        "sha256": "e82ebe22a043e940216ccfd8c78a186c510aab1f78672fcc6f26eddd2ef99f45"
+      }
+    ],
+    "release_status": "generated"
+  },
+  "checks": {
+    "native_generate_exit_code": 0,
+    "native_verify_exit_code": 0,
+    "all_output_sizes_and_sha256": true,
+    "png_dimensions_checked": true,
+    "original_master_approval_guidance_bytes_preserved": true,
+    "two_fresh_generated_output_sets_byte_equal": true,
+    "fresh_source_bytes_preserved": true,
+    "compiler_manifest_plan_note": "Native planDigest binds prior generated-output state. Fresh creation can differ from upgrading existing output; all selected artifact bytes and sourceDigest match. The manifest was not edited.",
+    "focused_producer_brandkit_tests": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "relay_adoption": {
+    "source_revision": null,
+    "identity_manifest": "assets/identity/.identity-manifest.json",
+    "identity_model": "assets/identity/packages/renderer/brand-kit.view-model.json",
+    "scope": "Prepared pack only; no publisher invented",
+    "hosted_or_live_qualification": false
+  },
+  "limits": [
+    "Local source proof, not a signed release or hosted deployment.",
+    "Web/PWA profiles are mechanical exports of already approved public masters; no new artwork, recolor, rights or human decision was authored.",
+    "SVG/32px/64px favicon and192px/512px/maskable icons exist; v1 supplies no universal ICO or180px Apple touch adapter.",
+    "Each publisher must separately qualify the new immutable source and actual served bytes."
+  ],
+  "coordination": [
+    "https://github.com/egohygiene/identity/issues/98",
+    "https://github.com/egohygiene/identity/issues/116"
+  ],
+  "consumer_candidate_revision": "54361c3e0e27b6fe46290faca8f7c7717d1944fa"
+}
