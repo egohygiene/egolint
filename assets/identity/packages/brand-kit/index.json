@@ -2,7 +2,7 @@
   "schema": "identity.brand-kit-package/v1",
   "version": "1.0.0",
   "projectId": "egolint",
-  "sourceDigest": "bd7e2a4d52d0f54dfd46a93ad32b74c90c61dfa0fe4f9f13e757c9582ad3b280",
+  "sourceDigest": "dfc4abfed4c0db7604c3db2b3f15f2e281dac472501d38c2dce1996bd166f87f",
   "profiles": [
     "core",
     "web",
@@ -71,7 +71,7 @@
       "bytes": 1434
     },
     "tokens/tokens.json": {
-      "sha256": "6fc843ca361e0618230b0d96de63cf56c289be13f8c95de5142c80efcda657b4",
+      "sha256": "0ddb60a5896f766d3dbad357d43e42c470862dd241d882e33ffe9608323bb2e7",
       "bytes": 5141
     }
   }
