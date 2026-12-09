@@ -38,6 +38,13 @@ The [Rust API comparison interface](rust-semver.md) exposes `rust-semver-input` 
 `rust-semver-report` schemas. Its normalized findings retain hash-bound focused evidence in SARIF
 properties; baseline spans are not presented as current-source primary locations.
 
+The optional [EPUB validation interface](epubcheck.md) exposes `epubcheck-report`
+through [`epubcheck-report.schema.json`](../schemas/epubcheck-report.schema.json).
+Its focused report binds each explicitly declared built artifact and the pinned
+provider by hash, keeps safe internal member coordinates separate from the ZIP
+artifact location, and distinguishes findings from unavailable/failed execution.
+It uses the existing normalized run and SARIF contracts.
+
 ## Profile scope
 
 The fast profile records `changed_files_with_repository_policy`: MegaLinter targets changed files
@@ -107,6 +114,7 @@ egolint schema repository-continuity-report
 egolint schema repository-gitignore
 egolint schema repository-gitignore-report
 egolint schema repository-release-report
+egolint schema epubcheck-report
 ```
 
 `validate` resolves every configuration layer, evaluates native portability policy plus requested
@@ -132,12 +140,12 @@ are not isolated from each other.
 
 The complete core run-owned inventory under `.reports/egolint` is:
 
-| Family                         | Files                                                                                                                                                |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Aggregate                      | `run.json`, `egolint.sarif`                                                                                                                          |
-| Focused                        | `repository-continuity.json`, `repository-intelligence.json`, `repository-presentation.json`, `repository-release.json`, `repository-gitignore.json` |
-| Adapter inputs and diagnostics | `mega-linter-report.json`, `mega-linter-report.sarif`, `mega-linter.log`, `mega-linter-adapter.log`                                                  |
-| Derived outputs                | `debt.json`, `debt.md`, `fixes.patch`                                                                                                                |
+| Family                         | Files                                                                                                                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Aggregate                      | `run.json`, `egolint.sarif`                                                                                                                                            |
+| Focused                        | `repository-continuity.json`, `repository-intelligence.json`, `repository-presentation.json`, `repository-release.json`, `repository-gitignore.json`, `epubcheck.json` |
+| Adapter inputs and diagnostics | `mega-linter-report.json`, `mega-linter-report.sarif`, `mega-linter.log`, `mega-linter-adapter.log`                                                                    |
+| Derived outputs                | `debt.json`, `debt.md`, `fixes.patch`                                                                                                                                  |
 
 Cleanup removes only these names. Unrelated diagnostics, separately owned JavaScript reports, and
 other retained private artifacts remain untouched. An omitted capability leaves no old focused file

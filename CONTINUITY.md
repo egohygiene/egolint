@@ -7,16 +7,16 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-09T08:53:44Z"
+  updated_at: "2026-12-09T08:55:05Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Reconcile the user-approved PR135 with current main while preserving its reviewed source.
+  purpose: Reconcile the user-approved PR136 with current main while preserving its reviewed source.
   includes:
-    - Read-only explicit-file diagram syntax checking with a bounded isolated parser process.
-    - Immutable Relay handoff, provider/runtime closure and precise unsupported-format outcomes.
+    - Pinned official EPUBCheck with bounded offline artifact-only execution and normalized reports.
+    - Registered generated schema, compiled provider inputs, source closure and guides.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -29,31 +29,34 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - scripts/diagram_validation.py
-    - .config/diagrams/capability.v1.json
-    - .config/diagrams/relay-handoff.v1.json
-    - integrations/diagram-validation/worker.mjs
-    - docs/diagram-validation.md
-    - tests/test_diagram_validation.py
+    - src/epubcheck.rs
+    - scripts/epubcheck_adapter.py
+    - scripts/install_epubcheck.py
+    - .config/toolchain/epubcheck.v1.json
+    - docs/epubcheck.md
+    - tests/epubcheck_pipeline.rs
+    - Dockerfile
     - docs/identity/browser-pack.md
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/74
+    - https://github.com/egohygiene/egolint/issues/77
 work:
   objective:
-    Reconcile the user-approved PR135 with current main while preserving its reviewed source.
+    Reconcile the user-approved PR136 with current main while preserving its reviewed source.
   success_conditions:
-    - Keep consumer code, configuration, network and rendering outside the parser boundary.
-    - Accept only five qualified Mermaid grammar kinds; report all other syntax as incomplete.
-    - Bind the source and provider closure to immutable hashes and preserve source bytes.
+    - Validate only explicit built artifacts without building consumer projects or fetching
+      resources.
+    - Verify the complete official distribution and isolate provider execution with
+      resource/output/deadline limits.
+    - Normalize privacy-bounded findings into existing JSON/SARIF while preserving artifact bytes.
   active_issue:
     provider: github
-    id: egohygiene/egolint#74
-    url: https://github.com/egohygiene/egolint/issues/74
+    id: egohygiene/egolint#77
+    url: https://github.com/egohygiene/egolint/issues/77
   next:
     kind: action
     id: merge-approved-m4-stack-and-audit-adoption
     description:
-      Merge approved PR135, then reconcile any remaining133 through137 candidates and record the
+      Merge approved PR136, then reconcile any remaining133 through137 candidates and record the
       ten-issue cross-repository adoption plan.
     readiness: ready
     references:
@@ -62,68 +65,66 @@ work:
     depends_on: []
 state:
   base:
-    revision: 570553aa026bf713903ab194e1a634f2fa61fab7
+    revision: 6b4339af8a99edbb664b17d68e6b2693151eab17
     ref: refs/heads/main
-    verified_at: "2026-12-09T08:53:44.499075+00:00"
+    verified_at: "2026-12-09T08:55:05.553158+00:00"
   candidate:
-    branch: codex/m4-74-review-dec7
+    branch: codex/m4-77-review-dec7
     revision: null
     pull_request:
       provider: github
-      id: egohygiene/egolint#135
-      url: https://github.com/egohygiene/egolint/pull/135
+      id: egohygiene/egolint#136
+      url: https://github.com/egohygiene/egolint/pull/136
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-09T08:53:44.499075+00:00"
-    default_branch_revision: 570553aa026bf713903ab194e1a634f2fa61fab7
+    observed_at: "2026-12-09T08:55:05.553158+00:00"
+    default_branch_revision: 6b4339af8a99edbb664b17d68e6b2693151eab17
     issue_state: open
     pull_request_state: draft
     notes:
-      Verified main570553aa026bf713903ab194e1a634f2fa61fab7 and PR135 open
-      at9fd702d675e61a1326686ea173f4f5670a6fcbe9 before this reconciliation. User authorized ordered
+      Verified main6b4339af8a99edbb664b17d68e6b2693151eab17 and PR136 open
+      at512d523985940d98418b6eddae577763650dd4b4 before this reconciliation. User authorized ordered
       merges133 through137. Current main browser-pack138 is retained unchanged.
   parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#136
-      url: https://github.com/egohygiene/egolint/pull/136
     - provider: github
       id: egohygiene/egolint#137
       url: https://github.com/egohygiene/egolint/pull/137
 review:
   status: partial
-  reviewed_at: "2026-12-09T08:53:44Z"
+  reviewed_at: "2026-12-09T08:55:05Z"
   reviewed_by: Codex
   evidence:
-    - command: Root actual diagram suite with required real frozen Node parser and OS sandbox
+    - command: Root fresh Rust1.85.1 build and actual EPUB pipeline integration
       outcome: passed
       notes:
-        18 tests passed with zero skips. Includes syntax/report outcomes, source preservation,
-        host-canary read denial, read-only provider denial, no host-loopback connection,
-        CPU/output/deadline boundaries.
-      observed_at: "2026-12-07T11:16:08Z"
+        5 tests passed, zero ignored. Real official EPUBCheck5.4.0 validates the authored fixture
+        and proves findings, normalized SARIF, missing-provider failure and deadline handling.
+      observed_at: "2026-12-07T11:18:15Z"
+    - command: Root actual EPUB provider/supervisor Python controls
+      outcome: passed
+      notes:
+        15 tests passed, zero skips. Installed49-file distribution hashes match the pin; isolated
+        filesystem/network controls and source preservation pass.
+      observed_at: "2026-12-07T11:18:15Z"
     - command:
-        Immutable Relay29-artifact byte identities, reachable producer commit and canonical
-        formatter check
+        Rustfmt, scoped Ruff, canonical formatting, policy/corpus and native fast self inspection
       outcome: passed
       notes:
-        All artifacts equal producer6a8676d and their manifest SHA256. Thirty exact Cargo include
-        paths package the handoff and source without generated node_modules.
-      observed_at: "2026-12-07T11:16:08Z"
+        Docker compile-time inputs and standard report schema are registered. Canonical Markdown
+        layout is refreshed; immutable provider distribution and runtime bytes are unchanged.
+      observed_at: "2026-12-07T11:18:15Z"
     - command:
         Fresh exact-source tree comparison, formatting/schema and native exact-main continuity
       outcome: passed
-      observed_at: "2026-12-09T08:53:44.499075+00:00"
+      observed_at: "2026-12-09T08:55:05.553158+00:00"
       notes:
         All non-continuity tree entries equal the reviewed candidate plus18 unchanged browser
         identity inputs from mainaa06a09. Prior test clocks/source attribution are retained.
   environment_limitations:
-    - Qualified runtime is the pinned Linux x86_64 Node/bwrap/prlimit tuple only.
-    - Five named Mermaid kinds have syntax grammar coverage; flowcharts and other Mermaid syntax
-      remain unknown.
-    - PlantUML and Excalidraw are explicitly unavailable pending a qualified pure validator.
-    - No rendering, whole-document semantic guarantee, hosted Actions or full image build is
-      claimed.
+    - Actual qualification uses Linux x86_64, Java21 and the installed bwrap/prlimit route only.
+    - No consumer project is built; upstream findings do not establish publication readiness.
+    - No hosted Actions, Docker image build, release, tag or fleet rollout ran.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -153,12 +154,12 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Reconcile the user-approved PR135 with current main while preserving its reviewed source.
+Reconcile the user-approved PR136 with current main while preserving its reviewed source.
 
 ## State snapshot
 
-At 2026-12-09T08:53:44.499075+00:00, main was `570553aa026bf713903ab194e1a634f2fa61fab7` and this
-issue was open. The candidate starts from `570553aa026bf713903ab194e1a634f2fa61fab7`; its containing
+At 2026-12-09T08:55:05.553158+00:00, main was `6b4339af8a99edbb664b17d68e6b2693151eab17` and this
+issue was open. The candidate starts from `6b4339af8a99edbb664b17d68e6b2693151eab17`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
@@ -175,12 +176,12 @@ schema/formats, size/privacy and native exact-main continuity are required befor
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed blocker in the supported syntax subset. Unsupported kinds and unqualified platforms
-remain explicit incomplete outcomes.
+No observed blocker on the qualified platform. Broader platforms and full image execution remain
+unqualified.
 
 ## Next dependency-ready work
 
-Merge approved PR135, then reconcile any remaining133 through137 candidates and record the ten-issue
+Merge approved PR136, then reconcile any remaining133 through137 candidates and record the ten-issue
 cross-repository adoption plan.
 
 ## Parallel changes and reconciliation

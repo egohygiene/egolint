@@ -51,6 +51,7 @@ const RUN_OWNED_ARTIFACTS: &[&str] = &[
     "repository-gitignore.json",
     "cargo-machete.json",
     "rust-semver.json",
+    "epubcheck.json",
 ];
 
 /// Requested lint operation and its workspace write capability.

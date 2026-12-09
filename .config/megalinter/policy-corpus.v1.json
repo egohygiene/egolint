@@ -1461,6 +1461,13 @@
     {
       "origin": "egolint-native",
       "owner": "egolint",
+      "path": ".config/toolchain/epubcheck.v1.json",
+      "sha256": "41e493f9e9d06c7f87cde2b8ea3647055763d3bc37838bcf74f8bb55c1c19bc2",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
       "path": ".markdownlintignore",
       "sha256": "06e94c7cc3ab09730868d5f70a36af3d649ec9f5b83b1ff0aa7c0f714ba7065f",
       "source_paths": []
@@ -1586,6 +1593,17 @@
       "provider": "host-adapter",
       "qualification": "declared-not-executed",
       "version": "0.52.0"
+    },
+    {
+      "classification": "native-adapter-only",
+      "configuration": ".config/toolchain/epubcheck.v1.json",
+      "id": "EPUBCHECK",
+      "owner": "egolint",
+      "policy_source": ".config/toolchain/epubcheck.v1.json",
+      "profiles": [],
+      "provider": "host-adapter",
+      "qualification": "declared-not-executed",
+      "version": "5.4.0"
     },
     {
       "applicability": [],

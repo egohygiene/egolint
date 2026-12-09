@@ -144,6 +144,8 @@ tasks:
         schemas/capability-registry.schema.json
       - cargo run --quiet --locked -- schema cargo-machete-report >
         schemas/cargo-machete-report.schema.json
+      - cargo run --quiet --locked -- schema epubcheck-report >
+        schemas/epubcheck-report.schema.json
       - cargo run --quiet --locked -- schema capability-decision >
         schemas/capability-decision.schema.json
       - cargo run --quiet --locked -- schema baseline > schemas/baseline.schema.json
@@ -199,6 +201,7 @@ tasks:
           report \
           capability-registry \
           cargo-machete-report \
+          epubcheck-report \
           capability-decision \
           baseline \
           enforcement \

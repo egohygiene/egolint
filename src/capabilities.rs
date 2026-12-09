@@ -308,6 +308,7 @@ impl CapabilityRegistry {
         });
         capabilities.push(cargo_machete_capability());
         capabilities.push(cargo_semver_capability());
+        capabilities.push(epubcheck_capability());
         capabilities.sort_by(|a, b| a.id.cmp(&b.id));
         Ok(Self {
             schema_version: 1,
@@ -407,10 +408,24 @@ fn registry_policy_hash(capabilities: &[CapabilityDefinition]) -> Result<String>
         CATALOG,
         COMPLEMENTARY,
         crate::cargo_machete::PROVIDER,
+        crate::epubcheck::PROVIDER,
     ] {
         hash.update(source);
     }
     Ok(format!("{:x}", hash.finalize()))
+}
+
+fn epubcheck_capability() -> CapabilityDefinition {
+    CapabilityDefinition {
+        id: crate::epubcheck::TOOL_ID.to_owned(),
+        version: crate::epubcheck::VERSION.to_owned(),
+        provider: "egolint".to_owned(),
+        placement: Placement::HostAdapter,
+        predicate: declared(crate::epubcheck::TOOL_ID),
+        profiles: all_profiles(),
+        policy_source: ".config/toolchain/epubcheck.v1.json".to_owned(),
+        runtime: Some("java".to_owned()),
+    }
 }
 
 fn cargo_machete_capability() -> CapabilityDefinition {

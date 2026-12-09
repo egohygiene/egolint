@@ -177,6 +177,12 @@ struct RunArgs {
     /// Compare SHA-bound prebuilt Rust API artifacts during explicit release/manual work.
     #[arg(long)]
     cargo_semver_checks: Option<PathBuf>,
+    /// Check one explicitly declared built EPUB (repeatable, at most eight).
+    #[arg(long = "epub")]
+    epubs: Vec<PathBuf>,
+    /// Shared offline EPUB deadline, including setup; may only lower the 120s limit.
+    #[arg(long, default_value_t = 120_000, value_parser = clap::value_parser!(u64).range(1..=120_000))]
+    epub_timeout_ms: u64,
     /// Adoption mode; configuration and execution failures remain blocking.
     #[arg(long, value_enum)]
     enforcement: Option<egolint::enforcement::EnforcementMode>,
@@ -363,6 +369,7 @@ enum SchemaKind {
     CapabilityRegistry,
     CapabilityDecision,
     CargoMacheteReport,
+    EpubcheckReport,
     Baseline,
     Enforcement,
 }
@@ -473,6 +480,48 @@ fn evaluate_structural(
         return Ok(None);
     }
     let result = egolint::structural::run(&plan.view.workspace)?;
+    findings.extend(result.findings);
+    Ok(Some(result.tool))
+}
+
+fn evaluate_epubcheck(
+    plan: &ExecutionPlan,
+    arguments: &RunArgs,
+    findings: &mut Vec<Finding>,
+) -> Result<Option<ToolResult>, EgolintError> {
+    use sha2::{Digest, Sha256};
+    if arguments.epubs.is_empty()
+        || !plan.view.capabilities.iter().any(|c| {
+            c.id == egolint::epubcheck::TOOL_ID
+                && c.applicable
+                && matches!(
+                    c.state,
+                    egolint::capabilities::CapabilityState::Selected
+                        | egolint::capabilities::CapabilityState::Unavailable
+                )
+        })
+    {
+        return Ok(None);
+    }
+    plan.validate_report_path()?;
+    let mut result = egolint::epubcheck::run(
+        &plan.view.workspace,
+        &arguments.epubs,
+        arguments.epub_timeout_ms,
+    );
+    let target = plan.report_path().join(egolint::epubcheck::REPORT);
+    egolint::sarif::write_json_atomic(&serde_json::to_value(&result.report)?, &target)?;
+    let bytes = std::fs::read(&target).map_err(|source| EgolintError::Filesystem {
+        path: target,
+        source,
+    })?;
+    result.tool.evidence.push(EvidenceReference {
+        schema_version: 1,
+        kind: EvidenceKind::AdapterReport,
+        path: PathBuf::from(".reports/egolint/epubcheck.json"),
+        sha256: Some(format!("{:x}", Sha256::digest(bytes))),
+        description: Some(result.report.reason),
+    });
     findings.extend(result.findings);
     Ok(Some(result.tool))
 }
@@ -702,6 +751,11 @@ fn validate_native_selection(
     arguments: &RunArgs,
 ) -> Result<(), EgolintError> {
     if !resolved.config.capabilities.enabled {
+        if !arguments.epubs.is_empty() {
+            return Err(EgolintError::Configuration(
+                "--epub requires capabilities.enabled=true".to_owned(),
+            ));
+        }
         if arguments.cargo_semver_checks.is_some() {
             return Err(EgolintError::Configuration(
                 "--cargo-semver-checks requires capabilities.enabled=true".to_owned(),
@@ -710,6 +764,7 @@ fn validate_native_selection(
         return Ok(());
     }
     for (id, requested) in [
+        (egolint::epubcheck::TOOL_ID, !arguments.epubs.is_empty()),
         (
             egolint::cargo_semver::TOOL_ID,
             arguments.cargo_semver_checks.is_some(),
@@ -766,7 +821,7 @@ fn native_capability_selected(plan: &ExecutionPlan, id: &str) -> bool {
         })
 }
 
-fn plan_options(workspace: &Path, arguments: &RunArgs) -> Result<PlanOptions, EgolintError> {
+fn plan_linter_overrides(arguments: &RunArgs) -> Result<(Vec<String>, Vec<String>), EgolintError> {
     let mut enabled = arguments.enable_linters.clone();
     let mut disabled = arguments.disable_linters.clone();
     if !arguments.only_linters.is_empty() {
@@ -798,6 +853,11 @@ fn plan_options(workspace: &Path, arguments: &RunArgs) -> Result<PlanOptions, Eg
         enabled = selected.iter().cloned().collect();
         disabled.extend(known.difference(&selected).cloned());
     }
+    Ok((enabled, disabled))
+}
+
+fn plan_options(workspace: &Path, arguments: &RunArgs) -> Result<PlanOptions, EgolintError> {
+    let (enabled, disabled) = plan_linter_overrides(arguments)?;
     let semver_policy = arguments
         .cargo_semver_checks
         .as_ref()
@@ -832,6 +892,7 @@ fn plan_options(workspace: &Path, arguments: &RunArgs) -> Result<PlanOptions, Eg
                 arguments.release_adoption_state
             )),
             semver_policy.map(|(hash, _)| format!("rust-semver:{hash}")),
+            (!arguments.epubs.is_empty()).then(|| format!("epubcheck-paths:{:?}", arguments.epubs)),
         ]
         .into_iter()
         .flatten()
@@ -844,6 +905,7 @@ fn plan_options(workspace: &Path, arguments: &RunArgs) -> Result<PlanOptions, Eg
         disable_linters: disabled,
         declared_capabilities: [
             arguments.ast_grep.then_some("AST_GREP"),
+            (!arguments.epubs.is_empty()).then_some(egolint::epubcheck::TOOL_ID),
             arguments
                 .cargo_semver_checks
                 .as_ref()
@@ -986,10 +1048,14 @@ fn begin_native_run(
             }
         }
     }
+    for path in &arguments.epubs {
+        protect_report_input(workspace, path)?;
+    }
     let inputs = arguments
         .repository_contracts
         .iter()
         .chain(&arguments.suppressions)
+        .chain(&arguments.epubs)
         .map(PathBuf::as_path)
         .chain(
             [
@@ -1055,6 +1121,7 @@ fn execute_lint(
     let machete_failed = evaluate_machete(&plan, &mut tool_results, &mut findings)?;
     let structural_tool = evaluate_structural(&plan, &mut findings)?;
     let semver_tool = evaluate_semver(&plan, arguments, &mut findings)?;
+    let epub_tool = evaluate_epubcheck(&plan, arguments, &mut findings)?;
     let mut evidence = native.evidence;
     let continuity_report = native.continuity_report;
     let continuity_rollout = native.continuity_rollout;
@@ -1075,7 +1142,11 @@ fn execute_lint(
     if !matches!(status, Some(exit_code::CLEAN | exit_code::FINDINGS)) {
         completeness = ReportCompleteness::Partial;
     }
-    if formatting_failed || machete_failed || tool_execution_failed(semver_tool.as_ref()) {
+    if formatting_failed
+        || machete_failed
+        || tool_execution_failed(semver_tool.as_ref())
+        || tool_execution_failed(epub_tool.as_ref())
+    {
         completeness = ReportCompleteness::Partial;
     }
     add_runtime_failure(status, &mut tool_results);
@@ -1098,6 +1169,7 @@ fn execute_lint(
     reconcile_suppressed_tool_results(&mut tool_results, &findings);
     tool_results.extend(structural_tool);
     tool_results.extend(semver_tool);
+    tool_results.extend(epub_tool);
 
     let mut report = RunReport::from_plan(&plan.view, status);
     report.set_normalized(tool_results, findings, suppressions, evidence, completeness)?;
@@ -1233,6 +1305,7 @@ fn execute_validate(
     let mut tool_results = Vec::new();
     let machete_failed = evaluate_machete(&plan, &mut tool_results, &mut findings)?;
     let semver_tool = evaluate_semver(&plan, arguments, &mut findings)?;
+    let epub_tool = evaluate_epubcheck(&plan, arguments, &mut findings)?;
     let continuity_report = native.continuity_report;
     let continuity_rollout = native.continuity_rollout;
     let intelligence_report = native.intelligence_report;
@@ -1260,13 +1333,15 @@ fn execute_validate(
     tool_results.extend(structural_tool);
     let semver_failed = tool_execution_failed(semver_tool.as_ref());
     tool_results.extend(semver_tool);
+    let epub_failed = tool_execution_failed(epub_tool.as_ref());
+    tool_results.extend(epub_tool);
     let mut report = RunReport::from_plan(&plan.view, Some(exit_code::CLEAN));
     report.set_normalized(
         tool_results,
         findings,
         suppressions,
         native.evidence,
-        if machete_failed || semver_failed || native_debt_is_partial(&plan) {
+        if machete_failed || semver_failed || epub_failed || native_debt_is_partial(&plan) {
             ReportCompleteness::Partial
         } else {
             ReportCompleteness::Normalized
@@ -1367,6 +1442,11 @@ fn execute_fix_preview(
     config_path: Option<&Path>,
     arguments: &RunArgs,
 ) -> Result<i32, EgolintError> {
+    if !arguments.epubs.is_empty() {
+        return Err(EgolintError::Configuration(
+            "--epub supports read-only lint/validate, not fix preview".to_owned(),
+        ));
+    }
     if arguments.ast_grep {
         return Err(EgolintError::Configuration(
             "ast-grep is check-only and cannot be selected for fix preview".to_owned(),
@@ -2195,6 +2275,7 @@ fn print_config(resolved: &ResolvedConfig, format: OutputFormat) -> Result<(), E
 fn print_schema(kind: SchemaKind) -> Result<(), EgolintError> {
     let schema = match kind {
         SchemaKind::Config => schemars::schema_for!(Config),
+        SchemaKind::EpubcheckReport => schemars::schema_for!(egolint::epubcheck::EpubReport),
         SchemaKind::RustSemverInput => {
             schemars::schema_for!(egolint::cargo_semver::ComparisonInput)
         }
