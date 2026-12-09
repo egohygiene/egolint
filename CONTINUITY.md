@@ -7,13 +7,13 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T11:16:08Z"
+  updated_at: "2026-12-09T08:53:44Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare the explicit offline diagram syntax capability as the third M4 review draft.
+  purpose: Reconcile the user-approved PR135 with current main while preserving its reviewed source.
   includes:
     - Read-only explicit-file diagram syntax checking with a bounded isolated parser process.
     - Immutable Relay handoff, provider/runtime closure and precise unsupported-format outcomes.
@@ -35,10 +35,12 @@ scope:
     - integrations/diagram-validation/worker.mjs
     - docs/diagram-validation.md
     - tests/test_diagram_validation.py
+    - docs/identity/browser-pack.md
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/74
 work:
-  objective: Prepare the explicit offline diagram syntax capability as the third M4 review draft.
+  objective:
+    Reconcile the user-approved PR135 with current main while preserving its reviewed source.
   success_conditions:
     - Keep consumer code, configuration, network and rendering outside the parser boundary.
     - Accept only five qualified Mermaid grammar kinds; report all other syntax as incomplete.
@@ -49,42 +51,48 @@ work:
     url: https://github.com/egohygiene/egolint/issues/74
   next:
     kind: action
-    id: review-five-m4-drafts
-    description: Review drafts133,134 and this diagram draft; EPUB and the hardened scanner follow.
+    id: merge-approved-m4-stack-and-audit-adoption
+    description:
+      Merge approved PR135, then reconcile any remaining133 through137 candidates and record the
+      ten-issue cross-repository adoption plan.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/72
       - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/issues/126
     depends_on: []
 state:
   base:
-    revision: 9f5a60faa0b23677c31590cccdaaea4c394c62f6
-    ref: refs/heads/codex/m4-72-review-dec7
-    verified_at: "2026-12-07T11:16:07.900519+00:00"
+    revision: 570553aa026bf713903ab194e1a634f2fa61fab7
+    ref: refs/heads/main
+    verified_at: "2026-12-09T08:53:44.499075+00:00"
   candidate:
     branch: codex/m4-74-review-dec7
     revision: null
-    pull_request: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#135
+      url: https://github.com/egohygiene/egolint/pull/135
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T11:16:07.900519+00:00"
-    default_branch_revision: 89b5e586d02a522289144a3f02fbf0841314541c
+    observed_at: "2026-12-09T08:53:44.499075+00:00"
+    default_branch_revision: 570553aa026bf713903ab194e1a634f2fa61fab7
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: draft
     notes:
-      Main89b5e58 and drafts133/134 are verified. Issue74 remains open. The immutable
-      producer6a8676d is retained as an ancestor and its29 artifact hashes remain unchanged.
+      Verified main570553aa026bf713903ab194e1a634f2fa61fab7 and PR135 open
+      at9fd702d675e61a1326686ea173f4f5670a6fcbe9 before this reconciliation. User authorized ordered
+      merges133 through137. Current main browser-pack138 is retained unchanged.
   parallel_changes:
     - provider: github
-      id: egohygiene/egolint#133
-      url: https://github.com/egohygiene/egolint/pull/133
+      id: egohygiene/egolint#136
+      url: https://github.com/egohygiene/egolint/pull/136
     - provider: github
-      id: egohygiene/egolint#134
-      url: https://github.com/egohygiene/egolint/pull/134
+      id: egohygiene/egolint#137
+      url: https://github.com/egohygiene/egolint/pull/137
 review:
   status: partial
-  reviewed_at: "2026-12-07T11:16:08Z"
+  reviewed_at: "2026-12-09T08:53:44Z"
   reviewed_by: Codex
   evidence:
     - command: Root actual diagram suite with required real frozen Node parser and OS sandbox
@@ -102,6 +110,13 @@ review:
         All artifacts equal producer6a8676d and their manifest SHA256. Thirty exact Cargo include
         paths package the handoff and source without generated node_modules.
       observed_at: "2026-12-07T11:16:08Z"
+    - command:
+        Fresh exact-source tree comparison, formatting/schema and native exact-main continuity
+      outcome: passed
+      observed_at: "2026-12-09T08:53:44.499075+00:00"
+      notes:
+        All non-continuity tree entries equal the reviewed candidate plus18 unchanged browser
+        identity inputs from mainaa06a09. Prior test clocks/source attribution are retained.
   environment_limitations:
     - Qualified runtime is the pinned Linux x86_64 Node/bwrap/prlimit tuple only.
     - Five named Mermaid kinds have syntax grammar coverage; flowcharts and other Mermaid syntax
@@ -138,23 +153,25 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare the explicit offline diagram syntax capability as the third M4 review draft.
+Reconcile the user-approved PR135 with current main while preserving its reviewed source.
 
 ## State snapshot
 
-At 2026-12-07T11:16:07.900519+00:00, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this
-issue was open. The candidate starts from `9f5a60faa0b23677c31590cccdaaea4c394c62f6`; its containing
+At 2026-12-09T08:53:44.499075+00:00, main was `570553aa026bf713903ab194e1a634f2fa61fab7` and this
+issue was open. The candidate starts from `570553aa026bf713903ab194e1a634f2fa61fab7`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Add an explicit-file, stdout-JSON diagram controller and isolated frozen parser worker. Preserve the
-immutable producer as an ancestor; add thirty exact package inputs and a discoverable guide.
+Preserve the reviewed capability implementation and all existing source evidence. Integrate the18
+newer browser identity inputs from main without modifying their bytes or source approval. Reconcile
+only ancestry and this current operational handoff.
 
 ## Validation and review evidence
 
-Root18 actual parser/sandbox controls and immutable29 artifact checks pass. Canonical formatting
-passes. Exact-parent native continuity is verified before publication.
+Exact Git tree/mode comparison proves all reviewed source inputs and newer browser identity inputs
+are unchanged. Original domain/package receipts retain their source and observation. Fresh
+schema/formats, size/privacy and native exact-main continuity are required before merge.
 
 ## Blockers, risks, unknowns, and deferred work
 
@@ -163,12 +180,14 @@ remain explicit incomplete outcomes.
 
 ## Next dependency-ready work
 
-Review drafts133,134 and this diagram draft; EPUB and the hardened scanner follow.
+Merge approved PR135, then reconcile any remaining133 through137 candidates and record the ten-issue
+cross-repository adoption plan.
 
 ## Parallel changes and reconciliation
 
-Header133 and CSpell134 precede this draft. EPUB77 and scanner52 follow. All new drafts remain for
-user review; audit126 is future work.
+The user approved the five-draft M4 stack133 through137. Earlier entries are merged only when
+verified; later entries remain independent merge candidates. Identity/Mantle/Realm and shared
+workflow issues are being inspected read-only for the next ten-issue plan.
 
 ## Privacy and redaction
 
