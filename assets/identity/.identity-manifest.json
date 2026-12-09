@@ -1,8 +1,8 @@
 {
   "schema": "identity.compiler-manifest/v1",
   "projectId": "egolint",
-  "sourceDigest": "bd7e2a4d52d0f54dfd46a93ad32b74c90c61dfa0fe4f9f13e757c9582ad3b280",
-  "planDigest": "e061b797856920e08d2bb6b2a30292531aee0072ceb2895e695edf51f7e2ce9d",
+  "sourceDigest": "dfc4abfed4c0db7604c3db2b3f15f2e281dac472501d38c2dce1996bd166f87f",
+  "planDigest": "6cd1b82381074899bde0386b8fae6baa714598f7d47555396473e63564a0f75f",
   "outputs": [
     {
       "targetId": "core-mark-svg",
@@ -11,7 +11,7 @@
       "mediaType": "image/svg+xml",
       "adapterId": "identity-source-svg",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "076ae5a2246f0e36680cbe2a659a9015f1458914f00b397e66e3993dff767266",
+      "inputFingerprint": "a1fc395fd9dd90ce0fab4061ea0cea8a3d82c439d12faa1efa584d1816c8f1f7",
       "sha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
       "bytes": 959
     },
@@ -22,7 +22,7 @@
       "mediaType": "text/css",
       "adapterId": "identity-tokens",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "8485251e47ee44b2f27b183a6b7080ef070acb6101c0127eeca0338be830756d",
+      "inputFingerprint": "f75db96fd1accdbb3b9942ffe4de8a686e38fe4edc75c0c1a5d46ca4daeaf18c",
       "sha256": "d0a2f219c5cb8f13e8442bf35df1afa5b7aa10d89cdf82cd477ac4c617f5fdd7",
       "bytes": 837
     },
@@ -33,7 +33,7 @@
       "mediaType": "image/png",
       "adapterId": "identity-raster",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "ae1d0a1ec6f9f04f0af01608f00ec8c84e7aab837e685324d94a7f4c56b6a9ac",
+      "inputFingerprint": "6bf4494fdd8d697686bf2ed6b091c55a8eebaf3cd96cc3fa9f8b9f7449b49c31",
       "sha256": "9a906d90dd0428198c1320dc0329ffc7529b8d17e59da633ffa8cfb2e6863200",
       "bytes": 18911
     },
@@ -44,8 +44,8 @@
       "mediaType": "application/zip",
       "adapterId": "identity-package",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "9289bc4cd9fc5cf96f5ec00a2e8a3faf8d6f71ff7d82f64c76268ae558e77c0f",
-      "sha256": "9be32b672f8b03259f48b6e849f2f6ec3e2ca07c782b0a6b36aa84ec0b8dc54e",
+      "inputFingerprint": "d10cb3bd9478d90ce0e6643b49a4f0afa0ef528d6a66f74f7094ec54dffc2159",
+      "sha256": "d3d7c6402508883472a2c40bf63ffe53ac4ad56bb561b130f362aa926ce916ef",
       "bytes": 110840
     },
     {
@@ -55,8 +55,8 @@
       "mediaType": "application/json",
       "adapterId": "identity-package",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "a62d26f303ed671ba6de09fc294f7813025f23455d49d7015b8c4dcf12a8c094",
-      "sha256": "7ed8636d0c40fc8c1760c68b4aee291bb8f9370e8e483a1797bfd35c29f2cd77",
+      "inputFingerprint": "a0c62f9484f9370eb9a17a49760468c8175d67dceb13b90ee37e0f2ad5084d39",
+      "sha256": "b52eeb9e95b864720e405237443a2b24b43f66d600fcf63abd77fb6e993f610e",
       "bytes": 2201
     },
     {
@@ -66,8 +66,8 @@
       "mediaType": "application/json",
       "adapterId": "identity-package",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "7c61bb51d1ef128563b669db7021cd7e1ba6ab636d7159697fe653bce85d3a67",
-      "sha256": "7cc1e5a9c1511e9202812476b512868e5550cd95e603eff7e4ffbb2979f2b245",
+      "inputFingerprint": "e808eddc55017768975790847e200232ee01358f794633c1889ebaa6e2b76bc5",
+      "sha256": "9a588b15412f5229a37693468abb0e3d819de40880924c3db3d3627bd73f1127",
       "bytes": 2432
     },
     {
@@ -77,7 +77,7 @@
       "mediaType": "text/markdown",
       "adapterId": "identity-guidance",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "b19c1b34da4275aeace9c0871a1aa590d5bebb3dc514988bc2288bcf4aaa3901",
+      "inputFingerprint": "499b724b33b9c8e22828f7b5cecf9af11f4947f079252ba8a0604c5da1a0e775",
       "sha256": "b961b92d05c4b7848f701fda59ed806f296174ec941157b6a8a09bdf5c521c79",
       "bytes": 13183
     },
@@ -88,7 +88,7 @@
       "mediaType": "application/json",
       "adapterId": "identity-guidance",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "a5bffece3df83587edf629579a7cbeed0361038732a37d494db70c2fded1e998",
+      "inputFingerprint": "21f10951fa43eb533aa234bfa56111fea4d4c2e3a367e668a6d2c69040be9266",
       "sha256": "3d625ebbb78a99a71ac2e1cd57537e401a1f5f6ff5e9f64c706264ace7dde4de",
       "bytes": 13961
     },
@@ -99,9 +99,9 @@
       "mediaType": "application/json",
       "adapterId": "identity-metadata",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "137f51514ae0b61ef63c66dba7f3068f2b6e45e5419aa55e3914c20662d36aea",
-      "sha256": "9272656f97c0543c805d9a6c1f6f58ec3f28671f3f8eee293de088586948c541",
-      "bytes": 345
+      "inputFingerprint": "7953713702de6fbaa029297614425933e067d50a376051a2497ac97eb894f7c0",
+      "sha256": "42cd9b55c270965a47159b169a53dbdef91c58277e5af7e30297d4a60f5234a5",
+      "bytes": 298
     },
     {
       "targetId": "metadata-open-graph",
@@ -110,9 +110,9 @@
       "mediaType": "text/html",
       "adapterId": "identity-metadata",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "e0f0cca7dd65585338d5c96113f91f963a7d486e7172c35433be7cdb91f96f31",
-      "sha256": "e9e34d3676d2235dc0f22ddf98cfecd5ee050ce3e1d96b4e2c5f64a8aee278c2",
-      "bytes": 415
+      "inputFingerprint": "52657e340cdc491df8bc834318dff89f51a038b24cc62a1b179702da4566a0a7",
+      "sha256": "38f19166a18dee0a6cd1607d7a2c63fe0245543ae8087731c596ccca67f3c254",
+      "bytes": 251
     },
     {
       "targetId": "metadata-package-json",
@@ -121,7 +121,7 @@
       "mediaType": "application/json",
       "adapterId": "identity-metadata",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "59fa86a062f2f3b240dd340cad7b181875a4c02ea0b3203e1ba99127d0b86091",
+      "inputFingerprint": "ce54d4f4d585dc81ea873c90310339fd6a27f9ca89de2b183b8a845162a43849",
       "sha256": "5d1f5a5db300379fa7fafe7845311b1d5796f0bffb083ed6a44cd3cc51dd528f",
       "bytes": 342
     },
@@ -132,9 +132,9 @@
       "mediaType": "application/json",
       "adapterId": "identity-reference-renderer-model",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "ca5a64c4eba41a01e7ccc63de4cb8628ad22c44f954e0ee061bd272c9399bb02",
-      "sha256": "65301970fd199b786ef828fe9e5b170d95992de1b5e2c018f1d804bf7e0ce20d",
-      "bytes": 22706
+      "inputFingerprint": "6d5b1bcb00d34c018468810bf0ae6c618f52695a42b0d65c81c3742eb67848d0",
+      "sha256": "0f0c19f29c0f98a867ad21247dcc49b3c4bf5d30733130e80c629fd108834e67",
+      "bytes": 25798
     },
     {
       "targetId": "tokens-package-json",
@@ -143,7 +143,7 @@
       "mediaType": "application/json",
       "adapterId": "identity-tokens",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "71b51b37ef5e50fd62b929a13df89b8815700b1f31f4bcfef1fb32c43d154803",
+      "inputFingerprint": "f98fe528421b175aaa5fe9686ef5a9b21b237d5c472c30ae6a9e46764dc15556",
       "sha256": "d37c7947f8662c1c970b03d2bdfb05e5e4a629f2c9156edee0bf217d1ec27843",
       "bytes": 414
     },
@@ -154,7 +154,7 @@
       "mediaType": "application/json",
       "adapterId": "identity-tokens",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "60269bb334ee1bcadab03ac412854020776bf8e61ad74980751a6436d0a9ad38",
+      "inputFingerprint": "5cbb4f3ecd14e71ad7b7f97ab4ab36bf109b94ae083e4eb3708e00ca17259ec7",
       "sha256": "06de70794431545eb99f17070ddfc587cc04b09612189b03cdf66c5be268ac95",
       "bytes": 517
     },
@@ -165,7 +165,7 @@
       "mediaType": "text/css",
       "adapterId": "identity-tokens",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "dc18b3f99dbeaa525595327dae9be2d31104cd262f3e3440b7de396f0f68799f",
+      "inputFingerprint": "5c5cf9bc9101105e19b901ed1f0651dcc685ceb201765e61475b6874c96b767b",
       "sha256": "01fb7d4d037a92b72ce4c7934d35e5f3e34b63ba158660127915fcad2f461097",
       "bytes": 558
     },
@@ -176,7 +176,7 @@
       "mediaType": "text/plain",
       "adapterId": "identity-tokens",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "292b257d596979f3076c16b6c24e6c8336dd7884ee1b3aeeec29c7bb6a1e874a",
+      "inputFingerprint": "2b6ec3884297647b14dc4a0a6a07a4b02ebcd1915f59488d301e1bb07a9ce597",
       "sha256": "74e2927bdb53c398f9f554fe3d1cdfe09720732aa755899f58b3cffc089c6587",
       "bytes": 450
     },
@@ -187,7 +187,7 @@
       "mediaType": "text/javascript",
       "adapterId": "identity-tokens",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "d5d38eee7b8db36745dd33caad017a1e3cc975c6f62497e124652592c94075f8",
+      "inputFingerprint": "533bfe0aa7306464971d34effebd968caffa6db1461c6ba2a0fe4664cd67b5f3",
       "sha256": "69722f91f920705eedb8471c3d59980aa19870fa54e43a8736ed266b1667813a",
       "bytes": 1434
     },
@@ -198,9 +198,86 @@
       "mediaType": "application/json",
       "adapterId": "identity-tokens",
       "adapterVersion": "1.0.0",
-      "inputFingerprint": "9ed0a36ad6d0a67e3648bc930aa05d500691244cd92d974cad5f433741e37f09",
-      "sha256": "6fc843ca361e0618230b0d96de63cf56c289be13f8c95de5142c80efcda657b4",
+      "inputFingerprint": "831bd478d47c128f35bf309a803ee6a5f7d3e73207d11d7e617507e694053cf4",
+      "sha256": "0ddb60a5896f766d3dbad357d43e42c470862dd241d882e33ffe9608323bb2e7",
       "bytes": 5141
+    },
+    {
+      "targetId": "pwa-icon-192",
+      "profile": "pwa",
+      "path": "assets/identity/pwa/icon-192.png",
+      "mediaType": "image/png",
+      "adapterId": "identity-raster",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "f896186da370b22f28467f56b3a183564f4b2f80d628e641299521453dfef209",
+      "sha256": "71ce84799e10ecb03a164ea43f7099438424849d7a2e0691de29cb5ad446e62e",
+      "bytes": 8172
+    },
+    {
+      "targetId": "pwa-icon-512",
+      "profile": "pwa",
+      "path": "assets/identity/pwa/icon-512.png",
+      "mediaType": "image/png",
+      "adapterId": "identity-raster",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "c793a522dec66bf990233e19496b6aaef23611feeaaf4eab8cfe7806277189d5",
+      "sha256": "563ab6fb1dd30486f7d7ebce3c7150abd23ad09cac2fcb9189ac17f8cbe76f0b",
+      "bytes": 24123
+    },
+    {
+      "targetId": "pwa-maskable-512",
+      "profile": "pwa",
+      "path": "assets/identity/pwa/icon-maskable-512.png",
+      "mediaType": "image/png",
+      "adapterId": "identity-raster",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "05d74dc17cfdcea345c97395837fb19c036b79300cd230a56456eab161a4b61a",
+      "sha256": "e99dbf87c12168afb145dedcc7aff7022a84d9e134c73106e781a0d82ae6e3d9",
+      "bytes": 15884
+    },
+    {
+      "targetId": "pwa-manifest-icons",
+      "profile": "pwa",
+      "path": "assets/identity/pwa/manifest-icons.json",
+      "mediaType": "application/json",
+      "adapterId": "identity-metadata",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "a16151c35249035a7c7c9704a645e9b4dfbdd850f192a59b7334a4b87ee2d099",
+      "sha256": "badc8d57c723fe34a0489bda0251b569739f06b7e7806b9584edbb606d0ff2a0",
+      "bytes": 446
+    },
+    {
+      "targetId": "web-favicon-32",
+      "profile": "web",
+      "path": "assets/identity/web/favicon-32.png",
+      "mediaType": "image/png",
+      "adapterId": "identity-raster",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "073fef7dd54cc2769b155276975464332cba1a1ef77b3c6eac3cbef3bfa79815",
+      "sha256": "0c3a6dc428c1ee24fb017fbe57d9d2555c81996520cf6eff32130b7966d9377f",
+      "bytes": 1134
+    },
+    {
+      "targetId": "web-favicon-64",
+      "profile": "web",
+      "path": "assets/identity/web/favicon-64.png",
+      "mediaType": "image/png",
+      "adapterId": "identity-raster",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "bb81af4bf8550075957b4372d93860492fec533ccd7114003bf217f07bc82577",
+      "sha256": "e82ebe22a043e940216ccfd8c78a186c510aab1f78672fcc6f26eddd2ef99f45",
+      "bytes": 2461
+    },
+    {
+      "targetId": "web-favicon-svg",
+      "profile": "web",
+      "path": "assets/identity/web/favicon.svg",
+      "mediaType": "image/svg+xml",
+      "adapterId": "identity-source-svg",
+      "adapterVersion": "1.0.0",
+      "inputFingerprint": "089e9077b2b14e9a68d24366a26bc32899b54c7ad380907ba199da154994f038",
+      "sha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
+      "bytes": 959
     }
   ],
   "adapters": [
@@ -378,11 +455,46 @@
       "message": "identity-metadata projection is valid UTF-8 and matches its declared media contract"
     },
     {
+      "targetId": "pwa-icon-192",
+      "adapterId": "identity-raster",
+      "check": "dimensions",
+      "status": "verified",
+      "message": "generated PNG is exactly 192x192"
+    },
+    {
+      "targetId": "pwa-icon-512",
+      "adapterId": "identity-raster",
+      "check": "dimensions",
+      "status": "verified",
+      "message": "generated PNG is exactly 512x512"
+    },
+    {
+      "targetId": "pwa-manifest-icons",
+      "adapterId": "identity-metadata",
+      "check": "deterministic-format",
+      "status": "verified",
+      "message": "identity-metadata projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "pwa-maskable-512",
+      "adapterId": "identity-raster",
+      "check": "dimensions",
+      "status": "verified",
+      "message": "generated PNG is exactly 512x512"
+    },
+    {
+      "targetId": "pwa-maskable-512",
+      "adapterId": "identity-raster",
+      "check": "maskable-safe-zone",
+      "status": "verified",
+      "message": "approved mark is constrained to 54% of the icon bounds so its bounding square remains inside the Web App Manifest central safe circle"
+    },
+    {
       "targetId": "reference-renderer-view-model",
       "adapterId": "identity-reference-renderer-model",
       "check": "immutable-view-model",
       "status": "verified",
-      "message": "renderer input conforms to identity.brand-kit-view-model/v1 and source digest bd7e2a4d52d0f54dfd46a93ad32b74c90c61dfa0fe4f9f13e757c9582ad3b280"
+      "message": "renderer input conforms to identity.brand-kit-view-model/v1 and source digest dfc4abfed4c0db7604c3db2b3f15f2e281dac472501d38c2dce1996bd166f87f"
     },
     {
       "targetId": "tokens-css",
@@ -425,6 +537,27 @@
       "check": "deterministic-format",
       "status": "verified",
       "message": "identity-tokens projection is valid UTF-8 and matches its declared media contract"
+    },
+    {
+      "targetId": "web-favicon-32",
+      "adapterId": "identity-raster",
+      "check": "dimensions",
+      "status": "verified",
+      "message": "generated PNG is exactly 32x32"
+    },
+    {
+      "targetId": "web-favicon-64",
+      "adapterId": "identity-raster",
+      "check": "dimensions",
+      "status": "verified",
+      "message": "generated PNG is exactly 64x64"
+    },
+    {
+      "targetId": "web-favicon-svg",
+      "adapterId": "identity-source-svg",
+      "check": "source-digest",
+      "status": "verified",
+      "message": "generated SVG is byte-identical to the approved canonical source"
     }
   ]
 }
