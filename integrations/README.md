@@ -12,13 +12,19 @@ manifest digest.
 
 ## GitHub Action
 
-The [formatter ownership contract](../docs/formatter-ownership.md) also derives
-the VS Code recommendations/settings, staged check dispatcher and formatting
-tasks. Source validation, isolated preview and explicit local writes remain
-separate operations. The integration bundle contains the policy/configuration
-inputs; native providers and the frozen Node toolchain must be installed
-explicitly. Editor generation for another workspace refers to that selected
-installation and refuses an unrepresentable nested package-language split.
+Use `command: validate` for native policy checks without Docker or an image. It runs the existing
+`egolint validate` CLI and emits canonical JSON/SARIF with its original exit status. Native
+validation does not run MegaLinter or replace full-engine linting. Image and MegaLinter
+configuration inputs are rejected in this mode; raw engine outputs remain empty.
+
+The default `command: lint` retains the engine behavior below and still requires an image.
+
+The [formatter ownership contract](../docs/formatter-ownership.md) also derives the VS Code
+recommendations/settings, staged check dispatcher and formatting tasks. Source validation, isolated
+preview and explicit local writes remain separate operations. The integration bundle contains the
+policy/configuration inputs; native providers and the frozen Node toolchain must be installed
+explicitly. Editor generation for another workspace refers to that selected installation and refuses
+an unrepresentable nested package-language split.
 
 Pin both trust boundaries: use this action at a reviewed full commit SHA and set `image` to an
 immutable `ghcr.io/egohygiene/egolint-full@sha256:...` reference. The action compiles the CLI from
@@ -33,14 +39,13 @@ an explicit base, head, disposition, transition, optional same-base parallel hea
 verified live evidence, and exposes the privacy-safe `repository-continuity-report` path. The same
 evaluation date makes exception expiry reproducible. Universal repository-release applicability is
 evaluated offline on every run and exposed through `repository-release-report`; an authorized
-planner can pass `release-adoption-state` when the inferred rollout must be overridden, including
-an explicit `not-applicable`. The composite action currently targets Linux runners with Bash, GNU
+planner can pass `release-adoption-state` when the inferred rollout must be overridden, including an
+explicit `not-applicable`. The composite action currently targets Linux runners with Bash, GNU
 `realpath`, Rustup/Cargo, and Docker; native CLI rule packs remain the portable path for macOS and
-Windows workstations.
-[`github/action.example.yml`](github/action.example.yml) is a least-privilege consumer workflow with
-explicit commit- and image-digest sentinels to replace. Changed-only checks require enough Git
-history to compute the comparison; the example therefore uses a full checkout instead of silently
-trusting a shallow clone.
+Windows workstations. [`github/action.example.yml`](github/action.example.yml) is a least-privilege
+consumer workflow with explicit commit- and image-digest sentinels to replace. Changed-only checks
+require enough Git history to compute the comparison; the example therefore uses a full checkout
+instead of silently trusting a shallow clone.
 
 Raw MegaLinter JSON, raw MegaLinter SARIF, and linter logs can contain repository paths, source
 excerpts, package coordinates, and secret material. Keep them private unless an approved sanitizer

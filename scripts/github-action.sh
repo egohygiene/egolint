@@ -68,6 +68,7 @@ reject_controls() {
 }
 
 workspace_input="${INPUT_WORKSPACE:-.}"
+check_command="${INPUT_COMMAND:-lint}"
 profile="${INPUT_PROFILE:-fast}"
 image="${INPUT_IMAGE:-}"
 allow_unpinned="${INPUT_ALLOW_UNPINNED_IMAGE:-false}"
@@ -100,6 +101,7 @@ changed_only="${INPUT_CHANGED_ONLY:-true}"
 reject_controls "GITHUB_WORKSPACE" "${GITHUB_WORKSPACE}"
 reject_controls "GITHUB_ACTION_PATH" "${GITHUB_ACTION_PATH}"
 reject_controls "workspace" "${workspace_input}"
+reject_controls "command" "${check_command}"
 reject_controls "megalinter-config" "${megalinter_config}"
 reject_controls "repository-contract" "${repository_contract}"
 reject_controls "repository-continuity" "${repository_continuity}"
@@ -116,7 +118,14 @@ reject_controls "release-adoption-state" "${release_adoption_state}"
 reject_controls "represented-commit" "${represented_commit}"
 reject_controls "suppression" "${suppression}"
 reject_controls "evaluation-date" "${evaluation_date}"
-[[ -n ${image} ]] || fail "input 'image' is required"
+require_choice "command" "${check_command}" "lint" "validate"
+if [[ ${check_command} == "lint" ]]; then
+  [[ -n ${image} ]] || fail "input 'image' is required for command 'lint'"
+else
+  [[ -z ${image} && -z ${megalinter_config} && ${allow_unpinned} == "false" ]] ||
+    fail "command 'validate' does not accept image, megalinter-config, or allow-unpinned-image"
+  [[ ${network} == "none" ]] || fail "command 'validate' does not accept engine network access"
+fi
 [[ ${profile} =~ ^[a-z0-9][a-z0-9-]*$ ]] || fail "profile contains unsupported characters"
 require_boolean "allow-unpinned-image" "${allow_unpinned}"
 require_boolean "changed-only" "${changed_only}"
@@ -192,7 +201,7 @@ elif [[ -n ${represented_commit} ]]; then
   fail "represented-commit requires repository-intelligence or repository-presentation"
 fi
 
-if [[ ${allow_unpinned} != "true" && ! ${image} =~ ^[A-Za-z0-9][A-Za-z0-9._/:@+-]*@sha256:[0-9a-f]{64}$ ]]; then
+if [[ ${check_command} == "lint" && ${allow_unpinned} != "true" && ! ${image} =~ ^[A-Za-z0-9][A-Za-z0-9._/:@+-]*@sha256:[0-9a-f]{64}$ ]]; then
   fail "image must be pinned by sha256 digest"
 fi
 if [[ ${allow_unpinned} == "true" ]]; then
@@ -218,8 +227,10 @@ report_prefix="${relative_workspace%/}/${REPORT_ROOT}"
   printf "repository-release-report=%s/repository-release.json\n" "${report_prefix}"
   printf "debt-json=%s/debt.json\n" "${report_prefix}"
   printf "debt-markdown=%s/debt.md\n" "${report_prefix}"
-  printf "raw-megalinter-json=%s/mega-linter-report.json\n" "${report_prefix}"
-  printf "raw-megalinter-sarif=%s/mega-linter-report.sarif\n" "${report_prefix}"
+  if [[ ${check_command} == "lint" ]]; then
+    printf "raw-megalinter-json=%s/mega-linter-report.json\n" "${report_prefix}"
+    printf "raw-megalinter-sarif=%s/mega-linter-report.sarif\n" "${report_prefix}"
+  fi
 } >>"${GITHUB_OUTPUT}"
 
 target_directory="${RUNNER_TEMP}/egolint-action-target"
@@ -248,13 +259,17 @@ resume_workflow_commands
 command=(
   "${target_directory}/release/egolint"
   "--workspace" "${workspace}"
-  "lint"
+  "${check_command}"
   "--profile" "${profile}"
-  "--runtime" "docker"
-  "--image" "${image}"
-  "--pull-policy" "${pull_policy}"
-  "--network" "${network}"
 )
+if [[ ${check_command} == "lint" ]]; then
+  command+=(
+    "--runtime" "docker"
+    "--image" "${image}"
+    "--pull-policy" "${pull_policy}"
+    "--network" "${network}"
+  )
+fi
 [[ ${changed_only} == "true" ]] && command+=("--changed-only")
 [[ -z ${megalinter_config} ]] || command+=("--megalinter-config" "${megalinter_config}")
 [[ -z ${repository_contract} ]] || command+=("--repository-contract" "${repository_contract}")
@@ -300,9 +315,11 @@ if [[ -n ${suppression} ]]; then
 fi
 
 runtime_environment=("env" "-i" "CI=true" "HOME=${HOME}" "PATH=${PATH}")
-for variable in DOCKER_API_VERSION DOCKER_CERT_PATH DOCKER_CONFIG DOCKER_CONTEXT DOCKER_HOST DOCKER_TLS_VERIFY; do
-  [[ -z ${!variable:-} ]] || runtime_environment+=("${variable}=${!variable}")
-done
+if [[ ${check_command} == "lint" ]]; then
+  for variable in DOCKER_API_VERSION DOCKER_CERT_PATH DOCKER_CONFIG DOCKER_CONTEXT DOCKER_HOST DOCKER_TLS_VERIFY; do
+    [[ -z ${!variable:-} ]] || runtime_environment+=("${variable}=${!variable}")
+  done
+fi
 
 set +o errexit
 "${runtime_environment[@]}" "${command[@]}"
