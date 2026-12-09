@@ -7,18 +7,17 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-09T08:56:04Z"
+  updated_at: "2026-12-09T13:59:39Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Reconcile the user-approved PR137 with current main while preserving its reviewed source.
+  purpose:
+    Prepare a Docker-free native Action pilot while preserving the existing full-engine Action path.
   includes:
-    - Pinned Betterleaks owner adaptation, offline privacy boundary and fail-closed local Git
-      history.
-    - Combined local source validation, exact package source closure and review checkpoints for five
-      M4 drafts.
+    - Existing public validate command through the check-only composite Action.
+    - Strict native/engine input boundaries, report outputs and actual CLI consumer controls.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -31,122 +30,88 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - .config/security/betterleaks/adapter.py
-    - .config/security/betterleaks/provider.v1.json
-    - src/megalinter.rs
-    - docs/secret-scanning.md
-    - docs/proposals/ADR-0007-betterleaks.md
-    - evidence/secret-scanners/git-boundary.v1.json
-    - Cargo.toml
-    - docs/work/m4/LOCAL_REVIEW_2026-12-07.md
-    - docs/identity/browser-pack.md
+    - action.yml
+    - scripts/github-action.sh
+    - integrations/contract.json
+    - integrations/README.md
+    - tests/native_action_pipeline.rs
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/52
+    - https://github.com/egohygiene/egolint/issues/5
 work:
   objective:
-    Reconcile the user-approved PR137 with current main while preserving its reviewed source.
+    Prepare a Docker-free native Action pilot while preserving the existing full-engine Action path.
   success_conditions:
-    - Use one explicit default detector with immutable owned rules and opt-in complementary
-      scanners.
-    - Keep raw values and consumer Git execution outside published reports and preserve independent
-      provider errors.
-    - Retain exact public-source evidence while changed or relocated source and historical findings
-      remain findings.
-    - Make all five drafts locally reviewable with preserved source and package identities.
+    - Permit native validation without Docker or a published image.
+    - Keep lint as the unchanged default with an explicitly pinned or controlled local engine.
+    - Preserve findings/exit status, canonical reports, source/index bytes and child credential
+      isolation.
   active_issue:
     provider: github
-    id: egohygiene/egolint#52
-    url: https://github.com/egohygiene/egolint/issues/52
+    id: egohygiene/egolint#5
+    url: https://github.com/egohygiene/egolint/issues/5
   next:
     kind: action
-    id: merge-approved-m4-stack-and-audit-adoption
+    id: complete-local-and-manual-action-pilots
     description:
-      Merge approved PR137, then reconcile any remaining133 through137 candidates and record the
-      ten-issue cross-repository adoption plan.
+      Prepare the explicit local engine build helper and manual consumer workflows, then review the
+      three adoption-pilot drafts.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/issues/5
       - https://github.com/egohygiene/egolint/issues/126
     depends_on: []
 state:
   base:
-    revision: 4c8b86539e79505a214111126ee5220a084e6776
+    revision: c80a322608b90916160bca95e36afcfa02d50756
     ref: refs/heads/main
-    verified_at: "2026-12-09T08:56:03.933560+00:00"
+    verified_at: "2026-12-09T13:59:38.932887+00:00"
   candidate:
-    branch: codex/m4-52-final-review-dec7
+    branch: codex/native-action-pilot-dec9
     revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/egolint#137
-      url: https://github.com/egohygiene/egolint/pull/137
+    pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-09T08:56:03.933560+00:00"
-    default_branch_revision: 4c8b86539e79505a214111126ee5220a084e6776
+    observed_at: "2026-12-09T13:59:38.932887+00:00"
+    default_branch_revision: c80a322608b90916160bca95e36afcfa02d50756
     issue_state: open
-    pull_request_state: draft
+    pull_request_state: not-applicable
     notes:
-      Verified main4c8b86539e79505a214111126ee5220a084e6776 and PR137 open
-      at5bdafc82a597dcd81273af73ba4fb0d4c6318a46 before this reconciliation. User authorized ordered
-      merges133 through137. Current main browser-pack138 is retained unchanged.
+      Verified mainc80a322, no open EgoLint PRs and the earlier five approved merges complete.
+      Issue5 remains open; no candidate PR exists yet.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-09T08:56:04Z"
+  reviewed_at: "2026-12-09T13:59:39Z"
   reviewed_by: Codex
   evidence:
-    - command: Rust1.85.1 fmt, all-target Clippy and full offline tests including ignored providers
-      outcome: passed
-      observed_at: "2026-12-07T11:26:37.463523+00:00"
-      notes:
-        357 tests; zero failed/ignored. Rust source and tests remain unchanged from
-        checkpointdb9d432.
-    - command: Final complete Python, retained JavaScript and focused Rust scanner replay
-      outcome: passed
-      observed_at: "2026-12-07T11:37:06.921866+00:00"
-      notes:
-        Python194, JavaScript160 and current Rust scanner3 pass; no skips. Provider bytes stayed
-        stable.
     - command:
-        Generated contracts, canonical formatting, native self inspection and exact-parent
-        continuity
+        cargo test --locked --offline --test native_action_pipeline; scoped Clippy with denied
+        warnings
       outcome: passed
       notes:
-        31 native schemas,280 paired cases and policy186assets/173tools pass. Native continuity is
-        valid.
-      observed_at: "2026-12-07T11:38:20Z"
-    - command: Clean checkpoint archive and actual extracted workflows
-      outcome: passed
-      observed_at: "2026-12-07T11:29:36.541999+00:00"
-      notes:
-        db9 archive457files/101identities; Rust35, Node21, diagrams18, EPUB15, scanner16 and
-        header22 pass.
-    - command: Final exact-public-source controls and independent actual-provider review
+        Five real Action-entrypoint/native-CLI tests pass. Cargo provisioning alone is doubled.
+        Clean/advisory, findings, source/index, credential, engine-input and path boundaries are
+        exercised.
+      observed_at: "2026-12-09T13:59:39Z"
+    - command: Python integration-distribution controls and deterministic bundle validation
       outcome: passed
       notes:
-        20 scanner controls and14 independent probes pass; corrected1015-file
-        scan:0findings/27reviewed matches. Initial25 false positives retained.
-      observed_at: "2026-12-07T11:38:20Z"
-    - command:
-        Fresh exact-source tree comparison, formatting/schema and native exact-main continuity
+        All12 existing integration controls pass. Default engine contract, guarded Cargo
+        environment, literal arguments and deterministic SHA-bound packaging remain compatible.
+      observed_at: "2026-12-09T13:59:39Z"
+    - command: Canonical formatting, policy corpus and exact-parent pinned continuity
       outcome: passed
-      observed_at: "2026-12-09T08:56:03.933560+00:00"
       notes:
-        All non-continuity tree entries equal the reviewed candidate plus18 unchanged browser
-        identity inputs from mainaa06a09. Prior test clocks/source attribution are retained.
+        Source policy inventory remains186assets/173tools. Pinned schema/formats and native valid
+        status are checked before publication.
+      observed_at: "2026-12-09T13:59:39Z"
   environment_limitations:
-    - This is local source qualification; hosted Actions, full image build/delta and cross-platform
-      execution were not run.
-    - Actual scanner directory/history controls do not establish absence of credentials in
-      unrestricted repository history or perform live validation.
-    - Betterleaks host artifact and existing MegaLinter owner are pinned; full-image byte execution
-      remains unqualified.
-    - Mermaid syntax covers five grammar kinds; other Mermaid kinds remain unknown and
-      PlantUML/Excalidraw unavailable.
-    - Header/secret decisions remain proposed; broader adoption, rights disposition, signed
-      publication and audit126 remain separate.
+    - Composite Action remains Linux-only. Native validation does not run MegaLinter or qualify the
+      full engine.
+    - No hosted workflow, source-image build, signed publication or fleet adoption ran.
+    - Action tests use the actual compiled CLI with a Cargo provisioning command double; hosted
+      download/bootstrap remains unqualified.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -176,41 +141,39 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Reconcile the user-approved PR137 with current main while preserving its reviewed source.
+Prepare a Docker-free native Action pilot while preserving the existing full-engine Action path.
 
 ## State snapshot
 
-At 2026-12-09T08:56:03.933560+00:00, main was `4c8b86539e79505a214111126ee5220a084e6776` and this
-issue was open. The candidate starts from `4c8b86539e79505a214111126ee5220a084e6776`; its containing
+At 2026-12-09T13:59:38.932887+00:00, main was `c80a322608b90916160bca95e36afcfa02d50756` and this
+issue was open. The candidate starts from `c80a322608b90916160bca95e36afcfa02d50756`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Preserve the reviewed capability implementation and all existing source evidence. Integrate the18
-newer browser identity inputs from main without modifying their bytes or source approval. Reconcile
-only ancestry and this current operational handoff.
+Add optional command selection using existing lint and validate interfaces. Require images only for
+lint, refuse engine-only inputs in native mode, keep Docker context out of native children and leave
+raw engine outputs empty. Package the Action replay closure.
 
 ## Validation and review evidence
 
-Exact Git tree/mode comparison proves all reviewed source inputs and newer browser identity inputs
-are unchanged. Original domain/package receipts retain their source and observation. Fresh
-schema/formats, size/privacy and native exact-main continuity are required before merge.
+Five actual native Action controls and12 retained integration controls pass with strict targeted
+Rust checks and canonical formatting. Exact-parent continuity is validated before publication.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No known source blocker in qualified scope. Actual full-image and unsupported-format/platform gaps
-remain explicit; release29/38/5 qualification gates and audit126 stay open.
+No observed native-pilot source blocker. Full-engine and hosted execution remain separate
+qualifications; local engine build and manual examples follow.
 
 ## Next dependency-ready work
 
-Merge approved PR137, then reconcile any remaining133 through137 candidates and record the ten-issue
-cross-repository adoption plan.
+Prepare the explicit local engine build helper and manual consumer workflows, then review the three
+adoption-pilot drafts.
 
 ## Parallel changes and reconciliation
 
-The user approved the five-draft M4 stack133 through137. Earlier entries are merged only when
-verified; later entries remain independent merge candidates. Identity/Mantle/Realm and shared
-workflow issues are being inspected read-only for the next ten-issue plan.
+No other open EgoLint PR was observed at task start. This is the first of three bounded
+source/adoption drafts; issues5 and126 remain open.
 
 ## Privacy and redaction
 

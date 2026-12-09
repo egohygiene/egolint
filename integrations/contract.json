@@ -10,7 +10,10 @@
       "platforms": ["linux"],
       "pin": "full_commit_sha",
       "engine_pin": "oci_manifest_digest",
-      "check_only": true
+      "check_only": true,
+      "commands": ["lint", "validate"],
+      "default_command": "lint",
+      "engine_required_for": ["lint"]
     },
     "megalinter_adapter": {
       "contract": "integrations/megalinter/adapter.json",

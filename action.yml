@@ -7,6 +7,10 @@ branding:
   icon: check-circle
 
 inputs:
+  command:
+    description: Check command (lint uses the engine; validate runs native checks without Docker).
+    required: false
+    default: "lint"
   workspace:
     description: Repository-relative directory to inspect.
     required: false
@@ -16,8 +20,10 @@ inputs:
     required: false
     default: "fast"
   image:
-    description: Digest-qualified egolint-full image reference.
-    required: true
+    description:
+      Digest-qualified egolint-full image reference; required for lint, omitted for validate.
+    required: false
+    default: ""
   allow-unpinned-image:
     description: Permit a local mutable image only for controlled smoke tests.
     required: false
@@ -98,7 +104,8 @@ inputs:
     required: false
     default: ""
   changed-only:
-    description: Validate only files changed according to Git.
+    description:
+      Limit engine checks to Git changes; native policies still inspect the whole workspace.
     required: false
     default: "true"
 
@@ -146,6 +153,7 @@ runs:
       name: Run Egolint check
       shell: bash
       env:
+        INPUT_COMMAND: ${{ inputs.command }}
         INPUT_WORKSPACE: ${{ inputs.workspace }}
         INPUT_PROFILE: ${{ inputs.profile }}
         INPUT_IMAGE: ${{ inputs.image }}
