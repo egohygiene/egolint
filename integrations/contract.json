@@ -13,7 +13,8 @@
       "check_only": true,
       "commands": ["lint", "validate"],
       "default_command": "lint",
-      "engine_required_for": ["lint"]
+      "engine_required_for": ["lint"],
+      "manual_example": "integrations/github/manual.example.yml"
     },
     "megalinter_adapter": {
       "contract": "integrations/megalinter/adapter.json",
@@ -64,10 +65,13 @@
     ".pre-commit-hooks.yaml",
     "action.yml",
     "docs/formatter-ownership.md",
+    "docs/local-engine.md",
+    "docs/quickstart.md",
     "integrations/README.md",
     "integrations/contract.json",
     "integrations/github/action.example.yml",
     "integrations/github/egolint-problem-matcher.json",
+    "integrations/github/manual.example.yml",
     "integrations/megalinter/adapter.json",
     "integrations/pre-commit.example.yaml",
     "integrations/vscode/extensions.json",

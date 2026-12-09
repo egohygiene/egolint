@@ -18,11 +18,12 @@ python3 scripts/build_trial_image.py --build --tag egolint-full:trial
 ```
 
 The build requires clean tracked source. It uses a bounded temporary archive of the selected commit,
-excluding untracked files, caches, `.git` and sibling consumer repositories. It rejects links,
-traversal and mismatched pin/Dockerfile inputs, then removes its owned temporary context. Git export
-attributes apply; an omitted required input fails rather than being replaced from the working copy.
-Docker's build status is preserved. No registry push, release, pruning or consumer source change is
-performed. Ordinary Docker build caches and the successful local image remain.
+excluding untracked files (including local caches), `.git` and sibling consumer repositories. It
+rejects links, traversal and mismatched pin/Dockerfile inputs, then removes its owned temporary
+context. Git export attributes apply; an omitted required input fails rather than being replaced
+from the working copy. Docker's build status is preserved. No registry push, release, pruning or
+consumer source change is performed. Ordinary Docker build caches and the successful local image
+remain.
 
 The full engine is qualified for `linux/amd64` only. An ARM Mac may need explicitly configured
 Docker emulation; this helper does not qualify native ARM64 support. The upstream full engine is
