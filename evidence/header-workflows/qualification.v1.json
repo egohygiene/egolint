@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "issue": "egohygiene/egolint#47",
+  "host": "linux_x86_64",
+  "reuse_version": "6.2.0",
+  "copywrite_version": "0.25.3",
+  "copywrite_sha256": "b381bc90b3530410382e145a42dc64ca7463e1ecae48a5062c40ee4ac5a314a4",
+  "decision": "reject_copywrite_retain_explicit_reuse_workflow",
+  "fixtures": {
+    ".gitattributes": {
+      "sha256": "9fd4a7f446dc24770b408ff7fe09ccc069dacd22d4826f332844eefd361d5969",
+      "executable": false
+    },
+    "README.md": {
+      "sha256": "9ff812ebdb5d6e5f0f1465b6950a779594d92e9932830cfd683aa91aedb89239",
+      "executable": false
+    },
+    "cases.json": {
+      "sha256": "a0969dd885df36b2edc94342e13b3fcedabe5297ce8e81541def9403ef5ec96c",
+      "executable": false
+    },
+    "sources/binary.fixture": {
+      "sha256": "6e4a2dfb0966222eff9ac8bf442c2679aec64ff62a477563e971de8952b08240",
+      "executable": false
+    },
+    "sources/crlf.fixture": {
+      "sha256": "c85d64c7ab329712adbec6ebe164dd95f4cfb8977dd13caabc960b451f7a15a5",
+      "executable": false
+    },
+    "sources/dash.fixture": {
+      "sha256": "c20c231f52568478476d23b9af7379ad33bce4e0d333886a73c49cea4db4c4b1",
+      "executable": false
+    },
+    "sources/fixture.fixture": {
+      "sha256": "ddc609fac9506508b4c3ededf477510878c63aeeeb98aea0d9cb48d3fa2dcc88",
+      "executable": false
+    },
+    "sources/generated.fixture": {
+      "sha256": "22bcd6142b3328798f6e7962e3fda6e9fb772de311da4d9c59658efb6f7fd2ba",
+      "executable": false
+    },
+    "sources/json.fixture": {
+      "sha256": "547b8a378ac3a98c6f0d0f8326c028604423e6e62247d9947301c0a2307c8703",
+      "executable": false
+    },
+    "sources/lock.fixture": {
+      "sha256": "3663715291f936c242ccbef26a086802d114ef2199e42716a853253a575a606a",
+      "executable": false
+    },
+    "sources/multiowner.fixture": {
+      "sha256": "66ebe749cd3ac8e867b6adb23b251795a480c46c721508699cf8991b415dd5cc",
+      "executable": false
+    },
+    "sources/newline.fixture": {
+      "sha256": "5bfc54c63cb5f8278d9c1e3e359e3f4cb58bd41504631d46b7069b06a5891d97",
+      "executable": false
+    },
+    "sources/python.fixture": {
+      "sha256": "7b877641b519cb03ce638d9a9fe8d7a72bb60badecc5a3b1ee8158b9e0efc247",
+      "executable": false
+    },
+    "sources/shebang.fixture": {
+      "sha256": "8b9929277e998c7487f0540eab28aad057093ba96c2a122aa62441bb4a8fa129",
+      "executable": true
+    },
+    "sources/space.fixture": {
+      "sha256": "7bcbb2630c4a79ca67d395a5f2deb913cc63dc0c947a263d6fb7242626aa4ef7",
+      "executable": false
+    },
+    "sources/unicode.fixture": {
+      "sha256": "cffbeeb0224d929bd8801447ef9d5318dad02409c31126ebd92f117813922aa6",
+      "executable": false
+    },
+    "sources/unsupported.fixture": {
+      "sha256": "44da18d25c910e8ca85ca54c3440d3e3c58b9da42f4fc27f4b189e9bff4cf836",
+      "executable": false
+    },
+    "sources/vendor.fixture": {
+      "sha256": "3fc8e23eadfa543ede8ceff01729d116760926e1c2e440a1f86508f2b81e651b",
+      "executable": false
+    }
+  },
+  "qualifier_sha256": "4a1de4727ae08e8ef763e19a33cd84aed7919fb5d4af19fcb4c16c154cac191e",
+  "checks": [
+    {
+      "case": "python",
+      "outcome": "compliant",
+      "mode": "inline",
+      "idempotent": true,
+      "original_bytes_preserved": false,
+      "mode_preserved": true
+    },
+    {
+      "case": "shebang",
+      "outcome": "compliant",
+      "mode": "inline",
+      "idempotent": true,
+      "original_bytes_preserved": false,
+      "mode_preserved": true
+    },
+    {
+      "case": "space",
+      "outcome": "compliant",
+      "mode": "inline",
+      "idempotent": true,
+      "original_bytes_preserved": false,
+      "mode_preserved": true
+    },
+    {
+      "case": "dash",
+      "outcome": "compliant",
+      "mode": "inline",
+      "idempotent": true,
+      "original_bytes_preserved": false,
+      "mode_preserved": true
+    },
+    {
+      "case": "unicode",
+      "outcome": "compliant",
+      "mode": "inline",
+      "idempotent": true,
+      "original_bytes_preserved": false,
+      "mode_preserved": true
+    },
+    {
+      "case": "newline",
+      "outcome": "compliant",
+      "mode": "inline",
+      "idempotent": true,
+      "original_bytes_preserved": false,
+      "mode_preserved": true
+    },
+    {
+      "case": "multiowner",
+      "outcome": "compliant",
+      "mode": "inline",
+      "idempotent": true,
+      "original_bytes_preserved": false,
+      "mode_preserved": true
+    },
+    {
+      "case": "crlf",
+      "outcome": "compliant",
+      "mode": "sidecar",
+      "idempotent": true,
+      "original_bytes_preserved": true,
+      "mode_preserved": true
+    },
+    {
+      "case": "binary",
+      "outcome": "compliant",
+      "mode": "sidecar",
+      "idempotent": true,
+      "original_bytes_preserved": true,
+      "mode_preserved": true
+    },
+    {
+      "case": "json",
+      "outcome": "compliant",
+      "mode": "sidecar",
+      "idempotent": true,
+      "original_bytes_preserved": true,
+      "mode_preserved": true
+    },
+    {
+      "case": "unsupported",
+      "outcome": "unsupported_unchanged",
+      "provider_exit": 2
+    },
+    {
+      "case": "vendor",
+      "outcome": "excluded_from_annotation",
+      "unchanged": true
+    },
+    {
+      "case": "generated",
+      "outcome": "excluded_from_annotation",
+      "unchanged": true
+    },
+    {
+      "case": "lock",
+      "outcome": "excluded_from_annotation",
+      "unchanged": true
+    },
+    {
+      "case": "fixture",
+      "outcome": "excluded_from_annotation",
+      "unchanged": true
+    },
+    {
+      "case": "hostile_selection",
+      "outcome": "missing_rights_and_symlink_refused_before_annotation"
+    },
+    {
+      "case": "reuse_repository_lint",
+      "outcome": "compliant_with_explicit_side_metadata"
+    },
+    {
+      "case": "rename_and_copy",
+      "outcome": "notices_preserved_without_inference"
+    },
+    {
+      "case": "preview_rollback",
+      "outcome": "exact_bytes_and_modes_restored",
+      "patch_sha256": "f5bdbc7eaed4d08f186bf83dcf816fc3e7de8d7ead7d526c4ecc00a142ab61d1",
+      "mode_restoration": "explicit_saved_posix_modes_after_git_reverse_patch"
+    },
+    {
+      "case": "copywrite_plan",
+      "outcome": "missing_header_exit_1_without_mutation"
+    },
+    {
+      "case": "copywrite_default_write",
+      "outcome": "default_holder_and_git_year_inserted",
+      "copyright_lines": ["# Copyright IBM Corp. 2018, 2026"],
+      "changed": ["plain.py"]
+    },
+    {
+      "case": "copywrite_configured_exclusions",
+      "outcome": "vendor_and_generated_unchanged"
+    }
+  ],
+  "source_fixtures_unchanged": true,
+  "consumer_files_mutated": false,
+  "platform_limitations": [
+    "Actual execution Linux x86_64 only; CRLF and portable filename cases are data fixtures, not macOS/Windows execution."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "copyright_holder": "Declared Synthetic Owner",
+  "year": "2020-2022",
+  "license": "MIT",
+  "cases": [
+    {
+      "id": "python",
+      "source": "sources/python.fixture",
+      "target": "plain.py",
+      "mode": "inline"
+    },
+    {
+      "id": "shebang",
+      "source": "sources/shebang.fixture",
+      "target": "script.sh",
+      "mode": "inline"
+    },
+    {
+      "id": "space",
+      "source": "sources/space.fixture",
+      "target": "space name.py",
+      "mode": "inline"
+    },
+    {
+      "id": "dash",
+      "source": "sources/dash.fixture",
+      "target": "-leading.py",
+      "mode": "inline"
+    },
+    {
+      "id": "unicode",
+      "source": "sources/unicode.fixture",
+      "target": "unicod\u00e9.py",
+      "mode": "inline"
+    },
+    {
+      "id": "newline",
+      "source": "sources/newline.fixture",
+      "target": "line\nbreak.py",
+      "mode": "inline"
+    },
+    {
+      "id": "multiowner",
+      "source": "sources/multiowner.fixture",
+      "target": "existing.py",
+      "mode": "inline"
+    },
+    {
+      "id": "crlf",
+      "source": "sources/crlf.fixture",
+      "target": "crlf.py",
+      "mode": "sidecar"
+    },
+    {
+      "id": "binary",
+      "source": "sources/binary.fixture",
+      "target": "image.bin",
+      "mode": "sidecar"
+    },
+    {
+      "id": "json",
+      "source": "sources/json.fixture",
+      "target": "data.json",
+      "mode": "sidecar"
+    },
+    {
+      "id": "unsupported",
+      "source": "sources/unsupported.fixture",
+      "target": "unknown.opaque",
+      "mode": "unsupported"
+    },
+    {
+      "id": "vendor",
+      "source": "sources/vendor.fixture",
+      "target": "vendor/imported.py",
+      "mode": "excluded"
+    },
+    {
+      "id": "generated",
+      "source": "sources/generated.fixture",
+      "target": "generated/output.go",
+      "mode": "excluded"
+    },
+    {
+      "id": "lock",
+      "source": "sources/lock.fixture",
+      "target": "example.lock",
+      "mode": "excluded"
+    },
+    {
+      "id": "fixture",
+      "source": "sources/fixture.fixture",
+      "target": "fixtures/sample.py",
+      "mode": "excluded"
+    }
+  ]
+}

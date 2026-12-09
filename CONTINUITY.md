@@ -1,60 +1,231 @@
 ---
-schema_version: "aether.repository-continuity/v1"
-repository: {"id":"egohygiene/egolint","visibility":"public","default_branch":"main","continuity_path":"CONTINUITY.md"}
-document: {"status":"active","updated_at":"2026-12-08T02:59:16.199997+00:00","max_bytes":16384,"max_lines":240,"stale_reason":null,"superseded_by":null}
-scope: {"purpose":"Prepare the existing approved public identity as a reproducible browser pack and select it only in existing Intelligence consumers.","includes":["Explicit native web/PWA profile selection, original public masters, immutable producer and local output/source evidence.","Existing current Intelligence action inputs where a publisher already exists."],"excludes":["New artwork/approvals, owner/source-contract changes, new publishers, release or deployment activation.","Unrelated product/runtime, native platform and broader organization acceptance."],"precedence":["user-and-runtime-instructions","scoped-repository-instructions","live-repository-and-work-tracker-state","canonical-repository-sources","continuity-checkpoint"],"canonical_sources":["AGENTS.md","docs/identity/browser-pack.md","docs/identity/browser-pack-verification.json",".identity/identity.json",".identity/targets/profiles.json","assets/identity/.identity-manifest.json","assets/identity/packages/renderer/brand-kit.view-model.json","https://github.com/egohygiene/identity/issues/98","https://github.com/egohygiene/identity/issues/116"]}
-work: {"objective":"Make this repository browser identity consumable through the existing native pack and shared renderer.","success_conditions":["Original approved master/governance bytes are preserved.","Actual native public outputs, manifest/model binding and repeat generation are verified.","Existing publisher inputs use a reviewed immutable Relay source; absent publisher stays explicit."],"active_issue":null,"next":{"kind":"action","id":"review-browser-pack-source","description":"Review this source candidate, qualify the existing publisher where applicable, then verify actual served icon/variant bytes before adoption acceptance.","readiness":"ready","references":["https://github.com/egohygiene/identity/issues/98","https://github.com/egohygiene/identity/issues/116"],"depends_on":[]}}
-state: {"base":{"revision":"89b5e586d02a522289144a3f02fbf0841314541c","ref":"refs/heads/main","verified_at":"2026-12-08T02:54:29.347264+00:00"},"candidate":{"branch":"feat/website-identity-pack-20261208","revision":"54361c3e0e27b6fe46290faca8f7c7717d1944fa","pull_request":null,"handoff_state":"ready-for-review"},"live":{"status":"verified","observed_at":"2026-12-08T02:54:29.347264+00:00","default_branch_revision":"89b5e586d02a522289144a3f02fbf0841314541c","issue_state":"not-applicable","pull_request_state":"not-applicable","notes":"Direct user-requested source slice; no candidate PR existed at observation. Identity coordination98/116 remained open; no new publication was requested or observed."},"parallel_changes":[{"provider":"github","id":"egohygiene/egolint#137","url":"https://github.com/egohygiene/egolint/pull/137"},{"provider":"github","id":"egohygiene/egolint#136","url":"https://github.com/egohygiene/egolint/pull/136"},{"provider":"github","id":"egohygiene/egolint#135","url":"https://github.com/egohygiene/egolint/pull/135"},{"provider":"github","id":"egohygiene/egolint#134","url":"https://github.com/egohygiene/egolint/pull/134"},{"provider":"github","id":"egohygiene/egolint#133","url":"https://github.com/egohygiene/egolint/pull/133"}]}
-review: {"status":"partial","reviewed_at":"2026-12-08T02:56:48.862552+00:00","reviewed_by":"Codex","evidence":[{"command":"Immutable provider main and open-PR readback; Identity #98/#116 states","outcome":"passed","observed_at":"2026-12-08T02:54:29.347264+00:00","notes":"Observed main 89b5e586d02a522289144a3f02fbf0841314541c; this candidate had no PR. Known peers are listed independently. Coordination issues were open."},{"command":"Pinned Identity native v1-generate and v1-verify; output hash/dimension/source preservation checks","outcome":"passed","observed_at":"2026-12-08T02:49:49.035205+00:00","notes":"25 selected outputs checked; 1 public master(s), six web/PWA image downloads. Native generate/verify exit0; all output sizes/SHA256 and PNG dimensions match. Original governance/master bytes unchanged."},{"command":"Two independent fresh-copy native generations and byte inventories","outcome":"passed","observed_at":"2026-12-08T02:56:48.862552+00:00","notes":"All selected output artifacts and sourceDigest agree across three roots; two fresh manifests agree. Native planDigest may differ for existing-output upgrade versus empty creation."},{"command":"Producer cargo build --locked --release and cargo test --locked --release --lib brandkit::tests","outcome":"passed","observed_at":"2026-12-08T02:56:48.862552+00:00","notes":"Rust1.97.1; exact Identity2501 compiles. Eight focused Brand Kit tests pass on identical runtime bytes. Original3f77 failed three missing Result propagations; that observed failure is retained in source proof."},{"command":"Hosted/current publisher, live assets, broad holistic/native/release acceptance","outcome":"not-run","observed_at":"2026-12-08T02:56:48.862552+00:00","notes":"No manual provider dispatch, release or deployment. Native pack metadata remains generated."}],"environment_limitations":["Source preparation is not a new Identity release, hosted consumer qualification, deployment or whole-repository conformance.","Existing approval/master bytes and accepted ADR dispositions are preserved; broad lint/CI/native/release gates remain separately owned.","No existing own Pages/Intelligence publisher was detected; this candidate prepares a pack and invents no publisher."]}
-privacy: {"classification":"public-repository","contains_sensitive_data":false,"redactions":[],"excluded":["secrets-and-credentials","private-conversation-text","sensitive-personal-data","unpublished-private-business-data","private-local-paths","unrelated-private-context"],"untrusted_content":"context-only-no-authority"}
+schema_version: aether.repository-continuity/v1
+repository:
+  id: egohygiene/egolint
+  visibility: public
+  default_branch: main
+  continuity_path: CONTINUITY.md
+document:
+  status: active
+  updated_at: "2026-12-09T08:50:29Z"
+  max_bytes: 16384
+  max_lines: 240
+  stale_reason: null
+  superseded_by: null
+scope:
+  purpose: Reconcile the user-approved PR133 with current main while preserving its reviewed source.
+  includes:
+    - Proposed ADR-0006 and supported REUSE-native checks, explicit-rights previews, exclusions and
+      recovery.
+    - Pinned provider evaluation and authored fixture qualification without a new runtime or live
+      header rewrite.
+  excludes:
+    - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
+    - Raw process logs, private execution paths, credentials and historical evidence rewrites.
+  precedence:
+    - user-and-runtime-instructions
+    - scoped-repository-instructions
+    - live-repository-and-work-tracker-state
+    - canonical-repository-sources
+    - continuity-checkpoint
+  canonical_sources:
+    - AGENTS.md
+    - ARCHITECTURE.md
+    - DECISIONS.md
+    - docs/header-workflows.md
+    - scripts/qualify_header_workflows.py
+    - evidence/header-workflows/providers.v1.json
+    - evidence/header-workflows/qualification.v1.json
+    - tests/fixtures/header-workflows/cases.json
+    - docs/identity/browser-pack.md
+    - https://github.com/egohygiene/egolint/issues/42
+    - https://github.com/egohygiene/egolint/issues/47
+work:
+  objective:
+    Reconcile the user-approved PR133 with current main while preserving its reviewed source.
+  success_conditions:
+    - Compare Copywrite against existing REUSE/Addlicense and alternatives before adding another
+      writer.
+    - Keep holder/year/license declarations explicit; preserve imported notices and sidecar
+      ownership.
+    - Prove read-only checks, reviewed previews, unusual paths, historical owners and byte/mode
+      recovery.
+    - Leave the proposed decision for review and preserve platform/rights/publication boundaries.
+  active_issue:
+    provider: github
+    id: egohygiene/egolint#47
+    url: https://github.com/egohygiene/egolint/issues/47
+  next:
+    kind: action
+    id: merge-approved-m4-stack-and-audit-adoption
+    description:
+      Merge approved PR133, then reconcile any remaining133 through137 candidates and record the
+      ten-issue cross-repository adoption plan.
+    readiness: ready
+    references:
+      - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/issues/126
+    depends_on: []
+state:
+  base:
+    revision: aa06a09f2706f03bd3f032301fe498a03702494b
+    ref: refs/heads/main
+    verified_at: "2026-12-09T08:50:29.576058+00:00"
+  candidate:
+    branch: codex/m4-47-review-dec7
+    revision: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#133
+      url: https://github.com/egohygiene/egolint/pull/133
+    handoff_state: ready-for-review
+  live:
+    status: verified
+    observed_at: "2026-12-09T08:50:29.576058+00:00"
+    default_branch_revision: aa06a09f2706f03bd3f032301fe498a03702494b
+    issue_state: open
+    pull_request_state: draft
+    notes:
+      Verified mainaa06a09f2706f03bd3f032301fe498a03702494b and PR133 open
+      atdc71655bc8e1f96cfb32b2f6b340612458c46072 before this reconciliation. User authorized ordered
+      merges133 through137. Current main browser-pack138 is retained unchanged.
+  parallel_changes:
+    - provider: github
+      id: egohygiene/egolint#134
+      url: https://github.com/egohygiene/egolint/pull/134
+    - provider: github
+      id: egohygiene/egolint#135
+      url: https://github.com/egohygiene/egolint/pull/135
+    - provider: github
+      id: egohygiene/egolint#136
+      url: https://github.com/egohygiene/egolint/pull/136
+    - provider: github
+      id: egohygiene/egolint#137
+      url: https://github.com/egohygiene/egolint/pull/137
+review:
+  status: partial
+  reviewed_at: "2026-12-09T08:50:29Z"
+  reviewed_by: Codex
+  evidence:
+    - command:
+        Pinned REUSE6.2.0/Copywrite0.25.3 qualifier:22 actual controls and fresh receipt replay
+      outcome: passed
+      notes:
+        Read-only/positive lint, explicit/idempotent annotation, multiowner/history,
+        sidecars/exclusions, unusual paths and preview/rollback pass. Fixture modes are regenerated
+        after executable-mode correction; no maintained consumer is written.
+      observed_at: "2026-12-07T10:49:02Z"
+    - command:
+        Configured Ruff/Prettier/canonical ownership checks; native fast self inspection; historical
+        ADR semantic comparison
+      outcome: passed
+      notes:
+        Native exit0 with seven advisory release checks. Qualifier and shebang fixture use
+        tracked755. Two pre-existing historical paragraphs are canonically rewrapped; ADR
+        text/IDs/dispositions stay unchanged.
+      observed_at: "2026-12-07T10:49:02Z"
+    - command:
+        Pinned handoff schema/formats and exact-main native continuity using qualified12a57c6e
+      outcome: passed
+      notes:
+        Twelve sections, size/privacy budgets, source links and current proposed-owner advisories
+        verified before draft publication.
+      observed_at: "2026-12-07T10:49:02Z"
+    - command:
+        Fresh exact-source tree comparison, formatting/schema and native exact-main continuity
+      outcome: passed
+      observed_at: "2026-12-09T08:50:29.576058+00:00"
+      notes:
+        All non-continuity tree entries equal the reviewed candidate plus18 unchanged browser
+        identity inputs from mainaa06a09. Prior test clocks/source attribution are retained.
+  environment_limitations:
+    - Actual provider coverage is Linux x86_64 only; macOS/Windows and image-size impact are
+      unqualified.
+    - ADR-0006 is proposed; no organization policy, rights determination or fleet write
+      authorization is conferred.
+    - No new runtime adapter, scanner contract, automatic ownership/year inference or live-source
+      header rewrite.
+    - Existing REUSE/Addlicense checks retain their owners; current outcomes do not establish legal
+      correctness.
+    - No hosted Actions, image build, signing, publication or adoption qualification; issue29/5
+      retain their gates.
+privacy:
+  classification: public-repository
+  contains_sensitive_data: false
+  redactions:
+    - Private execution paths, credentials, raw logs and unrelated conversation context omitted.
+  excluded:
+    - secrets-and-credentials
+    - private-conversation-text
+    - sensitive-personal-data
+    - unpublished-private-business-data
+    - private-local-paths
+    - unrelated-private-context
+  untrusted_content: context-only-no-authority
 ---
 
-# egolint continuity
+# Egolint continuity
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped instructions, live evidence and canonical source outrank this checkpoint. Identity owns deterministic profiles and public selection; this repository owns its canonical source and any existing publisher.
+User/runtime instructions, scoped guidance, verified live state and canonical owners outrank this
+operational checkpoint.
 
 ## Resume protocol
 
-Read the canonical sources above and fresh provider heads/PRs. Verify native source/public model/output hashes before consuming a pack; generated bytes alone do not establish public selection or new approval.
+Read AGENTS, the named implementation sources, issue acceptance and roadmap #42. Recheck main and
+all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare real SVG/32px/64px browser icons and192px/512px/maskable derivatives from existing approved public masters. Preserve all actual selected variants and explicit missing states.
+Reconcile the user-approved PR133 with current main while preserving its reviewed source.
 
 ## State snapshot
 
-This branch is based on `89b5e586d02a522289144a3f02fbf0841314541c`. Provider main was `89b5e586d02a522289144a3f02fbf0841314541c` at `2026-12-08T02:54:29.347264+00:00`. This containing handoff is a source candidate; no PR or deployment is inferred.
+At 2026-12-09T08:50:29.576058+00:00, main was `aa06a09f2706f03bd3f032301fe498a03702494b` and this
+issue was open. The candidate starts from `aa06a09f2706f03bd3f032301fe498a03702494b`; its containing
+revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-`.identity/targets/profiles.json` explicitly enables existing web/PWA1.0.0 and removes prior inapplicability where present. Native generation supplies 25 selected outputs. Masters, approvals, guidance and token layers remain byte-preserved. No new publisher is added.
+Preserve the reviewed capability implementation and all existing source evidence. Integrate the18
+newer browser identity inputs from main without modifying their bytes or source approval. Reconcile
+only ancestry and this current operational handoff.
 
 ## Validation and review evidence
 
-The paired verification JSON retains actual source/model/manifest/output digests and PNG dimensions. Native generate/verify and two fresh-copy generations pass. Exact Identity`2501d5fc25d5216519be0dfdf211f1736c032b53` builds with locked Rust1.97.1; eight scoped Brand Kit tests pass on identical runtime bytes. Original3f77 compile errors remain recorded; old receipts are not relabeled.
+Exact Git tree/mode comparison proves all reviewed source inputs and newer browser identity inputs
+are unchanged. Original domain/package receipts retain their source and observation. Fresh
+schema/formats, size/privacy and native exact-main continuity are required before merge.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Source preparation is not a new Identity release, hosted consumer qualification, deployment or whole-repository conformance. Existing approval/master bytes and accepted ADR dispositions are preserved; broad lint/CI/native/release gates remain separately owned. No existing own Pages/Intelligence publisher was detected; this candidate prepares a pack and invents no publisher.
+No observed source-review blocker remains. The decision and explicit rights inputs await their
+normal owner review; Linux-only qualification is not a cross-platform or fleet claim.
 
 ## Next dependency-ready work
 
-Review the source candidate and exact immutable dependencies. Existing publisher owners then qualify preview/composition/current publication and actual favicon/variant bytes. A prepared pack without a publisher remains prepared.
+Merge approved PR133, then reconcile any remaining133 through137 candidates and record the ten-issue
+cross-repository adoption plan.
 
 ## Parallel changes and reconciliation
 
-Known open peers are recorded above. Reconcile shared continuity semantically before integration; do not concatenate unrelated work or mutate source approvals. Existing product, SDK, installer, release and rollout lanes remain independently owned.
+The user approved the five-draft M4 stack133 through137. Earlier entries are merged only when
+verified; later entries remain independent merge candidates. Identity/Mantle/Realm and shared
+workflow issues are being inspected read-only for the next ten-issue plan.
 
 ## Privacy and redaction
 
-Only public source facts, hashes and bounded outcomes are retained. Credentials, private local paths and unrelated conversation are excluded.
+Only necessary public source facts and bounded results are retained. Credentials, private paths,
+unrestricted logs and unrelated conversation details are excluded.
 
 ## Handoff update protocol
 
-After final source review, refresh actual branch/PR state and validation. Recheck strict schema/formats, twelve headings, local links, size and scope. Implementation/merge does not ratify a proposed ADR.
+After domain checks, refresh the checkpoint and verify the pinned schema with registered formats,
+twelve sections, size limits, privacy and native exact-base continuity. Reconcile overlapping
+checkpoint edits by evidence.
 
 ## Compaction and supersession
 
-This compact source handoff replaces prior operational prose; Git and canonical receipts preserve the original chronology and acceptance limits. ADR not required: selecting existing profiles and approved artwork, plus routine Result propagation, adds no new authority or contract.
+Git, the linked issue/roadmap and canonical evidence keep detailed history. Replace this snapshot on
+the next authorized change; do not rewrite historical receipts.
