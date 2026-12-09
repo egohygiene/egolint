@@ -9,8 +9,8 @@
   "release": {
     "version": "1.0.0",
     "profileVersion": "1.0.0",
-    "sourceDigest": "bd7e2a4d52d0f54dfd46a93ad32b74c90c61dfa0fe4f9f13e757c9582ad3b280",
-    "immutableId": "sha256:bd7e2a4d52d0f54dfd46a93ad32b74c90c61dfa0fe4f9f13e757c9582ad3b280",
+    "sourceDigest": "dfc4abfed4c0db7604c3db2b3f15f2e281dac472501d38c2dce1996bd166f87f",
+    "immutableId": "sha256:dfc4abfed4c0db7604c3db2b3f15f2e281dac472501d38c2dce1996bd166f87f",
     "status": "generated"
   },
   "tokens": [
@@ -180,12 +180,12 @@
   "assets": [
     {
       "id": "mark",
-      "label": "Mark",
+      "label": "EgoLint inspection mark",
       "mediaType": "image/svg+xml",
       "sha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
       "altText": "Three source lines pass through a circular inspection lens containing a check.",
       "dimensions": "64 × 64 SVG viewBox units",
-      "intendedUse": "Primary scalable brand mark for approved product surfaces.",
+      "intendedUse": "Use only the approved source or verified generated projections.",
       "safeZone": null,
       "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" role=\"img\" aria-labelledby=\"title desc\">\n  <title id=\"title\">EgoLint inspection mark</title>\n  <desc id=\"desc\">Three source lines pass through a circular inspection lens containing a check.</desc>\n  <defs>\n    <linearGradient id=\"egolint-accent\" x1=\"12\" x2=\"54\" y1=\"12\" y2=\"52\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0\" stop-color=\"#8b5cf6\"/>\n      <stop offset=\"0.5\" stop-color=\"#2dd4bf\"/>\n      <stop offset=\"1\" stop-color=\"#a3e635\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"64\" height=\"64\" rx=\"14\" fill=\"#020617\"/>\n  <path d=\"M11 18h21M11 30h12M11 42h21\" fill=\"none\" stroke=\"#8b5cf6\" stroke-linecap=\"round\" stroke-width=\"4\"/>\n  <circle cx=\"35\" cy=\"29\" r=\"15\" fill=\"#020617\" stroke=\"url(#egolint-accent)\" stroke-width=\"4\"/>\n  <path d=\"m28 29 5 5 9-11M46 40l8 8\" fill=\"none\" stroke=\"url(#egolint-accent)\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"4\"/>\n</svg>\n",
       "availability": "generated-download",
@@ -201,7 +201,16 @@
         "source": "https://github.com/egohygiene/egolint/issues/34",
         "capturedAt": "2026-09-01T17:40:00Z"
       },
-      "approval": "approve-egolint-mark"
+      "approval": "approve-egolint-mark",
+      "usage": {
+        "safeZone": "Keep one quarter of the mark width clear on every side.",
+        "minimumSize": "16 CSS pixels.",
+        "restrictions": [
+          "Do not stretch, rotate, detach the lens, or recolor outside approved tokens."
+        ]
+      },
+      "kind": "mark",
+      "notes": "Use only the approved source or verified generated projections."
     }
   ],
   "guidance": {
@@ -641,6 +650,88 @@
       "path": "packages/guidance/README.md",
       "mediaType": "text/markdown",
       "intendedUse": "Human-readable projection of canonical guidance."
+    }
+  ],
+  "downloads": [
+    {
+      "id": "core-mark-svg",
+      "label": "Core Mark Svg",
+      "path": "brand/mark.svg",
+      "mediaType": "image/svg+xml",
+      "profile": "core",
+      "sourceAssetId": "mark",
+      "sourceSha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
+      "dimensions": "64 × 64 SVG viewBox units"
+    },
+    {
+      "id": "github-social-preview",
+      "label": "Github Social Preview",
+      "path": "github/social-preview.png",
+      "mediaType": "image/png",
+      "profile": "github",
+      "sourceAssetId": "mark",
+      "sourceSha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
+      "dimensions": "1280 × 640 pixels"
+    },
+    {
+      "id": "pwa-icon-192",
+      "label": "Pwa Icon 192",
+      "path": "pwa/icon-192.png",
+      "mediaType": "image/png",
+      "profile": "pwa",
+      "sourceAssetId": "mark",
+      "sourceSha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
+      "dimensions": "192 × 192 pixels"
+    },
+    {
+      "id": "pwa-icon-512",
+      "label": "Pwa Icon 512",
+      "path": "pwa/icon-512.png",
+      "mediaType": "image/png",
+      "profile": "pwa",
+      "sourceAssetId": "mark",
+      "sourceSha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
+      "dimensions": "512 × 512 pixels"
+    },
+    {
+      "id": "pwa-maskable-512",
+      "label": "Pwa Maskable 512",
+      "path": "pwa/icon-maskable-512.png",
+      "mediaType": "image/png",
+      "profile": "pwa",
+      "sourceAssetId": "mark",
+      "sourceSha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
+      "dimensions": "512 × 512 pixels"
+    },
+    {
+      "id": "web-favicon-32",
+      "label": "Web Favicon 32",
+      "path": "web/favicon-32.png",
+      "mediaType": "image/png",
+      "profile": "web",
+      "sourceAssetId": "mark",
+      "sourceSha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
+      "dimensions": "32 × 32 pixels"
+    },
+    {
+      "id": "web-favicon-64",
+      "label": "Web Favicon 64",
+      "path": "web/favicon-64.png",
+      "mediaType": "image/png",
+      "profile": "web",
+      "sourceAssetId": "mark",
+      "sourceSha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
+      "dimensions": "64 × 64 pixels"
+    },
+    {
+      "id": "web-favicon-svg",
+      "label": "Web Favicon Svg",
+      "path": "web/favicon.svg",
+      "mediaType": "image/svg+xml",
+      "profile": "web",
+      "sourceAssetId": "mark",
+      "sourceSha256": "0abf8e88c9570eee83912c4de9fd7b035167869217aa93b46a76dd048b7e9e0b",
+      "dimensions": "64 × 64 SVG viewBox units"
     }
   ]
 }
