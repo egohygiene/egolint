@@ -56,7 +56,7 @@ jobs:
         with:
           repository: egohygiene/egolint
           # Reviewed source-trial pin, not a claimed published release.
-          ref: 266aac27620fc87f64c10cd83fc1af997e70bdc9
+          ref: f26e5a17e0114792d342db2817b004b4d61d15e9
           path: _egolint
           persist-credentials: false
 

@@ -17,7 +17,8 @@
       "enforcement_modes": ["manual", "observe", "ratchet", "enforce"],
       "configuration_input": "config",
       "invocation_source": "recognized_github_event_name",
-      "manual_example": "integrations/github/manual.example.yml"
+      "manual_example": "integrations/github/manual.example.yml",
+      "reusable_workflow_example": "integrations/github/relay.example.yml"
     },
     "megalinter_adapter": {
       "contract": "integrations/megalinter/adapter.json",
@@ -70,11 +71,13 @@
     "docs/formatter-ownership.md",
     "docs/local-engine.md",
     "docs/quickstart.md",
+    "docs/shared-workflow.md",
     "integrations/README.md",
     "integrations/contract.json",
     "integrations/github/action.example.yml",
     "integrations/github/egolint-problem-matcher.json",
     "integrations/github/manual.example.yml",
+    "integrations/github/relay.example.yml",
     "integrations/megalinter/adapter.json",
     "integrations/pre-commit.example.yaml",
     "integrations/vscode/extensions.json",

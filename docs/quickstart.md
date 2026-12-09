@@ -9,7 +9,7 @@ linters run only in the explicit engine route below. This is a source-pinned alp
 From the root of the repository you want to check, with Git and Rust 1.85+ installed:
 
 ```sh
-trial_revision="266aac27620fc87f64c10cd83fc1af997e70bdc9"
+trial_revision="f26e5a17e0114792d342db2817b004b4d61d15e9"
 trial_prefix="${XDG_DATA_HOME:-$HOME/.local/share}/egolint/$trial_revision"
 consumer_repo="$(git rev-parse --show-toplevel)"
 
@@ -33,6 +33,10 @@ Native checks run against the selected whole workspace. Broader profiles can sel
 providers; see [Cargo Machete setup](cargo-machete.md). Start with `fast` and inspect its output.
 
 ## Manually triggered GitHub Action
+
+For the thin shared Relay caller with explicit adoption controls, use the
+[shared workflow guide](shared-workflow.md). The direct example below additionally offers the opt-in
+source-built engine route.
 
 Copy [manual.example.yml](../integrations/github/manual.example.yml) into your repository as
 `.github/workflows/egolint.yml` and merge that workflow onto the default branch. Then select
