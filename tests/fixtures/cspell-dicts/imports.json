@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "dictionaryDefinitions": [
+    {"name": "plain-cover", "path": "./cover.txt"},
+    {"name": "hunspell", "path": "./hunspell.dic"},
+    {"name": "gzip-cover", "path": "./cover.txt.gz"}
+  ]
+}

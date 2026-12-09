@@ -279,7 +279,7 @@
       "origin": "proving-ground-adaptation",
       "owner": "egolint",
       "path": ".config/lint/javascript/eslint.config.mjs",
-      "sha256": "5f9a5774ccf7d4b928be8dff4f4b9339f93fbd9a2ccfcfabe97dc09b9966cfeb",
+      "sha256": "deeffc15d9c28183fa36b5e2da3468810e861cac1f7327782821fd36cedcbe48",
       "source_paths": [
         ".config/lint/javascript/eslint.config.mjs"
       ]
@@ -1449,6 +1449,13 @@
       "owner": "egolint",
       "path": ".config/toolchain/complementary-tools.json",
       "sha256": "5e32a56c90c6567d84b9d30a6e33a368a36bf3bc38487c5d00100319713bd1c7",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/toolchain/cspell-dicts.v1.json",
+      "sha256": "09090d8687e12ff3963bf97276eb71f466bed51ec75bf881a89365d64f8e5ad6",
       "source_paths": []
     },
     {

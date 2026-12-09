@@ -1,0 +1,12 @@
+{
+  // Retained project comment; audit must not report unrelated config fields.
+  "version": "0.2",
+  "loadDefaultConfiguration": false,
+  "caseSensitive": true,
+  "allowCompoundWords": true,
+  "import": ["./imports.json", "./more.yaml"],
+  "dictionaryDefinitions": [{"name": "custom", "path": "./custom.txt", "addWords": true}],
+  "dictionaries": ["custom", "plain-cover", "hunspell", "trie-cover", "gzip-cover"],
+  "words": ["configdomain"],
+  "unrelatedSecret": "DO_NOT_REPORT_THIS_CONFIGURATION_VALUE"
+}

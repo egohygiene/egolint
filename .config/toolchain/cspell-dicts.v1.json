@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "owner": "egohygiene/egolint",
+  "engine": "cspell",
+  "version": "10.0.1",
+  "configuration_api": "cspell-lib loadConfig/searchForConfig in untrusted mode; usePnP=false",
+  "membership_api": "cspell-lib traceWordsAsync; exact original-word rows only",
+  "scopes": ["active", "installed", "upstream"],
+  "formats": ["table", "json", "csv", "tsv", "markdown", "words"],
+  "registry": "https://registry.npmjs.org",
+  "limits": {
+    "file_bytes": 33554432,
+    "entries": 20000,
+    "packages": 128,
+    "archive_bytes": 33554432,
+    "snapshot_bytes": 268435456
+  }
+}

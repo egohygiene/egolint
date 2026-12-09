@@ -7,18 +7,18 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-09T08:50:29Z"
+  updated_at: "2026-12-09T08:52:15Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Reconcile the user-approved PR133 with current main while preserving its reviewed source.
+  purpose: Reconcile the user-approved PR134 with current main while preserving its reviewed source.
   includes:
-    - Proposed ADR-0006 and supported REUSE-native checks, explicit-rights previews, exclusions and
-      recovery.
-    - Pinned provider evaluation and authored fixture qualification without a new runtime or live
-      header rewrite.
+    - Pinned CSpell audit/list/sync/clean/doctor with native exact-word evidence and explicit cache
+      scopes.
+    - Conservative preview/confirmed cleanup, XDG backup transactions and configuration/input
+      integrity guards.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -31,35 +31,36 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - DECISIONS.md
-    - docs/header-workflows.md
-    - scripts/qualify_header_workflows.py
-    - evidence/header-workflows/providers.v1.json
-    - evidence/header-workflows/qualification.v1.json
-    - tests/fixtures/header-workflows/cases.json
+    - scripts/cspell-dicts.mjs
+    - scripts/cspell-dicts/core.mjs
+    - scripts/cspell-dicts/cleanup.mjs
+    - scripts/cspell-dicts/upstream.mjs
+    - docs/cspell-dicts.md
+    - .config/toolchain/cspell-dicts.v1.json
+    - tests/cspell-dicts.test.mjs
+    - package.json
     - docs/identity/browser-pack.md
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/47
+    - https://github.com/egohygiene/egolint/issues/72
 work:
   objective:
-    Reconcile the user-approved PR133 with current main while preserving its reviewed source.
+    Reconcile the user-approved PR134 with current main while preserving its reviewed source.
   success_conditions:
-    - Compare Copywrite against existing REUSE/Addlicense and alternatives before adding another
-      writer.
-    - Keep holder/year/license declarations explicit; preserve imported notices and sidecar
-      ownership.
-    - Prove read-only checks, reviewed previews, unusual paths, historical owners and byte/mode
-      recovery.
-    - Leave the proposed decision for review and preserve platform/rights/publication boundaries.
+    - Use native CSpell semantics while refusing remote/scripted/PnP/virtual configuration
+      execution.
+    - Keep active/installed/cached-upstream scopes distinct and audit offline.
+    - Require preview and explicit consent for atomic cleanup with verified backups and stale-input
+      refusal.
+    - Preserve ambiguous syntax/comments and prove actual module/archive behavior.
   active_issue:
     provider: github
-    id: egohygiene/egolint#47
-    url: https://github.com/egohygiene/egolint/issues/47
+    id: egohygiene/egolint#72
+    url: https://github.com/egohygiene/egolint/issues/72
   next:
     kind: action
     id: merge-approved-m4-stack-and-audit-adoption
     description:
-      Merge approved PR133, then reconcile any remaining133 through137 candidates and record the
+      Merge approved PR134, then reconcile any remaining133 through137 candidates and record the
       ten-issue cross-repository adoption plan.
     readiness: ready
     references:
@@ -68,31 +69,28 @@ work:
     depends_on: []
 state:
   base:
-    revision: aa06a09f2706f03bd3f032301fe498a03702494b
+    revision: 27c5a5d9b3e15ae5e32d05617f08317261c8e103
     ref: refs/heads/main
-    verified_at: "2026-12-09T08:50:29.576058+00:00"
+    verified_at: "2026-12-09T08:52:15.770702+00:00"
   candidate:
-    branch: codex/m4-47-review-dec7
+    branch: codex/m4-72-review-dec7
     revision: null
     pull_request:
       provider: github
-      id: egohygiene/egolint#133
-      url: https://github.com/egohygiene/egolint/pull/133
+      id: egohygiene/egolint#134
+      url: https://github.com/egohygiene/egolint/pull/134
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-09T08:50:29.576058+00:00"
-    default_branch_revision: aa06a09f2706f03bd3f032301fe498a03702494b
+    observed_at: "2026-12-09T08:52:15.770702+00:00"
+    default_branch_revision: 27c5a5d9b3e15ae5e32d05617f08317261c8e103
     issue_state: open
     pull_request_state: draft
     notes:
-      Verified mainaa06a09f2706f03bd3f032301fe498a03702494b and PR133 open
-      atdc71655bc8e1f96cfb32b2f6b340612458c46072 before this reconciliation. User authorized ordered
+      Verified main27c5a5d9b3e15ae5e32d05617f08317261c8e103 and PR134 open
+      at9f5a60faa0b23677c31590cccdaaea4c394c62f6 before this reconciliation. User authorized ordered
       merges133 through137. Current main browser-pack138 is retained unchanged.
   parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#134
-      url: https://github.com/egohygiene/egolint/pull/134
     - provider: github
       id: egohygiene/egolint#135
       url: https://github.com/egohygiene/egolint/pull/135
@@ -104,51 +102,53 @@ state:
       url: https://github.com/egohygiene/egolint/pull/137
 review:
   status: partial
-  reviewed_at: "2026-12-09T08:50:29Z"
+  reviewed_at: "2026-12-09T08:52:15Z"
   reviewed_by: Codex
   evidence:
     - command:
-        Pinned REUSE6.2.0/Copywrite0.25.3 qualifier:22 actual controls and fresh receipt replay
+        Root actual CSpell/ESLint suite21 controls; original135 JS adapter/package and4
+        commit-policy controls
       outcome: passed
       notes:
-        Read-only/positive lint, explicit/idempotent annotation, multiowner/history,
-        sidecars/exclusions, unusual paths and preview/rollback pass. Fixture modes are regenerated
-        after executable-mode correction; no maintained consumer is written.
-      observed_at: "2026-12-07T10:49:02Z"
+        Native data/import/format/CI controls and ESM/CommonJS parsing pass. Independent
+        alias/mutual-coverage, folded-YAML, stale-input/cache and no-execution probes found fixes
+        and now pass.
+      observed_at: "2026-12-07T11:05:01Z"
     - command:
-        Configured Ruff/Prettier/canonical ownership checks; native fast self inspection; historical
-        ADR semantic comparison
+        Owner clean371-file source archive,19 owned asset identities, frozen offline Node install
+        and21 extracted controls
       outcome: passed
       notes:
-        Native exit0 with seven advisory release checks. Qualifier and shebang fixture use
-        tracked755. Two pre-existing historical paragraphs are canonically rewrapped; ADR
-        text/IDs/dispositions stay unchanged.
-      observed_at: "2026-12-07T10:49:02Z"
+        Qualified source183fbbf plus9998261 remains unchanged in the integration. Entry mode755 and
+        source closure verified. Source archive
+        SHA340c04594947c54ca76868f288d4cce43e70c9cc4ffda10f67951d1516cdcba8.
+      observed_at: "2026-12-07T11:05:01Z"
     - command:
-        Pinned handoff schema/formats and exact-main native continuity using qualified12a57c6e
+        Canonical formatting, native fast self inspection, regenerated corpus and pinned
+        exact-parent continuity
       outcome: passed
       notes:
-        Twelve sections, size/privacy budgets, source links and current proposed-owner advisories
-        verified before draft publication.
-      observed_at: "2026-12-07T10:49:02Z"
+        Native exit0 and seven advisory release checks; corpus178 assets/172 classifications. Twelve
+        handoff sections and size/privacy/schema budgets verified before publication.
+      observed_at: "2026-12-07T11:05:01Z"
     - command:
         Fresh exact-source tree comparison, formatting/schema and native exact-main continuity
       outcome: passed
-      observed_at: "2026-12-09T08:50:29.576058+00:00"
+      observed_at: "2026-12-09T08:52:15.770702+00:00"
       notes:
         All non-continuity tree entries equal the reviewed candidate plus18 unchanged browser
         identity inputs from mainaa06a09. Prior test clocks/source attribution are retained.
   environment_limitations:
-    - Actual provider coverage is Linux x86_64 only; macOS/Windows and image-size impact are
-      unqualified.
-    - ADR-0006 is proposed; no organization policy, rights determination or fleet write
-      authorization is conferred.
-    - No new runtime adapter, scanner contract, automatic ownership/year inference or live-source
-      header rewrite.
-    - Existing REUSE/Addlicense checks retain their owners; current outcomes do not establish legal
-      correctness.
-    - No hosted Actions, image build, signing, publication or adoption qualification; issue29/5
-      retain their gates.
+    - No live upstream registry sync or hosted Actions/image qualification was performed; sync
+      networking is explicit and separately tested.
+    - Recognition by a dictionary is not domain-language correctness; raw Hunspell affix expansion
+      follows the pinned native limitation.
+    - Flagged/ambiguous/multiline and compressed custom dictionary targets remain read-only for
+      cleanup.
+    - Only authored disposable sources are mutated by qualification; no maintained repository
+      dictionary was cleaned.
+    - Continuity owner inputs remain draft/proposed and observe-only; release/qualification gates
+      remain separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -178,12 +178,12 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Reconcile the user-approved PR133 with current main while preserving its reviewed source.
+Reconcile the user-approved PR134 with current main while preserving its reviewed source.
 
 ## State snapshot
 
-At 2026-12-09T08:50:29.576058+00:00, main was `aa06a09f2706f03bd3f032301fe498a03702494b` and this
-issue was open. The candidate starts from `aa06a09f2706f03bd3f032301fe498a03702494b`; its containing
+At 2026-12-09T08:52:15.770702+00:00, main was `27c5a5d9b3e15ae5e32d05617f08317261c8e103` and this
+issue was open. The candidate starts from `27c5a5d9b3e15ae5e32d05617f08317261c8e103`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
@@ -200,12 +200,12 @@ schema/formats, size/privacy and native exact-main continuity are required befor
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed source-review blocker remains. The decision and explicit rights inputs await their
-normal owner review; Linux-only qualification is not a cross-platform or fleet claim.
+No observed CSpell source-review blocker remains. Live sync and broader platforms are not inferred
+from controlled fixtures; ambiguous syntax remains explicit/manual.
 
 ## Next dependency-ready work
 
-Merge approved PR133, then reconcile any remaining133 through137 candidates and record the ten-issue
+Merge approved PR134, then reconcile any remaining133 through137 candidates and record the ten-issue
 cross-repository adoption plan.
 
 ## Parallel changes and reconciliation
