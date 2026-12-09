@@ -1,0 +1,117 @@
+---
+name: EgoLint manual trial
+
+on:
+  workflow_dispatch:
+    inputs:
+      execution:
+        description: Native checks, or build and run the full engine from source.
+        type: choice
+        options:
+          - native
+          - engine
+        default: native
+      profile:
+        description: Broader profiles can need explicit host providers and cached data.
+        type: choice
+        options:
+          - fast
+          - holistic
+          - security
+          - dependency-debt
+        default: fast
+      retain_reports:
+        description: Explicitly retain canonical JSON/SARIF for repository readers.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TRIAL_EXECUTION: ${{ inputs.execution }}
+      TRIAL_PROFILE: ${{ inputs.profile }}
+      TRIAL_IMAGE: egolint-full:manual-trial
+    steps:
+      - name: Validate trial selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${TRIAL_EXECUTION}" in native|engine) ;; *) exit 2 ;; esac
+          case "${TRIAL_PROFILE}" in fast|holistic|security|dependency-debt) ;; *) exit 2 ;; esac
+
+      - name: Check out the consumer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: consumer
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the reviewed EgoLint source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: egohygiene/egolint
+          # Reviewed source-trial pin, not a claimed published release.
+          ref: 266aac27620fc87f64c10cd83fc1af997e70bdc9
+          path: _egolint
+          persist-credentials: false
+
+      - name: Provision the pinned Rust analyzer for broader profiles
+        if: inputs.profile == 'holistic' || inputs.profile == 'dependency-debt'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 _egolint/scripts/install_cargo_machete.py --prefix "${RUNNER_TEMP}/egolint-host-tools"
+          printf '%s\n' "${RUNNER_TEMP}/egolint-host-tools" >> "${GITHUB_PATH}"
+
+      - name: Inspect the source-engine build plan
+        if: inputs.execution == 'engine'
+        run: python3 _egolint/scripts/build_trial_image.py --tag "${TRIAL_IMAGE}"
+
+      - name: Explicitly build the source engine
+        if: inputs.execution == 'engine'
+        run: python3 _egolint/scripts/build_trial_image.py --build --tag "${TRIAL_IMAGE}"
+
+      - name: Run native checks without Docker
+        id: native
+        if: inputs.execution == 'native'
+        uses: ./_egolint
+        with:
+          command: validate
+          workspace: consumer
+          profile: ${{ inputs.profile }}
+          changed-only: "false"
+
+      - name: Run the source-built engine
+        id: engine
+        if: inputs.execution == 'engine'
+        uses: ./_egolint
+        with:
+          command: lint
+          workspace: consumer
+          profile: ${{ inputs.profile }}
+          image: ${{ env.TRIAL_IMAGE }}
+          allow-unpinned-image: "true"
+          pull-policy: never
+          network: none
+          changed-only: "false"
+
+      - name: Retain explicitly selected canonical reports
+        if: >-
+          always() && inputs.retain_reports && (steps.native.outputs.exit-code == '0' ||
+          steps.native.outputs.exit-code == '1' ||
+           steps.native.outputs.exit-code == '3' || steps.engine.outputs.exit-code == '0' ||
+           steps.engine.outputs.exit-code == '1' || steps.engine.outputs.exit-code == '3')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: egolint-trial-${{ github.run_id }}
+          path: |
+            consumer/.reports/egolint/run.json
+            consumer/.reports/egolint/egolint.sarif
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 3

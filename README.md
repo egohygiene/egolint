@@ -78,6 +78,12 @@ repository-presentation validation also write focused privacy-safe JSON reports 
 and remediation without copying continuity prose. Dependency-debt runs write compact JSON and
 Markdown debt summaries; raw MegaLinter reports remain private adapter artifacts.
 
+## Try it in your repository
+
+Follow the [local and manually triggered Action quickstart](docs/quickstart.md). The first native
+check needs no Docker or published image. A separate explicit source-engine trial runs MegaLinter.
+Both produce canonical reports without changing consumer source.
+
 ## Try it from source
 
 Rust 1.85 or newer is required.
