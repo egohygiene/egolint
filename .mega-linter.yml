@@ -56,6 +56,10 @@ DISABLE_LINTERS:
   - REPOSITORY_KINGFISHER
   - REPOSITORY_GIT_DIFF
   - REPOSITORY_SEMGREP
+  # Betterleaks owns offline token detection. These overlapping providers need
+  # an explicit file-context or separately authorized verification use case.
+  - REPOSITORY_SECRETLINT
+  - REPOSITORY_TRUFFLEHOG
   - SPELL_CODESPELL
   - TYPESCRIPT_STANDARD
   - JAVASCRIPT_STANDARD
@@ -919,8 +923,9 @@ REPOSITORY_TRUFFLEHOG_RULES_PATH: .config/security/trufflehog
 REPOSITORY_TRUFFLEHOG_CONFIG_FILE: .trufflehog.yml
 
 REPOSITORY_TRUFFLEHOG_ARGUMENTS: >-
-  --exclude-paths=.config/security/trufflehog/.trufflehogignore --fail-on-scan-errors --no-color
-  --force-skip-binaries --archive-max-depth=1 --archive-max-size=100MB --archive-timeout=30s
+  --no-verification --no-update --exclude-paths=.config/security/trufflehog/.trufflehogignore
+  --fail-on-scan-errors --no-color --force-skip-binaries --archive-max-depth=1
+  --archive-max-size=100MB --archive-timeout=30s
 
 # ==============================================================================
 # Software Bill of Materials generation
@@ -1157,13 +1162,17 @@ SNAKEMAKE_SNAKEFMT_CONFIG_FILE: .snakefmt.toml
 # https://github.com/betterleaks/betterleaks
 # https://megalinter.io/latest/descriptors/repository_betterleaks/
 #
-# Betterleaks is MegaLinter v10's supported Gitleaks successor and consumes the
-# existing Gitleaks policy and ignore files without migration.
-REPOSITORY_BETTERLEAKS_RULES_PATH: .config/security/gitleaks
-REPOSITORY_BETTERLEAKS_CONFIG_FILE: .gitleaks.toml
+# Own the complete immutable rules snapshot and discard raw values/commit
+# metadata before MegaLinter can retain provider reports or verbose logs.
+REPOSITORY_BETTERLEAKS_RULES_PATH: .config/security/betterleaks
+REPOSITORY_BETTERLEAKS_CONFIG_FILE: .betterleaks.toml
+REPOSITORY_BETTERLEAKS_CLI_EXECUTABLE:
+  - python3
+  - .config/security/betterleaks/adapter.py
+REPOSITORY_BETTERLEAKS_FORWARD_EXCLUDED_DIRECTORIES: false
 
 REPOSITORY_BETTERLEAKS_ARGUMENTS: >-
-  --redact
+  --redact=100 --validation=false --no-banner --timeout=30
 
 # ==============================================================================
 # SQL static analysis and formatting

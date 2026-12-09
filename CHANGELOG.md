@@ -7,6 +7,8 @@ use Semantic Versioning once its public contracts stabilize.
 
 ### Added
 
+- Immutable Betterleaks rules and a bounded private-output adapter, explicit offline secret-scanner
+  ownership, Gitleaks migration guidance, and actual synthetic comparison/redaction controls.
 - Pinned Cargo Machete host execution for Cargo projects in holistic and dependency-debt runs,
   advisory dependency-usage findings, exact reviewed exceptions, focused JSON/SARIF evidence, and
   explicit checksum-verified local/CI provisioning.

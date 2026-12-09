@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T11:35:43.674324+00:00",
+  "source_head": "db9d432b96f1dd7683839589c899c02851ed1eb8",
+  "scope": "Copied directory scans of tracked repository source. Initial failed source and corrected dirty candidate are separate observations; no original-repository/history secret-absence claim.",
+  "failed_probe": {
+    "source_head": "db9d432b96f1dd7683839589c899c02851ed1eb8",
+    "tracked_files": 1014,
+    "input_bytes": 8797904,
+    "adapter_content_sha256": "554e6421c129ca2d56db6c562c39244a5718976c45e11ae2d8ad78fccafc07e7",
+    "exit_code": 1,
+    "finding_count": 25,
+    "known_public_source_count": 2,
+    "triage": {
+      "baseline": {
+        "findings": 24,
+        "field": "hashed_secret",
+        "recorded_values_are_40_character_hex_digests": true,
+        "baseline_record_count": 25,
+        "classification": "Stored detect-secrets SHA-1 fingerprint fields; no underlying values inspected or emitted."
+      },
+      "diagram_inventory": {
+        "findings": 1,
+        "line8_field": "api.d.ts",
+        "digest_fields": [
+          {
+            "field": "packages.@chevrotain/types.files.api.d.ts",
+            "hex_length": 64
+          }
+        ],
+        "classification": "Recorded package-file SHA-256 digest, not a validation result."
+      }
+    },
+    "proof_content_sha256": "87beba01995054b19e8cb0a9ee8cae6657474734d3aa96d74c58e7b5080f702c"
+  },
+  "corrected_probe": {
+    "tracked_file_count": 1014,
+    "prospective_owned_files": ["tests/test_betterleaks_digest_sources.py"],
+    "scanned_file_count": 1015,
+    "input_bytes": 8809982,
+    "adapter_sha256": "b7dc7f8ace719d0ccff35209e97b6d9572abc0b45e9fa9cb666e995d948717cb",
+    "provider_sha256": "9cf0e0e2e1d77a47771a4790dc5c3627dca6276b3d108290ac3062617594d6b0",
+    "adapter_exit_code": 0,
+    "duration_ms": 800,
+    "finding_count": 0,
+    "known_public_source_count": 27,
+    "copied_source_identity_unchanged": true,
+    "root_source_identity_unchanged": true,
+    "root_concurrent_drift_paths": [],
+    "dirty_file_hashes": [
+      {
+        "path": ".config/security/betterleaks/adapter.py",
+        "content_sha256": "b7dc7f8ace719d0ccff35209e97b6d9572abc0b45e9fa9cb666e995d948717cb",
+        "mode": "0700",
+        "index_mode": "100755",
+        "head_blob": "f874a58a3ae95c7801cd710fca3b69656e89f021",
+        "raw_byte_delta_from_head": true,
+        "executable_delta_from_head": false
+      },
+      {
+        "path": ".config/security/betterleaks/provider.v1.json",
+        "content_sha256": "41f752c94760972cb76a913f2f804c069be9ca4205e56bfc0e61b242d2384ce8",
+        "mode": "0600",
+        "index_mode": "100644",
+        "head_blob": "fa1fc167794a395fd00d348b8b645dbcdcfd1ef8",
+        "raw_byte_delta_from_head": true,
+        "executable_delta_from_head": false
+      },
+      {
+        "path": "Cargo.toml",
+        "content_sha256": "f3c21c758fb00bd4854b280cf3023d082407af16805beff8c88e0e85cb683c7d",
+        "mode": "0600",
+        "index_mode": "100644",
+        "head_blob": "d972603be05139849f3d30b895cb7037bcb46c6a",
+        "raw_byte_delta_from_head": true,
+        "executable_delta_from_head": false
+      },
+      {
+        "path": "docs/proposals/ADR-0007-betterleaks.md",
+        "content_sha256": "b6c34efd5c10325ffeadf2228751558cb2dde5828a9632cf65ea74e52b8dd8b9",
+        "mode": "0600",
+        "index_mode": "100644",
+        "head_blob": "bbe1f2d01376959304ce8f34bbc9387c035bd9b3",
+        "raw_byte_delta_from_head": true,
+        "executable_delta_from_head": false
+      },
+      {
+        "path": "docs/secret-scanning.md",
+        "content_sha256": "6ff2754140c861b9d960854e01f1322db986d04496d27036fbc09535545bc799",
+        "mode": "0600",
+        "index_mode": "100644",
+        "head_blob": "5b41e534c19eea3bbf64bb6d122c4f7c2a17c28d",
+        "raw_byte_delta_from_head": true,
+        "executable_delta_from_head": false
+      },
+      {
+        "path": "tests/test_betterleaks_digest_sources.py",
+        "content_sha256": "fcc410567883104a9c64ee12fa9488b4ff32fbc525cec2a5c6a13e80d48d4e64",
+        "mode": "0600",
+        "index_mode": "prospective-owned",
+        "head_blob": null,
+        "raw_byte_delta_from_head": true,
+        "executable_delta_from_head": false
+      }
+    ],
+    "network_validation": false,
+    "network_boundary": "No remote source backend or validation requested; this host scan does not establish OS network isolation.",
+    "normalized_json_sha256": "44baaeb7463af45915d6a6712e62f04a9e50b6ad5393b25fe426f39d0f2d0027"
+  },
+  "reviewed_source_pairs": [
+    {
+      "path": ".config/security/betterleaks/.betterleaks.toml",
+      "rule_id": "aws-amazon-bedrock-api-key-short-lived",
+      "content_sha256": "aa9d52985ded366d8b98f3b2e7cae7e8d2ed9446abfbbfe80b893f8c35d23ba0"
+    },
+    {
+      "path": ".config/security/betterleaks/upstream.v1.7.3.toml",
+      "rule_id": "aws-amazon-bedrock-api-key-short-lived",
+      "content_sha256": "99afafc72ab1e644c0ba7c667a5e8fdc1261ca5723f810fcde2615c8c946ee2f"
+    },
+    {
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key",
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad"
+    },
+    {
+      "path": "integrations/diagram-validation/provider-inventory.json",
+      "rule_id": "generic-api-key",
+      "content_sha256": "12108f26b67b3f9edc2bf1cd12783568def6106fe61b0a61632fb01e771b809b"
+    }
+  ],
+  "known_public_source_matches": [
+    {
+      "content_sha256": "aa9d52985ded366d8b98f3b2e7cae7e8d2ed9446abfbbfe80b893f8c35d23ba0",
+      "path": ".config/security/betterleaks/.betterleaks.toml",
+      "rule_id": "aws-amazon-bedrock-api-key-short-lived"
+    },
+    {
+      "content_sha256": "99afafc72ab1e644c0ba7c667a5e8fdc1261ca5723f810fcde2615c8c946ee2f",
+      "path": ".config/security/betterleaks/upstream.v1.7.3.toml",
+      "rule_id": "aws-amazon-bedrock-api-key-short-lived"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "c42c01335e96c927dfb54f808c918028dedce44f60833ca6285901bdb9a846ad",
+      "path": ".secrets.baseline",
+      "rule_id": "generic-api-key"
+    },
+    {
+      "content_sha256": "12108f26b67b3f9edc2bf1cd12783568def6106fe61b0a61632fb01e771b809b",
+      "path": "integrations/diagram-validation/provider-inventory.json",
+      "rule_id": "generic-api-key"
+    }
+  ],
+  "validation": {
+    "command": "EGOLINT_TEST_BETTERLEAKS_EXECUTABLE=<pinned-1.7.3> EGOLINT_REQUIRE_BETTERLEAKS=1 python3 -m unittest discover -s tests -p test_betterleaks*.py -v",
+    "passed": 20,
+    "skipped": 0,
+    "new_actual_controls": [
+      "Exact baseline and inventory yield25 explicit known-public observations.",
+      "Changed bytes or relocation for each file preserve findings.",
+      "Restored current source cannot launder changed historical commit blobs.",
+      "A different GitHub detector rule remains reportable despite a private matching generic-rule fixture pin."
+    ],
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "independent_review": {
+      "actual_provider_cases_passed": 14,
+      "adapter_sha256": "b7dc7f8ace719d0ccff35209e97b6d9572abc0b45e9fa9cb666e995d948717cb",
+      "source_stable": true,
+      "receipt_content_sha256": "8d289e79644e68607ad5fbb699ab5a0296dfea8d1f4a704d51916e9b0604906f",
+      "coverage": [
+        "Exact baseline/inventory recognized only24/1 existing public digest observations.",
+        "Modified, relocated, historical-mutated/restored-current, symlink and mid-scan identity changes retain findings.",
+        "Another detector rule remains a finding under a qualification-only private policy.",
+        "All29 immutable diagram artifacts unchanged."
+      ],
+      "blocking_findings": 0
+    }
+  },
+  "limits": [
+    "The original db9 scan failed with25 findings; it is not relabeled clean.",
+    "The corrected probe includes all1014 tracked files and the new owned test, but excludes this receipt authored afterward. Root independently rescans final committed source including new artifacts.",
+    "All29 immutable diagram provider artifacts are unchanged.",
+    "No full image, hosted CI, credential validation or broad exception framework was introduced."
+  ]
+}

@@ -78,9 +78,10 @@ class MegaLinterPolicyTests(unittest.TestCase):
         self.assertIn("PYTHON_RUFF_FORMAT", holistic["selected"])
         self.assertIn("ACTION_ZIZMOR", holistic["disabled_by_configuration"])
         self.assertNotIn("REPOSITORY_GITLEAKS", holistic["selected"])
-        self.assertEqual(len(security["selected"]), 6)
+        self.assertEqual(len(security["selected"]), 4)
         self.assertEqual(len(dependency_debt["selected"]), 6)
-        self.assertIn("REPOSITORY_TRUFFLEHOG", security["selected"])
+        self.assertNotIn("REPOSITORY_TRUFFLEHOG", security["selected"])
+        self.assertNotIn("REPOSITORY_SECRETLINT", security["selected"])
         self.assertIn("REPOSITORY_OSV_SCANNER", dependency_debt["selected"])
         self.assertNotIn("PYTHON_RUFF_FORMAT", security["selected"])
 

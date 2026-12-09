@@ -15,17 +15,10 @@
         "PYTHON_BANDIT",
         "REPOSITORY_BETTERLEAKS",
         "REPOSITORY_CHECKOV",
-        "REPOSITORY_SECRETLINT",
-        "REPOSITORY_TRIVY",
-        "REPOSITORY_TRUFFLEHOG"
+        "REPOSITORY_TRIVY"
       ],
       "enforcement": {
-        "blocking": [
-          "PYTHON_BANDIT",
-          "REPOSITORY_BETTERLEAKS",
-          "REPOSITORY_SECRETLINT",
-          "REPOSITORY_TRUFFLEHOG"
-        ],
+        "blocking": ["PYTHON_BANDIT", "REPOSITORY_BETTERLEAKS"],
         "advisory": ["REPOSITORY_CHECKOV", "REPOSITORY_TRIVY"]
       },
       "network_contract": "The default is none. A caller must explicitly enable network access for database refreshes; otherwise evidence must record the reviewed cache age and MUST NOT claim current freshness."
@@ -62,9 +55,10 @@
       "delegated": []
     },
     "secret_detection": {
-      "primary": ["REPOSITORY_BETTERLEAKS", "REPOSITORY_SECRETLINT"],
-      "advisory": ["REPOSITORY_TRUFFLEHOG"],
-      "delegated": []
+      "primary": ["REPOSITORY_BETTERLEAKS"],
+      "advisory": [],
+      "delegated": [],
+      "scope": "Offline working-tree token detection; explicit Git-history scans use the same owner. Detection never establishes credential validity."
     },
     "source_and_iac_security": {
       "primary": ["PYTHON_BANDIT", "REPOSITORY_CHECKOV"],
@@ -76,6 +70,18 @@
       "advisory": ["CARGO_MACHETE"],
       "delegated": [],
       "scope": "Likely unused Rust dependencies; heuristic source analysis, not vulnerability, license or Clippy coverage."
+    },
+    "secret_file_context": {
+      "primary": [],
+      "advisory": ["REPOSITORY_SECRETLINT"],
+      "delegated": [],
+      "scope": "Explicit optional file-context review only; overlapping recommended rules do not create a second default token gate."
+    },
+    "verified_secret_validation": {
+      "primary": [],
+      "advisory": [],
+      "delegated": [],
+      "scope": "Not executed by default. TruffleHog is an optional specialized discovery provider; checked-in arguments forbid verification and updates. Live verification needs a separately authorized workflow."
     }
   },
   "evidence": {

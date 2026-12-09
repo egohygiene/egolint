@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "cases": ["positive", "placeholder", "false-positive", "lockfile", "nested-test", "history"],
+  "generator": "scripts/qualify_secret_scanners.py",
+  "credential_status": "Invented format matches; never validated or associated with an account."
+}

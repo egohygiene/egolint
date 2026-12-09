@@ -7,16 +7,18 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-09T08:55:05Z"
+  updated_at: "2026-12-09T08:56:04Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Reconcile the user-approved PR136 with current main while preserving its reviewed source.
+  purpose: Reconcile the user-approved PR137 with current main while preserving its reviewed source.
   includes:
-    - Pinned official EPUBCheck with bounded offline artifact-only execution and normalized reports.
-    - Registered generated schema, compiled provider inputs, source closure and guides.
+    - Pinned Betterleaks owner adaptation, offline privacy boundary and fail-closed local Git
+      history.
+    - Combined local source validation, exact package source closure and review checkpoints for five
+      M4 drafts.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -29,34 +31,37 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - src/epubcheck.rs
-    - scripts/epubcheck_adapter.py
-    - scripts/install_epubcheck.py
-    - .config/toolchain/epubcheck.v1.json
-    - docs/epubcheck.md
-    - tests/epubcheck_pipeline.rs
-    - Dockerfile
+    - .config/security/betterleaks/adapter.py
+    - .config/security/betterleaks/provider.v1.json
+    - src/megalinter.rs
+    - docs/secret-scanning.md
+    - docs/proposals/ADR-0007-betterleaks.md
+    - evidence/secret-scanners/git-boundary.v1.json
+    - Cargo.toml
+    - docs/work/m4/LOCAL_REVIEW_2026-12-07.md
     - docs/identity/browser-pack.md
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/77
+    - https://github.com/egohygiene/egolint/issues/52
 work:
   objective:
-    Reconcile the user-approved PR136 with current main while preserving its reviewed source.
+    Reconcile the user-approved PR137 with current main while preserving its reviewed source.
   success_conditions:
-    - Validate only explicit built artifacts without building consumer projects or fetching
-      resources.
-    - Verify the complete official distribution and isolate provider execution with
-      resource/output/deadline limits.
-    - Normalize privacy-bounded findings into existing JSON/SARIF while preserving artifact bytes.
+    - Use one explicit default detector with immutable owned rules and opt-in complementary
+      scanners.
+    - Keep raw values and consumer Git execution outside published reports and preserve independent
+      provider errors.
+    - Retain exact public-source evidence while changed or relocated source and historical findings
+      remain findings.
+    - Make all five drafts locally reviewable with preserved source and package identities.
   active_issue:
     provider: github
-    id: egohygiene/egolint#77
-    url: https://github.com/egohygiene/egolint/issues/77
+    id: egohygiene/egolint#52
+    url: https://github.com/egohygiene/egolint/issues/52
   next:
     kind: action
     id: merge-approved-m4-stack-and-audit-adoption
     description:
-      Merge approved PR136, then reconcile any remaining133 through137 candidates and record the
+      Merge approved PR137, then reconcile any remaining133 through137 candidates and record the
       ten-issue cross-repository adoption plan.
     readiness: ready
     references:
@@ -65,66 +70,83 @@ work:
     depends_on: []
 state:
   base:
-    revision: 6b4339af8a99edbb664b17d68e6b2693151eab17
+    revision: 4c8b86539e79505a214111126ee5220a084e6776
     ref: refs/heads/main
-    verified_at: "2026-12-09T08:55:05.553158+00:00"
+    verified_at: "2026-12-09T08:56:03.933560+00:00"
   candidate:
-    branch: codex/m4-77-review-dec7
+    branch: codex/m4-52-final-review-dec7
     revision: null
     pull_request:
       provider: github
-      id: egohygiene/egolint#136
-      url: https://github.com/egohygiene/egolint/pull/136
+      id: egohygiene/egolint#137
+      url: https://github.com/egohygiene/egolint/pull/137
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-09T08:55:05.553158+00:00"
-    default_branch_revision: 6b4339af8a99edbb664b17d68e6b2693151eab17
+    observed_at: "2026-12-09T08:56:03.933560+00:00"
+    default_branch_revision: 4c8b86539e79505a214111126ee5220a084e6776
     issue_state: open
     pull_request_state: draft
     notes:
-      Verified main6b4339af8a99edbb664b17d68e6b2693151eab17 and PR136 open
-      at512d523985940d98418b6eddae577763650dd4b4 before this reconciliation. User authorized ordered
+      Verified main4c8b86539e79505a214111126ee5220a084e6776 and PR137 open
+      at5bdafc82a597dcd81273af73ba4fb0d4c6318a46 before this reconciliation. User authorized ordered
       merges133 through137. Current main browser-pack138 is retained unchanged.
-  parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#137
-      url: https://github.com/egohygiene/egolint/pull/137
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-09T08:55:05Z"
+  reviewed_at: "2026-12-09T08:56:04Z"
   reviewed_by: Codex
   evidence:
-    - command: Root fresh Rust1.85.1 build and actual EPUB pipeline integration
+    - command: Rust1.85.1 fmt, all-target Clippy and full offline tests including ignored providers
       outcome: passed
+      observed_at: "2026-12-07T11:26:37.463523+00:00"
       notes:
-        5 tests passed, zero ignored. Real official EPUBCheck5.4.0 validates the authored fixture
-        and proves findings, normalized SARIF, missing-provider failure and deadline handling.
-      observed_at: "2026-12-07T11:18:15Z"
-    - command: Root actual EPUB provider/supervisor Python controls
+        357 tests; zero failed/ignored. Rust source and tests remain unchanged from
+        checkpointdb9d432.
+    - command: Final complete Python, retained JavaScript and focused Rust scanner replay
       outcome: passed
+      observed_at: "2026-12-07T11:37:06.921866+00:00"
       notes:
-        15 tests passed, zero skips. Installed49-file distribution hashes match the pin; isolated
-        filesystem/network controls and source preservation pass.
-      observed_at: "2026-12-07T11:18:15Z"
+        Python194, JavaScript160 and current Rust scanner3 pass; no skips. Provider bytes stayed
+        stable.
     - command:
-        Rustfmt, scoped Ruff, canonical formatting, policy/corpus and native fast self inspection
+        Generated contracts, canonical formatting, native self inspection and exact-parent
+        continuity
       outcome: passed
       notes:
-        Docker compile-time inputs and standard report schema are registered. Canonical Markdown
-        layout is refreshed; immutable provider distribution and runtime bytes are unchanged.
-      observed_at: "2026-12-07T11:18:15Z"
+        31 native schemas,280 paired cases and policy186assets/173tools pass. Native continuity is
+        valid.
+      observed_at: "2026-12-07T11:38:20Z"
+    - command: Clean checkpoint archive and actual extracted workflows
+      outcome: passed
+      observed_at: "2026-12-07T11:29:36.541999+00:00"
+      notes:
+        db9 archive457files/101identities; Rust35, Node21, diagrams18, EPUB15, scanner16 and
+        header22 pass.
+    - command: Final exact-public-source controls and independent actual-provider review
+      outcome: passed
+      notes:
+        20 scanner controls and14 independent probes pass; corrected1015-file
+        scan:0findings/27reviewed matches. Initial25 false positives retained.
+      observed_at: "2026-12-07T11:38:20Z"
     - command:
         Fresh exact-source tree comparison, formatting/schema and native exact-main continuity
       outcome: passed
-      observed_at: "2026-12-09T08:55:05.553158+00:00"
+      observed_at: "2026-12-09T08:56:03.933560+00:00"
       notes:
         All non-continuity tree entries equal the reviewed candidate plus18 unchanged browser
         identity inputs from mainaa06a09. Prior test clocks/source attribution are retained.
   environment_limitations:
-    - Actual qualification uses Linux x86_64, Java21 and the installed bwrap/prlimit route only.
-    - No consumer project is built; upstream findings do not establish publication readiness.
-    - No hosted Actions, Docker image build, release, tag or fleet rollout ran.
+    - This is local source qualification; hosted Actions, full image build/delta and cross-platform
+      execution were not run.
+    - Actual scanner directory/history controls do not establish absence of credentials in
+      unrestricted repository history or perform live validation.
+    - Betterleaks host artifact and existing MegaLinter owner are pinned; full-image byte execution
+      remains unqualified.
+    - Mermaid syntax covers five grammar kinds; other Mermaid kinds remain unknown and
+      PlantUML/Excalidraw unavailable.
+    - Header/secret decisions remain proposed; broader adoption, rights disposition, signed
+      publication and audit126 remain separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -154,12 +176,12 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Reconcile the user-approved PR136 with current main while preserving its reviewed source.
+Reconcile the user-approved PR137 with current main while preserving its reviewed source.
 
 ## State snapshot
 
-At 2026-12-09T08:55:05.553158+00:00, main was `6b4339af8a99edbb664b17d68e6b2693151eab17` and this
-issue was open. The candidate starts from `6b4339af8a99edbb664b17d68e6b2693151eab17`; its containing
+At 2026-12-09T08:56:03.933560+00:00, main was `4c8b86539e79505a214111126ee5220a084e6776` and this
+issue was open. The candidate starts from `4c8b86539e79505a214111126ee5220a084e6776`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
@@ -176,12 +198,12 @@ schema/formats, size/privacy and native exact-main continuity are required befor
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed blocker on the qualified platform. Broader platforms and full image execution remain
-unqualified.
+No known source blocker in qualified scope. Actual full-image and unsupported-format/platform gaps
+remain explicit; release29/38/5 qualification gates and audit126 stay open.
 
 ## Next dependency-ready work
 
-Merge approved PR136, then reconcile any remaining133 through137 candidates and record the ten-issue
+Merge approved PR137, then reconcile any remaining133 through137 candidates and record the ten-issue
 cross-repository adoption plan.
 
 ## Parallel changes and reconciliation

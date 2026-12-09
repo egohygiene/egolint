@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T11:14:40.442504+00:00",
+  "source_parent": "4b3037642fe2d8f73f848e07596ab27156838cd6",
+  "scope": "Bounded follow-up for demonstrated Git signature-verifier and promisor/lazy-fetch execution paths; original receipts retain their original source attribution.",
+  "inputs": [
+    {
+      "path": ".config/security/betterleaks/adapter.py",
+      "content_sha256": "554e6421c129ca2d56db6c562c39244a5718976c45e11ae2d8ad78fccafc07e7",
+      "mode": "0755"
+    },
+    {
+      "path": "tests/test_betterleaks_adapter.py",
+      "content_sha256": "b4f74c1a5578fc7b6f33ed9ab63b470a8dde47fb426c8c6bc7a65b6962b01220",
+      "mode": "0600"
+    },
+    {
+      "path": "tests/test_betterleaks_public_sources.py",
+      "content_sha256": "8fedb0602ca74b5f70a5ad4ccb2874a3ab72b3b5dfcb749304728b9a4d095c09",
+      "mode": "0600"
+    },
+    {
+      "path": "scripts/qualify_secret_scanners.py",
+      "content_sha256": "21eac4025c56179b8e087546439fd804e35476906669dd4b167fc1a5ce5417c5",
+      "mode": "0755"
+    },
+    {
+      "path": "scripts/update_betterleaks_policy.py",
+      "content_sha256": "482fd345f14f8940fbb0e43d40e047f13981e7e5ca9165bc79ea52974bc21488",
+      "mode": "0755"
+    }
+  ],
+  "provider": {
+    "version": "1.7.3",
+    "content_sha256": "9cf0e0e2e1d77a47771a4790dc5c3627dca6276b3d108290ac3062617594d6b0"
+  },
+  "git_feature": {
+    "observed_version": "git version 2.47.3",
+    "required_probe": ["/usr/bin/git", "--no-lazy-fetch", "--version"],
+    "fixed_environment": {
+      "GIT_NO_LAZY_FETCH": "1",
+      "log.showSignature": "false"
+    },
+    "required_log_options": [
+      "--no-ext-diff",
+      "--no-textconv",
+      "--no-show-signature"
+    ],
+    "unsupported_probe": "Explicit execution failure before provider scan; safe failed SARIF envelope, no fallback."
+  },
+  "validation": {
+    "command": "EGOLINT_TEST_BETTERLEAKS_EXECUTABLE=<pinned-1.7.3> EGOLINT_REQUIRE_BETTERLEAKS=1 python3 -m unittest discover -s tests -p test_betterleaks*.py -v",
+    "passed": 16,
+    "skipped": 0,
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "independent_replay": {
+      "provider_version": "1.7.3",
+      "adapter_sha256": "554e6421c129ca2d56db6c562c39244a5718976c45e11ae2d8ad78fccafc07e7",
+      "adapter_source_unchanged_during_probe": true,
+      "cases": [
+        {
+          "case": "signature",
+          "direct_control_executed_marker": true,
+          "wrapper_executed_marker": false,
+          "wrapper_exit": 0,
+          "sarif_execution_successful": true,
+          "source_mode_index_unchanged": true,
+          "passed": true
+        },
+        {
+          "case": "promisor",
+          "direct_control_executed_marker": true,
+          "wrapper_executed_marker": false,
+          "wrapper_exit": 2,
+          "sarif_execution_successful": false,
+          "source_mode_index_unchanged": true,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    "public_source_controls": [
+      "Exact canonical/upstream path + expected full-byte SHA + Bedrock rule is explicit known-public evidence.",
+      "Any changed bytes or same bytes at another path retain the finding.",
+      "Git history hashes the matched commit blob; restoring current source does not hide an earlier changed blob."
+    ]
+  },
+  "owned_source_scan": {
+    "scope": "Current bytes of35 original tracked issue52 files and the new public-source test file copied to a disposable directory; not a whole-repository scan.",
+    "files": 36,
+    "input_bytes": 1531540,
+    "adapter_exit_code": 0,
+    "execution_successful": true,
+    "finding_count": 0,
+    "known_public_source_matches": [
+      {
+        "content_sha256": "aa9d52985ded366d8b98f3b2e7cae7e8d2ed9446abfbbfe80b893f8c35d23ba0",
+        "path": ".config/security/betterleaks/.betterleaks.toml",
+        "rule_id": "aws-amazon-bedrock-api-key-short-lived"
+      },
+      {
+        "content_sha256": "99afafc72ab1e644c0ba7c667a5e8fdc1261ca5723f810fcde2615c8c946ee2f",
+        "path": ".config/security/betterleaks/upstream.v1.7.3.toml",
+        "rule_id": "aws-amazon-bedrock-api-key-short-lived"
+      }
+    ],
+    "original_source_bytes_unchanged": true,
+    "raw_values_retained": false,
+    "disposition": "Prior four false positives resolved with typed digest records and exact path/rule/full-byte source guards; Git mode checks matched commit blobs. No broad tests/vendor exclusions."
+  },
+  "retained_prior_receipts": [
+    {
+      "path": "evidence/secret-scanners/comparison.v1.json",
+      "qualified_source": "4b3037642fe2d8f73f848e07596ab27156838cd6",
+      "content_sha256": "fc66d02289f29767d940de6b95a9a982dd4f7469630d65c3aa0d4766f1070d0d",
+      "original_content_sha256": "fc66d02289f29767d940de6b95a9a982dd4f7469630d65c3aa0d4766f1070d0d",
+      "presentation_change": "none"
+    },
+    {
+      "path": "evidence/secret-scanners/qualification.v1.json",
+      "qualified_source": "4b3037642fe2d8f73f848e07596ab27156838cd6",
+      "content_sha256": "6acc3820470ab30f851828dc2913ab2da83905a10057707c64f948a9c97623a4",
+      "original_content_sha256": "a3b3db4541baf8152c02c96dff6062a59464c51b66380fa4954d712b28fd97b7",
+      "presentation_change": "Input fingerprints represented as typed path/digest records; original source qualification, scope and digest values retained."
+    }
+  ],
+  "limits": [
+    "No full MegaLinter image or image Git feature was executed; unsupported Git is refused at runtime.",
+    "No hosted CI, registry publication or general secret-absence claim.",
+    "Owned-source clean result covers the explicit36-file scope, not the complete repository; two known-public matches remain explicit."
+  ]
+}

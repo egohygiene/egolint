@@ -172,6 +172,7 @@ variables, and CLI options. User and local files are skipped when `CI` is truthy
 - [Pinned Rust dependency-usage review](docs/cargo-machete.md)
 - [Governed copyright and SPDX header workflow](docs/header-workflows.md)
 - [Explicit offline diagram syntax validation](docs/diagram-validation.md)
+- [Secret detection, private evidence and Gitleaks migration](docs/secret-scanning.md)
 - [Versioned consumer integrations](integrations/README.md)
 - [Machine-readable contracts](docs/contracts.md)
 - [Canonical issue-title validation and formatting](docs/issue-titles.md)

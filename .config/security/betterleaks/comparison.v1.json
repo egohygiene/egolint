@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "providers": {
+    "betterleaks": {
+      "repository": "betterleaks/betterleaks",
+      "version": "1.7.3",
+      "archive_bytes": 9859140,
+      "archive_sha256": "9d2ed6fc387bc1c3f95557d5539077b1ce422f0db5ec38db5f14a141ad2947bf",
+      "binary_bytes": 23978168,
+      "binary_sha256": "9cf0e0e2e1d77a47771a4790dc5c3627dca6276b3d108290ac3062617594d6b0",
+      "revision": "82b306a9d338121a6fd087002a94e5c7ab685355",
+      "license": "MIT"
+    },
+    "trufflehog": {
+      "repository": "trufflesecurity/trufflehog",
+      "version": "3.96.0",
+      "archive_bytes": 33744924,
+      "archive_sha256": "7105f1cd6577f058a9e39d0578f1a99c8a1e481e4d3512cd8a09acfe22a0fdc0",
+      "binary_bytes": 34870344,
+      "binary_sha256": "6eb1f98fb890bf9361d8833c061e122dcb4f14fb7b71c65e603b7c096153c724",
+      "revision": "6f3c981e7b77f235fd2702dd74af25fc4b72bf11",
+      "license": "AGPL-3.0"
+    },
+    "gitleaks": {
+      "name": "gitleaks",
+      "tag": "v8.30.1",
+      "archive_bytes": 8230402,
+      "archive_sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+      "binary_bytes": 21958840,
+      "binary_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+      "repository": "gitleaks/gitleaks",
+      "revision": "83d9cd684c87d95d656c1458ef04895a7f1cbd8e",
+      "license": "MIT"
+    },
+    "secretlint": {
+      "version": "13.0.4",
+      "preset_version": "13.0.4",
+      "license": "MIT",
+      "source": "repository pnpm-lock.yaml integrity pins",
+      "placement": "optional-file-context"
+    }
+  }
+}

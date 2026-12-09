@@ -2755,12 +2755,12 @@
         "complete-repository"
       ],
       "cli_lint_mode": "project",
-      "configuration_path": ".config/security/gitleaks/.gitleaks.toml",
+      "configuration_path": ".config/security/betterleaks/.betterleaks.toml",
       "configuration_state": "enabled",
       "descriptor": "REPOSITORY",
       "enforcement": "blocking",
       "evidence": {
-        "configuration": ".config/security/gitleaks/.gitleaks.toml",
+        "configuration": ".config/security/betterleaks/.betterleaks.toml",
         "fixtures": {},
         "runtime_report": ".reports/egolint/linters_logs/REPOSITORY_BETTERLEAKS.log"
       },
@@ -2781,7 +2781,7 @@
         "holistic": "selected",
         "security": "selected"
       },
-      "reason": "MegaLinter-native canonical secret scanner.",
+      "reason": "Canonical offline token detection with pinned rules and secret-safe provider projection.",
       "report_path": ".reports/egolint/linters_logs/REPOSITORY_BETTERLEAKS.log",
       "version": "1.7.3"
     },
@@ -3079,9 +3079,9 @@
       ],
       "cli_lint_mode": "project",
       "configuration_path": ".config/security/secretlint/.secretlintrc.json",
-      "configuration_state": "enabled",
+      "configuration_state": "disabled",
       "descriptor": "REPOSITORY",
-      "enforcement": "blocking",
+      "enforcement": "disabled",
       "evidence": {
         "configuration": ".config/security/secretlint/.secretlintrc.json",
         "fixtures": {},
@@ -3095,16 +3095,16 @@
       "profile_enforcement": {
         "dependency-debt": "disabled",
         "fast": "disabled",
-        "holistic": "blocking",
-        "security": "blocking"
+        "holistic": "disabled",
+        "security": "disabled"
       },
       "profiles": {
-        "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
-        "holistic": "selected",
-        "security": "selected"
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
       },
-      "reason": "MegaLinter-native structured secret scanner.",
+      "reason": "Optional file-context review; Betterleaks owns default offline token detection.",
       "report_path": ".reports/egolint/linters_logs/REPOSITORY_SECRETLINT.log",
       "version": "13.0.4"
     },
@@ -3268,9 +3268,9 @@
       "applicability": [],
       "cli_lint_mode": "project",
       "configuration_path": ".config/security/trufflehog/.trufflehog.yml",
-      "configuration_state": "enabled",
+      "configuration_state": "disabled",
       "descriptor": "REPOSITORY",
-      "enforcement": "blocking",
+      "enforcement": "disabled",
       "evidence": {
         "configuration": ".config/security/trufflehog/.trufflehog.yml",
         "fixtures": {},
@@ -3284,16 +3284,16 @@
       "profile_enforcement": {
         "dependency-debt": "disabled",
         "fast": "disabled",
-        "holistic": "blocking",
-        "security": "blocking"
+        "holistic": "disabled",
+        "security": "disabled"
       },
       "profiles": {
-        "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
-        "holistic": "selected",
-        "security": "selected"
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
       },
-      "reason": "Selected by the holistic MegaLinter profile.",
+      "reason": "Optional specialized discovery; live verification requires separate explicit authorization.",
       "report_path": ".reports/egolint/linters_logs/REPOSITORY_TRUFFLEHOG.log",
       "version": "3.96.0"
     },

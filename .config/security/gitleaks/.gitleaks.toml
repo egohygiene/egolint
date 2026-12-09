@@ -1,6 +1,8 @@
 # ==============================================================================
 # Ego Hygiene - Universal Gitleaks Configuration
 # ==============================================================================
+# Compatibility-only historical input. The default Betterleaks owner now uses
+# .config/security/betterleaks/.betterleaks.toml and its private-output adapter.
 #
 # Purpose:
 #   Extend Gitleaks' maintained detector catalog with narrow repository policy

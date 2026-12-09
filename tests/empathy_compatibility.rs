@@ -94,7 +94,7 @@ fn empathy_v1_provenance_and_profile_resolution_remain_compatible() {
 }
 
 #[test]
-fn empathy_v1_inventory_retains_its_immutable_baseline_and_explicit_formatter_migration() {
+fn empathy_v1_inventory_retains_its_immutable_baseline_and_explicit_policy_migrations() {
     let fixture = fixture_root();
     let manifest: CompatibilityManifest = read_json(&fixture.join("manifest.json"));
     let matrix: serde_json::Value = read_json(
@@ -113,7 +113,9 @@ fn empathy_v1_inventory_retains_its_immutable_baseline_and_explicit_formatter_mi
     assert_eq!(tools.len(), manifest.expected.catalog_tools);
     // Keep the imported Empathy receipt immutable. Ownership v1 intentionally
     // adds the missing fast Ruff formatter and removes three competing
-    // holistic formatters; these are explicit policy deltas, not fixture edits.
+    // holistic formatters. Betterleaks subsequently becomes the single default
+    // token detector, moving two overlapping scanners to explicit opt-in.
+    // These are current policy deltas, not changes to the historical receipt.
     assert!(tools.iter().any(|tool| {
         tool["id"] == "PYTHON_RUFF_FORMAT" && tool["profiles"]["fast"] == "selected"
     }));
@@ -127,8 +129,22 @@ fn empathy_v1_inventory_retains_its_immutable_baseline_and_explicit_formatter_mi
             tool["id"] == id && tool["profiles"]["holistic"] == "disabled_by_configuration"
         }));
     }
+    let optional_scanners = ["REPOSITORY_SECRETLINT", "REPOSITORY_TRUFFLEHOG"];
+    for id in optional_scanners {
+        assert!(tools.iter().any(|tool| {
+            tool["id"] == id && tool["profiles"]["holistic"] == "disabled_by_configuration"
+        }));
+    }
+    assert!(tools.iter().any(|tool| {
+        tool["id"] == "REPOSITORY_BETTERLEAKS"
+            && tool["profiles"]["holistic"] == "selected"
+            && tool["configuration_path"] == ".config/security/betterleaks/.betterleaks.toml"
+    }));
     assert_eq!(fast, manifest.expected.fast_tools + 1);
-    assert_eq!(holistic + replaced.len(), manifest.expected.holistic_tools);
+    assert_eq!(
+        holistic + replaced.len() + optional_scanners.len(),
+        manifest.expected.holistic_tools
+    );
 
     let finding: Finding = read_json(&fixture.join("finding.json"));
     let suppression: Suppression = read_json(&fixture.join("suppression.json"));

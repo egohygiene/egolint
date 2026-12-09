@@ -1296,7 +1296,56 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/megalinter/policy.yml",
-      "sha256": "59e5a5e77078d840ebc6cc089364763c94bd068bca70f0aa2cb19ba3545a2914",
+      "sha256": "99f53c23797e2354724e663274a3659c82dfa85e92503a8edb2250890abce744",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/security/betterleaks/.betterleaks.toml",
+      "sha256": "aa9d52985ded366d8b98f3b2e7cae7e8d2ed9446abfbbfe80b893f8c35d23ba0",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/security/betterleaks/.gitattributes",
+      "sha256": "070d467e9ab5843694afdec365923d856e07984ae19cc73d705a8b47d8f44b4e",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/security/betterleaks/LICENSE.upstream",
+      "sha256": "caea114592a8f8e5e05a116d63a99e0ccd79a3ff74f4ddf270bcf4c929eb021e",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/security/betterleaks/adapter.py",
+      "sha256": "b7dc7f8ace719d0ccff35209e97b6d9572abc0b45e9fa9cb666e995d948717cb",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/security/betterleaks/comparison.v1.json",
+      "sha256": "b264f8eaf42b6e35ba60a32e9c0d54dceffb88092be31e075aefb8e3171ba491",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/security/betterleaks/provider.v1.json",
+      "sha256": "41f752c94760972cb76a913f2f804c069be9ca4205e56bfc0e61b242d2384ce8",
+      "source_paths": []
+    },
+    {
+      "origin": "egolint-native",
+      "owner": "egolint",
+      "path": ".config/security/betterleaks/upstream.v1.7.3.toml",
+      "sha256": "99afafc72ab1e644c0ba7c667a5e8fdc1261ca5723f810fcde2615c8c946ee2f",
       "source_paths": []
     },
     {
@@ -1321,7 +1370,7 @@
       "origin": "proving-ground-adaptation",
       "owner": "egolint",
       "path": ".config/security/gitleaks/.gitleaks.toml",
-      "sha256": "60ebde6991d7556396a4680da15e2c965bf148ae8e234123523ddf628f8767c2",
+      "sha256": "fb524e4ccd2e814cd2b26be3d3f20d66d1902367fef2cad2bcc6e2a5bbe88359",
       "source_paths": [
         ".config/security/gitleaks/.gitleaks.toml"
       ]
@@ -1357,7 +1406,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".config/security/scanner-ownership.json",
-      "sha256": "1eab503772126e81dd0c7cd8e549ff0a4ba4c95c224fa9af96e297a004e47b3c",
+      "sha256": "bb5b52999e37cd0b47feeff0c6d54d5cc899d7add1335803d254840288ba1a90",
       "source_paths": []
     },
     {
@@ -1490,14 +1539,14 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": ".mega-linter.security.yml",
-      "sha256": "690242f04d8938e96f9fa92c470441b24f52aa6d77b00cbd0606dcb1ec73f759",
+      "sha256": "b0179d1d86c8ebddaf42fe9bb54a6a66e1051bde489141641cfd3f76cfdb537f",
       "source_paths": []
     },
     {
       "origin": "proving-ground-adaptation",
       "owner": "egolint",
       "path": ".mega-linter.yml",
-      "sha256": "728772b0fe55e348e52a55c7a6ab10c98e6f1a8855d647a09f1fb6a314fd96cc",
+      "sha256": "91f1afd18791f204154768b1466ed68e32f9b3db6a0a9b8440bb75e3ea09f061",
       "source_paths": [
         ".mega-linter.yml"
       ]
@@ -1536,7 +1585,7 @@
       "origin": "egolint-native",
       "owner": "egolint",
       "path": "scripts/validate_policy_corpus.py",
-      "sha256": "2571882ebc9597c7daa036eaee61fe8ed333456e3482676e930b2a05d99b70e2",
+      "sha256": "2f26e36a985ea39a2484505d182a5842ec9424782af0736c4cd17841df751fb7",
       "source_paths": []
     },
     {
@@ -2851,7 +2900,7 @@
         "complete-repository"
       ],
       "classification": "universal-default",
-      "configuration": ".config/security/gitleaks/.gitleaks.toml",
+      "configuration": ".config/security/betterleaks/.betterleaks.toml",
       "id": "REPOSITORY_BETTERLEAKS",
       "owner": "egolint",
       "policy_source": ".config/megalinter/policy.yml",
@@ -3004,16 +3053,16 @@
       "applicability": [
         "complete-repository"
       ],
-      "classification": "universal-default",
+      "classification": "disabled-deferred",
       "configuration": ".config/security/secretlint/.secretlintrc.json",
       "id": "REPOSITORY_SECRETLINT",
       "owner": "egolint",
       "policy_source": ".config/megalinter/policy.yml",
       "profiles": {
-        "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
-        "holistic": "selected",
-        "security": "selected"
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
       },
       "provider": "megalinter",
       "qualification": "declared-not-executed"
@@ -3092,16 +3141,16 @@
     },
     {
       "applicability": [],
-      "classification": "adaptive-profile-specific",
+      "classification": "disabled-deferred",
       "configuration": ".config/security/trufflehog/.trufflehog.yml",
       "id": "REPOSITORY_TRUFFLEHOG",
       "owner": "egolint",
       "policy_source": ".config/megalinter/policy.yml",
       "profiles": {
-        "dependency-debt": "disabled_by_profile",
-        "fast": "disabled_by_profile",
-        "holistic": "selected",
-        "security": "selected"
+        "dependency-debt": "disabled_by_configuration",
+        "fast": "disabled_by_configuration",
+        "holistic": "disabled_by_configuration",
+        "security": "disabled_by_configuration"
       },
       "provider": "megalinter",
       "qualification": "declared-not-executed"

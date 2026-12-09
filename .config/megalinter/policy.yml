@@ -59,9 +59,15 @@ disabled_reasons:
   REPOSITORY_KINGFISHER: Awaiting overlap analysis with Betterleaks and Secretlint.
   REPOSITORY_OSV_SCANNER: The dedicated OSV workflow owns this signal.
   REPOSITORY_SEMGREP: Awaiting review of the initial local semantic-security ruleset.
+  REPOSITORY_SECRETLINT:
+    Optional file-context review; Betterleaks owns default offline token detection.
+  REPOSITORY_TRUFFLEHOG:
+    Optional specialized discovery; live verification requires separate explicit authorization.
   SPELL_CODESPELL: Awaiting repository spelling-baseline classification.
-  TYPESCRIPT_STANDARD: Compatibility-only; canonical layout is Biome in declared packages or Prettier.
-  JAVASCRIPT_STANDARD: Compatibility-only; canonical layout is Biome in declared packages or Prettier.
+  TYPESCRIPT_STANDARD:
+    Compatibility-only; canonical layout is Biome in declared packages or Prettier.
+  JAVASCRIPT_STANDARD:
+    Compatibility-only; canonical layout is Biome in declared packages or Prettier.
   MARKDOWN_MARKDOWN_TABLE_FORMATTER: Compatibility-only; Prettier owns Markdown layout.
   CSHARP_DOTNET_FORMAT: Compatibility-only; CSharpier owns C Sharp layout.
 
@@ -306,10 +312,11 @@ tools:
       expected_rule: MD001
 
   REPOSITORY_BETTERLEAKS:
-    configuration: .config/security/gitleaks/.gitleaks.toml
+    configuration: .config/security/betterleaks/.betterleaks.toml
     applicability:
       - complete-repository
-    ownership: MegaLinter-native canonical secret scanner.
+    ownership:
+      Canonical offline token detection with pinned rules and secret-safe provider projection.
 
   REPOSITORY_CHECKOV:
     configuration: .config/security/checkov/.checkov.yml
@@ -321,7 +328,7 @@ tools:
     configuration: .config/security/secretlint/.secretlintrc.json
     applicability:
       - complete-repository
-    ownership: MegaLinter-native structured secret scanner.
+    ownership: Optional working-tree file-context review; not a duplicate default token gate.
 
   REPOSITORY_SYFT:
     configuration: .config/security/syft/.syft.yaml
