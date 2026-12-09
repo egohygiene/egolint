@@ -7,13 +7,13 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T11:05:01Z"
+  updated_at: "2026-12-09T08:52:15Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare the native CSpell dictionary workflow as the second M4 review draft.
+  purpose: Reconcile the user-approved PR134 with current main while preserving its reviewed source.
   includes:
     - Pinned CSpell audit/list/sync/clean/doctor with native exact-word evidence and explicit cache
       scopes.
@@ -39,10 +39,12 @@ scope:
     - .config/toolchain/cspell-dicts.v1.json
     - tests/cspell-dicts.test.mjs
     - package.json
+    - docs/identity/browser-pack.md
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/72
 work:
-  objective: Prepare the native CSpell dictionary workflow as the second M4 review draft.
+  objective:
+    Reconcile the user-approved PR134 with current main while preserving its reviewed source.
   success_conditions:
     - Use native CSpell semantics while refusing remote/scripted/PnP/virtual configuration
       execution.
@@ -56,42 +58,51 @@ work:
     url: https://github.com/egohygiene/egolint/issues/72
   next:
     kind: action
-    id: review-five-m4-drafts
+    id: merge-approved-m4-stack-and-audit-adoption
     description:
-      Review header133 and this CSpell draft, then the diagram, EPUB and secret-scanner drafts in
-      the final stack order.
+      Merge approved PR134, then reconcile any remaining133 through137 candidates and record the
+      ten-issue cross-repository adoption plan.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/72
       - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/issues/126
     depends_on: []
 state:
   base:
-    revision: dc71655bc8e1f96cfb32b2f6b340612458c46072
-    ref: refs/heads/codex/m4-47-review-dec7
-    verified_at: "2026-12-07T11:05:01.336962+00:00"
+    revision: 27c5a5d9b3e15ae5e32d05617f08317261c8e103
+    ref: refs/heads/main
+    verified_at: "2026-12-09T08:52:15.770702+00:00"
   candidate:
     branch: codex/m4-72-review-dec7
     revision: null
-    pull_request: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#134
+      url: https://github.com/egohygiene/egolint/pull/134
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T11:05:01.336962+00:00"
-    default_branch_revision: 89b5e586d02a522289144a3f02fbf0841314541c
+    observed_at: "2026-12-09T08:52:15.770702+00:00"
+    default_branch_revision: 27c5a5d9b3e15ae5e32d05617f08317261c8e103
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: draft
     notes:
-      Verified all old PRs merged atmain89b5e58 and header133 open/draft. Issue72 is open; this
-      candidate has no PR yet. Scanner hardening is being finished separately, so it will follow the
-      other independent M4 drafts.
+      Verified main27c5a5d9b3e15ae5e32d05617f08317261c8e103 and PR134 open
+      at9f5a60faa0b23677c31590cccdaaea4c394c62f6 before this reconciliation. User authorized ordered
+      merges133 through137. Current main browser-pack138 is retained unchanged.
   parallel_changes:
     - provider: github
-      id: egohygiene/egolint#133
-      url: https://github.com/egohygiene/egolint/pull/133
+      id: egohygiene/egolint#135
+      url: https://github.com/egohygiene/egolint/pull/135
+    - provider: github
+      id: egohygiene/egolint#136
+      url: https://github.com/egohygiene/egolint/pull/136
+    - provider: github
+      id: egohygiene/egolint#137
+      url: https://github.com/egohygiene/egolint/pull/137
 review:
   status: partial
-  reviewed_at: "2026-12-07T11:05:01Z"
+  reviewed_at: "2026-12-09T08:52:15Z"
   reviewed_by: Codex
   evidence:
     - command:
@@ -120,6 +131,13 @@ review:
         Native exit0 and seven advisory release checks; corpus178 assets/172 classifications. Twelve
         handoff sections and size/privacy/schema budgets verified before publication.
       observed_at: "2026-12-07T11:05:01Z"
+    - command:
+        Fresh exact-source tree comparison, formatting/schema and native exact-main continuity
+      outcome: passed
+      observed_at: "2026-12-09T08:52:15.770702+00:00"
+      notes:
+        All non-continuity tree entries equal the reviewed candidate plus18 unchanged browser
+        identity inputs from mainaa06a09. Prior test clocks/source attribution are retained.
   environment_limitations:
     - No live upstream registry sync or hosted Actions/image qualification was performed; sync
       networking is explicit and separately tested.
@@ -160,26 +178,25 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare the native CSpell dictionary workflow as the second M4 review draft.
+Reconcile the user-approved PR134 with current main while preserving its reviewed source.
 
 ## State snapshot
 
-At 2026-12-07T11:05:01.336962+00:00, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this
-issue was open. The candidate starts from `dc71655bc8e1f96cfb32b2f6b340612458c46072`; its containing
+At 2026-12-09T08:52:15.770702+00:00, main was `27c5a5d9b3e15ae5e32d05617f08317261c8e103` and this
+issue was open. The candidate starts from `27c5a5d9b3e15ae5e32d05617f08317261c8e103`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Add the maintained Node dictionary CLI using already locked native CSpell APIs. Introduce XDG
-snapshots/backups, conservative source edits and integrity-bound cleanup. Restore explicit ESM
-parser mode without changing CommonJS rules, package the source closure and refresh the owned asset
-inventory.
+Preserve the reviewed capability implementation and all existing source evidence. Integrate the18
+newer browser identity inputs from main without modifying their bytes or source approval. Reconcile
+only ancestry and this current operational handoff.
 
 ## Validation and review evidence
 
-Root21 actual controls pass; source-qualified archive/extracted21, existing139 JS controls and
-independent data-safety probes also pass. Canonical formatting and native self inspection pass;
-exact-parent handoff is verified before draft publication.
+Exact Git tree/mode comparison proves all reviewed source inputs and newer browser identity inputs
+are unchanged. Original domain/package receipts retain their source and observation. Fresh
+schema/formats, size/privacy and native exact-main continuity are required before merge.
 
 ## Blockers, risks, unknowns, and deferred work
 
@@ -188,14 +205,14 @@ from controlled fixtures; ambiguous syntax remains explicit/manual.
 
 ## Next dependency-ready work
 
-Review header133 and this CSpell draft, then the diagram, EPUB and secret-scanner drafts in the
-final stack order.
+Merge approved PR134, then reconcile any remaining133 through137 candidates and record the ten-issue
+cross-repository adoption plan.
 
 ## Parallel changes and reconciliation
 
-Header133 is the parent draft. Diagram74 and EPUB77 are complete and will stack next; scanner52
-follows after its concrete Git history hardening regressions pass. All five new drafts remain for
-user review; audit126 is future work.
+The user approved the five-draft M4 stack133 through137. Earlier entries are merged only when
+verified; later entries remain independent merge candidates. Identity/Mantle/Realm and shared
+workflow issues are being inspected read-only for the next ten-issue plan.
 
 ## Privacy and redaction
 
