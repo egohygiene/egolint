@@ -7,13 +7,13 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T11:38:20Z"
+  updated_at: "2026-12-09T08:56:04Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare the hardened secret-scanner default and the complete five-draft M4 review stack.
+  purpose: Reconcile the user-approved PR137 with current main while preserving its reviewed source.
   includes:
     - Pinned Betterleaks owner adaptation, offline privacy boundary and fail-closed local Git
       history.
@@ -39,11 +39,12 @@ scope:
     - evidence/secret-scanners/git-boundary.v1.json
     - Cargo.toml
     - docs/work/m4/LOCAL_REVIEW_2026-12-07.md
+    - docs/identity/browser-pack.md
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/52
 work:
   objective:
-    Prepare the hardened secret-scanner default and the complete five-draft M4 review stack.
+    Reconcile the user-approved PR137 with current main while preserving its reviewed source.
   success_conditions:
     - Use one explicit default detector with immutable owned rules and opt-in complementary
       scanners.
@@ -58,20 +59,20 @@ work:
     url: https://github.com/egohygiene/egolint/issues/52
   next:
     kind: action
-    id: review-five-m4-drafts
+    id: merge-approved-m4-stack-and-audit-adoption
     description:
-      Review drafts133,134,135,136 and this final scanner draft in stack order; audit126 follows
-      accepted capability work.
+      Merge approved PR137, then reconcile any remaining133 through137 candidates and record the
+      ten-issue cross-repository adoption plan.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/72
       - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/issues/126
     depends_on: []
 state:
   base:
-    revision: 512d523985940d98418b6eddae577763650dd4b4
-    ref: refs/heads/codex/m4-77-review-dec7
-    verified_at: "2026-12-07T11:38:19.765723+00:00"
+    revision: 4c8b86539e79505a214111126ee5220a084e6776
+    ref: refs/heads/main
+    verified_at: "2026-12-09T08:56:03.933560+00:00"
   candidate:
     branch: codex/m4-52-final-review-dec7
     revision: null
@@ -82,29 +83,18 @@ state:
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T11:38:19.765723+00:00"
-    default_branch_revision: 89b5e586d02a522289144a3f02fbf0841314541c
+    observed_at: "2026-12-09T08:56:03.933560+00:00"
+    default_branch_revision: 4c8b86539e79505a214111126ee5220a084e6776
     issue_state: open
-    pull_request_state: open
+    pull_request_state: draft
     notes:
-      Main89b5e58 and drafts133 through137 are verified open/draft. This is the final review
-      candidate; none of the five new drafts is merged.
-  parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#133
-      url: https://github.com/egohygiene/egolint/pull/133
-    - provider: github
-      id: egohygiene/egolint#134
-      url: https://github.com/egohygiene/egolint/pull/134
-    - provider: github
-      id: egohygiene/egolint#135
-      url: https://github.com/egohygiene/egolint/pull/135
-    - provider: github
-      id: egohygiene/egolint#136
-      url: https://github.com/egohygiene/egolint/pull/136
+      Verified main4c8b86539e79505a214111126ee5220a084e6776 and PR137 open
+      at5bdafc82a597dcd81273af73ba4fb0d4c6318a46 before this reconciliation. User authorized ordered
+      merges133 through137. Current main browser-pack138 is retained unchanged.
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-07T11:38:20Z"
+  reviewed_at: "2026-12-09T08:56:04Z"
   reviewed_by: Codex
   evidence:
     - command: Rust1.85.1 fmt, all-target Clippy and full offline tests including ignored providers
@@ -139,6 +129,13 @@ review:
         20 scanner controls and14 independent probes pass; corrected1015-file
         scan:0findings/27reviewed matches. Initial25 false positives retained.
       observed_at: "2026-12-07T11:38:20Z"
+    - command:
+        Fresh exact-source tree comparison, formatting/schema and native exact-main continuity
+      outcome: passed
+      observed_at: "2026-12-09T08:56:03.933560+00:00"
+      notes:
+        All non-continuity tree entries equal the reviewed candidate plus18 unchanged browser
+        identity inputs from mainaa06a09. Prior test clocks/source attribution are retained.
   environment_limitations:
     - This is local source qualification; hosted Actions, full image build/delta and cross-platform
       execution were not run.
@@ -179,28 +176,25 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare the hardened secret-scanner default and the complete five-draft M4 review stack.
+Reconcile the user-approved PR137 with current main while preserving its reviewed source.
 
 ## State snapshot
 
-At 2026-12-07T11:38:19.765723+00:00, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this
-issue was open. The candidate starts from `512d523985940d98418b6eddae577763650dd4b4`; its containing
+At 2026-12-09T08:56:03.933560+00:00, main was `4c8b86539e79505a214111126ee5220a084e6776` and this
+issue was open. The candidate starts from `4c8b86539e79505a214111126ee5220a084e6776`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Adapt the pinned existing Betterleaks owner with owned detector rules and normalized private
-evidence. Close actual Git signature/lazy-fetch execution paths and retain independent failed SARIF
-invocations. Correct current policy assertions without changing the historical baseline, normalize
-shared source formatting and include all new capability replay inputs. Four exact public source pins
-address demonstrated digest false positives without ignoring changed paths, bytes, rules or
-historical blobs.
+Preserve the reviewed capability implementation and all existing source evidence. Integrate the18
+newer browser identity inputs from main without modifying their bytes or source approval. Reconcile
+only ancestry and this current operational handoff.
 
 ## Validation and review evidence
 
-Rust357, final Python194 and JavaScript160 pass; current scanner Rust3 also passes.
-Archive/extracted controls and source-delta attribution are in the local receipt. Native
-exact-parent continuity is verified before publication.
+Exact Git tree/mode comparison proves all reviewed source inputs and newer browser identity inputs
+are unchanged. Original domain/package receipts retain their source and observation. Fresh
+schema/formats, size/privacy and native exact-main continuity are required before merge.
 
 ## Blockers, risks, unknowns, and deferred work
 
@@ -209,14 +203,14 @@ remain explicit; release29/38/5 qualification gates and audit126 stay open.
 
 ## Next dependency-ready work
 
-Review drafts133,134,135,136 and this final scanner draft in stack order; audit126 follows accepted
-capability work.
+Merge approved PR137, then reconcile any remaining133 through137 candidates and record the ten-issue
+cross-repository adoption plan.
 
 ## Parallel changes and reconciliation
 
-Header133, CSpell134, diagrams135 and EPUB136 precede this final draft. All five are for user
-review. Main retains only the five already authorized old merges; no release or workflow dispatch is
-performed.
+The user approved the five-draft M4 stack133 through137. Earlier entries are merged only when
+verified; later entries remain independent merge candidates. Identity/Mantle/Realm and shared
+workflow issues are being inspected read-only for the next ten-issue plan.
 
 ## Privacy and redaction
 
