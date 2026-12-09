@@ -14,6 +14,9 @@
       "commands": ["lint", "validate"],
       "default_command": "lint",
       "engine_required_for": ["lint"],
+      "enforcement_modes": ["manual", "observe", "ratchet", "enforce"],
+      "configuration_input": "config",
+      "invocation_source": "recognized_github_event_name",
       "manual_example": "integrations/github/manual.example.yml"
     },
     "megalinter_adapter": {

@@ -24,6 +24,15 @@ configuration inputs are rejected in this mode; raw engine outputs remain empty.
 
 The default `command: lint` retains the engine behavior below and still requires an image.
 
+Both commands accept an optional workspace-relative `config` and `enforcement` override. An empty
+override preserves the configured mode; otherwise EgoLint owns the exact manual, observe, ratchet
+and enforce behavior. The isolated CLI receives only the recognized GitHub event name, so a manual
+dispatch runs manual-mode checks while automatic or unknown CI events remain automatic. Tokens and
+other GitHub environment values are not forwarded. An optional `evaluation-date` also supports
+ratchet baseline expiry without requiring a suppression or continuity policy. A ratchet still needs
+its separately reviewed baseline and checksum; an observe run retains findings and does not waive
+configuration or execution failures. See [progressive enforcement](../docs/enforcement.md).
+
 The [formatter ownership contract](../docs/formatter-ownership.md) also derives the VS Code
 recommendations/settings, staged check dispatcher and formatting tasks. Source validation, isolated
 preview and explicit local writes remain separate operations. The integration bundle contains the
