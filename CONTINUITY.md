@@ -7,13 +7,13 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T10:49:02Z"
+  updated_at: "2026-12-09T08:50:29Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare the governed file-header evaluation as the first new M4 review draft.
+  purpose: Reconcile the user-approved PR133 with current main while preserving its reviewed source.
   includes:
     - Proposed ADR-0006 and supported REUSE-native checks, explicit-rights previews, exclusions and
       recovery.
@@ -37,10 +37,12 @@ scope:
     - evidence/header-workflows/providers.v1.json
     - evidence/header-workflows/qualification.v1.json
     - tests/fixtures/header-workflows/cases.json
+    - docs/identity/browser-pack.md
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/47
 work:
-  objective: Prepare the governed file-header evaluation as the first new M4 review draft.
+  objective:
+    Reconcile the user-approved PR133 with current main while preserving its reviewed source.
   success_conditions:
     - Compare Copywrite against existing REUSE/Addlicense and alternatives before adding another
       writer.
@@ -55,38 +57,54 @@ work:
     url: https://github.com/egohygiene/egolint/issues/47
   next:
     kind: action
-    id: review-five-m4-drafts
+    id: merge-approved-m4-stack-and-audit-adoption
     description:
-      Review this header proposal, then the secret-scanner, CSpell, diagram and EPUB drafts as the
-      five-issue batch.
+      Merge approved PR133, then reconcile any remaining133 through137 candidates and record the
+      ten-issue cross-repository adoption plan.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/47
       - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/issues/126
     depends_on: []
 state:
   base:
-    revision: 89b5e586d02a522289144a3f02fbf0841314541c
+    revision: aa06a09f2706f03bd3f032301fe498a03702494b
     ref: refs/heads/main
-    verified_at: "2026-12-07T10:45:55Z"
+    verified_at: "2026-12-09T08:50:29.576058+00:00"
   candidate:
     branch: codex/m4-47-review-dec7
     revision: null
-    pull_request: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#133
+      url: https://github.com/egohygiene/egolint/pull/133
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T10:45:55Z"
-    default_branch_revision: 89b5e586d02a522289144a3f02fbf0841314541c
+    observed_at: "2026-12-09T08:50:29.576058+00:00"
+    default_branch_revision: aa06a09f2706f03bd3f032301fe498a03702494b
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: draft
     notes:
-      Verified all five prior PRs125/129/130/131/132 merged; main is89b5e58. Issue47 is open and
-      this candidate has no PR yet. Four other M4 implementations remain isolated for draft review.
-  parallel_changes: []
+      Verified mainaa06a09f2706f03bd3f032301fe498a03702494b and PR133 open
+      atdc71655bc8e1f96cfb32b2f6b340612458c46072 before this reconciliation. User authorized ordered
+      merges133 through137. Current main browser-pack138 is retained unchanged.
+  parallel_changes:
+    - provider: github
+      id: egohygiene/egolint#134
+      url: https://github.com/egohygiene/egolint/pull/134
+    - provider: github
+      id: egohygiene/egolint#135
+      url: https://github.com/egohygiene/egolint/pull/135
+    - provider: github
+      id: egohygiene/egolint#136
+      url: https://github.com/egohygiene/egolint/pull/136
+    - provider: github
+      id: egohygiene/egolint#137
+      url: https://github.com/egohygiene/egolint/pull/137
 review:
   status: partial
-  reviewed_at: "2026-12-07T10:49:02Z"
+  reviewed_at: "2026-12-09T08:50:29Z"
   reviewed_by: Codex
   evidence:
     - command:
@@ -113,6 +131,13 @@ review:
         Twelve sections, size/privacy budgets, source links and current proposed-owner advisories
         verified before draft publication.
       observed_at: "2026-12-07T10:49:02Z"
+    - command:
+        Fresh exact-source tree comparison, formatting/schema and native exact-main continuity
+      outcome: passed
+      observed_at: "2026-12-09T08:50:29.576058+00:00"
+      notes:
+        All non-continuity tree entries equal the reviewed candidate plus18 unchanged browser
+        identity inputs from mainaa06a09. Prior test clocks/source attribution are retained.
   environment_limitations:
     - Actual provider coverage is Linux x86_64 only; macOS/Windows and image-size impact are
       unqualified.
@@ -153,25 +178,25 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare the governed file-header evaluation as the first new M4 review draft.
+Reconcile the user-approved PR133 with current main while preserving its reviewed source.
 
 ## State snapshot
 
-At 2026-12-07T10:45:55Z, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this issue was
-open. The candidate starts from `89b5e586d02a522289144a3f02fbf0841314541c`; its containing revision
-is intentionally null. Review references are recorded when available.
+At 2026-12-09T08:50:29.576058+00:00, main was `aa06a09f2706f03bd3f032301fe498a03702494b` and this
+issue was open. The candidate starts from `aa06a09f2706f03bd3f032301fe498a03702494b`; its containing
+revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Propose rejecting an additional Copywrite runtime in favor of existing REUSE-native checks and
-explicit-rights previews. Add pinned evidence, recovery guidance and authored controls; preserve
-historical ADR meaning. Correct executable input modes and expose the guide in README.
+Preserve the reviewed capability implementation and all existing source evidence. Integrate the18
+newer browser identity inputs from main without modifying their bytes or source approval. Reconcile
+only ancestry and this current operational handoff.
 
 ## Validation and review evidence
 
-Fresh22 actual-provider controls, canonical Python/Markdown/JSON formatting, native fast self
-inspection and historical semantic preservation pass. The regenerated receipt records current
-fixture modes. Exact-main continuity is verified before publication.
+Exact Git tree/mode comparison proves all reviewed source inputs and newer browser identity inputs
+are unchanged. Original domain/package receipts retain their source and observation. Fresh
+schema/formats, size/privacy and native exact-main continuity are required before merge.
 
 ## Blockers, risks, unknowns, and deferred work
 
@@ -180,14 +205,14 @@ normal owner review; Linux-only qualification is not a cross-platform or fleet c
 
 ## Next dependency-ready work
 
-Review this header proposal, then the secret-scanner, CSpell, diagram and EPUB drafts as the
-five-issue batch.
+Merge approved PR133, then reconcile any remaining133 through137 candidates and record the ten-issue
+cross-repository adoption plan.
 
 ## Parallel changes and reconciliation
 
-All old open PRs are merged. This is the first of five new M4 review drafts;52/72/74/77 are
-implemented or in final validation on separate branches. The comprehensive audit126 remains future
-work;29 and38 keep their explicit qualification gaps.
+The user approved the five-draft M4 stack133 through137. Earlier entries are merged only when
+verified; later entries remain independent merge candidates. Identity/Mantle/Realm and shared
+workflow issues are being inspected read-only for the next ten-issue plan.
 
 ## Privacy and redaction
 
