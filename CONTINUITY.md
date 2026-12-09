@@ -7,13 +7,13 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-07T11:18:15Z"
+  updated_at: "2026-12-09T08:55:05Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare explicit built-EPUB validation as the fourth M4 review draft.
+  purpose: Reconcile the user-approved PR136 with current main while preserving its reviewed source.
   includes:
     - Pinned official EPUBCheck with bounded offline artifact-only execution and normalized reports.
     - Registered generated schema, compiled provider inputs, source closure and guides.
@@ -36,10 +36,12 @@ scope:
     - docs/epubcheck.md
     - tests/epubcheck_pipeline.rs
     - Dockerfile
+    - docs/identity/browser-pack.md
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/77
 work:
-  objective: Prepare explicit built-EPUB validation as the fourth M4 review draft.
+  objective:
+    Reconcile the user-approved PR136 with current main while preserving its reviewed source.
   success_conditions:
     - Validate only explicit built artifacts without building consumer projects or fetching
       resources.
@@ -52,47 +54,45 @@ work:
     url: https://github.com/egohygiene/egolint/issues/77
   next:
     kind: action
-    id: review-five-m4-drafts
+    id: merge-approved-m4-stack-and-audit-adoption
     description:
-      Review drafts133 through this EPUB draft; the hardened secret-scanner default is the final
-      draft.
+      Merge approved PR136, then reconcile any remaining133 through137 candidates and record the
+      ten-issue cross-repository adoption plan.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/72
       - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/issues/126
     depends_on: []
 state:
   base:
-    revision: 9fd702d675e61a1326686ea173f4f5670a6fcbe9
-    ref: refs/heads/codex/m4-74-review-dec7
-    verified_at: "2026-12-07T11:18:14.885751+00:00"
+    revision: 6b4339af8a99edbb664b17d68e6b2693151eab17
+    ref: refs/heads/main
+    verified_at: "2026-12-09T08:55:05.553158+00:00"
   candidate:
     branch: codex/m4-77-review-dec7
     revision: null
-    pull_request: null
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#136
+      url: https://github.com/egohygiene/egolint/pull/136
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-07T11:18:14.885751+00:00"
-    default_branch_revision: 89b5e586d02a522289144a3f02fbf0841314541c
+    observed_at: "2026-12-09T08:55:05.553158+00:00"
+    default_branch_revision: 6b4339af8a99edbb664b17d68e6b2693151eab17
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: draft
     notes:
-      Main89b5e58 and drafts133/134/135 are verified. Issue77 remains open. This candidate is
-      stacked on diagram135.
+      Verified main6b4339af8a99edbb664b17d68e6b2693151eab17 and PR136 open
+      at512d523985940d98418b6eddae577763650dd4b4 before this reconciliation. User authorized ordered
+      merges133 through137. Current main browser-pack138 is retained unchanged.
   parallel_changes:
     - provider: github
-      id: egohygiene/egolint#133
-      url: https://github.com/egohygiene/egolint/pull/133
-    - provider: github
-      id: egohygiene/egolint#134
-      url: https://github.com/egohygiene/egolint/pull/134
-    - provider: github
-      id: egohygiene/egolint#135
-      url: https://github.com/egohygiene/egolint/pull/135
+      id: egohygiene/egolint#137
+      url: https://github.com/egohygiene/egolint/pull/137
 review:
   status: partial
-  reviewed_at: "2026-12-07T11:18:15Z"
+  reviewed_at: "2026-12-09T08:55:05Z"
   reviewed_by: Codex
   evidence:
     - command: Root fresh Rust1.85.1 build and actual EPUB pipeline integration
@@ -114,6 +114,13 @@ review:
         Docker compile-time inputs and standard report schema are registered. Canonical Markdown
         layout is refreshed; immutable provider distribution and runtime bytes are unchanged.
       observed_at: "2026-12-07T11:18:15Z"
+    - command:
+        Fresh exact-source tree comparison, formatting/schema and native exact-main continuity
+      outcome: passed
+      observed_at: "2026-12-09T08:55:05.553158+00:00"
+      notes:
+        All non-continuity tree entries equal the reviewed candidate plus18 unchanged browser
+        identity inputs from mainaa06a09. Prior test clocks/source attribution are retained.
   environment_limitations:
     - Actual qualification uses Linux x86_64, Java21 and the installed bwrap/prlimit route only.
     - No consumer project is built; upstream findings do not establish publication readiness.
@@ -147,24 +154,25 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare explicit built-EPUB validation as the fourth M4 review draft.
+Reconcile the user-approved PR136 with current main while preserving its reviewed source.
 
 ## State snapshot
 
-At 2026-12-07T11:18:14.885751+00:00, main was `89b5e586d02a522289144a3f02fbf0841314541c` and this
-issue was open. The candidate starts from `9fd702d675e61a1326686ea173f4f5670a6fcbe9`; its containing
+At 2026-12-09T08:55:05.553158+00:00, main was `6b4339af8a99edbb664b17d68e6b2693151eab17` and this
+issue was open. The candidate starts from `6b4339af8a99edbb664b17d68e6b2693151eab17`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Add the explicit EPUB adapter, verified installer and normalized artifact report. Register the
-generated schema and all compiled/package inputs. Refresh discoverable documentation and the owned
-asset inventory.
+Preserve the reviewed capability implementation and all existing source evidence. Integrate the18
+newer browser identity inputs from main without modifying their bytes or source approval. Reconcile
+only ancestry and this current operational handoff.
 
 ## Validation and review evidence
 
-Root5 actual Rust integrations plus15 Python controls pass with zero skips. Formatting, policy and
-native self inspection pass; pinned exact-parent continuity is checked before publication.
+Exact Git tree/mode comparison proves all reviewed source inputs and newer browser identity inputs
+are unchanged. Original domain/package receipts retain their source and observation. Fresh
+schema/formats, size/privacy and native exact-main continuity are required before merge.
 
 ## Blockers, risks, unknowns, and deferred work
 
@@ -173,13 +181,14 @@ unqualified.
 
 ## Next dependency-ready work
 
-Review drafts133 through this EPUB draft; the hardened secret-scanner default is the final draft.
+Merge approved PR136, then reconcile any remaining133 through137 candidates and record the ten-issue
+cross-repository adoption plan.
 
 ## Parallel changes and reconciliation
 
-Header133, CSpell134 and diagrams135 precede this candidate. Scanner52 follows with its actual
-Git/public-source regression fixes. All five drafts remain for user review; audit126 remains future
-work.
+The user approved the five-draft M4 stack133 through137. Earlier entries are merged only when
+verified; later entries remain independent merge candidates. Identity/Mantle/Realm and shared
+workflow issues are being inspected read-only for the next ten-issue plan.
 
 ## Privacy and redaction
 
