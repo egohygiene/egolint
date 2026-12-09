@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "id": "egolint.diagram-syntax/v1",
+  "placement": "explicit-host-adapter",
+  "authority": "upstream-owned-language-syntax",
+  "command": [
+    "python3",
+    "scripts/diagram_validation.py",
+    "--workspace",
+    "CALLER_ROOT",
+    "--",
+    "RELATIVE_SOURCE..."
+  ],
+  "scope": "Upstream syntax acceptance only; graph references, layout, rendering, icons, images and complete Mermaid semantics are not validated.",
+  "providers": {
+    "mermaid": {
+      "disposition": "qualified-syntax-subset",
+      "package": "@mermaid-js/parser",
+      "version": "2.0.1",
+      "source_commit": "21f72f07ea22c0af48a3149c550654e80d8e40cb",
+      "source": "https://github.com/mermaid-js/mermaid/blob/21f72f07ea22c0af48a3149c550654e80d8e40cb/packages/parser/src/parse.ts",
+      "license": "MIT",
+      "kinds": {
+        "info": "info",
+        "pie": "pie",
+        "packet": "packet",
+        "packet-beta": "packet",
+        "architecture-beta": "architecture",
+        "gitGraph": "gitGraph"
+      },
+      "other_kinds": "unknown; no fallback renderer or handwritten grammar"
+    },
+    "mermaid-cli": {
+      "disposition": "not-adopted",
+      "version": "12.2.0",
+      "source_commit": "a5372aa93ff4effdc7fe9d91c3371f980c15346e",
+      "source": "https://github.com/mermaid-js/mermaid-cli/blob/a5372aa93ff4effdc7fe9d91c3371f980c15346e/src/index.js",
+      "reason": "Puppeteer rendering and consumer-configurable initialization are outside this parser-only capability."
+    },
+    "plantuml": {
+      "disposition": "unavailable",
+      "evaluated_version": "1.2026.10",
+      "source_commit": "a00eddaf700c0681a642ddd11c4f95e0ade8cdc9",
+      "source": "https://github.com/plantuml/plantuml/blob/a00eddaf700c0681a642ddd11c4f95e0ade8cdc9/src/main/java/net/sourceforge/plantuml/Run.java",
+      "candidate_artifact": "plantuml-mit-light-1.2026.10.jar",
+      "candidate_sha256": "05edfacdd4b09ddde01f9f27fcb2e13cd10fd38b8edb82e9a37b65ae43c392d0",
+      "candidate_license": "MIT",
+      "reason": "CLI check/pipe entrypoints include preprocessing; no pure AST entrypoint is qualified here. JVM, include/import/security profiles and preprocessor execution remain unqualified. The checker never launches Java."
+    },
+    "excalidraw": {
+      "disposition": "unavailable",
+      "evaluated_version": "0.18.1",
+      "source_commit": "a2ec2889babf7d2295469c6d90ebe77fae57df84",
+      "source": "https://github.com/excalidraw/excalidraw/blob/a2ec2889babf7d2295469c6d90ebe77fae57df84/packages/excalidraw/data/json.ts",
+      "license": "MIT",
+      "reason": "Owner isValidExcalidrawData is an import envelope guard, not strict version/element validation; browser restore/import may normalize or drop data. No full offline file-schema validator is qualified. No image data is decoded."
+    }
+  },
+  "markdown": {
+    "package": "markdown-it",
+    "version": "15.0.3",
+    "preset": "commonmark",
+    "plugins": [],
+    "consumer_options": false,
+    "fence_labels": ["mermaid", "plantuml", "puml", "excalidraw"],
+    "supported_embedding": "top-level fences, backticks or tildes, zero to three indentation spaces",
+    "unclosed_fence": "truncated, even though CommonMark permits an EOF-terminated code fence",
+    "nested_fence": "unavailable; never mislabeled truncated or valid",
+    "other_fences": "ignored; a document without diagram fences is unknown",
+    "source_commit": "a8c00d474ec9b304fad9b71c16d6fa8b4909279e",
+    "source": "https://github.com/markdown-it/markdown-it/tree/a8c00d474ec9b304fad9b71c16d6fa8b4909279e"
+  },
+  "runtime": {
+    "qualification": "Linuxx86_64 exact executable/library hashes; namespace availability required",
+    "node": "v24.19.0",
+    "bubblewrap": "bubblewrap 0.12.0",
+    "prlimit": "prlimit from util-linux 2.41.5",
+    "pins": "integrations/diagram-validation/runtime.json",
+    "provider_inventory": "integrations/diagram-validation/provider-inventory.json",
+    "dependency_lock": "integrations/diagram-validation/pnpm-lock.yaml",
+    "lock_sha256": "7529e3278852686ecfc2f8fc41575507b9eda362c9033dadb313b99dc18d8159",
+    "inventory_sha256": "12108f26b67b3f9edc2bf1cd12783568def6106fe61b0a61632fb01e771b809b",
+    "runtime_sha256": "ad20c9b62a096c7a5c003786f135faf1af3feb5e4d330caccf850bc7847efdb3",
+    "controller_python": ">=3.12"
+  },
+  "limits": {
+    "source_files": 16,
+    "source_bytes_each": 131072,
+    "diagram_fences_each": 32,
+    "cpu_seconds_each": 3,
+    "address_space_bytes_each": 1073741824,
+    "node_old_heap_mib": 128,
+    "wall_seconds_each": 8,
+    "child_stdout_stderr_combined_bytes": 32768,
+    "report_bytes": 262144,
+    "private_tmpfs_bytes": 8388608,
+    "open_descriptors_each": 64,
+    "output_file_size_bytes": 0
+  },
+  "isolation": {
+    "mechanism": "bubblewrap unshare-all + explicit read-only private snapshots + prlimit",
+    "consumer_mounts": false,
+    "consumer_environment": false,
+    "consumer_config": false,
+    "child_source_transport": "stdin only",
+    "network": "separate network namespace, no host interface; actual controlled host listener and namespace identity are tested",
+    "filesystem": "Only approved copied Node/library/provider files, own worker, private proc/dev and bounded ephemeral tmpfs are visible. Host private files and consumer roots are absent. No host writable mount.",
+    "dynamic_code_generation": false,
+    "addons": false,
+    "unsupported_isolation": "unavailable; no host fallback",
+    "not_claimed": [
+      "OS sandbox for trusted acquisition/controller itself",
+      "browser rendering",
+      "whole-language semantic validation",
+      "Windows/macOS execution",
+      "arbitrary runtime/OS versions"
+    ]
+  },
+  "states": [
+    "valid",
+    "invalid",
+    "unknown",
+    "unavailable",
+    "empty",
+    "truncated"
+  ],
+  "exits": {
+    "0": "All selected sources accepted within qualified syntax scope.",
+    "1": "Complete syntax check with invalid findings.",
+    "3": "At least one incomplete/unknown/unavailable/empty/truncated source or envelope/runtime failure.",
+    "2": "Command-line usage failure before source validation; never a syntax-acceptance result."
+  },
+  "diagnostics": {
+    "privacy": "Closed rule codes, sanitized remediation, relative paths, SHA256 and positive bounded regions only; parser prose, labels, fragments, AST and stack traces are never retained.",
+    "coordinates": "1-based physical source lines and UTF16 columns; CommonMark deindent offsets restored. EOF errors use the selected region end.",
+    "source_identity": "Outer digest covers exact file bytes. Per-fence digest covers upstream CommonMark-extracted content.",
+    "rule_ids": [
+      "diagram.syntax-accepted",
+      "diagram.syntax-rejected",
+      "diagram.syntax-unqualified",
+      "diagram.format-unavailable",
+      "diagram.active-content-unavailable",
+      "diagram.truncated",
+      "diagram.source-count-limit",
+      "diagram.empty",
+      "diagram.no-sources",
+      "diagram.embedding-unqualified",
+      "diagram.runtime-unavailable",
+      "diagram.runtime-integrity",
+      "diagram.isolation-unavailable",
+      "diagram.provider-unavailable",
+      "diagram.provider-timeout",
+      "diagram.provider-output-limit",
+      "diagram.provider-protocol",
+      "diagram.path-unavailable",
+      "diagram.input-limit",
+      "diagram.input-or-runtime-unavailable",
+      "diagram.format-unknown",
+      "diagram.report-limit",
+      "diagram.workspace-unavailable",
+      "diagram.source-changed",
+      "diagram.python-unavailable"
+    ]
+  },
+  "relay": "Separate immutable profile/adaptor upgrade required. Preserve scope and every incomplete state; never promote discovery, rendering or syntax-only acceptance to complete diagram semantics."
+}

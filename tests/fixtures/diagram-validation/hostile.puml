@@ -1,0 +1,4 @@
+@startuml
+!include /etc/passwd
+!includeurl https://example.invalid/private
+@enduml
