@@ -70,6 +70,8 @@ reject_controls() {
 workspace_input="${INPUT_WORKSPACE:-.}"
 check_command="${INPUT_COMMAND:-lint}"
 profile="${INPUT_PROFILE:-fast}"
+config="${INPUT_CONFIG:-}"
+enforcement="${INPUT_ENFORCEMENT:-}"
 image="${INPUT_IMAGE:-}"
 allow_unpinned="${INPUT_ALLOW_UNPINNED_IMAGE:-false}"
 pull_policy="${INPUT_PULL_POLICY:-always}"
@@ -102,6 +104,8 @@ reject_controls "GITHUB_WORKSPACE" "${GITHUB_WORKSPACE}"
 reject_controls "GITHUB_ACTION_PATH" "${GITHUB_ACTION_PATH}"
 reject_controls "workspace" "${workspace_input}"
 reject_controls "command" "${check_command}"
+reject_controls "config" "${config}"
+reject_controls "enforcement" "${enforcement}"
 reject_controls "megalinter-config" "${megalinter_config}"
 reject_controls "repository-contract" "${repository_contract}"
 reject_controls "repository-continuity" "${repository_continuity}"
@@ -131,6 +135,9 @@ require_boolean "allow-unpinned-image" "${allow_unpinned}"
 require_boolean "changed-only" "${changed_only}"
 require_choice "pull-policy" "${pull_policy}" "always" "missing" "never"
 require_choice "network" "${network}" "none" "bridge"
+if [[ -n ${enforcement} ]]; then
+  require_choice "enforcement" "${enforcement}" "manual" "observe" "ratchet" "enforce"
+fi
 if [[ -n ${release_adoption_state} ]]; then
   require_choice "release-adoption-state" "${release_adoption_state}" \
     "required" "advisory" "exempt" "not-applicable"
@@ -149,7 +156,7 @@ case "${workspace}" in
 esac
 [[ -d ${workspace} ]] || fail "workspace is not a directory"
 
-for policy_path in "${megalinter_config}" "${repository_contract}" "${repository_continuity}" "${repository_intelligence}" "${repository_presentation}" "${suppression}"; do
+for policy_path in "${config}" "${megalinter_config}" "${repository_contract}" "${repository_continuity}" "${repository_intelligence}" "${repository_presentation}" "${suppression}"; do
   if [[ -n ${policy_path} ]]; then
     case "${policy_path}" in
     /* | ../* | */../* | */..) fail "policy inputs must be workspace-relative and may not traverse upward" ;;
@@ -157,12 +164,19 @@ for policy_path in "${megalinter_config}" "${repository_contract}" "${repository
     esac
   fi
 done
+if [[ -n ${config} ]]; then
+  resolved_config="$(realpath --canonicalize-existing "${workspace}/${config}")" ||
+    fail "config must name an existing workspace file"
+  case "${resolved_config}" in
+  "${workspace}"/*) ;;
+  *) fail "config resolves outside the inspected workspace" ;;
+  esac
+  [[ -f ${resolved_config} ]] || fail "config must name a regular file"
+fi
 if [[ -n ${suppression} && -z ${evaluation_date} ]]; then
   fail "suppression requires evaluation-date"
 fi
 if [[ -n ${evaluation_date} ]]; then
-  [[ -n ${suppression} || -n ${repository_continuity} ]] ||
-    fail "evaluation-date requires suppression or repository-continuity"
   [[ ${evaluation_date} =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] ||
     fail "evaluation-date must use YYYY-MM-DD"
 fi
@@ -262,6 +276,9 @@ command=(
   "${check_command}"
   "--profile" "${profile}"
 )
+[[ -z ${config} ]] || command+=("--config" "${config}")
+[[ -z ${enforcement} ]] || command+=("--enforcement" "${enforcement}")
+[[ -z ${evaluation_date} ]] || command+=("--evaluation-date" "${evaluation_date}")
 if [[ ${check_command} == "lint" ]]; then
   command+=(
     "--runtime" "docker"
@@ -311,10 +328,18 @@ fi
 [[ -z ${repository_intelligence} && -z ${repository_presentation} ]] ||
   command+=("--represented-commit" "${represented_commit}")
 if [[ -n ${suppression} ]]; then
-  command+=("--suppression" "${suppression}" "--evaluation-date" "${evaluation_date}")
+  command+=("--suppression" "${suppression}")
 fi
 
 runtime_environment=("env" "-i" "CI=true" "HOME=${HOME}" "PATH=${PATH}")
+# Retain only the authenticated caller event name. The CLI owns its typed
+# invocation semantics; missing or unsupported CI context remains automatic.
+case "${GITHUB_EVENT_NAME:-}" in
+workflow_dispatch | pull_request | pull_request_target | push | schedule | release)
+  runtime_environment+=("GITHUB_EVENT_NAME=${GITHUB_EVENT_NAME}")
+  ;;
+*) ;;
+esac
 if [[ ${check_command} == "lint" ]]; then
   for variable in DOCKER_API_VERSION DOCKER_CERT_PATH DOCKER_CONFIG DOCKER_CONTEXT DOCKER_HOST DOCKER_TLS_VERIFY; do
     [[ -z ${!variable:-} ]] || runtime_environment+=("${variable}=${!variable}")

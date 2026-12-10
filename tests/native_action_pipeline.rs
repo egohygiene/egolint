@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 use serde_json::Value;
+use sha2::{Digest, Sha256};
 use tempfile::TempDir;
 
 struct Runner {
@@ -245,4 +246,261 @@ fn native_action_rejects_workspace_escape_before_build() {
         assert_eq!(result.status.code(), Some(2));
         assert!(!runner.home.join("build-environment").exists());
     }
+}
+
+fn findings_source(runner: &Runner) {
+    let source = runner.workspace.join("script.sh");
+    std::fs::write(&source, "#!/usr/bin/env bash\nprintf 'fixture\\n'\n").unwrap();
+    std::fs::set_permissions(source, std::fs::Permissions::from_mode(0o644)).unwrap();
+    assert!(
+        Command::new("git")
+            .arg("-C")
+            .arg(&runner.workspace)
+            .args(["add", "--", "README.md", "script.sh"])
+            .status()
+            .unwrap()
+            .success()
+    );
+}
+
+fn report(runner: &Runner) -> Value {
+    serde_json::from_slice(
+        &std::fs::read(runner.workspace.join(".reports/egolint/run.json")).unwrap(),
+    )
+    .unwrap()
+}
+
+#[test]
+fn native_action_preserves_configured_mode_and_explicit_override() {
+    for (override_mode, expected_code, expected_mode) in
+        [("", 0, "observe"), ("enforce", 1, "enforce")]
+    {
+        let runner = Runner::new();
+        findings_source(&runner);
+        std::fs::write(
+            runner.workspace.join("policy with spaces.toml"),
+            "config-version = 1\n[enforcement]\nmode = 'observe'\n",
+        )
+        .unwrap();
+        let result = runner.run(
+            Some("validate"),
+            &[
+                ("INPUT_CONFIG", "policy with spaces.toml"),
+                ("INPUT_ENFORCEMENT", override_mode),
+                ("GITHUB_EVENT_NAME", "workflow_dispatch"),
+            ],
+        );
+        assert_eq!(result.status.code(), Some(expected_code), "{result:?}");
+        let report = report(&runner);
+        assert_eq!(report["status"], "findings");
+        assert_eq!(report["enforcement"]["mode"], expected_mode);
+        assert_eq!(report["enforcement"]["invocation"], "workflow_dispatch");
+        assert!(!report["findings"].as_array().unwrap().is_empty());
+        assert!(!runner.home.join("engine-called").exists());
+    }
+}
+
+#[test]
+fn native_action_manual_mode_retains_caller_event_without_forwarding_secrets() {
+    for (event, invocation, skipped) in [
+        ("workflow_dispatch", "workflow_dispatch", false),
+        ("pull_request", "pull_request", true),
+        ("push", "push", true),
+        ("schedule", "schedule", true),
+        ("release", "release", true),
+        ("unrecognized", "automatic", true),
+        ("", "automatic", true),
+    ] {
+        let runner = Runner::new();
+        findings_source(&runner);
+        let result = runner.run(
+            Some("validate"),
+            &[
+                ("INPUT_ENFORCEMENT", "manual"),
+                ("GITHUB_EVENT_NAME", event),
+            ],
+        );
+        assert_eq!(
+            result.status.code(),
+            Some(i32::from(!skipped)),
+            "{result:?}"
+        );
+        let report = report(&runner);
+        assert_eq!(report["enforcement"]["invocation"], invocation);
+        assert_eq!(report["enforcement"]["execution_skipped"], skipped);
+        assert_eq!(report["findings"].as_array().unwrap().is_empty(), skipped);
+        let environment = std::fs::read_to_string(runner.home.join("run-environment")).unwrap();
+        assert!(!environment.contains("GITHUB_TOKEN"));
+        assert!(!environment.contains("DOCKER_HOST"));
+        if event == "unrecognized" || event.is_empty() {
+            assert!(!environment.contains("GITHUB_EVENT_NAME="));
+        }
+    }
+}
+
+#[test]
+fn native_action_observe_preserves_configuration_failure() {
+    let runner = Runner::new();
+    std::fs::write(
+        runner.workspace.join("policy.toml"),
+        "config-version = 1\nunknown-key = true\n",
+    )
+    .unwrap();
+    let result = runner.run(
+        Some("validate"),
+        &[
+            ("INPUT_CONFIG", "policy.toml"),
+            ("INPUT_ENFORCEMENT", "observe"),
+            ("GITHUB_EVENT_NAME", "workflow_dispatch"),
+        ],
+    );
+    assert_eq!(result.status.code(), Some(2), "{result:?}");
+    assert!(
+        std::fs::read_to_string(runner.root.path().join("outputs"))
+            .unwrap()
+            .contains("exit-code=2")
+    );
+    assert!(!runner.home.join("engine-called").exists());
+}
+
+#[test]
+fn action_rejects_invalid_adoption_and_external_config_before_build() {
+    for inputs in [
+        vec![("INPUT_ENFORCEMENT", "silent")],
+        vec![("INPUT_ENFORCEMENT", "observe\nforbidden")],
+        vec![("INPUT_CONFIG", "../home/policy.toml")],
+        vec![("INPUT_CONFIG", "/outside/policy.toml")],
+        vec![("INPUT_CONFIG", "missing.toml")],
+        vec![("INPUT_CONFIG", "policy\nforbidden.toml")],
+        vec![("INPUT_EVALUATION_DATE", "tomorrow")],
+    ] {
+        let runner = Runner::new();
+        let result = runner.run(Some("validate"), &inputs);
+        assert_eq!(result.status.code(), Some(2), "{result:?}");
+        assert!(!runner.home.join("build-environment").exists());
+    }
+    let runner = Runner::new();
+    std::fs::write(runner.home.join("policy.toml"), "config-version = 1\n").unwrap();
+    std::os::unix::fs::symlink(
+        runner.home.join("policy.toml"),
+        runner.workspace.join("policy.toml"),
+    )
+    .unwrap();
+    let result = runner.run(Some("validate"), &[("INPUT_CONFIG", "policy.toml")]);
+    assert_eq!(result.status.code(), Some(2), "{result:?}");
+    assert!(!runner.home.join("build-environment").exists());
+}
+
+fn commit_fixture(runner: &Runner) {
+    for args in [
+        vec!["add", "--all"],
+        vec![
+            "-c",
+            "user.name=Authored fixture",
+            "-c",
+            "user.email=fixture@example.test",
+            "commit",
+            "--quiet",
+            "--message",
+            "Authored fixture",
+        ],
+    ] {
+        assert!(
+            Command::new("git")
+                .arg("-C")
+                .arg(&runner.workspace)
+                .args(args)
+                .status()
+                .unwrap()
+                .success()
+        );
+    }
+}
+
+#[test]
+fn native_action_ratchet_uses_actual_reviewed_baseline_and_rejects_new_debt() {
+    let runner = Runner::new();
+    findings_source(&runner);
+    let config =
+        "config-version = 1\n[enforcement]\nmode = 'observe'\nrepository = 'authored/consumer'\n";
+    std::fs::write(runner.workspace.join("policy.toml"), config).unwrap();
+    commit_fixture(&runner);
+    let inputs = [
+        ("INPUT_CONFIG", "policy.toml"),
+        ("INPUT_EVALUATION_DATE", "2026-12-09"),
+        ("GITHUB_EVENT_NAME", "workflow_dispatch"),
+    ];
+    let result = runner.run(Some("validate"), &inputs);
+    assert_eq!(result.status.code(), Some(0), "{result:?}");
+    std::fs::create_dir(runner.workspace.join(".egolint")).unwrap();
+    let baseline = Command::new(runner.home.join("native-binary"))
+        .current_dir(&runner.workspace)
+        .env_clear()
+        .env("PATH", "/usr/bin:/bin")
+        .env("HOME", &runner.home)
+        .env("CI", "true")
+        .args([
+            "baseline",
+            "--report",
+            ".reports/egolint/run.json",
+            "--output",
+            ".egolint/baseline.json",
+            "--repository",
+            "authored/consumer",
+            "--evaluation-date",
+            "2026-12-09",
+            "--expires-on",
+            "2027-01-01",
+            "--reviewed-by",
+            "fixture-reviewer",
+            "--review-reference",
+            "authored/consumer#1",
+        ])
+        .output()
+        .unwrap();
+    assert!(baseline.status.success(), "{baseline:?}");
+    let digest = format!(
+        "{:x}",
+        Sha256::digest(std::fs::read(runner.workspace.join(".egolint/baseline.json")).unwrap())
+    );
+    std::fs::write(
+        runner.workspace.join("policy.toml"),
+        format!("{config}baseline = '.egolint/baseline.json'\nbaseline-sha256 = '{digest}'\n"),
+    )
+    .unwrap();
+    // Report artifacts are outputs, not reviewed source or baseline inputs.
+    std::fs::remove_dir_all(runner.workspace.join(".reports")).unwrap();
+    commit_fixture(&runner);
+    let mut ratchet = inputs.to_vec();
+    ratchet.push(("INPUT_ENFORCEMENT", "ratchet"));
+    let index = std::fs::read(runner.workspace.join(".git/index")).unwrap();
+    let result = runner.run(Some("validate"), &ratchet);
+    assert_eq!(result.status.code(), Some(0), "{result:?}");
+    assert_eq!(report(&runner)["enforcement"]["mode"], "ratchet");
+    assert!(!report(&runner)["findings"].as_array().unwrap().is_empty());
+    assert_eq!(
+        index,
+        std::fs::read(runner.workspace.join(".git/index")).unwrap()
+    );
+    std::fs::write(
+        runner.workspace.join("new.sh"),
+        "#!/usr/bin/env bash\nprintf 'new debt\\n'\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(
+        runner.workspace.join("new.sh"),
+        std::fs::Permissions::from_mode(0o644),
+    )
+    .unwrap();
+    std::fs::remove_dir_all(runner.workspace.join(".reports")).unwrap();
+    commit_fixture(&runner);
+    let result = runner.run(Some("validate"), &ratchet);
+    assert_eq!(result.status.code(), Some(1), "{result:?}");
+    assert!(
+        report(&runner)["enforcement"]["changes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|change| change["state"] == "new" && change["blocking"] == true)
+    );
 }

@@ -19,6 +19,15 @@ inputs:
     description: Named Egolint profile.
     required: false
     default: "fast"
+  config:
+    description: Optional existing workspace-relative EgoLint TOML configuration.
+    required: false
+    default: ""
+  enforcement:
+    description:
+      Optional manual, observe, ratchet or enforce override; empty preserves configuration.
+    required: false
+    default: ""
   image:
     description:
       Digest-qualified egolint-full image reference; required for lint, omitted for validate.
@@ -100,7 +109,7 @@ inputs:
     required: false
     default: ""
   evaluation-date:
-    description: Auditable YYYY-MM-DD date required with a suppression or continuity policy.
+    description: Auditable YYYY-MM-DD date for ratchet, suppressions or continuity validation.
     required: false
     default: ""
   changed-only:
@@ -156,6 +165,8 @@ runs:
         INPUT_COMMAND: ${{ inputs.command }}
         INPUT_WORKSPACE: ${{ inputs.workspace }}
         INPUT_PROFILE: ${{ inputs.profile }}
+        INPUT_CONFIG: ${{ inputs.config }}
+        INPUT_ENFORCEMENT: ${{ inputs.enforcement }}
         INPUT_IMAGE: ${{ inputs.image }}
         INPUT_ALLOW_UNPINNED_IMAGE: ${{ inputs.allow-unpinned-image }}
         INPUT_PULL_POLICY: ${{ inputs.pull-policy }}

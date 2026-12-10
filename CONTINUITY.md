@@ -7,18 +7,19 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-09T14:30:10Z"
+  updated_at: "2026-12-09T18:14:09Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
   purpose:
-    Prepare copyable local and manual GitHub consumer trials with actual installed-CLI evidence.
+    Preserve configured adoption mode and authenticated caller event through the isolated EgoLint
+    Action for the Relay integration.
   includes:
-    - Manual-only native/default and explicit source-engine workflow using a reviewed producer pin.
-    - Local install/run quickstart, canonical-report consent and source-preserving consumer
-      qualification.
+    - Optional bounded consumer configuration and typed enforcement inputs.
+    - Recognized event provenance, independent ratchet evaluation date and actual native Action
+      regressions.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -31,113 +32,104 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - docs/quickstart.md
-    - docs/work/pilots/LOCAL_TRIAL_2026-12-09.md
-    - .github/workflows/try-egolint.yml
-    - integrations/github/manual.example.yml
+    - action.yml
+    - scripts/github-action.sh
     - integrations/contract.json
-    - tests/test_manual_trial.py
+    - integrations/README.md
+    - docs/enforcement.md
+    - tests/native_action_pipeline.rs
     - https://github.com/egohygiene/egolint/issues/42
     - https://github.com/egohygiene/egolint/issues/5
 work:
   objective:
-    Prepare copyable local and manual GitHub consumer trials with actual installed-CLI evidence.
+    Preserve configured adoption mode and authenticated caller event through the isolated EgoLint
+    Action for the Relay integration.
   success_conditions:
-    - Let a consumer run native checks without Docker or an unpublished image.
-    - Make source-engine building explicit, pinned and separate from the consumer checkout.
-    - Preserve findings/exit status and require explicit limited canonical-report retention.
-    - Prove a real release-profile source installation and source/index preservation against real
-      consumers.
+    - Delegate all four adoption modes to the existing CLI without forwarding credentials.
+    - Run manual dispatch rather than incorrectly treating it as unknown automatic CI.
+    - Preserve config/execution errors, reviewed ratchet debt and newly introduced findings.
   active_issue:
     provider: github
     id: egohygiene/egolint#5
     url: https://github.com/egohygiene/egolint/issues/5
   next:
     kind: action
-    id: review-three-adoption-pilot-drafts
+    id: connect-relay-native-egolint
     description:
-      Review drafts139,140 and this final manual-trial draft, then run the native quickstart/manual
-      pilot; qualify the opt-in engine before adoption.
+      "Review this Action-context draft, then consume its immutable source from the thin Relay
+      workflow under Relay #49."
     readiness: ready
     references:
+      - https://github.com/egohygiene/relay/issues/49
       - https://github.com/egohygiene/egolint/issues/5
-      - https://github.com/egohygiene/egolint/issues/126
     depends_on: []
 state:
   base:
-    revision: 266aac27620fc87f64c10cd83fc1af997e70bdc9
-    ref: refs/heads/codex/local-engine-pilot-dec9
-    verified_at: "2026-12-09T14:30:10.392825+00:00"
+    revision: f515ebb2d7e4bf6dd3a191e020ff1f3e64ed249b
+    ref: refs/heads/main
+    verified_at: "2026-12-09T18:13:35.140663+00:00"
   candidate:
-    branch: codex/manual-consumer-pilot-dec9
+    branch: codex/action-adoption-context-dec9
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-09T14:30:10.392825+00:00"
-    default_branch_revision: c80a322608b90916160bca95e36afcfa02d50756
+    observed_at: "2026-12-09T18:13:35.140663+00:00"
+    default_branch_revision: f515ebb2d7e4bf6dd3a191e020ff1f3e64ed249b
     issue_state: open
     pull_request_state: not-applicable
     notes:
-      Verified mainc80a322 and open drafts139/140 at9b1309e/266aac2. Issue5 remains open; no final
-      candidate PR exists yet. All earlier five approved PRs are already merged.
-  parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#139
-      url: https://github.com/egohygiene/egolint/pull/139
-    - provider: github
-      id: egohygiene/egolint#140
-      url: https://github.com/egohygiene/egolint/pull/140
+      Verified approved PRs139/140/141 merged in order. Mainf515ebb has exactly the final qualified
+      pilot tree2ab8f2a. Issue5 stays open. This new candidate has no PR at this observation.
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-09T14:30:10Z"
+  reviewed_at: "2026-12-09T18:14:09Z"
   reviewed_by: Codex
   evidence:
     - command:
-        Rust1.85.1 fmt, all-target Clippy and complete offline tests including provisioned provider
-        controls
+        cargo +1.85.1 fmt --all -- --check; clippy --test native_action_pipeline --locked --offline
+        -- -D warnings; test --test native_action_pipeline --locked --offline
       outcome: passed
       notes:
-        362 Rust tests pass, zero ignored. Runtime source and embedded inputs match the exact
-        producer used for real installation.
-      observed_at: "2026-12-09T14:30:10Z"
-    - command: Full Python and JavaScript suites with required actual providers
-      outcome: passed
-      notes:
-        207 Python and160 JavaScript tests pass, zero skips. Includes retained integration controls
-        plus8 build and5 manual workflow controls.
-      observed_at: "2026-12-09T14:30:10Z"
-    - command: Actual release-profile cargo install and four native consumer journeys
-      outcome: passed
-      notes:
-        Installed exact producer266aac2 in a fresh owned prefix. EgoLint native0/0findings;
-        Mantle1/222findings; authored positive/negative0/1. Canonical reports and all tracked
-        source/index bytes preserved.
-      observed_at: "2026-12-09T14:30:10Z"
+        10 actual Action-entrypoint/native-CLI tests pass. Only Cargo provisioning is doubled.
+        Actual CLI baseline creation and Git history prove unchanged ratchet debt and new-debt
+        failure.
+      observed_at: "2026-12-09T18:14:09Z"
     - command:
-        actionlint1.7.7, actual Bash preflight, bundle/canonical/policy checks and31 native schema
-        identities
+        Python unittest discovery for test_integration_distribution.py and test_manual_trial.py
       outcome: passed
       notes:
-        Two identical manual workflows validate, explicit profiles/modes and opt-in canonical
-        artifacts are checked. Source/controller checks are distinct from actual hosted/engine
-        execution.
-      observed_at: "2026-12-09T14:30:10Z"
-    - command: Pinned schema/formats, privacy/size and native exact-parent continuity
+        12 integration/distribution and5 manual workflow controls pass, including deterministic
+        package bundling and existing engine defaults.
+      observed_at: "2026-12-09T18:14:09Z"
+    - command:
+        Canonical formatter ownership check, validate_megalinter_policy.py --check, bash -n and git
+        diff --check
       outcome: passed
       notes:
-        Native status must be valid before publication; detailed source attribution and remaining
-        limits are in the local trial receipt.
-      observed_at: "2026-12-09T14:30:10Z"
+        Scoped configured formatters and Bash syntax pass; the existing124-tool MegaLinter contract
+        remains valid.
+      observed_at: "2026-12-09T18:14:09Z"
+    - command: Git tree comparison of merged mainf515ebb with approved pilot2ab8f2a
+      outcome: passed
+      notes:
+        No tree delta after all three expected-head merges. Prior full-suite and consumer receipts
+        retain their original source attribution.
+      observed_at: "2026-12-09T18:14:09Z"
+    - command:
+        Pinned continuity schema with formats, privacy/budgets and native exact-parent validation
+      outcome: passed
+      notes:
+        Required before PR creation; no release conformance or current hosted execution is inferred.
+      observed_at: "2026-12-09T18:14:09Z"
   environment_limitations:
-    - No hosted workflow, act job, full MegaLinter build/runtime or signed publication ran.
-    - Native source qualification is Linux x86_64; Mac/Windows and ARM64 full-engine qualification
-      are not inferred.
-    - Action tests double Cargo provisioning; source-image tests double Docker execution. Real Cargo
-      installation/native consumer tests are separate actual observations.
-    - Mantle222 findings remain visible and unmodified; this is no fleet-linter-adoption or
-      whole-repository cleanliness claim.
+    - No hosted Actions, act, full-engine build/runtime, signing or publication ran.
+    - Native Action tests are Linux-only and double Cargo provisioning; the compiled CLI and ratchet
+      baseline are actual.
+    - Broader source/package/publication and native-platform gates retain their original owner
+      acceptance.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -167,42 +159,44 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Prepare copyable local and manual GitHub consumer trials with actual installed-CLI evidence.
+Preserve configured adoption mode and authenticated caller event through the isolated EgoLint Action
+for the Relay integration.
 
 ## State snapshot
 
-At 2026-12-09T14:30:10.392825+00:00, main was `c80a322608b90916160bca95e36afcfa02d50756` and this
-issue was open. The candidate starts from `266aac27620fc87f64c10cd83fc1af997e70bdc9`; its containing
+At 2026-12-09T18:13:35.140663+00:00, main was `f515ebb2d7e4bf6dd3a191e020ff1f3e64ed249b` and this
+issue was open. The candidate starts from `f515ebb2d7e4bf6dd3a191e020ff1f3e64ed249b`; its containing
 revision is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Add the same manual-only trial workflow as an owned entrypoint and consumer example. Pin the
-complete producer checkout separately from the consumer, default to native fast, offer explicit
-source-engine building, and retain only selected canonical reports. Add a revision-specific local
-install quickstart and actual installed-consumer proof.
+Expose config and enforcement through the Action; bound explicit config resolution to the consumer
+workspace. Retain only a recognized caller event name in the otherwise isolated environment and let
+EgoLint map its invocation. Forward an independent evaluation date for ratchet. Add real Action/CLI
+mode, event, malformed-config/path and actual reviewed-baseline regressions. No core validation or
+policy ownership changes.
 
 ## Validation and review evidence
 
-362 Rust,207 Python and160 JavaScript controls pass with strict Clippy. Actual installed native CLI
-verifies expected clean/findings outcomes and source/index preservation on two real consumers plus
-authored controls. Workflow/schema/canonical and exact-parent checks pass; final source archive is
-checked separately.
+10 native Action/CLI controls,12 integration controls and5 manual workflow controls pass. Rustfmt,
+scoped denied-warning Clippy, canonical formatting, Bash syntax and the124-tool policy contract
+pass. Schema/native handoff is checked before this draft.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No observed source-pilot blocker. Actual hosted/act and full-engine execution remain unqualified;
-publication and native platform gates remain owned by release/audit issues.
+No observed source blocker. Relay integration follows this exact source; full engine, hosted
+execution, signed release and supported-platform acceptance stay open.
 
 ## Next dependency-ready work
 
-Review drafts139,140 and this final manual-trial draft, then run the native quickstart/manual pilot;
-qualify the opt-in engine before adoption.
+Review this Action-context draft, then consume its immutable source from the thin Relay workflow
+under Relay #49.
 
 ## Parallel changes and reconciliation
 
-Review139→140→this final draft. No old PR needs merging. This task deliberately leaves the three new
-drafts for review; issues5/126 and the broader cross-repository roadmap remain open.
+PRs139/140/141 are verified merged; their unchanged tree is now mainf515ebb. Relay #49 owns shared
+execution and consumer handoff. This candidate changes only Action context and its
+documentation/tests; source pins in prior receipts stay unchanged.
 
 ## Privacy and redaction
 
