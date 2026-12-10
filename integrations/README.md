@@ -12,6 +12,10 @@ manifest digest.
 
 ## GitHub Action
 
+For a thin caller with explicit adoption modes, use [relay.example.yml](github/relay.example.yml)
+and the [shared workflow guide](../docs/shared-workflow.md). It pins Relay's native workflow and
+defaults to manual dispatch, fast native checks, observe mode and no report retention.
+
 For an explicit first trial, use [manual.example.yml](github/manual.example.yml) and the
 [quickstart](../docs/quickstart.md). It runs only on manual dispatch, starts with native validation,
 and offers an explicit source-built engine route before a published image exists. Report retention

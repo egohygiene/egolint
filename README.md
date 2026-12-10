@@ -82,7 +82,11 @@ Markdown debt summaries; raw MegaLinter reports remain private adapter artifacts
 
 Follow the [local and manually triggered Action quickstart](docs/quickstart.md). The first native
 check needs no Docker or published image. A separate explicit source-engine trial runs MegaLinter.
-Both produce canonical reports without changing consumer source.
+
+For a thin reusable caller with explicit adoption modes, use the
+[shared Relay workflow guide](docs/shared-workflow.md). Its manual default observes native findings
+without changing source or retaining reports unless selected. Both produce canonical reports without
+changing consumer source.
 
 ## Try it from source
 
