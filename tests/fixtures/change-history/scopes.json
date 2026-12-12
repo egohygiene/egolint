@@ -1,0 +1,10 @@
+{
+  "schema_version": "egolint.commit-scopes/v1",
+  "scopes": [
+    "api",
+    "docs",
+    "deps",
+    "release",
+    "repo"
+  ]
+}

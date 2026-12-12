@@ -1,0 +1,19 @@
+{
+  "approval": null,
+  "enforcement": "observe",
+  "files_sha256": {
+    "LICENSE": "1deb55b00af813e1c8f086e851d0e1ed2084ea942a54996f069df05cd0561372",
+    "analysis.schema.json": "a5895969ccd69e2f90bc69217c0e05a279921e4f2663ad21abe1104ea18133da",
+    "examples.json": "a942458203a977cb3fef03e325c3b76e9c119de5441dd3f009d219cbea679e49",
+    "input.schema.json": "51e3fc19e412e902bf8a04661ae7aa18cdf11089be573f5830429484934c6ab4",
+    "migration-map.json": "5e107653b019f67a640942cbca53ee6ce9f3ff1eeef8e4b385f89c61dc296d41",
+    "policy.json": "0a0076e9f80787fc4660cf522ea9f3068ace4525eaca0e175bd8cc21a755a014",
+    "policy.schema.json": "ee5f96db564cf97fdd7cd9b58be13bcaa978f0468202cb0439b6d31e9ce1736c"
+  },
+  "policy_path": "catalog/change-history-policy.json",
+  "policy_version": "1.0.0-alpha.1",
+  "repository": "egohygiene/hygiene",
+  "revision": "ff4abbb19da40e73aeb0a83a9b0b904ef6faabed",
+  "schema_version": "egolint.change-history-selection/v1",
+  "status": "proposed"
+}

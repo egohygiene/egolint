@@ -1,0 +1,99 @@
+{
+  "$id": "https://egolint.egohygiene.io/schemas/change-history-result.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "analysis": {
+      "$ref": "https://egohygiene.io/schemas/change-history-analysis.v1.schema.json"
+    },
+    "enforcement": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking": {
+          "const": false
+        },
+        "effective": {
+          "const": "observe"
+        },
+        "requested": {
+          "const": "observe"
+        },
+        "would_fail": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "requested",
+        "effective",
+        "blocking",
+        "would_fail"
+      ],
+      "type": "object"
+    },
+    "local_scopes": {
+      "additionalProperties": false,
+      "properties": {
+        "diagnostics": {
+          "items": {
+            "const": "LOCAL_SCOPE_UNLISTED"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "state": {
+          "enum": [
+            "not-selected",
+            "not-inspected",
+            "allowed",
+            "unlisted"
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "diagnostics"
+      ],
+      "type": "object"
+    },
+    "publication": {
+      "const": "local-review-only"
+    },
+    "schema_version": {
+      "const": "egolint.change-history-result/v1"
+    },
+    "selection": {
+      "additionalProperties": false,
+      "properties": {
+        "approval": {
+          "type": "null"
+        },
+        "repository": {
+          "const": "egohygiene/hygiene"
+        },
+        "revision": {
+          "pattern": "^[0-9a-f]{40}$",
+          "type": "string"
+        },
+        "status": {
+          "const": "proposed"
+        }
+      },
+      "required": [
+        "repository",
+        "revision",
+        "status",
+        "approval"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "selection",
+    "publication",
+    "analysis",
+    "local_scopes",
+    "enforcement"
+  ],
+  "type": "object"
+}
