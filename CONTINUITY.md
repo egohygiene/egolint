@@ -7,20 +7,18 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-09T18:38:29Z"
+  updated_at: "2026-12-12T22:23:38Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
   purpose:
-    Connect EgoLint to the exact Relay native workflow with a thin manual caller and packaged
-    consumer guidance.
+    "Prepare the opt-in proposed commit/PR-title validator and shared authoring adapters for #49."
   includes:
-    - A manual-only shared caller and byte-identical packaged example, with observe/fast defaults
-      and explicit report retention.
-    - Updated direct trial producer pin, schema-matched forwarding and a source-owned dashboard
-      integration path.
+    - One checksum-bound policy engine, local CLI, Commitlint/Commitizen adapters and bounded
+      scopes.
+    - Text-free local diagnostics, read-only migration inspection and source/package delivery.
   excludes:
     - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
     - Raw process logs, private execution paths, credentials and historical evidence rewrites.
@@ -33,103 +31,120 @@ scope:
   canonical_sources:
     - AGENTS.md
     - ARCHITECTURE.md
-    - .github/workflows/try-relay-egolint.yml
-    - integrations/github/relay.example.yml
-    - docs/shared-workflow.md
-    - docs/quickstart.md
-    - .github/workflows/try-egolint.yml
-    - integrations/contract.json
+    - integrations/change-history/core.cjs
+    - integrations/change-history/selection.json
+    - scripts/change-history.mjs
+    - docs/change-history.md
+    - https://github.com/egohygiene/hygiene/issues/37
+    - https://github.com/egohygiene/egolint/issues/114
+    - https://github.com/egohygiene/.github/issues/96
     - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/5
+    - https://github.com/egohygiene/egolint/issues/49
 work:
   objective:
-    Connect EgoLint to the exact Relay native workflow with a thin manual caller and packaged
-    consumer guidance.
+    "Prepare the opt-in proposed commit/PR-title validator and shared authoring adapters for #49."
   success_conditions:
-    - Call the reviewed immutable Relay workflow without duplicating execution or policy.
-    - Expose adoption/config/date choices through typed manual inputs while keeping uploads opt-in.
-    - Match actual caller/receiver names and types and preserve source/package closure.
+    - Share pinned exact type/emoji, footer and release-hint semantics across checking and
+      authoring.
+    - Keep proposed policy observe-only and preserve the active legacy configuration and authored
+      history.
+    - Prove semantic, privacy, SDK and extracted-package behavior with explicit platform limits.
   active_issue:
     provider: github
-    id: egohygiene/egolint#5
-    url: https://github.com/egohygiene/egolint/issues/5
+    id: egohygiene/egolint#49
+    url: https://github.com/egohygiene/egolint/issues/49
   next:
     kind: action
-    id: review-shared-native-consumer
+    id: review-commit-adapters-and-inventory-next-source-batch
     description:
-      Review EgoLint142, Relay214 and this caller; then run an intentionally selected manual
-      consumer trial and prepare the existing revision-bound Health150 adapter.
+      "Review this bounded #49 candidate and inventory roadmap #42 for the next independent source
+      batch; retain #114 until an explicit compatible branch-contract input is identified."
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/pull/142
-      - https://github.com/egohygiene/relay/pull/214
-      - https://github.com/egohygiene/relay/issues/150
+      - https://github.com/egohygiene/egolint/issues/49
+      - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/.github/issues/96
     depends_on: []
 state:
   base:
-    revision: f26e5a17e0114792d342db2817b004b4d61d15e9
-    ref: refs/heads/codex/action-adoption-context-dec9
-    verified_at: "2026-12-09T18:38:29.374263+00:00"
+    revision: c1c77ad6090bae2e1a74baeebddeb1fce008daf6
+    ref: refs/heads/main
+    verified_at: "2026-12-12T22:22:55Z"
   candidate:
-    branch: codex/shared-native-trial-dec9
+    branch: codex/49-commit-contract-dec12
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-09T18:38:29.374263+00:00"
-    default_branch_revision: f515ebb2d7e4bf6dd3a191e020ff1f3e64ed249b
+    observed_at: "2026-12-12T22:22:55Z"
+    default_branch_revision: c1c77ad6090bae2e1a74baeebddeb1fce008daf6
     issue_state: open
     pull_request_state: not-applicable
     notes:
-      Verified merged mainf515ebb and source producer draft142/f26e5a1. Relay214/dd26094 is a public
-      draft, not merged or published. This caller has no PR at this observation.
-  parallel_changes:
-    - provider: github
-      id: egohygiene/egolint#142
-      url: https://github.com/egohygiene/egolint/pull/142
-    - provider: github
-      id: egohygiene/relay#214
-      url: https://github.com/egohygiene/relay/pull/214
+      "Main remains c1c77ad; #49/#114 and Hygiene #37/#117 are open. No open EgoLint PR was observed
+      before this candidate. Own PR/revision fields are intentionally null before creation."
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-09T18:38:29Z"
+  reviewed_at: "2026-12-12T22:23:38Z"
   reviewed_by: Codex
   evidence:
     - command:
-        Compare actual immutable Relay workflow_call with caller names/types/defaults and owned
-        example bytes
+        cargo fmt --all --check; cargo clippy --locked --workspace --all-targets --all-features --
+        -D warnings; cargo test --locked --workspace --all-features --no-fail-fast
       outcome: passed
       notes:
-        All six inputs match the exact dd26094 receiver. Caller is manual-only, read-only and
-        no-retention by default.
-      observed_at: "2026-12-09T18:38:29Z"
-    - command: Python unittest test_manual_trial.py and test_integration_distribution.py
-      outcome: passed
-      notes:
-        5 direct manual and12 deterministic integration/package controls pass after source
-        repinning.
-      observed_at: "2026-12-09T18:38:29Z"
-    - command: actionlint1.7.7 and configured canonical formatters; git diff --check
-      outcome: passed
-      notes:
-        Four owned/copied workflow/example files validate; shellcheck/pyflakes integrations are
-        disabled in actionlint.
-      observed_at: "2026-12-09T18:38:29Z"
+        356 Rust tests pass, 11 ignored. Pinned Cargo Machete0.10.1 was provisioned on PATH; initial
+        missing-provider failures were reproduced on main and resolved.
+      observed_at: "2026-12-12T22:23:38Z"
     - command:
-        Pinned continuity schema/formats, privacy/structure/budgets and native exact-parent
+        "Node24 changed and existing suites; extracted Cargo package: node --test
+        tests/change-history.test.cjs"
+      outcome: passed
+      notes:
+        65 source Node tests pass, including40 new cases; all40 new cases also pass from the archive
+        with the same frozen host dependencies.
+      observed_at: "2026-12-12T22:23:38Z"
+    - command:
+        Compare complete analysis with Hygiene reference; Draft2020-12 schema/FormatChecker
         validation
       outcome: passed
       notes:
-        Must report valid before this draft. No broad library/hosted/release result is inferred.
-      observed_at: "2026-12-09T18:38:29Z"
+        562 exact reference comparisons, 15 owner/wrapper schema cases and three invalid wrapper
+        controls pass.
+      observed_at: "2026-12-12T22:23:38Z"
+    - command: Actual Commitizen4.3.1 adapter loader and Inquirer8.2.5 prompts through a private PTY
+      outcome: passed
+      notes:
+        Five actual prompt steps produce the expected validated message. Actual Commitlint21.2.1
+        invocation is covered in the40-case suite.
+      observed_at: "2026-12-12T22:23:38Z"
+    - command:
+        Configured ESLint/formatter ownership; ShellCheck0.8.0; MegaLinter policy/corpus checks;
+        fast plan; git diff --check
+      outcome: passed
+      notes:
+        Changed source passes. Policy check retains124 supported tools; corpus retains230 source
+        files and186 assets; native fast planning passes.
+      observed_at: "2026-12-12T22:23:38Z"
+    - command:
+        cargo package --locked; inspect clean VCS provenance, changed-input bytes and seven
+        owner-file checksums
+      outcome: passed
+      notes:
+        Default package verification builds functional9d0dba6256495c0588bcd0b9d94c8712a9ea5d4a.
+        All27 selected changed package inputs match Git; archive SHA256 starts995389c0651f.
+      observed_at: "2026-12-12T22:23:38Z"
   environment_limitations:
-    - No Actions, act, artifact transfer, full engine, signed publication or consumer deployment was
-      executed.
-    - Actual Action/Cargo canaries at exact producerf26e5a1 are source-bound Linux observations;
-      original receipts keep their own attribution.
-    - Relay full-library baseline failures remain open; this caller adds no new gate or alternative
-      conformance model.
+    - Node24/POSIX source qualification only; native Windows file transport and full MegaLinter
+      image execution remain unrun.
+    - Hygiene ff4abbb19da40e73aeb0a83a9b0b904ef6faabed remains proposed, approval null, observe
+      only; ratchet/enforce requests are refused.
+    - No hosted Actions, act, release effects, publication, ruleset/hook activation or history
+      rewriting was performed.
+    - "Cargo warns about unchanged yanked serde-family1.0.229 locks and two pre-existing excluded
+      integration-test targets; final queue #96 retains cleanup."
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -159,44 +174,42 @@ all open PRs before continuing.
 
 ## Current objective and success conditions
 
-Connect EgoLint to the exact Relay native workflow with a thin manual caller and packaged consumer
-guidance.
+Prepare the opt-in proposed commit/PR-title validator and shared authoring adapters for #49.
 
 ## State snapshot
 
-At 2026-12-09T18:38:29.374263+00:00, main was `f515ebb2d7e4bf6dd3a191e020ff1f3e64ed249b` and this
-issue was open. The candidate starts from `f26e5a17e0114792d342db2817b004b4d61d15e9`; its containing
-revision is intentionally null. Review references are recorded when available.
+At 2026-12-12T22:22:55Z, main was `c1c77ad6090bae2e1a74baeebddeb1fce008daf6` and this issue was
+open. The candidate starts from `c1c77ad6090bae2e1a74baeebddeb1fce008daf6`; its containing revision
+is intentionally null. Review references are recorded when available.
 
 ## Completed and material changes
 
-Add a thin manual Relay caller and its identical integration example, package both with the guide,
-and update direct manual/CLI source pins to the adoption-context producerf26e5a1. Explain modes,
-retention and actual native canaries, plus the existing typed graph path and still-planned
-revision-bound Health bridge.
+Functional commit9d0dba6 adds the checksum-bound Node addon, direct CLI, real SDK adapters, scope
+selections, private-safe observations and non-mutating migration inspection. Cargo and full-image
+source definitions carry the addon; the existing active commit policy remains selected.
 
 ## Validation and review evidence
 
-Actual immutable Relay caller/receiver inputs and types match. Five direct manual controls and12
-integration/bundle controls pass. actionlint validates four workflow/example files; canonical
-formatting and diff checks pass. No core Rust or embedded runtime input changes.
+The six evidence entries cover356 Rust passes/11 ignored,65 source Node passes,40 extracted-package
+passes,562 exact owner comparisons, real SDK prompts, schemas, static policy checks and clean
+package compilation. Operational reports remain outside source control.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Hosted execution, upload delivery, full engine and released adoption remain unqualified. Relay214
-retains its reproduced baseline full-suite debt; consumer source preparation does not waive it.
-Current reports have source commit/tree/dirty fields, but Health150 still needs a reviewed adapter.
+Hygiene #37 remains a proposal. No compatible machine-readable branch input was identified in
+observed owner ff4abbb/#117; #114 remains independent. Image/platform, required adoption and release
+gates plus existing Cargo warnings are retained in final queue #96.
 
 ## Next dependency-ready work
 
-Review EgoLint142, Relay214 and this caller; then run an intentionally selected manual consumer
-trial and prepare the existing revision-bound Health150 adapter.
+Review this bounded #49 candidate and inventory roadmap #42 for the next independent source batch;
+retain #114 until an explicit compatible branch-contract input is identified.
 
 ## Parallel changes and reconciliation
 
-This candidate is stacked on source producer142/f26e5a1 and calls Relay214/dd26094. Prior139/140/141
-are merged. Mantle owns its own separate manual caller; no consumer workflow or publication is
-activated automatically.
+Main c1c77ad already contains prior EgoLint142/143. No open EgoLint PR or competing continuity edit
+was observed at the recorded time. This branch starts directly from that main and does not depend on
+another draft.
 
 ## Privacy and redaction
 
