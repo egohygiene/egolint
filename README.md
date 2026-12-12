@@ -173,6 +173,7 @@ variables, and CLI options. User and local files are skipped when `CI` is truthy
 
 - [Architecture](docs/architecture.md)
 - [Canonical policy corpus and thin consumer migration](docs/policy-corpus.md)
+- [Proposed commit/PR-title CLI, Commitlint and Commitizen adapters](docs/change-history.md)
 - [Identity Brand Kit](docs/identity.md)
 - [Configuration](docs/configuration.md)
 - [Canonical formatter ownership and editor parity](docs/formatter-ownership.md)

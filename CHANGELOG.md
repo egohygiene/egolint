@@ -7,6 +7,9 @@ use Semantic Versioning once its public contracts stabilize.
 
 ### Added
 
+- Opt-in, source-pinned proposed commit/PR-title validation and composition shared by a direct Node
+  CLI, Commitlint warning adapter and Commitizen-compatible prompt, with bounded repository scopes,
+  text-free observations and read-only migration diagnostics.
 - Immutable Betterleaks rules and a bounded private-output adapter, explicit offline secret-scanner
   ownership, Gitleaks migration guidance, and actual synthetic comparison/redaction controls.
 - Pinned Cargo Machete host execution for Cargo projects in holistic and dependency-debt runs,

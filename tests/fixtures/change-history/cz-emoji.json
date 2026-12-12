@@ -1,0 +1,31 @@
+{
+  "config": {
+    "cz-emoji": {
+      "conventional": true,
+      "scopes": [
+        "api",
+        "bad/../scope"
+      ],
+      "skipQuestions": [
+        "breaking"
+      ],
+      "subjectMaxLength": 72,
+      "symbol": true,
+      "types": [
+        {
+          "emoji": "\u2728",
+          "name": "feat"
+        },
+        {
+          "emoji": "\u2728",
+          "name": "fix"
+        },
+        {
+          "emoji": "\ud83d\ude91",
+          "name": "legacy-private-sentinel"
+        }
+      ]
+    }
+  },
+  "path": "cz-emoji"
+}

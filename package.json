@@ -30,9 +30,12 @@
   },
   "type": "module",
   "bin": {
+    "egolint-change-history": "./scripts/change-history.mjs",
     "cspell-dicts": "./scripts/cspell-dicts.mjs"
   },
   "scripts": {
+    "change-history": "node scripts/change-history.mjs",
+    "change-history:test": "node --test tests/change-history.test.cjs",
     "architecture:test": "cargo test --locked javascript_architecture",
     "commitlint": "commitlint --config .config/lint/commits/commitlint.emoji.config.cjs",
     "commitlint:test": "node --test tests/commit-policy.test.cjs",

@@ -13,6 +13,12 @@ readme = "README.md"
 keywords = ["lint", "megalinter", "devex", "ci", "policy"]
 categories = ["command-line-utilities", "development-tools"]
 include = [
+  "/integrations/change-history/**",
+  "/vendor/hygiene/change-history/**",
+  "/scripts/change-history.mjs",
+  "/tests/change-history.test.cjs",
+  "/tests/fixtures/change-history/**",
+  "/docs/change-history.md",
   "/.config/diagrams/capability.v1.json",
   "/.config/diagrams/report.v1.schema.json",
   "/docs/diagram-validation.md",
@@ -198,6 +204,7 @@ include = [
   "/CHANGELOG.md",
   "/Taskfile.yml",
   "/LICENSE",
+  "/NOTICE",
   "/Cargo.toml",
 ]
 

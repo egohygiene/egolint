@@ -1,0 +1,26 @@
+{
+  "$id": "https://egolint.egohygiene.io/schemas/commit-scopes.v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "egolint.commit-scopes/v1"
+    },
+    "scopes": {
+      "items": {
+        "maxLength": 64,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 256,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "scopes"
+  ],
+  "type": "object"
+}

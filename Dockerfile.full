@@ -50,6 +50,9 @@ LABEL org.opencontainers.image.title="egolint-full" \
       org.opencontainers.image.revision="${REVISION}"
 
 COPY .config/ /opt/egolint/.config/
+COPY integrations/change-history/ /opt/egolint/integrations/change-history/
+COPY vendor/hygiene/change-history/ /opt/egolint/vendor/hygiene/change-history/
+COPY scripts/change-history.mjs /opt/egolint/scripts/change-history.mjs
 COPY .mega-linter.yml /opt/egolint/profiles/holistic.yml
 COPY .mega-linter.fast.yml /opt/egolint/profiles/fast.yml
 COPY .mega-linter.security.yml /opt/egolint/profiles/security.yml

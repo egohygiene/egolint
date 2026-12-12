@@ -27,3 +27,10 @@ MIT licensed. Copyright and path-specific SPDX annotations are recorded in
 Release automation is expected to attach an SBOM and provenance to each
 published image. During the alpha, inspect the locally built image and its
 upstream base image before redistribution.
+
+The optional change-history adapters consume unchanged MIT-licensed Hygiene
+policy, schemas and fixtures from source ff4abbb19da40e73aeb0a83a9b0b904ef6faabed.
+Their original license is retained under vendor/hygiene/change-history/LICENSE.
+The Node parser follows the versioned first-party Hygiene reference semantics;
+the source projection records attribution and the reference qualification URL.
+This source proposal remains observe-only with no inferred human approval.

@@ -1,0 +1,7 @@
+{
+  "body": "Describe the selected change.",
+  "breaking": false,
+  "description": "add bounded selectors",
+  "scope": "api",
+  "type": "feat"
+}
