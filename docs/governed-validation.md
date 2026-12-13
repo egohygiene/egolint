@@ -29,6 +29,9 @@ The [selection manifest](../.config/rules/governed-contracts.v1.json) binds ever
 file by immutable revision and SHA-256. Hygiene owns policy and reference classification; Aether
 owns the diagnosis record schema/template. Those upstream inputs retain their proposed/unreleased
 status. Vendored files are read-only owner inputs, not permission to revise policy in EgoLint.
+Script bytes retain their upstream hash pins; executable modes follow EgoLint's portability rule.
+The archive explicitly selects the 19 owner files so local Python bytecode caches cannot become
+release inputs.
 
 The adapter admits bounded regular files through directory handles without following symlinks. It
 refuses aliases, duplicate members, special files, unsafe traversal, remote schema references and
