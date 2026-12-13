@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-13T02:42:24Z"
+  updated_at: "2026-12-13T02:47:08Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -65,33 +65,36 @@ work:
       actual browser/native/owner/consumer gates in roadmap96.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/pull/145
+      - https://github.com/egohygiene/egolint/pull/146
       - https://github.com/egohygiene/egolint/issues/126
-      - https://github.com/egohygiene/.github/issues/96
     depends_on: []
 state:
   base:
     revision: 7b4bb57f42c27eefcb9842f46bcba025ecd38a49
     ref: refs/heads/main
-    verified_at: "2026-12-13T02:32:17Z"
+    verified_at: "2026-12-13T02:47:08Z"
   candidate:
     branch: codex/sprint10-egolint-dec13
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#146
+      url: https://github.com/egohygiene/egolint/pull/146
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: "2026-12-13T02:32:17Z"
+    observed_at: "2026-12-13T02:47:08Z"
     default_branch_revision: 7b4bb57f42c27eefcb9842f46bcba025ecd38a49
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: open
     notes:
-      Main7b4bb57f verified; draft145 is open at c3adf64b51b3fae7ee76306d03a09f88ed694349. This
-      source branch stacks on that draft. No new PR exists at this preparation point.
+      Provider reads verified that main7b4bb57f is unchanged; draft146 is open, targeting
+      package-integrity draft145 at c3adf64b51b3fae7ee76306d03a09f88ed694349. Review145 first.
+      Source/package checkpoint545fa57f98c8e241765498aa255f51e7b4372746 is not merged or published.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-13T02:42:24Z"
+  reviewed_at: "2026-12-13T02:47:08Z"
   reviewed_by: Codex
   evidence:
     - command: Explicit Rust1.85.1 format, strict all-target/all-feature Clippy and full suite
@@ -99,20 +102,27 @@ review:
       notes:
         365 passes;11 existing ignored. Initial semver fixture failures lacked the declared
         cargo-machete host binary; provisioning its existing pinned binary resolves them.
-      observed_at: "2026-12-13T02:42:24Z"
+      observed_at: "2026-12-13T02:47:08Z"
     - command: Complete Python suite plus focused governed/web controls and actual native host smoke
       outcome: passed
       notes:
         209 tests run;18 explicit skips. Focused18 governance and12 web cases pass; real local HTTP
         lifecycle uses explicitly synthetic browser providers. Embedded native diagnosis/claims and
         absent-web smoke pass.
-      observed_at: "2026-12-13T02:42:24Z"
+      observed_at: "2026-12-13T02:47:08Z"
     - command: Policy validator, fast plan, Python/JS/Markdown/shell formatting and affected lint
       outcome: passed
       notes:
         124-tool policy validates; fast plan is inert; all19 retained owner file digests remain
         exact.
-      observed_at: "2026-12-13T02:42:24Z"
+      observed_at: "2026-12-13T02:47:08Z"
+    - command: Clean Rust1.85.1 cargo package and extracted adapter controls
+      outcome: passed
+      notes:
+        544files;all26 test-target inputs;no bytecode caches. Exact545fa57 source/VCS;archive SHA256
+        e374c26943499bc6f4f1acd0dc1f707c7b947ac394fbe6be89213b17b8599c4e. Four native and30 Python
+        extracted cases pass.
+      observed_at: "2026-12-13T02:47:08Z"
   environment_limitations:
     - "Hygiene117 canonical branch input unavailable: only explicit synthetic/candidate observe
       prototype."
@@ -156,10 +166,11 @@ managed-loopback web quality.
 
 ## State snapshot
 
-At 2026-12-13T02:32:17Z, verified main was 7b4bb57f42c27eefcb9842f46bcba025ecd38a49. This branch
-stacks on package-integrity draft145; the containing revision remains intentionally null.
-Main7b4bb57f verified; draft145 is open at c3adf64b51b3fae7ee76306d03a09f88ed694349. This source
-branch stacks on that draft. No new PR exists at this preparation point.
+At 2026-12-13T02:47:08Z, verified main was 7b4bb57f42c27eefcb9842f46bcba025ecd38a49. This draft
+stacks on package-integrity draft145; the containing revision remains intentionally null. Provider
+main7b4bb57f is unchanged; draft146 is open, targeting package-integrity draft145 at
+c3adf64b51b3fae7ee76306d03a09f88ed694349. Review145 first. Source/package
+checkpoint545fa57f98c8e241765498aa255f51e7b4372746 is not merged or published.
 
 ## Completed and material changes
 
@@ -171,7 +182,9 @@ schemas, guides and controls. Preserved immutable owner bytes and draft145 packa
 
 Explicit Rust1.85.1:365 tests pass/11 ignored, strict Clippy and format pass. Python209 run/18
 skipped, including18 governed and12 web controls; native staged-worker smoke passes. Policy124 tools
-and fast planning pass. No browser/native or policy conformance promotion is claimed.
+and fast planning pass. No browser/native or policy conformance promotion is claimed. Clean
+package545fa57 verifies544files/all26 targets;four native and30 Python extracted cases pass. Native
+continuity status is valid; proposed/unreleased warnings remain observe.
 
 ## Blockers, risks, unknowns, and deferred work
 
@@ -205,6 +218,5 @@ and the actual diff. Preserve transition-safe candidate wording.
 ## Compaction and supersession
 
 Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the
-next authorized change. ADR not required: the optional native/host adapters reuse existing capture
-and owner boundaries; they introduce no canonical policy, enforcement promotion or human
-disposition.
+next authorized change. ADR not required: optional native/host adapters reuse existing capture and
+owner boundaries without canonical policy or enforcement promotion.
