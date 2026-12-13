@@ -1,0 +1,17 @@
+{
+  "schema": "egolint.branch-policy-prototype/v1",
+  "version": "1.0.0",
+  "authority": "synthetic",
+  "mode": "observe",
+  "contexts": [
+    "local-branch",
+    "local-push",
+    "pr-head",
+    "pr-base",
+    "merge-queue"
+  ],
+  "exempt_names": ["main"],
+  "exempt_prefixes": ["gh-readonly-queue/"],
+  "allowed_prefixes": ["codex/", "feat/", "fix/", "docs/", "chore/"],
+  "maximum_bytes": 128
+}

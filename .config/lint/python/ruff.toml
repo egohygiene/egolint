@@ -212,6 +212,13 @@ task-tags = [
   "TRY003",
 ]
 
+# Bounded owner adapters retain linear admission/orchestration for auditability.
+# These exceptions do not suppress security checks or input validation.
+"scripts/governed_validation.py" = ["PLR0912", "PLR0915", "PLR0913", "PLR0917"]
+"scripts/web_runtime.py" = ["PLR0915"]
+# Match the existing unittest framework used by the lifecycle controls.
+"tests/test_web_runtime.py" = ["PT027"]
+
 "tests/fixtures/**/*.py" = [
   # Cross-tool fixtures are intentionally standalone source files, not Python
   # packages that should gain synthetic __init__.py modules.

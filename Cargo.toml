@@ -13,6 +13,22 @@ readme = "README.md"
 keywords = ["lint", "megalinter", "devex", "ci", "policy"]
 categories = ["command-line-utilities", "development-tools"]
 include = [
+  "/integrations/branch-ref/**",
+  "/docs/branch-ref.md",
+  "/tests/governed_cli_pipeline.rs",
+  "/scripts/web_runtime.py",
+  "/.config/web/**",
+  "/integrations/web/**",
+  "/tests/test_web_runtime.py",
+  "/docs/web-runtime.md",
+  "/scripts/governed_validation.py",
+  "/vendor/hygiene/governed/**",
+  "/vendor/aether/governed/**",
+  "/.config/rules/governed-contracts.v1.json",
+  "/tests/test_governed_validation.py",
+  "/tests/fixtures/governed/**",
+  "/docs/governed-validation.md",
+  "/integrations/governed/**",
   "/integrations/change-history/**",
   "/vendor/hygiene/change-history/**",
   "/scripts/change-history.mjs",

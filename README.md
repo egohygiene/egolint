@@ -207,3 +207,8 @@ Egolint's Rust code and first-party policy are licensed under the [MIT License](
 image extends and contains MegaLinter, which is licensed under AGPL-3.0-only, and also contains
 third-party linters under their own licenses. Building or distributing the full image does not
 relicense those components as MIT. See [NOTICE](NOTICE) and [containers](docs/containers.md).
+
+Optional local source adapters cover [diagnosis/claim drift](docs/governed-validation.md),
+[candidate branch/ref observations](docs/branch-ref.md) and
+[declared managed web quality runs](docs/web-runtime.md). Each guide states its explicit activation
+and remaining owner/runtime qualification.

@@ -1,5 +1,6 @@
 //! Core configuration, planning, and execution primitives for Egolint.
 
+pub mod branch_refs;
 pub mod capabilities;
 pub mod cargo_machete;
 pub mod cargo_projects;
@@ -12,6 +13,7 @@ pub mod epubcheck;
 pub mod error;
 pub mod fix;
 pub mod formatters;
+pub mod governed;
 pub mod host_tools;
 pub mod intelligence_coverage;
 pub mod issue_titles;
