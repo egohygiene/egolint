@@ -171,6 +171,8 @@ include = [
   "/tests/test_repository_release_plan.py",
   "/scripts/repository_release_plan.py",
   "/tests/repository_continuity_pipeline.rs",
+  "/tests/portability_topology_pipeline.rs",
+  "/tests/workflow_matrix_pipeline.rs",
   "/tests/issue_title_pipeline.rs",
   "/tests/intelligence_coverage_pipeline.rs",
   "/tests/adr_policy_owner_pipeline.rs",

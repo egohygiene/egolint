@@ -55,7 +55,9 @@ source-qualified producer, retained self-findings and remaining maintainer/hoste
    images, create tags, or publish a GitHub release.
 3. Run formatting, tests, policy validation, the reusable action, and clean and findings consumer
    smoke tests against both local images.
-4. Confirm crate contents with `cargo package --list` and a dry run.
+4. Confirm crate contents with `cargo package --locked --list` and package verification. Check that
+   every Cargo-discovered integration-test target is included, and execute the affected tests from
+   the extracted archive so a source-tree pass cannot hide missing published inputs.
 5. Use a crates.io trusted publisher rather than a long-lived API token if that distribution channel
    is approved later. The current workflow does not publish to crates.io.
 6. Build the CLI OCI manifest for `linux/amd64` and `linux/arm64`, and the full-engine image for its
