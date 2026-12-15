@@ -6,11 +6,11 @@ Copy [relay.example.yml](../integrations/github/relay.example.yml) to
 and report retention off. This enables no automatic run and changes no lint policy.
 
 The same caller is installed in EgoLint as `try-relay-egolint.yml`. Its immutable Relay producer is
-`5b8618a289e3a1b80a204d60d94c0c72ed283e60`, which selects EgoLint Action producer
-`ea893fc1e87d0c507d4319a7ffa6b35ec919aa10`. Both are source-pinned alpha trial inputs; review their
+`6edbf36215d57e6da9399b3dda42d6479831f258`, which selects EgoLint Action producer
+`5c0f8e8914c8ce1ee0cf37e66fdf9d2f85ee4d77`. Both are source-pinned alpha trial inputs; review their
 source and the Sprint1 drafts before adoption. They are not signed published distributions or engine
 images. The
-[Relay guide](https://github.com/egohygiene/relay/blob/5b8618a289e3a1b80a204d60d94c0c72ed283e60/docs/egolint-native.md)
+[Relay guide](https://github.com/egohygiene/relay/blob/6edbf36215d57e6da9399b3dda42d6479831f258/docs/egolint-native.md)
 owns the reusable execution contract.
 
 Native validation needs no Docker and checks the whole selected workspace. It does not execute
@@ -42,7 +42,7 @@ Workflow execution uses the caller's applicable runner allowance; no hosted run 
 this source change.
 
 The
-[current local Action receipt](https://github.com/egohygiene/relay/blob/5b8618a289e3a1b80a204d60d94c0c72ed283e60/docs/evidence/egolint-native-sprint1-2026-12-15.json)
+[current local Action receipt](https://github.com/egohygiene/relay/blob/6edbf36215d57e6da9399b3dda42d6479831f258/docs/evidence/egolint-native-sprint1-final-2026-12-15.json)
 binds the exact producer, Rust1.85.1 release binary and public consumer identities. Actual Cargo and
 CLI/Action execution checked EgoLint, Mantle and two explicitly synthetic consumers without changing
 tracked bytes, modes or index bytes. All eight observe/enforce pairs preserve findings, represented
