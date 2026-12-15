@@ -240,12 +240,19 @@ fn default_engine_action_still_requires_an_explicit_image() {
 
 #[test]
 fn unsupported_profiles_fail_before_cargo_or_report_outputs() {
-    for profile in ["plausible-but-unknown", "FAST", "fast/../holistic"] {
+    for profile in [
+        "plausible-but-unknown",
+        "FAST",
+        "fast/../holistic",
+        "private-marker\n::warning::private-marker",
+    ] {
         let runner = Runner::new();
         let result = runner.run(Some("validate"), &[("INPUT_PROFILE", profile)]);
         assert_eq!(result.status.code(), Some(2), "{result:?}");
         assert!(!runner.home.join("build-environment").exists());
         assert!(!runner.root.path().join("outputs").exists());
+        assert!(!String::from_utf8_lossy(&result.stdout).contains("private-marker"));
+        assert!(!String::from_utf8_lossy(&result.stderr).contains("private-marker"));
     }
 }
 

@@ -52,7 +52,7 @@ require_choice() {
   for allowed in "$@"; do
     [[ ${value} == "${allowed}" ]] && return 0
   done
-  fail "invalid ${name}: ${value}"
+  fail "invalid ${name}; use a documented choice"
 }
 
 require_boolean() {
