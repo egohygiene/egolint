@@ -1,0 +1,37 @@
+{
+  "schema": "egolint.governed-inputs/v1",
+  "mode": "observe",
+  "owners": {
+    "hygiene": {
+      "repository": "egohygiene/hygiene",
+      "revision": "e3ed09dc52c6d1aa597eaf597976f9e608942586",
+      "status": "proposed"
+    },
+    "aether": {
+      "repository": "egohygiene/aether",
+      "revision": "e9aa58bb70c8b29179329c1c989aed38c620f7fd",
+      "status": "draft-unreleased"
+    }
+  },
+  "files_sha256": {
+    "vendor/hygiene/governed/catalog/claim-provenance-policy.json": "9746a77ba44dbc7d55b6b621a713629449d60603c197c56eba8d6f3a5b921823",
+    "vendor/hygiene/governed/schemas/claim-provenance.v1.schema.json": "e52bd672c8e0b3c16f86f92e2fb5edc2d94563e1f87948330f951426bcbac387",
+    "vendor/hygiene/governed/tools/claims.py": "54ca941e98526981a2950646f5b2f3bcdd3c725862590c510ba6d4855e893b88",
+    "vendor/hygiene/governed/catalog/repository-diagnosis-policy.json": "1673d0ef99950a1b6354348784e5f2690d8360db1d764d116d9dea20f2c4221d",
+    "vendor/hygiene/governed/schemas/repository-diagnosis-capability.v1.schema.json": "808c9aa5dddf4db89ad455025f64b8a261a1ee6fbc499870606777e79bccfd18",
+    "vendor/hygiene/governed/tools/diagnosis.py": "33858072ed4925a6e0a24177be34ba69e09c842559b331f88885751b4c4c3c44",
+    "vendor/hygiene/governed/fixtures/claims/compatibility.json": "e0a077b53971dca954af53f29222895f6d311700315d6edefaba31d0d1d2b4d8",
+    "vendor/hygiene/governed/fixtures/claims/stale.json": "76879128913a02f5eff50a796f2ac1298f32cd64355e62c16ad78e796fbe47b7",
+    "vendor/hygiene/governed/fixtures/claims/estimated.json": "31ae722449c88172920170254735bb930d067d14f123862e7bf291fa9c881497",
+    "vendor/hygiene/governed/fixtures/claims/benchmark.json": "83934af42b85231b0bdb230934741bfa90fa4d334d96a0b6f5451389f4a2057e",
+    "vendor/hygiene/governed/fixtures/claims/blocked.json": "82bceb2a6aa6b4a3aededda69c236f668b98321fbce0f25fea6490ec6f7fe7e7",
+    "vendor/hygiene/governed/fixtures/claims/provider-reported.json": "28fc31cbc22e5850f14b155a92fa3518cf8b8bec6036a23a2afecbf7dcbf9243",
+    "vendor/hygiene/governed/fixtures/repository-diagnosis/public-summary.json": "1d7e1b72f689577692a8702b4c401293ebb0a4de80abf1282e0c82b7fb12ab91",
+    "vendor/hygiene/governed/fixtures/repository-diagnosis/private.json": "3d8a9b315d3643f3a16c8d419c72d2b798a006a01ab1723ce138db30d5e194ed",
+    "vendor/hygiene/governed/fixtures/repository-diagnosis/opted-out.json": "733fdd32d6fb1585983b7c52dd7702c58461419ecf4a3b73846c6b34b7fe77e0",
+    "vendor/hygiene/governed/fixtures/repository-diagnosis/public-restricted.json": "c01c61b4d9ee7e0e473cf4b6267ff233aaa57effa1bf8fef5a9cfe58888dc07f",
+    "vendor/aether/governed/catalog/schemas/aether.diagnosis-record.v1.schema.json": "e84bb047a51b398e94847b291a9dfefb1aaa38d0f8fefda5764a2f233080abf8",
+    "vendor/aether/governed/library/organization/specs/quality/diagnosis-record.spec.md": "b695aac9e9fd72cbcf9ffd4b96f137e7a476da0d952fcc5b73b37b7d5ad43e86",
+    "vendor/aether/governed/library/organization/skills/quality/create-diagnosis-record/templates/DIAGNOSIS_RECORD.template.md": "7a8e11fa60223fac9a6b5d1f7a0052fafaf6733541881f95434d87b6a0e85bc4"
+  }
+}

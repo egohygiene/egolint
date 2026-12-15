@@ -7,24 +7,27 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-13T01:26:50Z"
+  updated_at: "2026-12-13T02:47:08Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
   purpose:
-    Repair yanked Rust lock selections and close the published Rust integration-test inventory
-    without changing policy behavior.
+    "Review four bounded optional validation checkpoints: diagnosis, claim drift, candidate refs and
+    managed-loopback web quality."
   includes:
-    - serde, serde_core and serde_derive update from yanked1.0.229 to compatible1.0.230 only.
-    - Include portability_topology_pipeline/workflow_matrix_pipeline in the existing crate
-      allowlist; clarify archive testing and the required policy-check flag.
+    - Immutable owner/schema/reference inputs; bounded private host worker and explicit UTC/source
+      observations.
+    - Native synthetic branch prototype and declared web build/server/provider orchestration; docs
+      and positive/negative controls.
+    - Stacked package-integrity draft145 preserves compatible Serde locks and complete archive
+      test-target inputs.
   excludes:
-    - Version bumps, signed publication, image builds, hosted workflow execution and
-      platform-support promotion.
-    - Commit/branch policy activation, owner ratification, generated reports and rewriting
-      historical qualification.
+    - No canonical branch-policy invention, enforcement promotion, owner ratification or automatic
+      activation.
+    - No browser/provider acquisition, artifact publication, hosted workflow dispatch or native
+      platform/release acceptance.
   precedence:
     - user-and-runtime-instructions
     - scoped-repository-instructions
@@ -33,24 +36,23 @@ scope:
     - continuity-checkpoint
   canonical_sources:
     - AGENTS.md
-    - Cargo.toml
-    - Cargo.lock
     - CONTRIBUTING.md
-    - docs/releasing.md
-    - tests/portability_topology_pipeline.rs
-    - tests/workflow_matrix_pipeline.rs
+    - .config/rules/governed-contracts.v1.json
+    - docs/governed-validation.md
+    - docs/branch-ref.md
+    - docs/web-runtime.md
+    - src/governed.rs
+    - src/branch_refs.rs
     - https://github.com/egohygiene/.github/issues/96
-    - https://github.com/egohygiene/egolint/issues/126
-    - https://github.com/egohygiene/egolint/issues/5
 work:
   objective:
-    Repair yanked Rust lock selections and close the published Rust integration-test inventory
-    without changing policy behavior.
+    "Review four bounded optional validation checkpoints: diagnosis, claim drift, candidate refs and
+    managed-loopback web quality."
   success_conditions:
-    - The selected Rust1.85 baseline compiles/tests without yanked serde locks.
-    - All Cargo-discovered integration targets are shipped and both previously omitted targets
-      execute from the actual archive.
-    - Shared Node addon package behavior and existing observe-only policy selection are preserved.
+    - Native and Python controls preserve explicit applicability, freshness, privacy and unavailable
+      states.
+    - Rust1.85.1 format, strict Clippy and suite pass with honest existing ignored cases.
+    - Archive includes all26 Cargo-discovered integration targets and embedded worker/owner inputs.
   active_issue:
     provider: github
     id: egohygiene/egolint#126
@@ -59,86 +61,77 @@ work:
     kind: action
     id: confirm-source-integration-and-reconcile-remaining-acceptance
     description:
-      Review the bounded package-integrity draft, reconcile CLOSE-009 in roadmap96 after
-      integration, then take Identity formatter/browser receipt repair or the next compatible
-      EgoLint validator checkpoint. Original release/host/policy gates remain open.
+      Review package-integrity draft145 before this dependent validation draft; then reconcile
+      actual browser/native/owner/consumer gates in roadmap96.
     readiness: ready
     references:
+      - https://github.com/egohygiene/egolint/pull/146
       - https://github.com/egohygiene/egolint/issues/126
-      - https://github.com/egohygiene/.github/issues/96
     depends_on: []
 state:
   base:
     revision: 7b4bb57f42c27eefcb9842f46bcba025ecd38a49
     ref: refs/heads/main
-    verified_at: "2026-12-13T01:26:50Z"
+    verified_at: "2026-12-13T02:47:08Z"
   candidate:
-    branch: codex/closeout-package-integrity-dec13
+    branch: codex/sprint10-egolint-dec13
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/egolint#146
+      url: https://github.com/egohygiene/egolint/pull/146
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: "2026-12-13T01:26:50Z"
+    observed_at: "2026-12-13T02:47:08Z"
     default_branch_revision: 7b4bb57f42c27eefcb9842f46bcba025ecd38a49
     issue_state: open
-    pull_request_state: not-applicable
+    pull_request_state: open
     notes:
-      The authenticated main branch read confirmed7b4bb57. EgoLint126 and the foundation roadmap96
-      remain open. No EgoLint PR was observed before this independent batch; candidate
-      revision/reference are intentionally null before creation, so query the live branch/PR before
-      resuming.
+      Provider reads verified that main7b4bb57f is unchanged; draft146 is open, targeting
+      package-integrity draft145 at c3adf64b51b3fae7ee76306d03a09f88ed694349. Review145 first.
+      Source/package checkpoint545fa57f98c8e241765498aa255f51e7b4372746 is not merged or published.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-13T01:26:50Z"
+  reviewed_at: "2026-12-13T02:47:08Z"
   reviewed_by: Codex
   evidence:
-    - command:
-        cargo fmt --all --check; cargo clippy --locked --workspace --all-targets --all-features --
-        -D warnings; cargo test --locked --workspace --all-features --no-fail-fast
+    - command: Explicit Rust1.85.1 format, strict all-target/all-feature Clippy and full suite
       outcome: passed
       notes:
-        Rust1.85.1:356 tests pass,11 existing ignored; pinned Cargo Machete0.10.1 is available.
-        Exactly three locked Serde packages changed to1.0.230.
-      observed_at: "2026-12-13T01:26:50Z"
-    - command: cargo metadata --locked --no-deps; cargo package --locked --list --allow-dirty
+        365 passes;11 existing ignored. Initial semver fixture failures lacked the declared
+        cargo-machete host binary; provisioning its existing pinned binary resolves them.
+      observed_at: "2026-12-13T02:47:08Z"
+    - command: Complete Python suite plus focused governed/web controls and actual native host smoke
       outcome: passed
       notes:
-        All25 discovered integration-test targets occur in the509-file crate inventory; neither
-        former target-omission warning remains.
-      observed_at: "2026-12-13T01:26:50Z"
-    - command:
-        cargo package --locked --allow-dirty; extracted cargo test --test
-        portability_topology_pipeline --test workflow_matrix_pipeline
+        209 tests run;18 explicit skips. Focused18 governance and12 web cases pass; real local HTTP
+        lifecycle uses explicitly synthetic browser providers. Embedded native diagnosis/claims and
+        absent-web smoke pass.
+      observed_at: "2026-12-13T02:47:08Z"
+    - command: Policy validator, fast plan, Python/JS/Markdown/shell formatting and affected lint
       outcome: passed
       notes:
-        Default archive verification builds successfully; both previously omitted integration tests
-        pass from its extracted source. This preliminary functional archive permits the
-        still-uncommitted handoff; final clean VCS/package evidence belongs to the PR receipt.
-      observed_at: "2026-12-13T01:26:50Z"
-    - command: "Node24.21: extracted node --test tests/change-history.test.cjs"
+        124-tool policy validates; fast plan is inert; all19 retained owner file digests remain
+        exact.
+      observed_at: "2026-12-13T02:47:08Z"
+    - command: Clean Rust1.85.1 cargo package and extracted adapter controls
       outcome: passed
       notes:
-        All40 archive addon cases pass with real Commitlint SDK dependencies from the identical
-        previously frozen package.json/pnpm-lock.yaml host. The initial39/40 result lacked that
-        declared host SDK; provisioning the unchanged frozen dependencies resolves it.
-      observed_at: "2026-12-13T01:26:50Z"
-    - command:
-        python scripts/validate_megalinter_policy.py --check; cargo run --locked -- plan --workspace
-        . --profile fast
-      outcome: passed
-      notes:
-        Policy retains124 supported tools and the native fast plan succeeds. CONTRIBUTING now
-        includes the policy validator required --check flag.
-      observed_at: "2026-12-13T01:26:50Z"
+        544files;all26 test-target inputs;no bytecode caches. Exact545fa57 source/VCS;archive SHA256
+        e374c26943499bc6f4f1acd0dc1f707c7b947ac394fbe6be89213b17b8599c4e. Four native and30 Python
+        extracted cases pass.
+      observed_at: "2026-12-13T02:47:08Z"
   environment_limitations:
-    - Native Linux source/package qualification only; no native Mac/Windows/ARM64, full MegaLinter
-      image, act or hosted workflow run is claimed.
-    - Node addon cases require their declared frozen host SDK dependencies; they are not bundled
-      into the Cargo archive.
-    - Existing proposed/observe policy and owner/released-input gates remain unchanged. Final signed
-      delivery and real released-consumer adoption stay under126/5 and roadmap96.
+    - "Hygiene117 canonical branch input unavailable: only explicit synthetic/candidate observe
+      prototype."
+    - No actual Pa11y/Lighthouse/Chromium run, browser network sandbox or Holon-generated consumer
+      qualification.
+    - Canonical governance inputs remain proposed/draft-unreleased; source structure is not policy
+      approval or substantive truth.
+    - Native platform, full engine/act, release, signing and actual released-consumer adoption
+      remain open.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -168,51 +161,47 @@ continuing. Historical receipts keep their original subjects and clocks.
 
 ## Current objective and success conditions
 
-Repair yanked Rust lock selections and close the published Rust integration-test inventory without
-changing policy behavior.
+Review four bounded optional validation checkpoints: diagnosis, claim drift, candidate refs and
+managed-loopback web quality.
 
 ## State snapshot
 
-At 2026-12-13T01:26:50Z, verified main was 7b4bb57f42c27eefcb9842f46bcba025ecd38a49. This existing
-PR is being reconciled with that main; the containing revision remains intentionally null. The
-authenticated main branch read confirmed7b4bb57. EgoLint126 and the foundation roadmap96 remain
-open. No EgoLint PR was observed before this independent batch; candidate revision/reference are
-intentionally null before creation, so query the live branch/PR before resuming.
+At 2026-12-13T02:47:08Z, verified main was 7b4bb57f42c27eefcb9842f46bcba025ecd38a49. This draft
+stacks on package-integrity draft145; the containing revision remains intentionally null. Provider
+main7b4bb57f is unchanged; draft146 is open, targeting package-integrity draft145 at
+c3adf64b51b3fae7ee76306d03a09f88ed694349. Review145 first. Source/package
+checkpoint545fa57f98c8e241765498aa255f51e7b4372746 is not merged or published.
 
 ## Completed and material changes
 
-Cargo locks exactly the three Serde family packages at compatible non-yanked1.0.230. The existing
-published-file allowlist now includes both omitted integration-test sources, and all25 discovered
-target sources are present. Release guidance requires archive target closure and extracted
-execution; CONTRIBUTING supplies the required read-only policy-check flag. Runtime and policy code
-are unchanged.
+Added bounded diagnosis/claim owner adapters, explicit native ref prototype and managed-loopback web
+worker through the existing host capture seam. Added opt-in Vite handshake, pre-push example,
+schemas, guides and controls. Preserved immutable owner bytes and draft145 package repair.
 
 ## Validation and review evidence
 
-The evidence covers356 Rust passes/11 ignored, Clippy/fmt, all25 target inputs, successful
-preliminary archive verification, both extracted Rust cases and40 real-host-SDK Node addon cases.
-The native continuity report is valid after exact schema/formats, three negative controls and
-twelve-section/privacy/budget checks. Final clean package/VCS provenance is recorded outside the
-archive to avoid self-reference. Operational reports remain outside Git.
+Explicit Rust1.85.1:365 tests pass/11 ignored, strict Clippy and format pass. Python209 run/18
+skipped, including18 governed and12 web controls; native staged-worker smoke passes. Policy124 tools
+and fast planning pass. No browser/native or policy conformance promotion is claimed. Clean
+package545fa57 verifies544files/all26 targets;four native and30 Python extracted cases pass. Native
+continuity status is valid; proposed/unreleased warnings remain observe.
 
 ## Blockers, risks, unknowns, and deferred work
 
-This repairs CLOSE-009 source/package debt only. Hosted/manual consumer acceptance,
-full-image/native matrices, accepted/released policy inputs, human art/rights and publication remain
-independent. Ignore counts are retained; the Serde update is not a claim that all dependencies or
-security findings were audited.
+Actual browser/provider/network-isolation and Holon/manual consumer parity remain40. Hygiene117
+owner policy remains114. Governance policy release/ratification and consumer/substantive evidence
+acceptance remain50/46. Native/full-engine/act/release gates remain126/5. Earlier145 toolchain label
+corrected to actual1.97.1; current qualification explicitly selects1.85.1.
 
 ## Next dependency-ready work
 
-Review the bounded package-integrity draft, reconcile CLOSE-009 in roadmap96 after integration, then
-take Identity formatter/browser receipt repair or the next compatible EgoLint validator checkpoint.
-Original release/host/policy gates remain open.
+Review package-integrity draft145 before this dependent validation draft; then reconcile actual
+browser/native/owner/consumer gates in roadmap96.
 
 ## Parallel changes and reconciliation
 
-Main7b4bb57 already contains PR144 commit tooling. This independent branch does not alter that addon
-or its proposed observe-only selection. Organization source merges are recorded separately in
-roadmap96; refresh live branch heads at review.
+Package draft145 remains independent prerequisite; this branch contains its exact source. Source
+checkpoints do not close original acceptance issues or rewrite earlier runtime receipts.
 
 ## Privacy and redaction
 
@@ -229,5 +218,5 @@ and the actual diff. Preserve transition-safe candidate wording.
 ## Compaction and supersession
 
 Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the
-next authorized change. ADR not required: this reconciles reviewed implementations and
-packaging/handoff overlap without changing architecture or human dispositions.
+next authorized change. ADR not required: optional native/host adapters reuse existing capture and
+owner boundaries without canonical policy or enforcement promotion.

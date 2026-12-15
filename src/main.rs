@@ -62,8 +62,52 @@ struct Cli {
     command: Command,
 }
 
+#[derive(Debug, Args)]
+struct GovernedArgs {
+    #[arg(value_enum)]
+    family: GovernedFamily,
+    #[arg(long)]
+    declaration: String,
+    /// Explicit UTC clock; rebuilding an index never refreshes old evidence.
+    #[arg(long)]
+    as_of: String,
+    #[arg(long)]
+    source_revision: Option<String>,
+    #[arg(long)]
+    index: Option<String>,
+    /// Trusted Python with the documented optional validation dependencies.
+    #[arg(long, default_value = "python3")]
+    python: PathBuf,
+}
+
+#[derive(Debug, Clone, Copy, ValueEnum)]
+enum GovernedFamily {
+    Diagnosis,
+    Claims,
+}
+
 #[derive(Debug, Subcommand)]
 enum Command {
+    /// Plan or explicitly execute a declared managed-loopback web quality run.
+    WebRuntime {
+        #[arg(long, default_value = "egolint.web-runtime.json")]
+        manifest: String,
+        #[arg(long)]
+        execute: bool,
+        #[arg(long, default_value = "python3")]
+        python: PathBuf,
+    },
+    /// Observe a literal branch/ref against an explicitly supplied candidate policy.
+    BranchRef {
+        #[arg(long)]
+        policy: PathBuf,
+        #[arg(long = "ref")]
+        name: Option<String>,
+        #[arg(long)]
+        context: String,
+    },
+    /// Validate explicitly declared diagnosis records or claim provenance offline.
+    Governed(GovernedArgs),
     /// Run linters without granting broad repository write access.
     #[command(alias = "check")]
     Lint(RunArgs),
@@ -392,6 +436,17 @@ fn process_exit_code(code: i32) -> ExitCode {
 fn run(cli: Cli) -> Result<i32, EgolintError> {
     let workspace = canonical_workspace(&cli.workspace)?;
     match cli.command {
+        Command::WebRuntime {
+            manifest,
+            execute,
+            python,
+        } => execute_web_runtime(&workspace, &manifest, execute, &python),
+        Command::BranchRef {
+            policy,
+            name,
+            context,
+        } => execute_branch_ref(&workspace, &policy, name.as_deref(), &context),
+        Command::Governed(arguments) => execute_governed(&workspace, &arguments),
         Command::Lint(arguments) => execute_lint(&workspace, cli.config.as_deref(), &arguments),
         Command::Fix(arguments) => {
             execute_fix_preview(&workspace, cli.config.as_deref(), &arguments)
@@ -461,6 +516,91 @@ fn run(cli: Cli) -> Result<i32, EgolintError> {
             Ok(0)
         }
     }
+}
+
+fn execute_web_runtime(
+    workspace: &Path,
+    manifest: &str,
+    execute: bool,
+    python: &Path,
+) -> Result<i32, EgolintError> {
+    let report = egolint::governed::web(workspace, manifest, execute, python)?;
+    print_governed_report(&report)
+}
+
+fn print_governed_report(report: &serde_json::Value) -> Result<i32, EgolintError> {
+    println!("{}", serde_json::to_string_pretty(report)?);
+    Ok(if report["status"] == "unavailable" {
+        exit_code::CONFIGURATION
+    } else {
+        exit_code::CLEAN
+    })
+}
+
+fn execute_branch_ref(
+    workspace: &Path,
+    policy: &Path,
+    name: Option<&str>,
+    context: &str,
+) -> Result<i32, EgolintError> {
+    let path = workspace.join(policy);
+    if !std::fs::symlink_metadata(&path)
+        .map(|m| m.is_file())
+        .unwrap_or(false)
+    {
+        return Err(EgolintError::Configuration(
+            "candidate branch policy must be a regular non-symlink file".into(),
+        ));
+    }
+    let file = std::fs::File::open(&path)
+        .map_err(|_| EgolintError::Configuration("candidate branch policy unavailable".into()))?;
+    if !file.metadata().map(|m| m.is_file()).unwrap_or(false) {
+        return Err(EgolintError::Configuration(
+            "candidate branch policy must be a regular file".into(),
+        ));
+    }
+    let mut bytes = Vec::new();
+    file.take(65_537)
+        .read_to_end(&mut bytes)
+        .map_err(|_| EgolintError::Configuration("candidate branch policy read failed".into()))?;
+    if bytes.len() > 65_536 {
+        return Err(EgolintError::Configuration(
+            "candidate branch policy exceeds its byte limit".into(),
+        ));
+    }
+    let selected: egolint::branch_refs::CandidatePolicy =
+        serde_json::from_slice(&bytes).map_err(|_| {
+            EgolintError::Configuration("candidate branch policy is incompatible".into())
+        })?;
+    let report = egolint::branch_refs::validate(&selected, name, context);
+    println!("{}", serde_json::to_string_pretty(&report)?);
+    Ok(
+        if matches!(
+            report.status,
+            "unsupported-policy" | "invalid-input" | "insufficient-evidence"
+        ) {
+            exit_code::CONFIGURATION
+        } else {
+            exit_code::CLEAN
+        },
+    )
+}
+
+fn execute_governed(workspace: &Path, arguments: &GovernedArgs) -> Result<i32, EgolintError> {
+    let family = match arguments.family {
+        GovernedFamily::Diagnosis => "diagnosis",
+        GovernedFamily::Claims => "claims",
+    };
+    let report = egolint::governed::validate(
+        workspace,
+        family,
+        &arguments.declaration,
+        &arguments.as_of,
+        arguments.source_revision.as_deref(),
+        arguments.index.as_deref(),
+        &arguments.python,
+    )?;
+    print_governed_report(&report)
 }
 
 fn evaluate_structural(
