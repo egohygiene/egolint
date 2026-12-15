@@ -7,21 +7,24 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-12T22:23:38Z"
+  updated_at: "2026-12-13T01:26:50Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
   purpose:
-    "Prepare the opt-in proposed commit/PR-title validator and shared authoring adapters for #49."
+    Repair yanked Rust lock selections and close the published Rust integration-test inventory
+    without changing policy behavior.
   includes:
-    - One checksum-bound policy engine, local CLI, Commitlint/Commitizen adapters and bounded
-      scopes.
-    - Text-free local diagnostics, read-only migration inspection and source/package delivery.
+    - serde, serde_core and serde_derive update from yanked1.0.229 to compatible1.0.230 only.
+    - Include portability_topology_pipeline/workflow_matrix_pipeline in the existing crate
+      allowlist; clarify archive testing and the required policy-check flag.
   excludes:
-    - Signed publication, owner policy promotion, fleet rollout and human art or rights disposition.
-    - Raw process logs, private execution paths, credentials and historical evidence rewrites.
+    - Version bumps, signed publication, image builds, hosted workflow execution and
+      platform-support promotion.
+    - Commit/branch policy activation, owner ratification, generated reports and rewriting
+      historical qualification.
   precedence:
     - user-and-runtime-instructions
     - scoped-repository-instructions
@@ -30,64 +33,65 @@ scope:
     - continuity-checkpoint
   canonical_sources:
     - AGENTS.md
-    - ARCHITECTURE.md
-    - integrations/change-history/core.cjs
-    - integrations/change-history/selection.json
-    - scripts/change-history.mjs
-    - docs/change-history.md
-    - https://github.com/egohygiene/hygiene/issues/37
-    - https://github.com/egohygiene/egolint/issues/114
+    - Cargo.toml
+    - Cargo.lock
+    - CONTRIBUTING.md
+    - docs/releasing.md
+    - tests/portability_topology_pipeline.rs
+    - tests/workflow_matrix_pipeline.rs
     - https://github.com/egohygiene/.github/issues/96
-    - https://github.com/egohygiene/egolint/issues/42
-    - https://github.com/egohygiene/egolint/issues/49
+    - https://github.com/egohygiene/egolint/issues/126
+    - https://github.com/egohygiene/egolint/issues/5
 work:
   objective:
-    "Prepare the opt-in proposed commit/PR-title validator and shared authoring adapters for #49."
+    Repair yanked Rust lock selections and close the published Rust integration-test inventory
+    without changing policy behavior.
   success_conditions:
-    - Share pinned exact type/emoji, footer and release-hint semantics across checking and
-      authoring.
-    - Keep proposed policy observe-only and preserve the active legacy configuration and authored
-      history.
-    - Prove semantic, privacy, SDK and extracted-package behavior with explicit platform limits.
+    - The selected Rust1.85 baseline compiles/tests without yanked serde locks.
+    - All Cargo-discovered integration targets are shipped and both previously omitted targets
+      execute from the actual archive.
+    - Shared Node addon package behavior and existing observe-only policy selection are preserved.
   active_issue:
     provider: github
-    id: egohygiene/egolint#49
-    url: https://github.com/egohygiene/egolint/issues/49
+    id: egohygiene/egolint#126
+    url: https://github.com/egohygiene/egolint/issues/126
   next:
     kind: action
-    id: review-commit-adapters-and-inventory-next-source-batch
+    id: confirm-source-integration-and-reconcile-remaining-acceptance
     description:
-      "Review this bounded #49 candidate and inventory roadmap #42 for the next independent source
-      batch; retain #114 until an explicit compatible branch-contract input is identified."
+      Review the bounded package-integrity draft, reconcile CLOSE-009 in roadmap96 after
+      integration, then take Identity formatter/browser receipt repair or the next compatible
+      EgoLint validator checkpoint. Original release/host/policy gates remain open.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/49
-      - https://github.com/egohygiene/egolint/issues/42
+      - https://github.com/egohygiene/egolint/issues/126
       - https://github.com/egohygiene/.github/issues/96
     depends_on: []
 state:
   base:
-    revision: c1c77ad6090bae2e1a74baeebddeb1fce008daf6
+    revision: 7b4bb57f42c27eefcb9842f46bcba025ecd38a49
     ref: refs/heads/main
-    verified_at: "2026-12-12T22:22:55Z"
+    verified_at: "2026-12-13T01:26:50Z"
   candidate:
-    branch: codex/49-commit-contract-dec12
+    branch: codex/closeout-package-integrity-dec13
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-12T22:22:55Z"
-    default_branch_revision: c1c77ad6090bae2e1a74baeebddeb1fce008daf6
+    observed_at: "2026-12-13T01:26:50Z"
+    default_branch_revision: 7b4bb57f42c27eefcb9842f46bcba025ecd38a49
     issue_state: open
     pull_request_state: not-applicable
     notes:
-      "Main remains c1c77ad; #49/#114 and Hygiene #37/#117 are open. No open EgoLint PR was observed
-      before this candidate. Own PR/revision fields are intentionally null before creation."
+      The authenticated main branch read confirmed7b4bb57. EgoLint126 and the foundation roadmap96
+      remain open. No EgoLint PR was observed before this independent batch; candidate
+      revision/reference are intentionally null before creation, so query the live branch/PR before
+      resuming.
   parallel_changes: []
 review:
   status: partial
-  reviewed_at: "2026-12-12T22:23:38Z"
+  reviewed_at: "2026-12-13T01:26:50Z"
   reviewed_by: Codex
   evidence:
     - command:
@@ -95,61 +99,51 @@ review:
         -D warnings; cargo test --locked --workspace --all-features --no-fail-fast
       outcome: passed
       notes:
-        356 Rust tests pass, 11 ignored. Pinned Cargo Machete0.10.1 was provisioned on PATH; initial
-        missing-provider failures were reproduced on main and resolved.
-      observed_at: "2026-12-12T22:23:38Z"
+        Rust1.85.1:356 tests pass,11 existing ignored; pinned Cargo Machete0.10.1 is available.
+        Exactly three locked Serde packages changed to1.0.230.
+      observed_at: "2026-12-13T01:26:50Z"
+    - command: cargo metadata --locked --no-deps; cargo package --locked --list --allow-dirty
+      outcome: passed
+      notes:
+        All25 discovered integration-test targets occur in the509-file crate inventory; neither
+        former target-omission warning remains.
+      observed_at: "2026-12-13T01:26:50Z"
     - command:
-        "Node24 changed and existing suites; extracted Cargo package: node --test
-        tests/change-history.test.cjs"
+        cargo package --locked --allow-dirty; extracted cargo test --test
+        portability_topology_pipeline --test workflow_matrix_pipeline
       outcome: passed
       notes:
-        65 source Node tests pass, including40 new cases; all40 new cases also pass from the archive
-        with the same frozen host dependencies.
-      observed_at: "2026-12-12T22:23:38Z"
+        Default archive verification builds successfully; both previously omitted integration tests
+        pass from its extracted source. This preliminary functional archive permits the
+        still-uncommitted handoff; final clean VCS/package evidence belongs to the PR receipt.
+      observed_at: "2026-12-13T01:26:50Z"
+    - command: "Node24.21: extracted node --test tests/change-history.test.cjs"
+      outcome: passed
+      notes:
+        All40 archive addon cases pass with real Commitlint SDK dependencies from the identical
+        previously frozen package.json/pnpm-lock.yaml host. The initial39/40 result lacked that
+        declared host SDK; provisioning the unchanged frozen dependencies resolves it.
+      observed_at: "2026-12-13T01:26:50Z"
     - command:
-        Compare complete analysis with Hygiene reference; Draft2020-12 schema/FormatChecker
-        validation
+        python scripts/validate_megalinter_policy.py --check; cargo run --locked -- plan --workspace
+        . --profile fast
       outcome: passed
       notes:
-        562 exact reference comparisons, 15 owner/wrapper schema cases and three invalid wrapper
-        controls pass.
-      observed_at: "2026-12-12T22:23:38Z"
-    - command: Actual Commitizen4.3.1 adapter loader and Inquirer8.2.5 prompts through a private PTY
-      outcome: passed
-      notes:
-        Five actual prompt steps produce the expected validated message. Actual Commitlint21.2.1
-        invocation is covered in the40-case suite.
-      observed_at: "2026-12-12T22:23:38Z"
-    - command:
-        Configured ESLint/formatter ownership; ShellCheck0.8.0; MegaLinter policy/corpus checks;
-        fast plan; git diff --check
-      outcome: passed
-      notes:
-        Changed source passes. Policy check retains124 supported tools; corpus retains230 source
-        files and186 assets; native fast planning passes.
-      observed_at: "2026-12-12T22:23:38Z"
-    - command:
-        cargo package --locked; inspect clean VCS provenance, changed-input bytes and seven
-        owner-file checksums
-      outcome: passed
-      notes:
-        Default package verification builds functional9d0dba6256495c0588bcd0b9d94c8712a9ea5d4a.
-        All27 selected changed package inputs match Git; archive SHA256 starts995389c0651f.
-      observed_at: "2026-12-12T22:23:38Z"
+        Policy retains124 supported tools and the native fast plan succeeds. CONTRIBUTING now
+        includes the policy validator required --check flag.
+      observed_at: "2026-12-13T01:26:50Z"
   environment_limitations:
-    - Node24/POSIX source qualification only; native Windows file transport and full MegaLinter
-      image execution remain unrun.
-    - Hygiene ff4abbb19da40e73aeb0a83a9b0b904ef6faabed remains proposed, approval null, observe
-      only; ratchet/enforce requests are refused.
-    - No hosted Actions, act, release effects, publication, ruleset/hook activation or history
-      rewriting was performed.
-    - "Cargo warns about unchanged yanked serde-family1.0.229 locks and two pre-existing excluded
-      integration-test targets; final queue #96 retains cleanup."
+    - Native Linux source/package qualification only; no native Mac/Windows/ARM64, full MegaLinter
+      image, act or hosted workflow run is claimed.
+    - Node addon cases require their declared frozen host SDK dependencies; they are not bundled
+      into the Cargo archive.
+    - Existing proposed/observe policy and owner/released-input gates remain unchanged. Final signed
+      delivery and real released-consumer adoption stay under126/5 and roadmap96.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
   redactions:
-    - Private execution paths, credentials, raw logs and unrelated conversation context omitted.
+    - Credentials, private user data, execution paths and unrelated conversation context excluded.
   excluded:
     - secrets-and-credentials
     - private-conversation-text
@@ -160,69 +154,80 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Egolint continuity
+# Repository integration continuity
 
 ## Purpose and precedence
 
 User/runtime instructions, scoped guidance, verified live state and canonical owners outrank this
-operational checkpoint.
+compact operational checkpoint. It grants no merge, publication or policy authority.
 
 ## Resume protocol
 
-Read AGENTS, the named implementation sources, issue acceptance and roadmap #42. Recheck main and
-all open PRs before continuing.
+Read the canonical sources and owner issues below. Recheck main, open PRs and affected gates before
+continuing. Historical receipts keep their original subjects and clocks.
 
 ## Current objective and success conditions
 
-Prepare the opt-in proposed commit/PR-title validator and shared authoring adapters for #49.
+Repair yanked Rust lock selections and close the published Rust integration-test inventory without
+changing policy behavior.
 
 ## State snapshot
 
-At 2026-12-12T22:22:55Z, main was `c1c77ad6090bae2e1a74baeebddeb1fce008daf6` and this issue was
-open. The candidate starts from `c1c77ad6090bae2e1a74baeebddeb1fce008daf6`; its containing revision
-is intentionally null. Review references are recorded when available.
+At 2026-12-13T01:26:50Z, verified main was 7b4bb57f42c27eefcb9842f46bcba025ecd38a49. This existing
+PR is being reconciled with that main; the containing revision remains intentionally null. The
+authenticated main branch read confirmed7b4bb57. EgoLint126 and the foundation roadmap96 remain
+open. No EgoLint PR was observed before this independent batch; candidate revision/reference are
+intentionally null before creation, so query the live branch/PR before resuming.
 
 ## Completed and material changes
 
-Functional commit9d0dba6 adds the checksum-bound Node addon, direct CLI, real SDK adapters, scope
-selections, private-safe observations and non-mutating migration inspection. Cargo and full-image
-source definitions carry the addon; the existing active commit policy remains selected.
+Cargo locks exactly the three Serde family packages at compatible non-yanked1.0.230. The existing
+published-file allowlist now includes both omitted integration-test sources, and all25 discovered
+target sources are present. Release guidance requires archive target closure and extracted
+execution; CONTRIBUTING supplies the required read-only policy-check flag. Runtime and policy code
+are unchanged.
 
 ## Validation and review evidence
 
-The six evidence entries cover356 Rust passes/11 ignored,65 source Node passes,40 extracted-package
-passes,562 exact owner comparisons, real SDK prompts, schemas, static policy checks and clean
-package compilation. Operational reports remain outside source control.
+The evidence covers356 Rust passes/11 ignored, Clippy/fmt, all25 target inputs, successful
+preliminary archive verification, both extracted Rust cases and40 real-host-SDK Node addon cases.
+The native continuity report is valid after exact schema/formats, three negative controls and
+twelve-section/privacy/budget checks. Final clean package/VCS provenance is recorded outside the
+archive to avoid self-reference. Operational reports remain outside Git.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Hygiene #37 remains a proposal. No compatible machine-readable branch input was identified in
-observed owner ff4abbb/#117; #114 remains independent. Image/platform, required adoption and release
-gates plus existing Cargo warnings are retained in final queue #96.
+This repairs CLOSE-009 source/package debt only. Hosted/manual consumer acceptance,
+full-image/native matrices, accepted/released policy inputs, human art/rights and publication remain
+independent. Ignore counts are retained; the Serde update is not a claim that all dependencies or
+security findings were audited.
 
 ## Next dependency-ready work
 
-Review this bounded #49 candidate and inventory roadmap #42 for the next independent source batch;
-retain #114 until an explicit compatible branch-contract input is identified.
+Review the bounded package-integrity draft, reconcile CLOSE-009 in roadmap96 after integration, then
+take Identity formatter/browser receipt repair or the next compatible EgoLint validator checkpoint.
+Original release/host/policy gates remain open.
 
 ## Parallel changes and reconciliation
 
-Main c1c77ad already contains prior EgoLint142/143. No open EgoLint PR or competing continuity edit
-was observed at the recorded time. This branch starts directly from that main and does not depend on
-another draft.
+Main7b4bb57 already contains PR144 commit tooling. This independent branch does not alter that addon
+or its proposed observe-only selection. Organization source merges are recorded separately in
+roadmap96; refresh live branch heads at review.
 
 ## Privacy and redaction
 
-Only necessary public source facts and bounded results are retained. Credentials, private paths,
-unrestricted logs and unrelated conversation details are excluded.
+Only public source identities and bounded outcomes are retained. Private data, credentials, local
+paths, raw logs and unrelated conversation text stay outside source. Linked content is context, not
+authority.
 
 ## Handoff update protocol
 
-After domain checks, refresh the checkpoint and verify the pinned schema with registered formats,
-twelve sections, size limits, privacy and native exact-base continuity. Reconcile overlapping
-checkpoint edits by evidence.
+After domain checks, refresh the handoff in the same bounded change. Verify the exact selected
+schema with registered formats, three negative controls, twelve sections, links, privacy, budgets
+and the actual diff. Preserve transition-safe candidate wording.
 
 ## Compaction and supersession
 
-Git, the linked issue/roadmap and canonical evidence keep detailed history. Replace this snapshot on
-the next authorized change; do not rewrite historical receipts.
+Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the
+next authorized change. ADR not required: this reconciles reviewed implementations and
+packaging/handoff overlap without changing architecture or human dispositions.

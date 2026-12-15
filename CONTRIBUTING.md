@@ -12,7 +12,7 @@ cargo fmt --all --check
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo test --workspace --all-features
 cargo run --locked -- plan --workspace "." --profile "fast"
-python3 "scripts/validate_megalinter_policy.py"
+python3 "scripts/validate_megalinter_policy.py" --check
 ```
 
 If Docker is available, build both definitions and smoke-test introspection:
