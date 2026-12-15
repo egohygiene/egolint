@@ -23,7 +23,7 @@ jobs:
 
       - name: Observe native repository findings
         # Source-qualified alpha, not a published release. Review before adoption.
-        uses: egohygiene/egolint@c97c5a49b2b0ec9f782df90eff85e3e77e6c0b2a
+        uses: egohygiene/egolint@ea893fc1e87d0c507d4319a7ffa6b35ec919aa10
         with:
           command: validate
           profile: fast

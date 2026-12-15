@@ -6,10 +6,11 @@ Copy [relay.example.yml](../integrations/github/relay.example.yml) to
 and report retention off. This enables no automatic run and changes no lint policy.
 
 The same caller is installed in EgoLint as `try-relay-egolint.yml`. Its immutable Relay producer is
-`dd260941181a72a9c16944b9e922067398e81bbd`, which selects EgoLint Action producer
-`f26e5a17e0114792d342db2817b004b4d61d15e9`. Both are source-pinned alpha trial inputs; review their
-source before adoption. They are not signed published distributions or engine images. The
-[Relay guide](https://github.com/egohygiene/relay/blob/dd260941181a72a9c16944b9e922067398e81bbd/docs/egolint-native.md)
+`5b8618a289e3a1b80a204d60d94c0c72ed283e60`, which selects EgoLint Action producer
+`ea893fc1e87d0c507d4319a7ffa6b35ec919aa10`. Both are source-pinned alpha trial inputs; review their
+source and the Sprint1 drafts before adoption. They are not signed published distributions or engine
+images. The
+[Relay guide](https://github.com/egohygiene/relay/blob/5b8618a289e3a1b80a204d60d94c0c72ed283e60/docs/egolint-native.md)
 owns the reusable execution contract.
 
 Native validation needs no Docker and checks the whole selected workspace. It does not execute
@@ -35,16 +36,26 @@ An optional config path must resolve inside the consumer. Leave it empty to use 
 discovery. See [progressive enforcement](enforcement.md) for local equivalents and baseline review.
 
 Canonical report retention is an explicit choice. It uploads only `run.json` and `egolint.sarif` for
-three days, available to repository readers; it excludes raw engine output and configuration failure
-fallback. Review diagnostic sensitivity before choosing retention. Workflow execution uses the
-caller's applicable runner allowance; no hosted run was dispatched for this source change.
+three days, available to repository readers; it excludes raw engine output and
+configuration/internal-failure fallback. Review diagnostic sensitivity before choosing retention.
+Workflow execution uses the caller's applicable runner allowance; no hosted run was dispatched for
+this source change.
 
 The
-[actual local Action receipt](https://github.com/egohygiene/relay/blob/dd260941181a72a9c16944b9e922067398e81bbd/docs/evidence/egolint-native-trial-2026-12-09.json)
-binds Linux producer/binary/consumer identities. Real Cargo and CLI execution checked EgoLint and
-Mantle without changing tracked bytes, modes or index bytes. EgoLint was clean. Mantle's same 222
-reported findings remained visible: observe exited 0 and enforce exited 1. Prepared build caches
-were reused. Local execution does not qualify hosted reusable scheduling or artifact delivery.
+[current local Action receipt](https://github.com/egohygiene/relay/blob/5b8618a289e3a1b80a204d60d94c0c72ed283e60/docs/evidence/egolint-native-sprint1-2026-12-15.json)
+binds the exact producer, Rust1.85.1 release binary and public consumer identities. Actual Cargo and
+CLI/Action execution checked EgoLint, Mantle and two explicitly synthetic consumers without changing
+tracked bytes, modes or index bytes. All eight observe/enforce pairs preserve findings, represented
+source and effective exit code. EgoLint has no findings; Mantle b56a4328 retains223: observe exits0,
+enforce exits1. Prepared trusted registry caches were reused offline, with no command doubles. This
+does not qualify hosted scheduling, retention or cold network acquisition.
+
+The shared controller preserves documented exit categories0–4. Code4 is an internal failure and its
+fallback output is excluded from uploads, just like configuration failure2. Unsupported or missing
+process results remain incomplete execution3. The focused controller checks pass; Relay's full suite
+retains its measured baseline41 failure/error case records and seven catalog diagnostics. See the
+[shared draft224](https://github.com/egohygiene/relay/pull/224) for the exact source bounds.
+Required hosted scheduling/native consumer acceptance stays open; no manual run was dispatched.
 
 ## Connecting the dashboard next
 

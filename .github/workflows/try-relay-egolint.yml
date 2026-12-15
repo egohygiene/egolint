@@ -36,7 +36,7 @@ permissions:
 
 jobs:
   native:
-    uses: egohygiene/relay/.github/workflows/egolint-native.yml@dd260941181a72a9c16944b9e922067398e81bbd
+    uses: egohygiene/relay/.github/workflows/egolint-native.yml@5b8618a289e3a1b80a204d60d94c0c72ed283e60
     with:
       profile: "${{ inputs.profile }}"
       enforcement: "${{ inputs.enforcement }}"

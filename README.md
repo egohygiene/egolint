@@ -81,7 +81,10 @@ Markdown debt summaries; raw MegaLinter reports remain private adapter artifacts
 ## Try it in your repository
 
 Follow the [local and manually triggered Action quickstart](docs/quickstart.md). The first native
-check needs no Docker or published image. A separate explicit source-engine trial runs MegaLinter.
+check uses fast/observe and needs no Docker, published image or repository configuration. The
+[minimal manual workflow](integrations/github/native.example.yml) uses the same native command; the
+optional [native starter](examples/egolint.native.toml) records repository defaults. A separate
+explicit source-engine trial runs MegaLinter.
 
 For a thin reusable caller with explicit adoption modes, use the
 [shared Relay workflow guide](docs/shared-workflow.md). Its manual default observes native findings
