@@ -12,6 +12,11 @@ manifest digest.
 
 ## GitHub Action
 
+For the smallest native trial, copy [native.example.yml](github/native.example.yml). It runs only on
+manual dispatch with fast/observe, read-only repository permission and no report upload. The
+optional [native configuration](../examples/egolint.native.toml) selects the same defaults without
+an engine image. Follow the [quickstart](../docs/quickstart.md) for the matching local CLI.
+
 For a thin caller with explicit adoption modes, use [relay.example.yml](github/relay.example.yml)
 and the [shared workflow guide](../docs/shared-workflow.md). It pins Relay's native workflow and
 defaults to manual dispatch, fast native checks, observe mode and no report retention.
@@ -59,7 +64,8 @@ evaluation date makes exception expiry reproducible. Universal repository-releas
 evaluated offline on every run and exposed through `repository-release-report`; an authorized
 planner can pass `release-adoption-state` when the inferred rollout must be overridden, including an
 explicit `not-applicable`. The composite action currently targets Linux runners with Bash, GNU
-`realpath`, Rustup/Cargo, and Docker; native CLI rule packs remain the portable path for macOS and
+`realpath` and Rustup/Cargo; Docker is needed only for `command: lint`, while `command: validate`
+uses native checks without an engine. Native CLI rule packs remain the local path for macOS and
 Windows workstations. [`github/action.example.yml`](github/action.example.yml) is a least-privilege
 consumer workflow with explicit commit- and image-digest sentinels to replace. Changed-only checks
 require enough Git history to compute the comparison; the example therefore uses a full checkout

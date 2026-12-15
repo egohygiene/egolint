@@ -28,6 +28,7 @@ class ManualTrialTests(unittest.TestCase):
         inputs = events["workflow_dispatch"]["inputs"]
         self.assertEqual(inputs["execution"]["default"], "native")
         self.assertEqual(inputs["profile"]["default"], "fast")
+        self.assertEqual(inputs["enforcement"]["default"], "observe")
         self.assertFalse(inputs["retain_reports"]["default"])
         self.assertEqual(self.workflow["permissions"], {"contents": "read"})
 
@@ -66,6 +67,36 @@ class ManualTrialTests(unittest.TestCase):
         self.assertIn("_egolint/scripts/build_trial_image.py", build["run"])
         self.assertLess(self.steps.index(build), self.steps.index(engine))
 
+    def test_direct_modes_forward_the_same_adoption_controls_as_shared_native(self):
+        for identifier in ("native", "engine"):
+            step = next(step for step in self.steps if step.get("id") == identifier)
+            for name, expression in {
+                "config": "${{ inputs.config }}",
+                "enforcement": "${{ inputs.enforcement }}",
+                "evaluation-date": "${{ inputs.evaluation_date }}",
+            }.items():
+                self.assertEqual(step["with"][name], expression)
+
+    def test_minimal_native_example_is_manual_read_only_and_has_no_engine_or_upload(self):
+        workflow = yaml.safe_load((ROOT / "integrations/github/native.example.yml").read_text())
+        self.assertEqual(set(workflow.get("on", workflow.get(True))), {"workflow_dispatch"})
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        steps = workflow["jobs"]["native"]["steps"]
+        self.assertEqual(len(steps), 2)
+        self.assertFalse(steps[0]["with"]["persist-credentials"])
+        self.assertRegex(steps[0]["uses"], r"@[a-f0-9]{40}$")
+        self.assertRegex(steps[1]["uses"], r"^egohygiene/egolint@[a-f0-9]{40}$")
+        self.assertEqual(
+            steps[1]["with"],
+            {
+                "command": "validate",
+                "profile": "fast",
+                "enforcement": "observe",
+                "changed-only": "false",
+            },
+        )
+        self.assertNotIn("secrets", workflow["jobs"]["native"])
+
     def test_report_upload_is_opt_in_canonical_and_not_a_config_failure_fallback(self):
         upload = next(
             step
@@ -92,6 +123,7 @@ class ManualTrialTests(unittest.TestCase):
                         "PATH": os.environ["PATH"],
                         "TRIAL_EXECUTION": execution,
                         "TRIAL_PROFILE": profile,
+                        "TRIAL_ENFORCEMENT": "observe",
                     },
                     capture_output=True,
                     check=False,
@@ -104,11 +136,27 @@ class ManualTrialTests(unittest.TestCase):
                     "PATH": os.environ["PATH"],
                     "TRIAL_EXECUTION": execution,
                     "TRIAL_PROFILE": profile,
+                    "TRIAL_ENFORCEMENT": "observe",
                 },
                 capture_output=True,
                 check=False,
             )
             self.assertEqual(result.returncode, 2)
+
+    def test_actual_preflight_rejects_unknown_enforcement_before_checkout(self):
+        for mode in ("observe", "manual", "ratchet", "enforce", "unknown"):
+            result = subprocess.run(  # noqa: S603 -- Execute only the owned closed-choice preflight.
+                ["/bin/bash", "-c", self.steps[0]["run"]],
+                env={
+                    "PATH": os.environ["PATH"],
+                    "TRIAL_EXECUTION": "native",
+                    "TRIAL_PROFILE": "fast",
+                    "TRIAL_ENFORCEMENT": mode,
+                },
+                capture_output=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 2 if mode == "unknown" else 0)
 
 
 if __name__ == "__main__":

@@ -7,27 +7,24 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-13T02:47:08Z"
+  updated_at: "2026-12-15T05:27:07Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
   purpose:
-    "Review four bounded optional validation checkpoints: diagnosis, claim drift, candidate refs and
-    managed-loopback web quality."
+    Hand off Sprint1 native CLI, direct Action and shared workflow alignment with minimal adoption
+    examples and actual source installation.
   includes:
-    - Immutable owner/schema/reference inputs; bounded private host worker and explicit UTC/source
-      observations.
-    - Native synthetic branch prototype and declared web build/server/provider orchestration; docs
-      and positive/negative controls.
-    - Stacked package-integrity draft145 preserves compatible Serde locks and complete archive
-      test-target inputs.
+    - Closed early profile selection and privacy-safe preflight errors; common explicit adoption
+      controls.
+    - Minimal image-free native caller/config, matching final source pins, packaged examples and
+      actual local CLI/Action/Git-install proof.
   excludes:
-    - No canonical branch-policy invention, enforcement promotion, owner ratification or automatic
-      activation.
-    - No browser/provider acquisition, artifact publication, hosted workflow dispatch or native
-      platform/release acceptance.
+    - No new governance policy or default activation, platform promotion, full-engine/browser
+      execution or fleet rollout.
+    - No hosted/manual workflow dispatch, signed release, publication or private-machine migration.
   precedence:
     - user-and-runtime-instructions
     - scoped-repository-instructions
@@ -37,22 +34,25 @@ scope:
   canonical_sources:
     - AGENTS.md
     - CONTRIBUTING.md
-    - .config/rules/governed-contracts.v1.json
-    - docs/governed-validation.md
-    - docs/branch-ref.md
-    - docs/web-runtime.md
-    - src/governed.rs
-    - src/branch_refs.rs
+    - action.yml
+    - scripts/github-action.sh
+    - docs/quickstart.md
+    - docs/shared-workflow.md
+    - integrations/contract.json
+    - integrations/github/native.example.yml
+    - examples/egolint.native.toml
+    - https://github.com/egohygiene/relay/pull/224
     - https://github.com/egohygiene/.github/issues/96
 work:
   objective:
-    "Review four bounded optional validation checkpoints: diagnosis, claim drift, candidate refs and
-    managed-loopback web quality."
+    Hand off Sprint1 native CLI, direct Action and shared workflow alignment with minimal adoption
+    examples and actual source installation.
   success_conditions:
-    - Native and Python controls preserve explicit applicability, freshness, privacy and unavailable
-      states.
-    - Rust1.85.1 format, strict Clippy and suite pass with honest existing ignored cases.
-    - Archive includes all26 Cargo-discovered integration targets and embedded worker/owner inputs.
+    - CLI/direct/shared controls preserve findings and failure categories while enabling a minimal
+      native first run.
+    - Actual Git installation and eight no-double CLI/Action pairs preserve source/index bytes.
+    - Clean package/bundle include the starter and controller inputs; extracted controls and current
+      local checks pass.
   active_issue:
     provider: github
     id: egohygiene/egolint#126
@@ -61,77 +61,85 @@ work:
     kind: action
     id: confirm-source-integration-and-reconcile-remaining-acceptance
     description:
-      Review package-integrity draft145 before this dependent validation draft; then reconcile
-      actual browser/native/owner/consumer gates in roadmap96.
+      Review145 then146 then this Sprint1 source and Relay224; select the existing
+      governed-validator Sprint2 next. Reconcile hosted/controller and other platform acceptance in
+      roadmap96.
     readiness: ready
     references:
       - https://github.com/egohygiene/egolint/pull/146
+      - https://github.com/egohygiene/relay/pull/224
       - https://github.com/egohygiene/egolint/issues/126
+      - https://github.com/egohygiene/.github/issues/96
     depends_on: []
 state:
   base:
-    revision: 7b4bb57f42c27eefcb9842f46bcba025ecd38a49
-    ref: refs/heads/main
-    verified_at: "2026-12-13T02:47:08Z"
+    revision: c97c5a49b2b0ec9f782df90eff85e3e77e6c0b2a
+    ref: refs/heads/codex/sprint10-egolint-dec13
+    verified_at: "2026-12-15T05:27:07Z"
   candidate:
-    branch: codex/sprint10-egolint-dec13
+    branch: codex/sprint1-egolint-entrypoints-dec15
     revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/egolint#146
-      url: https://github.com/egohygiene/egolint/pull/146
-    handoff_state: review-reference-recorded
+    pull_request: null
+    handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-13T02:47:08Z"
+    observed_at: "2026-12-15T05:27:07Z"
     default_branch_revision: 7b4bb57f42c27eefcb9842f46bcba025ecd38a49
     issue_state: open
-    pull_request_state: open
+    pull_request_state: not-applicable
     notes:
-      Provider reads verified that main7b4bb57f is unchanged; draft146 is open, targeting
-      package-integrity draft145 at c3adf64b51b3fae7ee76306d03a09f88ed694349. Review145 first.
-      Source/package checkpoint545fa57f98c8e241765498aa255f51e7b4372746 is not merged or published.
-  parallel_changes: []
+      Provider reads verified main7b4bb57f and parent146 headc97c5a4 unchanged;145/146 and Relay224
+      are open drafts. This local source candidate extends146. Its final
+      producer5c0f8e8914c8ce1ee0cf37e66fdf9d2f85ee4d77 is pushed; no new EgoLint PR exists at this
+      preparation point.
+  parallel_changes:
+    - provider: github
+      id: egohygiene/egolint#145
+      url: https://github.com/egohygiene/egolint/pull/145
+    - provider: github
+      id: egohygiene/egolint#146
+      url: https://github.com/egohygiene/egolint/pull/146
+    - provider: github
+      id: egohygiene/relay#224
+      url: https://github.com/egohygiene/relay/pull/224
 review:
   status: partial
-  reviewed_at: "2026-12-13T02:47:08Z"
+  reviewed_at: "2026-12-15T05:27:07Z"
   reviewed_by: Codex
   evidence:
-    - command: Explicit Rust1.85.1 format, strict all-target/all-feature Clippy and full suite
+    - command: Explicit Rust1.85.1 strict Clippy, formatting and full suite
       outcome: passed
       notes:
-        365 passes;11 existing ignored. Initial semver fixture failures lacked the declared
-        cargo-machete host binary; provisioning its existing pinned binary resolves them.
-      observed_at: "2026-12-13T02:47:08Z"
-    - command: Complete Python suite plus focused governed/web controls and actual native host smoke
+        367 pass;11 existing ignored. Twelve real native Action/CLI controls include
+        malformed-choice redaction and mode/source/report parity.
+      observed_at: "2026-12-15T05:27:07Z"
+    - command: Complete Python suite, manual workflow preflight and affected static checks
       outcome: passed
       notes:
-        209 tests run;18 explicit skips. Focused18 governance and12 web cases pass; real local HTTP
-        lifecycle uses explicitly synthetic browser providers. Embedded native diagnosis/claims and
-        absent-web smoke pass.
-      observed_at: "2026-12-13T02:47:08Z"
-    - command: Policy validator, fast plan, Python/JS/Markdown/shell formatting and affected lint
+        212 run;18 existing skips. Eight manual controls; actionlint, Ruff,
+        ShellCheck/shfmt,124-tool policy and inert fast plan pass.
+      observed_at: "2026-12-15T05:27:07Z"
+    - command: Actual final-source release Action rehearsal and documented cargo install --git/--rev
       outcome: passed
       notes:
-        124-tool policy validates; fast plan is inert; all19 retained owner file digests remain
-        exact.
-      observed_at: "2026-12-13T02:47:08Z"
-    - command: Clean Rust1.85.1 cargo package and extracted adapter controls
+        "Final5c0f8e8: eight CLI/Action pairs preserve tracked bytes/modes/index. Actual
+        fresh-prefix Git install passes observe/enforce; trusted registry caches reused. Linux
+        x86_64 only."
+      observed_at: "2026-12-15T05:27:07Z"
+    - command: Clean crate and deterministic integration bundle; extracted native/manual controllers
       outcome: passed
       notes:
-        544files;all26 test-target inputs;no bytecode caches. Exact545fa57 source/VCS;archive SHA256
-        e374c26943499bc6f4f1acd0dc1f707c7b947ac394fbe6be89213b17b8599c4e. Four native and30 Python
-        extracted cases pass.
-      observed_at: "2026-12-13T02:47:08Z"
+        Source5f05382781a938f5538542d0d32f5fd5f17b4bdd;546files/all26targets,36-member
+        repeat-identical bundle;20 extracted controls pass. Crate SHA256
+        5c5de8cde5044f02ff301a7bc9e9d58bfda2588e876eef65629baba61bcae5c3.
+      observed_at: "2026-12-15T05:27:07Z"
   environment_limitations:
-    - "Hygiene117 canonical branch input unavailable: only explicit synthetic/candidate observe
-      prototype."
-    - No actual Pa11y/Lighthouse/Chromium run, browser network sandbox or Holon-generated consumer
-      qualification.
-    - Canonical governance inputs remain proposed/draft-unreleased; source structure is not policy
-      approval or substantive truth.
-    - Native platform, full engine/act, release, signing and actual released-consumer adoption
-      remain open.
+    - Shared required hosted scheduling/controller fixture and artifact upload are unrun; no manual
+      dispatch.
+    - Relay224 retains baseline41 failure/error cases and seven metadata diagnostics; full Relay
+      suite is not green.
+    - Cold registry acquisition, full engines/act, browser, Mac/Windows/ARM and signed/released
+      adoption remain separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -161,47 +169,49 @@ continuing. Historical receipts keep their original subjects and clocks.
 
 ## Current objective and success conditions
 
-Review four bounded optional validation checkpoints: diagnosis, claim drift, candidate refs and
-managed-loopback web quality.
+Hand off Sprint1 native CLI, direct Action and shared workflow alignment with minimal adoption
+examples and actual source installation.
 
 ## State snapshot
 
-At 2026-12-13T02:47:08Z, verified main was 7b4bb57f42c27eefcb9842f46bcba025ecd38a49. This draft
-stacks on package-integrity draft145; the containing revision remains intentionally null. Provider
-main7b4bb57f is unchanged; draft146 is open, targeting package-integrity draft145 at
-c3adf64b51b3fae7ee76306d03a09f88ed694349. Review145 first. Source/package
-checkpoint545fa57f98c8e241765498aa255f51e7b4372746 is not merged or published.
+At 2026-12-15T05:27:07Z, verified comparison base was c97c5a49b2b0ec9f782df90eff85e3e77e6c0b2a. This
+source candidate is prepared against that base; the containing revision remains intentionally null.
+Provider reads verified main7b4bb57f and parent146 headc97c5a4 unchanged;145/146 and Relay224 are
+open drafts. This local source candidate extends146. Its final
+producer5c0f8e8914c8ce1ee0cf37e66fdf9d2f85ee4d77 is pushed; no new EgoLint PR exists at this
+preparation point.
 
 ## Completed and material changes
 
-Added bounded diagnosis/claim owner adapters, explicit native ref prototype and managed-loopback web
-worker through the existing host capture seam. Added opt-in Vite handshake, pre-push example,
-schemas, guides and controls. Preserved immutable owner bytes and draft145 package repair.
+Added native starter/caller, aligned observe/config/date controls and local/direct/shared pins.
+Rejected unsupported profiles before build and omitted raw choice values from preflight logs.
+Relay224 preserves stable internal4 and excludes its fallback from retention. Original145/146 and
+initial source receipts remain distinct.
 
 ## Validation and review evidence
 
-Explicit Rust1.85.1:365 tests pass/11 ignored, strict Clippy and format pass. Python209 run/18
-skipped, including18 governed and12 web controls; native staged-worker smoke passes. Policy124 tools
-and fast planning pass. No browser/native or policy conformance promotion is claimed. Clean
-package545fa57 verifies544files/all26 targets;four native and30 Python extracted cases pass. Native
-continuity status is valid; proposed/unreleased warnings remain observe.
+Rust1.85.1:367 passes/11 ignored; Python212 run/18 skips. Actual final-source eight no-double pairs
+and Git installation pass. Crate546files/all26targets, deterministic36-member bundle and20 extracted
+controls pass. Selected schema/formats, three negative controls, privacy and budgets pass; native
+continuity checked separately before push.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Actual browser/provider/network-isolation and Holon/manual consumer parity remain40. Hygiene117
-owner policy remains114. Governance policy release/ratification and consumer/substantive evidence
-acceptance remain50/46. Native/full-engine/act/release gates remain126/5. Earlier145 toolchain label
-corrected to actual1.97.1; current qualification explicitly selects1.85.1.
+Hosted native/controller/retention fixtures remain unrun; Relay baseline failures are preserved.
+Full engine/act, other platforms, policy-owner/release and actual published-consumer acceptance stay
+with126/5 and roadmap96. Final comprehensive audit/refactor is deferred.
 
 ## Next dependency-ready work
 
-Review package-integrity draft145 before this dependent validation draft; then reconcile actual
-browser/native/owner/consumer gates in roadmap96.
+Review145 then146 then this Sprint1 source and Relay224; select the existing governed-validator
+Sprint2 next. Reconcile hosted/controller and other platform acceptance in roadmap96.
 
 ## Parallel changes and reconciliation
 
-Package draft145 remains independent prerequisite; this branch contains its exact source. Source
-checkpoints do not close original acceptance issues or rewrite earlier runtime receipts.
+Known prerequisite drafts145/146 remain open. Relay224 selects final producer5c0f8e8 through
+source6edbf36215d57e6da9399b3dda42d6479831f258. This candidate changes no existing historical
+evidence or approval. Archive5f05382 binds the runtime/example inputs; the containing successor
+changes only this handoff.
 
 ## Privacy and redaction
 
@@ -218,5 +228,5 @@ and the actual diff. Preserve transition-safe candidate wording.
 ## Compaction and supersession
 
 Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the
-next authorized change. ADR not required: optional native/host adapters reuse existing capture and
-owner boundaries without canonical policy or enforcement promotion.
+next authorized change. ADR not required: this aligns existing native entrypoints, immutable
+producer selection and documented exit categories without changing policy or write authority.

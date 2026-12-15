@@ -1,0 +1,31 @@
+---
+# Copyright 2026 Ego Hygiene
+# SPDX-License-Identifier: MIT
+
+name: EgoLint native check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the consumer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Observe native repository findings
+        # Source-qualified alpha, not a published release. Review before adoption.
+        uses: egohygiene/egolint@5c0f8e8914c8ce1ee0cf37e66fdf9d2f85ee4d77
+        with:
+          command: validate
+          profile: fast
+          enforcement: observe
+          changed-only: "false"

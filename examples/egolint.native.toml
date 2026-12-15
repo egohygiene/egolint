@@ -1,0 +1,6 @@
+# Optional native-first repository configuration; save as egolint.toml.
+config-version = 1
+profile = "fast"
+
+[enforcement]
+mode = "observe"
