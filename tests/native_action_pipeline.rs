@@ -239,6 +239,78 @@ fn default_engine_action_still_requires_an_explicit_image() {
 }
 
 #[test]
+fn unsupported_profiles_fail_before_cargo_or_report_outputs() {
+    for profile in ["plausible-but-unknown", "FAST", "fast/../holistic"] {
+        let runner = Runner::new();
+        let result = runner.run(Some("validate"), &[("INPUT_PROFILE", profile)]);
+        assert_eq!(result.status.code(), Some(2), "{result:?}");
+        assert!(!runner.home.join("build-environment").exists());
+        assert!(!runner.root.path().join("outputs").exists());
+    }
+}
+
+#[test]
+fn native_cli_and_action_keep_the_same_findings_modes_source_and_consumer() {
+    for (mode, expected) in [("observe", 0), ("enforce", 1), ("manual", 1)] {
+        let runner = Runner::new();
+        findings_source(&runner);
+        std::fs::write(runner.workspace.join(".gitignore"), ".reports/\n").unwrap();
+        std::fs::write(
+            runner.workspace.join("policy with spaces.toml"),
+            include_str!("../examples/egolint.native.toml"),
+        )
+        .unwrap();
+        commit_fixture(&runner);
+        let source = std::fs::read(runner.workspace.join("script.sh")).unwrap();
+        let index = std::fs::read(runner.workspace.join(".git/index")).unwrap();
+        let direct = Command::new(env!("CARGO_BIN_EXE_egolint"))
+            .env_clear()
+            .env("PATH", "/usr/bin:/bin")
+            .env("HOME", &runner.home)
+            .env("CI", "true")
+            .env("GITHUB_EVENT_NAME", "workflow_dispatch")
+            .arg("--workspace")
+            .arg(&runner.workspace)
+            .args([
+                "validate",
+                "--profile",
+                "fast",
+                "--config",
+                "policy with spaces.toml",
+                "--enforcement",
+                mode,
+            ])
+            .output()
+            .unwrap();
+        assert_eq!(direct.status.code(), Some(expected), "{direct:?}");
+        let canonical = report(&runner);
+        assert!(!canonical["findings"].as_array().unwrap().is_empty());
+        let wrapped = runner.run(
+            Some("validate"),
+            &[
+                ("INPUT_CONFIG", "policy with spaces.toml"),
+                ("INPUT_ENFORCEMENT", mode),
+                ("GITHUB_EVENT_NAME", "workflow_dispatch"),
+            ],
+        );
+        assert_eq!(wrapped.status.code(), direct.status.code(), "{wrapped:?}");
+        let adapted = report(&runner);
+        for field in ["findings", "enforcement", "source", "status"] {
+            assert_eq!(canonical[field], adapted[field], "{mode}: {field}");
+        }
+        assert_eq!(
+            source,
+            std::fs::read(runner.workspace.join("script.sh")).unwrap()
+        );
+        assert_eq!(
+            index,
+            std::fs::read(runner.workspace.join(".git/index")).unwrap()
+        );
+        assert!(!runner.home.join("engine-called").exists());
+    }
+}
+
+#[test]
 fn native_action_rejects_workspace_escape_before_build() {
     let runner = Runner::new();
     for value in ["../home", "safe\nforbidden"] {

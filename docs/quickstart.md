@@ -9,7 +9,7 @@ linters run only in the explicit engine route below. This is a source-pinned alp
 From the root of the repository you want to check, with Git and Rust 1.85+ installed:
 
 ```sh
-trial_revision="f26e5a17e0114792d342db2817b004b4d61d15e9"
+trial_revision="c97c5a49b2b0ec9f782df90eff85e3e77e6c0b2a"
 trial_prefix="${XDG_DATA_HOME:-$HOME/.local/share}/egolint/$trial_revision"
 consumer_repo="$(git rev-parse --show-toplevel)"
 

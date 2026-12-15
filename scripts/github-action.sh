@@ -130,7 +130,7 @@ else
     fail "command 'validate' does not accept image, megalinter-config, or allow-unpinned-image"
   [[ ${network} == "none" ]] || fail "command 'validate' does not accept engine network access"
 fi
-[[ ${profile} =~ ^[a-z0-9][a-z0-9-]*$ ]] || fail "profile contains unsupported characters"
+require_choice "profile" "${profile}" "fast" "holistic" "security" "dependency-debt"
 require_boolean "allow-unpinned-image" "${allow_unpinned}"
 require_boolean "changed-only" "${changed_only}"
 require_choice "pull-policy" "${pull_policy}" "always" "missing" "never"

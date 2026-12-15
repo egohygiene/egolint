@@ -161,6 +161,7 @@ include = [
   "/docs/work/pilots/LOCAL_TRIAL_2026-12-09.md",
   "/tests/test_manual_trial.py",
   "/integrations/github/manual.example.yml",
+  "/integrations/github/native.example.yml",
   "/integrations/github/relay.example.yml",
   "/.github/workflows/try-egolint.yml",
   "/.github/workflows/try-relay-egolint.yml",
