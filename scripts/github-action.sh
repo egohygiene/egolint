@@ -317,10 +317,10 @@ command=(
 )
 if [[ ${governed} == true ]]; then
   command=("${target_directory}/release/egolint" "--workspace" "${workspace}"
-    governed "${check_command}" --declaration "${governed_declaration}"
-    --as-of "${governed_as_of}" --python "${governed_python}" --write-report)
-  [[ -z ${governed_source_revision} ]] || command+=(--source-revision "${governed_source_revision}")
-  [[ -z ${governed_index} ]] || command+=(--index "${governed_index}")
+    governed "${check_command}" "--declaration=${governed_declaration}"
+    "--as-of=${governed_as_of}" "--python=${governed_python}" --write-report)
+  [[ -z ${governed_source_revision} ]] || command+=("--source-revision=${governed_source_revision}")
+  [[ -z ${governed_index} ]] || command+=("--index=${governed_index}")
 else
   [[ -z ${config} ]] || command+=("--config" "${config}")
   [[ -z ${enforcement} ]] || command+=("--enforcement" "${enforcement}")
@@ -398,7 +398,7 @@ set +o errexit
 status=$?
 set -o errexit
 printf "exit-code=%s\n" "${status}" >>"${GITHUB_OUTPUT}"
-if [[ ${governed} == true && -f ${workspace}/${REPORT_ROOT}/governed-${check_command}.json && ! -L ${workspace}/${REPORT_ROOT}/governed-${check_command}.json ]]; then
+if [[ ${governed} == true && ${status} == 0 && -f ${workspace}/${REPORT_ROOT}/governed-${check_command}.json && ! -L ${workspace}/${REPORT_ROOT}/governed-${check_command}.json ]]; then
   printf "governed-report=%s/governed-%s.json\n" "${report_prefix}" "${check_command}" >>"${GITHUB_OUTPUT}"
 fi
 exit "${status}"

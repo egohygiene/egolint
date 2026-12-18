@@ -144,16 +144,14 @@ pub fn validate(
         .arg(family)
         .arg("--workspace")
         .arg(workspace)
-        .arg("--declaration")
-        .arg(declaration)
-        .arg("--as-of")
-        .arg(as_of)
+        .arg(format!("--declaration={declaration}"))
+        .arg(format!("--as-of={as_of}"))
         .current_dir(directory.path());
     if let Some(revision) = source_revision {
-        command.arg("--source-revision").arg(revision);
+        command.arg(format!("--source-revision={revision}"));
     }
     if let Some(path) = index {
-        command.arg("--index").arg(path);
+        command.arg(format!("--index={path}"));
     }
     let captured =
         crate::host_tools::capture(command, Instant::now() + Duration::from_secs(30), 262_144)

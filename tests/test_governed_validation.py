@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 from jsonschema import Draft202012Validator, FormatChecker
 import yaml
@@ -423,6 +424,20 @@ class GovernedValidationTests(unittest.TestCase):
         for path in ("private\nmarker.md", "private\tmarker.md", "x/" + "é" * 300):
             with self.assertRaises(GOV.RefusalError):  # noqa: PT027 -- This unittest suite has no pytest runtime dependency.
                 GOV.parts(path)
+
+    def test_required_format_checkers_cannot_silently_disappear(self):
+        available = {
+            name: check for name, check in FormatChecker.checkers.items() if name != "date-time"
+        }
+        with mock.patch.dict(FormatChecker.checkers, available, clear=True):
+            result = self.run_diagnosis()
+        self.assertEqual(result["status"], "unavailable")
+        self.assertIn("FORMAT_CHECKER_UNAVAILABLE", self.codes(result))
+
+    def test_impossible_calendar_dates_fail_the_registered_record_format(self):
+        self.metadata["created"] = "2026-02-30T00:00:00Z"
+        self.save_record()
+        self.assertIn("SCHEMA_INVALID", self.codes(self.run_diagnosis()))
 
 
 if __name__ == "__main__":
