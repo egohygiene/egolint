@@ -59,6 +59,72 @@ is implemented. Raw records, failure values, evidence payloads and interpreter s
 copied into that summary. Observe-mode findings return zero; unavailable configuration returns two.
 Review the report status and findings rather than treating exit zero as policy acceptance.
 
+## Run and inspect a private report
+
+Add `--write-report` to either command to write `.reports/egolint/governed-diagnosis.json` or
+`.reports/egolint/governed-claims.json` and print only a bounded status summary. The default stdout
+JSON interface remains available. Explicit report writing invalidates only that command's previous
+observation before starting the worker, rejects symlink destinations and writes mode0600 files on
+the supported POSIX host. Existing source files, other command reports and directory permissions are
+preserved. Keep these reports local; arbitrary projection filenames are not suitable public
+telemetry.
+
+`egolint schema governed-report` prints the carrier schema. New reports include the explicit
+evaluation clock and optional represented source revision; older v1 observations may omit that
+metadata, which remains unknown. Diagnostic input kinds and zero-based indices identify declared
+claims, projections, evidence bindings or sorted diagnosis records without retaining record IDs or
+restricted record paths. JSON structure never establishes substantive truth or publication approval.
+
+The optional task invokes the same native command with environment-data arguments:
+
+```sh
+task governed:check FAMILY=diagnosis DECLARATION=diagnosis-capability.json \
+  AS_OF=2026-11-14T00:00:00Z PYTHON=/path/to/venv/bin/python INDEX=diagnosis-index.json
+```
+
+Set `WORKSPACE` and `SOURCE_REVISION` explicitly when needed. No task or Action installs Python
+dependencies automatically. The [synthetic examples](../examples/governed/README.md) include a
+complete record, exact tracked index, claim selection and projection.
+
+## Local public evidence copies and documentation sections
+
+The pinned owner claim dialect permits public HTTPS references, not `repo:` locators. An optional
+selection-level `evidence` array maps `{claim, evidence, path}` to an owner claim ID, its evidence
+ID and an explicit bounded local copy. The adapter compares those bytes with the **owner record's**
+SHA-256. It never downloads the HTTPS source, authenticates origin or reads a restricted handle.
+Restricted/unavailable evidence cannot acquire a public local binding. Without a binding, external
+bytes remain unverified by this adapter; owner classification still applies.
+
+Projections still support complete-file hashes. An optional `section` selects one unique pair of
+line-delimited `<!-- egolint:claim:NAME:start -->` / `<!-- egolint:claim:NAME:end -->` markers.
+`NAME` uses lowercase letters, digits, dots, underscores or hyphens, up to64 bytes. Hash the exact
+bytes between marker strings, including adjacent line breaks. Multiple support tables, badges or
+benchmark summaries can therefore share a document without unrelated edits invalidating every
+projection. Missing, repeated or reversed markers are unavailable input; changed selected bytes or
+state mismatches remain findings. The adapter does not infer a claim from authored prose or rewrite
+the document.
+
+## Opt-in Action
+
+Select root Action `command: diagnosis` or `command: claims` with `governed-declaration`,
+`governed-as-of` and a trusted absolute `governed-python` outside the consumer checkout. Optional
+`governed-source-revision` and diagnosis-only `governed-index` forward unchanged to the CLI. The
+interpreter invocation preserves virtual-environment selection; the Action checks both its path and
+resolved target. Use a separately provisioned, reviewed environment containing the pinned optional
+requirements. No consumer code or dependency installer runs during the check.
+
+These commands expose `governed-report` and `exit-code`; they do not produce a canonical run/SARIF
+report or enable retention. The private JSON stays off stdout. Lint configuration, profiles,
+ratchet/enforce and image options do not apply to these explicitly scoped observe commands. Empty
+record sets remain `no-records`; missing runtime/configuration remains unavailable or a process
+failure. Preserve the source pin and actual source revision when assembling later Intelligence
+evidence, and review only Hygiene's allowlisted summary for an authorized public projection.
+
+The [manual workflow example](../integrations/github/governed.example.yml) checks out consumer and
+immutable producer separately. Its explicit setup step provisions optional requirements in a
+runner-owned virtual environment before invoking the Action. Copying the workflow enables only
+manual dispatch; the check itself performs no installation or publication.
+
 The source controls cover owner fixture parity, invalid formats, expiry, supersession, privacy
 markers, alias/link/FIFO refusal, digest/index drift and source-revision mismatch. Canonical policy
 release/ratification, consumer adoption and substantive evidence review stay with issues #50/#46 and

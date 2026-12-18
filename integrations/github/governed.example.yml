@@ -1,0 +1,76 @@
+---
+# Copyright 2026 Ego Hygiene
+# SPDX-License-Identifier: MIT
+
+name: EgoLint governed observation
+
+on:
+  workflow_dispatch:
+    inputs:
+      family:
+        description: Explicit observe-only capability.
+        type: choice
+        options: [diagnosis, claims]
+        default: diagnosis
+      declaration:
+        description: Existing consumer-relative capability/selection JSON.
+        type: string
+        required: true
+      as_of:
+        description: Explicit evaluation clock in YYYY-MM-DDTHH:MM:SSZ form.
+        type: string
+        required: true
+      source_revision:
+        description: Optional full represented source commit; no implicit Git inference.
+        type: string
+        default: ""
+      index:
+        description: Optional consumer-relative tracked index for diagnosis only.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out the consumer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: consumer
+          persist-credentials: false
+
+      - name: Check out the reviewed producer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: egohygiene/egolint
+          # Source-qualified alpha; updated to this checkpoint's producer before review.
+          ref: bb1d5c38f78d42868a12b4fc6f556507136f1b9a
+          path: _egolint
+          persist-credentials: false
+
+      - name: Explicitly provision the reviewed optional Python runtime
+        id: python
+        shell: bash
+        env:
+          TRUSTED_VENV: ${{ runner.temp }}/egolint-governed-python
+        run: |
+          set -euo pipefail
+          python3 -m venv "${TRUSTED_VENV}"
+          "${TRUSTED_VENV}/bin/python" -m pip install --disable-pip-version-check \
+            --requirement "${GITHUB_WORKSPACE}/_egolint/integrations/governed/requirements.txt"
+          printf 'executable=%s/bin/python\n' "${TRUSTED_VENV}" >> "${GITHUB_OUTPUT}"
+
+      - name: Observe the declared records
+        uses: ./_egolint
+        with:
+          command: ${{ inputs.family }}
+          workspace: consumer
+          governed-declaration: ${{ inputs.declaration }}
+          governed-as-of: ${{ inputs.as_of }}
+          governed-source-revision: ${{ inputs.source_revision }}
+          governed-index: ${{ inputs.index }}
+          governed-python: ${{ steps.python.outputs.executable }}

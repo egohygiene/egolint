@@ -1,6 +1,6 @@
 //! Optional bounded host validation over checksum-pinned governance inputs.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{Duration, Instant};
 
@@ -174,12 +174,73 @@ pub fn validate(
         || report["capability"] != family
         || report["rollout"] != "observe"
         || report["publication_authorized"] != false
+        || report["report_visibility"] != "local-only"
+        || report["structural_pass_is_truth"] != false
+        || !matches!(
+            report["status"].as_str(),
+            Some(
+                "valid"
+                    | "non-conformant"
+                    | "unavailable"
+                    | "no-records"
+                    | "not-applicable"
+                    | "opted-out"
+            )
+        )
+        || (captured.code == Some(2)) != (report["status"] == "unavailable")
     {
         return Err(EgolintError::RuntimeExecution(
             "governed worker report identity differs".into(),
         ));
     }
     Ok(report)
+}
+
+/// Prepare only this command's private report; invalidate its prior observation.
+///
+/// # Errors
+/// Refuses unsafe directories, symlinks, non-regular outputs and unavailable filesystems.
+pub fn prepare_report(workspace: &Path, family: &str) -> Result<PathBuf> {
+    if !matches!(family, "diagnosis" | "claims") {
+        return Err(EgolintError::Configuration(
+            "unsupported governed report".into(),
+        ));
+    }
+    let workspace = workspace
+        .canonicalize()
+        .map_err(|source| EgolintError::Filesystem {
+            path: workspace.to_path_buf(),
+            source,
+        })?;
+    let directory = workspace.join(crate::plan::REPORT_DIRECTORY);
+    crate::plan::validate_report_directory(&workspace, &directory)?;
+    let mut builder = std::fs::DirBuilder::new();
+    builder.recursive(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        builder.mode(0o700);
+    }
+    builder
+        .create(&directory)
+        .map_err(|source| EgolintError::Filesystem {
+            path: directory.clone(),
+            source,
+        })?;
+    crate::plan::validate_report_directory(&workspace, &directory)?;
+    let target = directory.join(format!("governed-{family}.json"));
+    crate::sarif::validated_report_target(&target)?;
+    match std::fs::remove_file(&target) {
+        Ok(()) => {}
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+        Err(source) => {
+            return Err(EgolintError::Filesystem {
+                path: target,
+                source,
+            });
+        }
+    }
+    Ok(target)
 }
 
 /// Execute an explicitly declared local web runtime, or print its inert plan.

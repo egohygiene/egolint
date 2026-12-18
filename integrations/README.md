@@ -12,6 +12,12 @@ manifest digest.
 
 ## GitHub Action
 
+Optional `command: diagnosis` and `command: claims` validate declared governance inputs with an
+explicit clock and trusted Python runtime. Follow the
+[governed guide](../docs/governed-validation.md) and [manual example](github/governed.example.yml).
+They retain private JSON locally and print a bounded summary; ordinary native checks remain
+independent of these optional dependencies.
+
 For the smallest native trial, copy [native.example.yml](github/native.example.yml). It runs only on
 manual dispatch with fast/observe, read-only repository permission and no report upload. The
 optional [native configuration](../examples/egolint.native.toml) selects the same defaults without
