@@ -164,6 +164,7 @@ class IntegrationDistributionTests(unittest.TestCase):
                 "raw-megalinter-json",
                 "raw-megalinter-sarif",
                 "exit-code",
+                "governed-report",
             },
         )
         script = (REPOSITORY_ROOT / "scripts/github-action.sh").read_text(encoding="utf-8")
@@ -180,6 +181,11 @@ class IntegrationDistributionTests(unittest.TestCase):
             self.assertIn(report, script)
         for raw_report in ("mega-linter-report.json", "mega-linter-report.sarif"):
             self.assertIn(raw_report, script)
+        contract = json.loads((REPOSITORY_ROOT / "integrations/contract.json").read_text())
+        for family in ("diagnosis", "claims"):
+            path = f".reports/egolint/governed-{family}.json"
+            self.assertIn(path, contract["private_adapter_reports"])
+            self.assertNotIn(path, contract["canonical_reports"].values())
 
     def test_action_runtime_is_check_only_and_secret_isolated(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:

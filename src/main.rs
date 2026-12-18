@@ -78,6 +78,9 @@ struct GovernedArgs {
     /// Trusted Python with the documented optional validation dependencies.
     #[arg(long, default_value = "python3")]
     python: PathBuf,
+    /// Save private canonical JSON and print a bounded summary instead of its contents.
+    #[arg(long)]
+    write_report: bool,
 }
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
@@ -414,6 +417,7 @@ enum SchemaKind {
     CapabilityDecision,
     CargoMacheteReport,
     EpubcheckReport,
+    GovernedReport,
     Baseline,
     Enforcement,
 }
@@ -591,6 +595,10 @@ fn execute_governed(workspace: &Path, arguments: &GovernedArgs) -> Result<i32, E
         GovernedFamily::Diagnosis => "diagnosis",
         GovernedFamily::Claims => "claims",
     };
+    let target = arguments
+        .write_report
+        .then(|| egolint::governed::prepare_report(workspace, family))
+        .transpose()?;
     let report = egolint::governed::validate(
         workspace,
         family,
@@ -600,7 +608,20 @@ fn execute_governed(workspace: &Path, arguments: &GovernedArgs) -> Result<i32, E
         arguments.index.as_deref(),
         &arguments.python,
     )?;
-    print_governed_report(&report)
+    if let Some(target) = target {
+        egolint::sarif::write_json_atomic(&report, &target)?;
+        println!(
+            "governed {family}: {}; inspect the private governed report",
+            report["status"].as_str().unwrap_or("unavailable")
+        );
+        Ok(if report["status"] == "unavailable" {
+            exit_code::CONFIGURATION
+        } else {
+            exit_code::CLEAN
+        })
+    } else {
+        print_governed_report(&report)
+    }
 }
 
 fn evaluate_structural(
@@ -2414,6 +2435,13 @@ fn print_config(resolved: &ResolvedConfig, format: OutputFormat) -> Result<(), E
 
 fn print_schema(kind: SchemaKind) -> Result<(), EgolintError> {
     let schema = match kind {
+        SchemaKind::GovernedReport => {
+            println!(
+                "{}",
+                include_str!("../schemas/governed-report.v1.schema.json")
+            );
+            return Ok(());
+        }
         SchemaKind::Config => schemars::schema_for!(Config),
         SchemaKind::EpubcheckReport => schemars::schema_for!(egolint::epubcheck::EpubReport),
         SchemaKind::RustSemverInput => {

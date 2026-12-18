@@ -11,14 +11,16 @@
       "pin": "full_commit_sha",
       "engine_pin": "oci_manifest_digest",
       "check_only": true,
-      "commands": ["lint", "validate"],
+      "commands": ["lint", "validate", "diagnosis", "claims"],
       "default_command": "lint",
       "engine_required_for": ["lint"],
       "enforcement_modes": ["manual", "observe", "ratchet", "enforce"],
       "configuration_input": "config",
       "invocation_source": "recognized_github_event_name",
       "manual_example": "integrations/github/manual.example.yml",
-      "reusable_workflow_example": "integrations/github/relay.example.yml"
+      "reusable_workflow_example": "integrations/github/relay.example.yml",
+      "observe_only_commands": ["diagnosis", "claims"],
+      "governed_example": "integrations/github/governed.example.yml"
     },
     "megalinter_adapter": {
       "contract": "integrations/megalinter/adapter.json",
@@ -48,7 +50,9 @@
   "private_adapter_reports": [
     ".reports/egolint/mega-linter-report.json",
     ".reports/egolint/mega-linter-report.sarif",
-    ".reports/egolint/mega-linter-adapter.log"
+    ".reports/egolint/mega-linter-adapter.log",
+    ".reports/egolint/governed-diagnosis.json",
+    ".reports/egolint/governed-claims.json"
   ],
   "autofix": {
     "default": "disabled",
@@ -69,17 +73,27 @@
     ".pre-commit-hooks.yaml",
     "action.yml",
     "docs/formatter-ownership.md",
+    "docs/governed-validation.md",
     "docs/local-engine.md",
     "docs/quickstart.md",
     "docs/shared-workflow.md",
     "examples/egolint.native.toml",
+    "examples/governed/README.md",
+    "examples/governed/claim-selection.json",
+    "examples/governed/compatibility-claim.json",
+    "examples/governed/diagnosis-capability.json",
+    "examples/governed/diagnosis-index.json",
+    "examples/governed/evidence-copy.txt",
+    "examples/governed/records/synthetic-probe.md",
     "integrations/README.md",
     "integrations/contract.json",
     "integrations/github/action.example.yml",
     "integrations/github/egolint-problem-matcher.json",
+    "integrations/github/governed.example.yml",
     "integrations/github/manual.example.yml",
     "integrations/github/native.example.yml",
     "integrations/github/relay.example.yml",
+    "integrations/governed/requirements.txt",
     "integrations/megalinter/adapter.json",
     "integrations/pre-commit.example.yaml",
     "integrations/vscode/extensions.json",
@@ -91,6 +105,7 @@
     "pnpm-workspace.yaml",
     "schemas/formatter-overlay.schema.json",
     "schemas/formatter-ownership.schema.json",
+    "schemas/governed-report.v1.schema.json",
     "scripts/formatter_ownership.py",
     "scripts/github-action.sh"
   ]
