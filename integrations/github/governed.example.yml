@@ -47,8 +47,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: egohygiene/egolint
-          # Source-qualified alpha; updated to this checkpoint's producer before review.
-          ref: bb1d5c38f78d42868a12b4fc6f556507136f1b9a
+          # Locally qualified source alpha; hosted acceptance remains separate.
+          ref: 584e821cb5d4fbcce2bf2067a8c09f2a0d5ce31e
           path: _egolint
           persist-credentials: false
 
