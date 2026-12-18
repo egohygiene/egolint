@@ -7,21 +7,24 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: "2026-12-18T05:04:03Z"
+  updated_at: "2026-12-18T05:54:56Z"
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
   purpose:
-    Complete the Sprint2 continuity checkpoint by reporting independent root/provider wiring
-    failures in one offline run.
+    Complete Sprint2 diagnosis/claim usability with private native/Action reports, exact optional
+    format support and bounded evidence/projection examples.
   includes:
-    - Continue provider-projection validation after a missing or unreadable root AGENTS.md.
-    - Retain the existing topology, exception, schema-parity and advisory authority boundaries.
+    - Explicit diagnosis/claims Action commands, optional task and private canonical reports with
+      failure-safe output.
+    - Public evidence-copy bindings, marked sections, strict clock/revision and registered-format
+      checks, complete synthetic records/indexes.
   excludes:
-    - Policy promotion, released-contract acceptance, mutable provider verification and publication.
-    - Raw logs, private paths, generated reports and unrelated conversation data.
+    - Owner policy ratification, substantive truth judgments, automatic adoption, public report
+      retention and hosted execution.
+    - Full-engine/platform/publication qualification, final audit and private data or logs.
   precedence:
     - user-and-runtime-instructions
     - scoped-repository-instructions
@@ -30,102 +33,119 @@ scope:
     - continuity-checkpoint
   canonical_sources:
     - AGENTS.md
-    - src/rules/repository_continuity.rs
-    - tests/repository_continuity_pipeline.rs
-    - docs/repository-continuity.md
-    - .config/dogfood/repository-continuity.toml
-    - vendor/aether/aether.repository-continuity.v1.schema.json
-    - https://github.com/egohygiene/egolint/issues/55
+    - src/governed.rs
+    - scripts/governed_validation.py
+    - scripts/github-action.sh
+    - action.yml
+    - Taskfile.yml
+    - schemas/governed-report.v1.schema.json
+    - integrations/governed/requirements.txt
+    - integrations/github/governed.example.yml
+    - examples/governed/README.md
+    - docs/governed-validation.md
+    - https://github.com/egohygiene/egolint/issues/46
+    - https://github.com/egohygiene/egolint/pull/148
     - https://github.com/egohygiene/.github/issues/96
 work:
   objective:
-    Complete the Sprint2 continuity checkpoint by reporting independent root/provider wiring
-    failures in one offline run.
+    Complete Sprint2 diagnosis/claim usability with private native/Action reports, exact optional
+    format support and bounded evidence/projection examples.
   success_conditions:
-    - A missing root file does not suppress independent provider diagnostics.
-    - Actual native tests, schema parity, strict Clippy and formatting pass.
-    - The refreshed handoff preserves original released-input and hosted acceptance.
+    - Local CLI, task and Action share explicit observe-only declarations and clocks without logging
+      protected payloads.
+    - Actual Cargo/CLI/Action pairs and archived/installed-copy checks retain private modes and
+      source/index integrity.
+    - Exact optional requirements provide required date-time/URI checkers; unavailable support fails
+      visibly.
   active_issue:
     provider: github
-    id: egohygiene/egolint#55
-    url: https://github.com/egohygiene/egolint/issues/55
+    id: egohygiene/egolint#50
+    url: https://github.com/egohygiene/egolint/issues/50
   next:
     kind: action
     id: confirm-source-integration-and-reconcile-remaining-acceptance
     description:
-      Review this bounded source checkpoint and continue Sprint2 diagnosis/claim usability, then the
-      existing candidate commit/ref adapters. Aggregate unavailable policy, hosted and platform
-      acceptance in roadmap96.
+      Complete the independent Sprint2 ref-adapter draft after this parent; reconcile source
+      checkpoints in roadmap96, then select Sprint3 checkpoint-audit/release-conformance work. Keep
+      canonical policy and actual hosted/adoption gates open.
     readiness: ready
     references:
-      - https://github.com/egohygiene/egolint/issues/50
-      - https://github.com/egohygiene/egolint/issues/46
+      - https://github.com/egohygiene/egolint/issues/114
+      - https://github.com/egohygiene/egolint/issues/48
       - https://github.com/egohygiene/.github/issues/96
     depends_on: []
 state:
   base:
-    revision: f60e5e6d4d6cb60fa56645dc31fc458088189c13
-    ref: refs/heads/main
-    verified_at: "2026-12-18T05:02:21Z"
+    revision: bb1d5c38f78d42868a12b4fc6f556507136f1b9a
+    ref: refs/heads/codex/sprint2-continuity-dec15
+    verified_at: "2026-12-18T05:54:09Z"
   candidate:
-    branch: codex/sprint2-continuity-dec15
+    branch: codex/sprint2-governed-usability-dec18
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: "2026-12-18T05:02:21Z"
+    observed_at: "2026-12-18T05:54:09Z"
     default_branch_revision: f60e5e6d4d6cb60fa56645dc31fc458088189c13
     issue_state: open
     pull_request_state: not-applicable
     notes:
-      Provider reads verified main f60e5e6d4d6cb60fa56645dc31fc458088189c13 unchanged and no open
-      EgoLint PR before this candidate. Sprint1 PR145/146/147 and Relay224 were verified merged
-      previously. Candidate revision and PR are intentionally null before creation.
-  parallel_changes: []
+      Provider reads verified main f60e5e6 unchanged and parent148 open/draft at bb1d5c3. This
+      source candidate extends that parent. Qualified
+      producer584e821cb5d4fbcce2bf2067a8c09f2a0d5ce31e and
+      archive372dd087b80ff7187bd8a75c25666f2335d1a50a are local source subjects; candidate
+      PR/revision remain null before creation.
+  parallel_changes:
+    - provider: github
+      id: egohygiene/egolint#148
+      url: https://github.com/egohygiene/egolint/pull/148
 review:
   status: partial
-  reviewed_at: "2026-12-18T05:04:03Z"
+  reviewed_at: "2026-12-18T05:54:56Z"
   reviewed_by: Codex
   evidence:
-    - command:
-        cargo +1.85.1 fmt --all --check; cargo +1.85.1 clippy --locked --workspace --all-targets
-        --all-features -- -D warnings
-      outcome: passed
-      notes: Explicit Rust1.85.1; strict Clippy and Rustfmt pass.
-      observed_at: "2026-12-18T05:04:03Z"
-    - command: cargo +1.85.1 test --locked --workspace --all-features --no-fail-fast
+    - command: Explicit Rust1.85.1 full suite, strict Clippy and Rustfmt
       outcome: passed
       notes:
-        368 pass,11 existing ignored. The new independent-provider regression failed on the
-        unchanged implementation before the fix and now passes.
-      observed_at: "2026-12-18T05:04:03Z"
+        373 tests pass,11 existing ignored. Independent build targets avoid mixed-checkout binary
+        reuse;17 native Action cases include leading-dash privacy and stale external-report denial.
+      observed_at: "2026-12-18T05:54:56Z"
     - command:
-        python scripts/validate_continuity_schema_parity.py; python
-        scripts/validate_megalinter_policy.py --check
+        Exact optional Python requirements; complete Python suite and continuity schema parity
       outcome: passed
       notes:
-        280 paired cases match Draft202012Validator with registered formats;124-tool MegaLinter
-        contract passes.
-      observed_at: "2026-12-18T05:04:03Z"
-    - command:
-        Configured Prettier for changed Markdown; git diff --check; egolint plan --workspace .
-        --profile fast
-      outcome: passed
-      notes: Changed Markdown is formatted; fast planning is inert and does not run an engine.
-      observed_at: "2026-12-18T05:04:03Z"
-    - command:
-        Native observe continuity against f60e5e6, updated working-tree,2026-12-18 and explicitly
-        supplied verified provider evidence
+        222 run,18 existing skips;28 governance controls. PyYAML6.0.3/jsonschema4.26.0 plus
+        RFC3339/URI validators provide registered formats;280 continuity pairs pass.
+      observed_at: "2026-12-18T05:54:56Z"
+    - command: Real release Cargo Action/native-CLI rehearsal; optional governed task
       outcome: passed
       notes:
-        Focused status is valid; the selected proposed/unreleased contract remains one advisory.
-        Without external evidence the earlier control correctly remained incomplete.
-      observed_at: "2026-12-18T05:04:03Z"
+        "Producer584e821: eight synthetic CLI/Action pairs match reports, status, exits,0600 modes
+        and tracked source/index bytes. Prepared registry/build caches are offline; no command
+        doubles. Actual task fixture passes."
+      observed_at: "2026-12-18T05:54:56Z"
+    - command: Clean cargo package; extracted native/CLI/Python controls and installed-copy smoke
+      outcome: passed
+      notes:
+        Source372dd08:555 files/all26 integration targets/19 exact owner hashes.21 extracted Rust
+        and28 Python controls pass. Fresh copied debug CLI passes both families after its compiled
+        source is renamed; this is not cargo-install transport proof.
+      observed_at: "2026-12-18T05:54:56Z"
+    - command:
+        Configured Markdown/Ruff/ShellCheck/shfmt, actionlint, integration manifest and diff checks
+      outcome: passed
+      notes:
+        Changed source and manual-only example pass. Source archive SHA256
+        be3f91b5e38a68187b195fee2e0b456ca635f875daa7557b5944992bfae96691.
+      observed_at: "2026-12-18T05:54:56Z"
   environment_limitations:
-    - Selected Aether continuity remains draft/unreleased; Hygiene policy remains proposed.
-      Released-contract acceptance is unavailable.
-    - No hosted workflow, act, full engine, native Mac/Windows/ARM or release was run.
+    - Linux x86_64/Python3.12 source qualification with prepared caches and synthetic consumers
+      only.
+    - Canonical selected owner inputs remain proposed/draft/unreleased; real declared-consumer
+      adoption and public projection approval remain open.
+    - No hosted workflows, act, engine, other native platforms, signing or publication. Existing
+      broader Relay debt remains in roadmap96.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -155,49 +175,49 @@ continuing. Historical receipts keep their original subjects and clocks.
 
 ## Current objective and success conditions
 
-Complete the Sprint2 continuity checkpoint by reporting independent root/provider wiring failures in
-one offline run.
+Complete Sprint2 diagnosis/claim usability with private native/Action reports, exact optional format
+support and bounded evidence/projection examples.
 
 ## State snapshot
 
-At 2026-12-18T05:02:21Z, verified comparison base was f60e5e6d4d6cb60fa56645dc31fc458088189c13. This
+At 2026-12-18T05:54:09Z, verified comparison base was bb1d5c38f78d42868a12b4fc6f556507136f1b9a. This
 source candidate is prepared against that base; the containing revision remains intentionally null.
-Provider reads verified main f60e5e6d4d6cb60fa56645dc31fc458088189c13 unchanged and no open EgoLint
-PR before this candidate. Sprint1 PR145/146/147 and Relay224 were verified merged previously.
-Candidate revision and PR are intentionally null before creation.
+Provider reads verified main f60e5e6 unchanged and parent148 open/draft at bb1d5c3. This source
+candidate extends that parent. Qualified producer584e821cb5d4fbcce2bf2067a8c09f2a0d5ce31e and
+archive372dd087b80ff7187bd8a75c25666f2335d1a50a are local source subjects; candidate PR/revision
+remain null before creation.
 
 ## Completed and material changes
 
-The continuity evaluator now checks configured provider files independently when root AGENTS.md is
-missing or unreadable. One combined-failure regression proves both precise paths are reported.
-Existing topology, exemption, rollout and schema semantics are retained; docs state the real
-source/authority boundary.
+Optional diagnosis/claims now share native CLI/task/Action wiring and private0600 reports. Exact
+formats fail closed; public evidence bindings repair the unreachable repo-locator path without
+modifying owner inputs. Marked projections and authored synthetic indexes make bounded validation
+usable. Leading-dash inputs stay data, and failed checks advertise no old report.
 
 ## Validation and review evidence
 
-Explicit Rust1.85.1 has368 passing tests and11 existing ignores, strict Clippy/Rustfmt,280 schema
-parity cases,124-tool policy and inert fast planning. A positive-before-fix regression isolates the
-actual diagnostic gap. Exact selected schema/formats, three negative controls, twelve sections,
-privacy and budgets are verified during refresh; native continuity is checked before push. Actual
-focused native status is valid after supplying the provider evidence that was verified for this
-snapshot.
+373 Rust passes/11 ignored,222 Python run/18 skips,28 governance controls and280 schema pairs pass.
+Eight actual release CLI/Action fixture pairs preserve source/index state. Clean555-file archive
+and21 Rust/28 Python extracted controls pass; two installed-copy families work with compiled source
+hidden. No release or real repository adoption is inferred.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The original55 released-contract criterion and actual external verification remain open.
-Hosted/engine/platform/publication and final audit/refactor are owned by roadmap96. No policy or
-hook is activated.
+Owner contracts remain proposed/draft/unreleased. Canonical branch handoff, real declared consumers,
+hosted scheduling/retention, full engines, other platforms and signed release remain under existing
+owners and roadmap96. Final audit/refactor is deferred.
 
 ## Next dependency-ready work
 
-Review this bounded source checkpoint and continue Sprint2 diagnosis/claim usability, then the
-existing candidate commit/ref adapters. Aggregate unavailable policy, hosted and platform acceptance
-in roadmap96.
+Complete the independent Sprint2 ref-adapter draft after this parent; reconcile source checkpoints
+in roadmap96, then select Sprint3 checkpoint-audit/release-conformance work. Keep canonical policy
+and actual hosted/adoption gates open.
 
 ## Parallel changes and reconciliation
 
-No open EgoLint PR was observed before this independent candidate. It starts at merged Sprint1 main
-f60e5e6; subsequent Sprint2 source will use this checkpoint as its explicit stack base.
+Draft148 is the explicit target. The separate ref-adapter candidate is being prepared from this
+source and will reconcile this final handoff before review. Archive372dd08 binds code/examples; the
+containing successor changes only continuity.
 
 ## Privacy and redaction
 
