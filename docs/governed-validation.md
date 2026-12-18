@@ -8,6 +8,10 @@ Install the reviewed optional Python dependencies from
 [`requirements.txt`](../integrations/governed/requirements.txt) in a separate environment. Select
 its interpreter explicitly; EgoLint never installs it.
 
+The requirements include the RFC3339 and URI format validators used by the selected schemas. Missing
+required format support returns unavailable input; the worker never silently disables date-time or
+URI validation. The strict runtime requirement also applies to private records.
+
 ```sh
 egolint --workspace /path/to/repo governed diagnosis \
   --declaration diagnosis-capability.json --as-of 2026-12-13T00:00:00Z \
@@ -113,12 +117,14 @@ interpreter invocation preserves virtual-environment selection; the Action check
 resolved target. Use a separately provisioned, reviewed environment containing the pinned optional
 requirements. No consumer code or dependency installer runs during the check.
 
-These commands expose `governed-report` and `exit-code`; they do not produce a canonical run/SARIF
-report or enable retention. The private JSON stays off stdout. Lint configuration, profiles,
-ratchet/enforce and image options do not apply to these explicitly scoped observe commands. Empty
-record sets remain `no-records`; missing runtime/configuration remains unavailable or a process
-failure. Preserve the source pin and actual source revision when assembling later Intelligence
-evidence, and review only Hygiene's allowlisted summary for an authorized public projection.
+These commands expose `exit-code` and a `governed-report` path only after a completed observation;
+configuration/runtime failures never advertise an existing fallback file. They do not produce a
+canonical run/SARIF report or enable retention. The private JSON stays off stdout. Lint
+configuration, profiles, ratchet/enforce and image options do not apply to these explicitly scoped
+observe commands. Empty record sets remain `no-records`; missing runtime/configuration remains
+unavailable or a process failure. Preserve the source pin and actual source revision when assembling
+later Intelligence evidence, and review only Hygiene's allowlisted summary for an authorized public
+projection.
 
 The [manual workflow example](../integrations/github/governed.example.yml) checks out consumer and
 immutable producer separately. Its explicit setup step provisions optional requirements in a

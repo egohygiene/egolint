@@ -302,6 +302,27 @@ fn governed_action_preserves_private_reports_and_emits_only_a_bounded_summary() 
 }
 
 #[test]
+fn governed_declaration_names_starting_with_a_dash_are_data_and_never_log_content() {
+    let runner = Runner::new();
+    std::fs::write(
+        runner.workspace.join("--private-marker.json"),
+        r#"{"schema":"egolint.claim-selection/v1","claims":[],"projections":[]}"#,
+    )
+    .unwrap();
+    let result = runner.run(
+        Some("claims"),
+        &[
+            ("INPUT_GOVERNED_DECLARATION", "--private-marker.json"),
+            ("INPUT_GOVERNED_AS_OF", "2026-11-14T00:00:00Z"),
+            ("INPUT_GOVERNED_PYTHON", "/usr/bin/python3"),
+        ],
+    );
+    assert_eq!(result.status.code(), Some(0), "{result:?}");
+    assert!(!String::from_utf8_lossy(&result.stderr).contains("private-marker"));
+    assert!(!String::from_utf8_lossy(&result.stdout).contains("private-marker"));
+}
+
+#[test]
 fn governed_preflight_refuses_promotion_and_consumer_owned_interpreters_before_building() {
     for mode in ["enforce", "ratchet", "manual"] {
         let runner = Runner::new();
@@ -361,6 +382,39 @@ fn failed_governed_runtime_cannot_leave_a_prior_successful_private_report() {
     assert_eq!(
         std::fs::read_to_string(directory.join("unrelated-private.log")).unwrap(),
         "retain"
+    );
+}
+
+#[test]
+fn unsafe_governed_boundary_never_advertises_an_old_external_report() {
+    let runner = Runner::new();
+    let outside = runner.root.path().join("outside");
+    std::fs::create_dir_all(outside.join("egolint")).unwrap();
+    let old = outside.join("egolint/governed-claims.json");
+    std::fs::write(&old, r#"{"status":"valid"}"#).unwrap();
+    std::os::unix::fs::symlink(&outside, runner.workspace.join(".reports")).unwrap();
+    std::fs::write(
+        runner.workspace.join("claims.json"),
+        r#"{"schema":"egolint.claim-selection/v1","claims":[],"projections":[]}"#,
+    )
+    .unwrap();
+    let result = runner.run(
+        Some("claims"),
+        &[
+            ("INPUT_GOVERNED_DECLARATION", "claims.json"),
+            ("INPUT_GOVERNED_AS_OF", "2026-11-14T00:00:00Z"),
+            ("INPUT_GOVERNED_PYTHON", "/usr/bin/python3"),
+        ],
+    );
+    assert!(!result.status.success());
+    assert!(
+        !std::fs::read_to_string(runner.root.path().join("outputs"))
+            .unwrap()
+            .contains("governed-report=")
+    );
+    assert_eq!(
+        std::fs::read_to_string(old).unwrap(),
+        r#"{"status":"valid"}"#
     );
 }
 

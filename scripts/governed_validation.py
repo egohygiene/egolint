@@ -196,11 +196,16 @@ def schema(data, relative):
     )
 
     document = strict_json((ROOT / relative).read_bytes())
+    checker = FormatChecker()
 
     def local(value):
         if isinstance(value, dict):
             require(
                 "$ref" not in value or value["$ref"].startswith("#"), "NONLOCAL_SCHEMA_REFERENCE"
+            )
+            require(
+                "format" not in value or value["format"] in checker.checkers,
+                "FORMAT_CHECKER_UNAVAILABLE",
             )
             for item in value.values():
                 local(item)
@@ -211,7 +216,7 @@ def schema(data, relative):
     local(document)
     # Do not serialize ValidationError: it can include protected instance values.
     require(
-        not any(Draft202012Validator(document, format_checker=FormatChecker()).iter_errors(data)),
+        not any(Draft202012Validator(document, format_checker=checker).iter_errors(data)),
         "SCHEMA_INVALID",
     )
 
