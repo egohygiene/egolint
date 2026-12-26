@@ -152,6 +152,12 @@ and EgoLint #114 owner; commit type choices are not a branch policy.
 
 ## Qualification
 
+The versioned integration bundle includes this addon, its two result/scope schemas, all seven
+checksum-selected owner inputs and original MIT license. Extracted standalone checking/choices need
+Node24 and builtins; Commitlint and Commitizen remain explicitly installed host SDKs. The candidate
+ref adapters and their separate synthetic selection are included alongside it. Archive presence does
+not promote either owner proposal or establish a published release.
+
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm run change-history:test

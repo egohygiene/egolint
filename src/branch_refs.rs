@@ -1,5 +1,16 @@
 //! Explicit, offline branch/ref candidate validation with no implicit owner policy.
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeSet;
+
+const CONTEXTS: &[&str] = &[
+    "local-branch",
+    "local-push",
+    "pr-head",
+    "pr-base",
+    "merge-queue",
+    "tag",
+    "detached",
+];
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -37,10 +48,7 @@ pub fn validate(policy: &CandidatePolicy, name: Option<&str>, context: &str) -> 
         report.diagnostics.push("POLICY_INPUT_UNSUPPORTED");
         return report;
     }
-    if !matches!(
-        context,
-        "local-branch" | "local-push" | "pr-head" | "pr-base" | "merge-queue" | "tag" | "detached"
-    ) {
+    if !CONTEXTS.contains(&context) {
         report.status = "invalid-input";
         report.diagnostics.push("REF_CONTEXT_UNSUPPORTED");
         return report;
@@ -59,12 +67,14 @@ pub fn validate(policy: &CandidatePolicy, name: Option<&str>, context: &str) -> 
     let branch = if let Some(value) = original.strip_prefix("refs/heads/") {
         if context == "tag" {
             report.status = "invalid-input";
+            report.diagnostics.push("REF_CONTEXT_NAMESPACE_MISMATCH");
             return report;
         }
         value
     } else if let Some(value) = original.strip_prefix("refs/tags/") {
         if context != "tag" {
             report.status = "invalid-input";
+            report.diagnostics.push("REF_CONTEXT_NAMESPACE_MISMATCH");
             return report;
         }
         value
@@ -111,16 +121,7 @@ fn empty_report(policy: &CandidatePolicy, context: &str) -> RefReport {
         schema: "egolint.ref-validation/v1",
         status: "unsupported-policy",
         diagnostics: vec![],
-        context: if matches!(
-            context,
-            "local-branch"
-                | "local-push"
-                | "pr-head"
-                | "pr-base"
-                | "merge-queue"
-                | "tag"
-                | "detached"
-        ) {
+        context: if CONTEXTS.contains(&context) {
             context.to_owned()
         } else {
             "unsupported".into()
@@ -152,9 +153,15 @@ fn supported_policy(policy: &CandidatePolicy) -> bool {
         || policy.version != "1.0.0"
         || !matches!(policy.authority.as_str(), "synthetic" | "candidate")
         || policy.mode != "observe"
+        || policy.contexts.is_empty()
+        || policy
+            .contexts
+            .iter()
+            .any(|context| !CONTEXTS.contains(&context.as_str()))
         || !(1..=4096).contains(&policy.maximum_bytes)
         || lists.iter().any(|items| {
             items.len() > 64
+                || items.iter().collect::<BTreeSet<_>>().len() != items.len()
                 || items
                     .iter()
                     .any(|v| v.is_empty() || v.len() > 256 || v.chars().any(char::is_control))
@@ -256,6 +263,24 @@ mod tests {
             validate(&p, Some("topic/fix"), "pr-head").status,
             "unsupported-policy"
         );
+    }
+    #[test]
+    fn malformed_context_selections_are_unsupported_policy_not_silent_skips() {
+        for contexts in [
+            vec!["pr-head", "private-marker"],
+            vec!["pr-head", "pr-head"],
+            vec![],
+        ] {
+            let mut p = policy();
+            p.contexts = contexts.into_iter().map(str::to_owned).collect();
+            let report = validate(&p, Some("topic/example"), "pr-head");
+            assert_eq!(report.status, "unsupported-policy");
+            assert!(
+                !serde_json::to_string(&report)
+                    .unwrap()
+                    .contains("private-marker")
+            );
+        }
     }
     #[test]
     fn literal_shell_fragments_are_data_and_never_echoed() {

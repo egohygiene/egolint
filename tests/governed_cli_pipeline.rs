@@ -86,3 +86,129 @@ fn oversized_policy_refuses_before_parsing_or_echoing_values() {
     assert!(output.stdout.is_empty());
     assert!(!String::from_utf8_lossy(&output.stderr).contains("private-marker"));
 }
+
+#[cfg(unix)]
+#[test]
+fn pre_push_observes_destination_names_and_skips_branch_deletions() {
+    use std::io::Write;
+    use std::process::Stdio;
+    let root = tempfile::tempdir().unwrap();
+    let directory = root.path().join("integrations/branch-ref");
+    std::fs::create_dir_all(&directory).unwrap();
+    std::fs::write(
+        directory.join("candidate-policy.json"),
+        include_bytes!("../integrations/branch-ref/candidate-policy.json"),
+    )
+    .unwrap();
+    let bin = root.path().join("bin");
+    std::fs::create_dir(&bin).unwrap();
+    std::os::unix::fs::symlink(env!("CARGO_BIN_EXE_egolint"), bin.join("egolint")).unwrap();
+    let mut child = Command::new("/bin/sh")
+        .arg(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("integrations/branch-ref/observe-pre-push.sh"),
+        )
+        .current_dir(root.path())
+        .env_clear()
+        .env("PATH", format!("{}:/usr/bin:/bin", bin.display()))
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    write!(child.stdin.take().unwrap(), "refs/heads/codex/source {} refs/heads/unselected/private-marker {}\n(delete) {} refs/heads/unselected/deleted {}\n", "a".repeat(40), "b".repeat(40), "0".repeat(40), "b".repeat(40)).unwrap();
+    let output = child.wait_with_output().unwrap();
+    assert_eq!(output.status.code(), Some(0), "{output:?}");
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(report["status"], "non-conformant");
+    assert_eq!(report["context"], "local-push");
+    assert!(!String::from_utf8_lossy(&output.stdout).contains("private-marker"));
+}
+
+#[cfg(unix)]
+#[test]
+fn ci_adapter_uses_explicit_event_refs_and_keeps_missing_or_invalid_contexts_visible() {
+    let root = tempfile::tempdir().unwrap();
+    let policy = root.path().join("candidate policy.json");
+    std::fs::write(
+        &policy,
+        include_bytes!("../integrations/branch-ref/candidate-policy.json"),
+    )
+    .unwrap();
+    let cases = [
+        (
+            "pull_request",
+            vec![
+                ("GITHUB_HEAD_REF", "codex/private-marker"),
+                ("GITHUB_BASE_REF", "main"),
+            ],
+            vec!["pr-head", "pr-base"],
+            0,
+        ),
+        (
+            "merge_group",
+            vec![(
+                "GITHUB_REF",
+                "refs/heads/gh-readonly-queue/main/private-marker",
+            )],
+            vec!["merge-queue"],
+            0,
+        ),
+        (
+            "push",
+            vec![("GITHUB_REF", "refs/tags/private-marker")],
+            vec!["tag"],
+            0,
+        ),
+        (
+            "workflow_dispatch",
+            vec![("EGOLINT_REF_CONTEXT", "local-branch")],
+            vec!["local-branch"],
+            2,
+        ),
+        (
+            "workflow_dispatch",
+            vec![
+                ("EGOLINT_REF_CONTEXT", "--private-marker"),
+                ("EGOLINT_REF", "--private-marker"),
+            ],
+            vec!["unsupported"],
+            2,
+        ),
+    ];
+    for (event, inputs, contexts, code) in cases {
+        let output = Command::new("/bin/sh")
+            .arg(
+                std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                    .join("integrations/branch-ref/observe-ci.sh"),
+            )
+            .current_dir(root.path())
+            .env_clear()
+            .env("PATH", "/usr/bin:/bin")
+            .env("EGOLINT_BIN", env!("CARGO_BIN_EXE_egolint"))
+            .env("EGOLINT_BRANCH_POLICY", &policy)
+            .env("GITHUB_EVENT_NAME", event)
+            .envs(inputs)
+            .output()
+            .unwrap();
+        assert_eq!(output.status.code(), Some(code), "{output:?}");
+        let reports: Vec<Value> = serde_json::Deserializer::from_slice(&output.stdout)
+            .into_iter::<Value>()
+            .collect::<Result<_, _>>()
+            .unwrap();
+        assert_eq!(
+            reports
+                .iter()
+                .map(|r| r["context"].as_str().unwrap())
+                .collect::<Vec<_>>(),
+            contexts
+        );
+        assert!(
+            reports.iter().all(
+                |r| r["rollout"] == "observe" && r["canonical_hygiene_policy"] == "unavailable"
+            )
+        );
+        assert!(!String::from_utf8_lossy(&output.stdout).contains("private-marker"));
+        assert!(!String::from_utf8_lossy(&output.stderr).contains("private-marker"));
+    }
+}
