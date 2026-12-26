@@ -1650,17 +1650,15 @@ fn evaluate_agents(
     diagnostics: &mut Vec<RawDiagnostic>,
     stats: &mut CoreStats,
 ) {
-    let Some(contents) = required_utf8_file(snapshot, &policy.agents_path, diagnostics, stats)
-    else {
-        return;
-    };
-    validate_managed_block(
-        &policy.agents_path,
-        contents,
-        expected_block,
-        true,
-        diagnostics,
-    );
+    if let Some(contents) = required_utf8_file(snapshot, &policy.agents_path, diagnostics, stats) {
+        validate_managed_block(
+            &policy.agents_path,
+            contents,
+            expected_block,
+            true,
+            diagnostics,
+        );
+    }
     for path in &policy.provider_projections {
         let Some(entry) = snapshot.get(path) else {
             continue;
@@ -4264,6 +4262,27 @@ mod tests {
         assert!(
             rules(&structural_diagnostics(&provider_policy, &contradictory)).contains(AGENTS_RULE)
         );
+    }
+
+    #[test]
+    fn missing_root_agents_does_not_hide_independent_provider_wiring_failures() {
+        let mut policy = policy("example/public", ContinuityVisibility::Public);
+        policy.provider_projections = vec![PathBuf::from("CLAUDE.md")];
+        let mut snapshot = fixture_snapshot(PUBLIC_CONTINUITY);
+        snapshot.entries.remove(Path::new("AGENTS.md"));
+        snapshot.entries.insert(
+            PathBuf::from("CLAUDE.md"),
+            snapshot_entry("Do not read CONTINUITY.md for this repository."),
+        );
+        let diagnostics = structural_diagnostics(&policy, &snapshot);
+        assert!(diagnostics.iter().any(|diagnostic| {
+            diagnostic.rule_id == FILE_RULE
+                && diagnostic.path.as_deref() == Some(Path::new("AGENTS.md"))
+        }));
+        assert!(diagnostics.iter().any(|diagnostic| {
+            diagnostic.rule_id == AGENTS_RULE
+                && diagnostic.path.as_deref() == Some(Path::new("CLAUDE.md"))
+        }));
     }
 
     #[test]
