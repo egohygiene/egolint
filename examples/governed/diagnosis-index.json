@@ -1,0 +1,13 @@
+{
+  "schema": "egolint.diagnosis-index/v1",
+  "source_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source_digest": "9264b351f57593dda9d80a793099fe71030b5d4ff6cf6fa21ddb389017f7083d",
+  "generated_at": "2026-11-13T01:00:00Z",
+  "records": [
+    {
+      "id": "diag-20261113-synthetic-probe",
+      "path": "examples/governed/records/synthetic-probe.md",
+      "sha256": "999df350ededabdf87f4677e06bf77e5be22dd337b10a27935ca1eac10857250"
+    }
+  ]
+}

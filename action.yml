@@ -8,7 +8,7 @@ branding:
 
 inputs:
   command:
-    description: Check command (lint uses the engine; validate runs native checks without Docker).
+    description: Check command (lint, validate, diagnosis, or claims); only lint needs Docker.
     required: false
     default: "lint"
   workspace:
@@ -26,6 +26,30 @@ inputs:
   enforcement:
     description:
       Optional manual, observe, ratchet or enforce override; empty preserves configuration.
+    required: false
+    default: ""
+  governed-declaration:
+    description:
+      Workspace-relative diagnosis capability or claim selection; required for diagnosis/claims.
+    required: false
+    default: ""
+  governed-as-of:
+    description: Explicit UTC YYYY-MM-DDTHH:MM:SSZ evaluation clock for diagnosis/claims.
+    required: false
+    default: ""
+  governed-source-revision:
+    description:
+      Optional full lowercase source commit compared with declared diagnosis/claim evidence.
+    required: false
+    default: ""
+  governed-index:
+    description: Optional workspace-relative tracked diagnosis index; unsupported for claims.
+    required: false
+    default: ""
+  governed-python:
+    description:
+      Trusted absolute Python path outside the consumer with optional governance dependencies
+      installed.
     required: false
     default: ""
   image:
@@ -119,6 +143,9 @@ inputs:
     default: "true"
 
 outputs:
+  governed-report:
+    description: Workspace-relative private diagnosis/claim JSON for local inspection.
+    value: ${{ steps.check.outputs.governed-report }}
   run-report:
     description: Workspace-relative canonical Egolint run report.
     value: ${{ steps.check.outputs.run-report }}
@@ -162,6 +189,11 @@ runs:
       name: Run Egolint check
       shell: bash
       env:
+        INPUT_GOVERNED_DECLARATION: ${{ inputs.governed-declaration }}
+        INPUT_GOVERNED_AS_OF: ${{ inputs.governed-as-of }}
+        INPUT_GOVERNED_SOURCE_REVISION: ${{ inputs.governed-source-revision }}
+        INPUT_GOVERNED_INDEX: ${{ inputs.governed-index }}
+        INPUT_GOVERNED_PYTHON: ${{ inputs.governed-python }}
         INPUT_COMMAND: ${{ inputs.command }}
         INPUT_WORKSPACE: ${{ inputs.workspace }}
         INPUT_PROFILE: ${{ inputs.profile }}

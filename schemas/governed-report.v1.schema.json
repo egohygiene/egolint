@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://egohygiene.io/schemas/egolint/governed-report/v1",
+  "title": "Local-only governed validation observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "capability",
+    "rollout",
+    "report_visibility",
+    "publication_authorized",
+    "structural_pass_is_truth",
+    "status",
+    "findings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "egolint.governed-report/v1"
+    },
+    "capability": {
+      "enum": [
+        "diagnosis",
+        "claims"
+      ]
+    },
+    "rollout": {
+      "const": "observe"
+    },
+    "report_visibility": {
+      "const": "local-only"
+    },
+    "publication_authorized": {
+      "const": false
+    },
+    "structural_pass_is_truth": {
+      "const": false
+    },
+    "status": {
+      "enum": [
+        "valid",
+        "non-conformant",
+        "unavailable",
+        "no-records",
+        "not-applicable",
+        "opted-out"
+      ]
+    },
+    "owner_inputs": {
+      "type": "object"
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "as_of",
+        "source_revision"
+      ],
+      "properties": {
+        "as_of": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+          "format": "date-time"
+        },
+        "source_revision": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            }
+          ]
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule_id",
+          "severity",
+          "path",
+          "message",
+          "remediation"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string",
+            "pattern": "^EGO-GOV-[A-Z][A-Z0-9_]*$"
+          },
+          "severity": {
+            "const": "warning"
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "input_kind": {
+            "enum": [
+              "declaration",
+              "record",
+              "claim",
+              "projection",
+              "evidence"
+            ]
+          },
+          "input_index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 127
+          },
+          "message": {
+            "type": "string"
+          },
+          "remediation": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "applicability": {
+      "type": "string"
+    },
+    "adoption": {
+      "type": "string"
+    },
+    "health": {
+      "const": "unknown"
+    },
+    "protected_records": {
+      "enum": [
+        "present",
+        "not-observed"
+      ]
+    },
+    "source_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "qualification": {
+      "const": "provenance-and-declared-projection-integrity-only"
+    },
+    "public_summary": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "capability": {},
+            "applicability": {},
+            "adoption": {},
+            "freshness": {}
+          }
+        }
+      ]
+    }
+  }
+}

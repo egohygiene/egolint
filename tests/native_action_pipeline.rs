@@ -257,6 +257,168 @@ fn unsupported_profiles_fail_before_cargo_or_report_outputs() {
 }
 
 #[test]
+fn governed_action_preserves_private_reports_and_emits_only_a_bounded_summary() {
+    let runner = Runner::new();
+    std::fs::write(runner.workspace.join(".gitignore"), ".reports/\n").unwrap();
+    std::fs::write(
+        runner.workspace.join("private-marker.json"),
+        r#"{"schema":"egolint.claim-selection/v1","claims":[],"projections":[]}"#,
+    )
+    .unwrap();
+    commit_fixture(&runner);
+    let index = std::fs::read(runner.workspace.join(".git/index")).unwrap();
+    let result = runner.run(
+        Some("claims"),
+        &[
+            ("INPUT_GOVERNED_DECLARATION", "private-marker.json"),
+            ("INPUT_GOVERNED_AS_OF", "2026-11-14T00:00:00Z"),
+            ("INPUT_GOVERNED_PYTHON", "/usr/bin/python3"),
+        ],
+    );
+    assert_eq!(result.status.code(), Some(0), "{result:?}");
+    let target = runner
+        .workspace
+        .join(".reports/egolint/governed-claims.json");
+    let report: Value = serde_json::from_slice(&std::fs::read(&target).unwrap()).unwrap();
+    assert_eq!(report["status"], "no-records");
+    assert_eq!(report["publication_authorized"], false);
+    assert_eq!(report["report_visibility"], "local-only");
+    assert_eq!(
+        std::fs::metadata(&target).unwrap().permissions().mode() & 0o777,
+        0o600
+    );
+    assert!(!String::from_utf8_lossy(&result.stdout).contains("private-marker"));
+    assert!(!String::from_utf8_lossy(&result.stderr).contains("private-marker"));
+    assert!(String::from_utf8_lossy(&result.stdout).contains("no-records"));
+    let outputs = std::fs::read_to_string(runner.root.path().join("outputs")).unwrap();
+    assert!(outputs.contains("governed-report=.reports/egolint/governed-claims.json"));
+    assert!(!outputs.contains("run-report="));
+    assert!(!outputs.contains("sarif-report="));
+    assert_eq!(
+        std::fs::read(runner.workspace.join(".git/index")).unwrap(),
+        index
+    );
+    assert!(!runner.home.join("engine-called").exists());
+}
+
+#[test]
+fn governed_declaration_names_starting_with_a_dash_are_data_and_never_log_content() {
+    let runner = Runner::new();
+    std::fs::write(
+        runner.workspace.join("--private-marker.json"),
+        r#"{"schema":"egolint.claim-selection/v1","claims":[],"projections":[]}"#,
+    )
+    .unwrap();
+    let result = runner.run(
+        Some("claims"),
+        &[
+            ("INPUT_GOVERNED_DECLARATION", "--private-marker.json"),
+            ("INPUT_GOVERNED_AS_OF", "2026-11-14T00:00:00Z"),
+            ("INPUT_GOVERNED_PYTHON", "/usr/bin/python3"),
+        ],
+    );
+    assert_eq!(result.status.code(), Some(0), "{result:?}");
+    assert!(!String::from_utf8_lossy(&result.stderr).contains("private-marker"));
+    assert!(!String::from_utf8_lossy(&result.stdout).contains("private-marker"));
+}
+
+#[test]
+fn governed_preflight_refuses_promotion_and_consumer_owned_interpreters_before_building() {
+    for mode in ["enforce", "ratchet", "manual"] {
+        let runner = Runner::new();
+        let result = runner.run(
+            Some("diagnosis"),
+            &[
+                ("INPUT_GOVERNED_DECLARATION", "capability.json"),
+                ("INPUT_GOVERNED_AS_OF", "2026-11-14T00:00:00Z"),
+                ("INPUT_GOVERNED_PYTHON", "/usr/bin/python3"),
+                ("INPUT_ENFORCEMENT", mode),
+            ],
+        );
+        assert_eq!(result.status.code(), Some(2));
+        assert!(!runner.home.join("build-environment").exists());
+    }
+    let runner = Runner::new();
+    let python = runner.workspace.join("python");
+    std::os::unix::fs::symlink("/usr/bin/python3", &python).unwrap();
+    let result = runner.run(
+        Some("claims"),
+        &[
+            ("INPUT_GOVERNED_DECLARATION", "claims.json"),
+            ("INPUT_GOVERNED_AS_OF", "2026-11-14T00:00:00Z"),
+            ("INPUT_GOVERNED_PYTHON", python.to_str().unwrap()),
+        ],
+    );
+    assert_eq!(result.status.code(), Some(2));
+    assert!(!runner.home.join("build-environment").exists());
+}
+
+#[test]
+fn failed_governed_runtime_cannot_leave_a_prior_successful_private_report() {
+    let runner = Runner::new();
+    let directory = runner.workspace.join(".reports/egolint");
+    std::fs::create_dir_all(&directory).unwrap();
+    let target = directory.join("governed-claims.json");
+    std::fs::write(&target, r#"{"status":"valid"}"#).unwrap();
+    std::fs::write(directory.join("unrelated-private.log"), "retain").unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_egolint"))
+        .arg("--workspace")
+        .arg(&runner.workspace)
+        .args([
+            "governed",
+            "claims",
+            "--declaration",
+            "claims.json",
+            "--as-of",
+            "2026-11-14T00:00:00Z",
+            "--python",
+            "/does-not-exist/python",
+            "--write-report",
+        ])
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    assert!(!target.exists());
+    assert_eq!(
+        std::fs::read_to_string(directory.join("unrelated-private.log")).unwrap(),
+        "retain"
+    );
+}
+
+#[test]
+fn unsafe_governed_boundary_never_advertises_an_old_external_report() {
+    let runner = Runner::new();
+    let outside = runner.root.path().join("outside");
+    std::fs::create_dir_all(outside.join("egolint")).unwrap();
+    let old = outside.join("egolint/governed-claims.json");
+    std::fs::write(&old, r#"{"status":"valid"}"#).unwrap();
+    std::os::unix::fs::symlink(&outside, runner.workspace.join(".reports")).unwrap();
+    std::fs::write(
+        runner.workspace.join("claims.json"),
+        r#"{"schema":"egolint.claim-selection/v1","claims":[],"projections":[]}"#,
+    )
+    .unwrap();
+    let result = runner.run(
+        Some("claims"),
+        &[
+            ("INPUT_GOVERNED_DECLARATION", "claims.json"),
+            ("INPUT_GOVERNED_AS_OF", "2026-11-14T00:00:00Z"),
+            ("INPUT_GOVERNED_PYTHON", "/usr/bin/python3"),
+        ],
+    );
+    assert!(!result.status.success());
+    assert!(
+        !std::fs::read_to_string(runner.root.path().join("outputs"))
+            .unwrap()
+            .contains("governed-report=")
+    );
+    assert_eq!(
+        std::fs::read_to_string(old).unwrap(),
+        r#"{"status":"valid"}"#
+    );
+}
+
+#[test]
 fn native_cli_and_action_keep_the_same_findings_modes_source_and_consumer() {
     for (mode, expected) in [("observe", 0), ("enforce", 1), ("manual", 1)] {
         let runner = Runner::new();

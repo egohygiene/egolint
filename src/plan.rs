@@ -854,7 +854,7 @@ fn canonical_directory(path: &Path) -> Result<PathBuf> {
         })
 }
 
-fn validate_report_directory(workspace: &Path, report_path: &Path) -> Result<()> {
+pub(crate) fn validate_report_directory(workspace: &Path, report_path: &Path) -> Result<()> {
     let relative = report_path.strip_prefix(workspace).map_err(|_| {
         EgolintError::Configuration(
             "fixed report directory must remain inside the workspace".to_owned(),

@@ -91,6 +91,11 @@ For a thin reusable caller with explicit adoption modes, use the
 without changing source or retaining reports unless selected. Both produce canonical reports without
 changing consumer source.
 
+For explicitly declared diagnosis records and evidence-backed documentation, use the optional
+[governed validation guide](docs/governed-validation.md). Local CLI and Action commands share the
+same observe-only checks, explicit evaluation clock and private reports. The
+[synthetic examples](examples/governed/README.md) show a complete declaration and tracked index.
+
 ## Try it from source
 
 Rust 1.85 or newer is required.

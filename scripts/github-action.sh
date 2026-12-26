@@ -93,6 +93,13 @@ represented_commit="${INPUT_REPRESENTED_COMMIT:-}"
 suppression="${INPUT_SUPPRESSION:-}"
 evaluation_date="${INPUT_EVALUATION_DATE:-}"
 changed_only="${INPUT_CHANGED_ONLY:-true}"
+governed_declaration="${INPUT_GOVERNED_DECLARATION:-}"
+governed_as_of="${INPUT_GOVERNED_AS_OF:-}"
+governed_source_revision="${INPUT_GOVERNED_SOURCE_REVISION:-}"
+governed_index="${INPUT_GOVERNED_INDEX:-}"
+governed_python="${INPUT_GOVERNED_PYTHON:-}"
+governed=false
+case "${check_command}" in diagnosis | claims) governed=true ;; *) ;; esac
 
 [[ -n ${GITHUB_WORKSPACE:-} ]] || fail "GITHUB_WORKSPACE is required"
 [[ -n ${GITHUB_ACTION_PATH:-} ]] || fail "GITHUB_ACTION_PATH is required"
@@ -122,13 +129,18 @@ reject_controls "release-adoption-state" "${release_adoption_state}"
 reject_controls "represented-commit" "${represented_commit}"
 reject_controls "suppression" "${suppression}"
 reject_controls "evaluation-date" "${evaluation_date}"
-require_choice "command" "${check_command}" "lint" "validate"
+reject_controls "governed-declaration" "${governed_declaration}"
+reject_controls "governed-as-of" "${governed_as_of}"
+reject_controls "governed-source-revision" "${governed_source_revision}"
+reject_controls "governed-index" "${governed_index}"
+reject_controls "governed-python" "${governed_python}"
+require_choice "command" "${check_command}" "lint" "validate" "diagnosis" "claims"
 if [[ ${check_command} == "lint" ]]; then
   [[ -n ${image} ]] || fail "input 'image' is required for command 'lint'"
 else
   [[ -z ${image} && -z ${megalinter_config} && ${allow_unpinned} == "false" ]] ||
-    fail "command 'validate' does not accept image, megalinter-config, or allow-unpinned-image"
-  [[ ${network} == "none" ]] || fail "command 'validate' does not accept engine network access"
+    fail "native commands do not accept image, megalinter-config, or allow-unpinned-image"
+  [[ ${network} == "none" ]] || fail "native commands do not accept engine network access"
 fi
 require_choice "profile" "${profile}" "fast" "holistic" "security" "dependency-debt"
 require_boolean "allow-unpinned-image" "${allow_unpinned}"
@@ -156,7 +168,32 @@ case "${workspace}" in
 esac
 [[ -d ${workspace} ]] || fail "workspace is not a directory"
 
-for policy_path in "${config}" "${megalinter_config}" "${repository_contract}" "${repository_continuity}" "${repository_intelligence}" "${repository_presentation}" "${suppression}"; do
+if [[ ${governed} == true ]]; then
+  [[ -n ${governed_declaration} && -n ${governed_as_of} && -n ${governed_python} ]] ||
+    fail "diagnosis/claims require governed-declaration, governed-as-of and governed-python"
+  [[ ${enforcement} == "" || ${enforcement} == observe ]] ||
+    fail "the selected governance inputs support observe only"
+  [[ ${profile} == fast && -z ${config}${repository_contract}${repository_continuity}${repository_intelligence}${repository_presentation}${suppression}${evaluation_date}${release_adoption_state}${represented_commit}${continuity_base}${continuity_head}${continuity_disposition}${continuity_live_evidence}${continuity_parallel_heads} ]] ||
+    fail "diagnosis/claims use their explicit declaration rather than native lint/profile inputs"
+  [[ ${governed_as_of} =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] ||
+    fail "governed-as-of must use YYYY-MM-DDTHH:MM:SSZ"
+  [[ -z ${governed_source_revision} || ${governed_source_revision} =~ ^[0-9a-f]{40}$ ]] ||
+    fail "governed-source-revision must be a full lowercase commit"
+  [[ ${check_command} == diagnosis || -z ${governed_index} ]] || fail "claims do not accept governed-index"
+  [[ ${governed_python} == /* && -x ${governed_python} ]] || fail "governed-python must name a trusted absolute executable"
+  governed_python_resolved="$(realpath --canonicalize-existing "${governed_python}" 2>/dev/null)" || fail "governed-python is unavailable"
+  governed_python_parent="$(realpath --canonicalize-existing "${governed_python%/*}" 2>/dev/null)" || fail "governed-python parent is unavailable"
+  for python_location in "${governed_python}" "${governed_python_resolved}" "${governed_python_parent}"; do
+    case "${python_location}" in
+    "${workspace}" | "${workspace}"/*) fail "governed-python must be outside the inspected consumer" ;;
+    *) ;;
+    esac
+  done
+elif [[ -n ${governed_declaration}${governed_as_of}${governed_source_revision}${governed_index}${governed_python} ]]; then
+  fail "governed inputs require command diagnosis or claims"
+fi
+
+for policy_path in "${config}" "${megalinter_config}" "${repository_contract}" "${repository_continuity}" "${repository_intelligence}" "${repository_presentation}" "${suppression}" "${governed_declaration}" "${governed_index}"; do
   if [[ -n ${policy_path} ]]; then
     case "${policy_path}" in
     /* | ../* | */../* | */..) fail "policy inputs must be workspace-relative and may not traverse upward" ;;
@@ -232,20 +269,22 @@ reject_controls "resolved workspace" "${relative_workspace}"
 report_prefix="${relative_workspace%/}/${REPORT_ROOT}"
 [[ ${relative_workspace} == "." ]] && report_prefix="${REPORT_ROOT}"
 
-{
-  printf "run-report=%s/run.json\n" "${report_prefix}"
-  printf "sarif-report=%s/egolint.sarif\n" "${report_prefix}"
-  printf "repository-continuity-report=%s/repository-continuity.json\n" "${report_prefix}"
-  printf "repository-intelligence-report=%s/repository-intelligence.json\n" "${report_prefix}"
-  printf "repository-presentation-report=%s/repository-presentation.json\n" "${report_prefix}"
-  printf "repository-release-report=%s/repository-release.json\n" "${report_prefix}"
-  printf "debt-json=%s/debt.json\n" "${report_prefix}"
-  printf "debt-markdown=%s/debt.md\n" "${report_prefix}"
-  if [[ ${check_command} == "lint" ]]; then
-    printf "raw-megalinter-json=%s/mega-linter-report.json\n" "${report_prefix}"
-    printf "raw-megalinter-sarif=%s/mega-linter-report.sarif\n" "${report_prefix}"
-  fi
-} >>"${GITHUB_OUTPUT}"
+if [[ ${governed} != true ]]; then
+  {
+    printf "run-report=%s/run.json\n" "${report_prefix}"
+    printf "sarif-report=%s/egolint.sarif\n" "${report_prefix}"
+    printf "repository-continuity-report=%s/repository-continuity.json\n" "${report_prefix}"
+    printf "repository-intelligence-report=%s/repository-intelligence.json\n" "${report_prefix}"
+    printf "repository-presentation-report=%s/repository-presentation.json\n" "${report_prefix}"
+    printf "repository-release-report=%s/repository-release.json\n" "${report_prefix}"
+    printf "debt-json=%s/debt.json\n" "${report_prefix}"
+    printf "debt-markdown=%s/debt.md\n" "${report_prefix}"
+    if [[ ${check_command} == "lint" ]]; then
+      printf "raw-megalinter-json=%s/mega-linter-report.json\n" "${report_prefix}"
+      printf "raw-megalinter-sarif=%s/mega-linter-report.sarif\n" "${report_prefix}"
+    fi
+  } >>"${GITHUB_OUTPUT}"
+fi
 
 target_directory="${RUNNER_TEMP}/egolint-action-target"
 printf "::add-matcher::%s\n" \
@@ -276,59 +315,67 @@ command=(
   "${check_command}"
   "--profile" "${profile}"
 )
-[[ -z ${config} ]] || command+=("--config" "${config}")
-[[ -z ${enforcement} ]] || command+=("--enforcement" "${enforcement}")
-[[ -z ${evaluation_date} ]] || command+=("--evaluation-date" "${evaluation_date}")
-if [[ ${check_command} == "lint" ]]; then
-  command+=(
-    "--runtime" "docker"
-    "--image" "${image}"
-    "--pull-policy" "${pull_policy}"
-    "--network" "${network}"
-  )
-fi
-[[ ${changed_only} == "true" ]] && command+=("--changed-only")
-[[ -z ${megalinter_config} ]] || command+=("--megalinter-config" "${megalinter_config}")
-[[ -z ${repository_contract} ]] || command+=("--repository-contract" "${repository_contract}")
-if [[ -n ${repository_continuity} ]]; then
-  command+=(
-    "--repository-continuity" "${repository_continuity}"
-    "--continuity-base" "${continuity_base}"
-    "--continuity-head" "${continuity_head}"
-    "--continuity-disposition" "${continuity_disposition}"
-    "--continuity-transition" "${continuity_transition}"
-    "--continuity-live-verification" "${continuity_live_verification}"
-    "--continuity-evaluation-date" "${evaluation_date}"
-  )
-  if [[ -n ${continuity_live_evidence} ]]; then
-    IFS=',' read -r -a continuity_evidence_values <<<"${continuity_live_evidence}"
-    for value in "${continuity_evidence_values[@]}"; do
-      [[ -n ${value} ]] || fail "continuity-live-evidence contains an empty value"
-      command+=("--continuity-live-evidence" "${value}")
-    done
+if [[ ${governed} == true ]]; then
+  command=("${target_directory}/release/egolint" "--workspace" "${workspace}"
+    governed "${check_command}" "--declaration=${governed_declaration}"
+    "--as-of=${governed_as_of}" "--python=${governed_python}" --write-report)
+  [[ -z ${governed_source_revision} ]] || command+=("--source-revision=${governed_source_revision}")
+  [[ -z ${governed_index} ]] || command+=("--index=${governed_index}")
+else
+  [[ -z ${config} ]] || command+=("--config" "${config}")
+  [[ -z ${enforcement} ]] || command+=("--enforcement" "${enforcement}")
+  [[ -z ${evaluation_date} ]] || command+=("--evaluation-date" "${evaluation_date}")
+  if [[ ${check_command} == "lint" ]]; then
+    command+=(
+      "--runtime" "docker"
+      "--image" "${image}"
+      "--pull-policy" "${pull_policy}"
+      "--network" "${network}"
+    )
   fi
-  if [[ -n ${continuity_parallel_heads} ]]; then
-    IFS=',' read -r -a continuity_parallel_values <<<"${continuity_parallel_heads}"
-    for value in "${continuity_parallel_values[@]}"; do
-      [[ ${value} =~ ^[0-9a-f]{40}$ ]] ||
-        fail "continuity-parallel-heads must contain full lowercase Git SHAs"
-      command+=("--continuity-parallel-head" "${value}")
-    done
+  [[ ${changed_only} == "true" ]] && command+=("--changed-only")
+  [[ -z ${megalinter_config} ]] || command+=("--megalinter-config" "${megalinter_config}")
+  [[ -z ${repository_contract} ]] || command+=("--repository-contract" "${repository_contract}")
+  if [[ -n ${repository_continuity} ]]; then
+    command+=(
+      "--repository-continuity" "${repository_continuity}"
+      "--continuity-base" "${continuity_base}"
+      "--continuity-head" "${continuity_head}"
+      "--continuity-disposition" "${continuity_disposition}"
+      "--continuity-transition" "${continuity_transition}"
+      "--continuity-live-verification" "${continuity_live_verification}"
+      "--continuity-evaluation-date" "${evaluation_date}"
+    )
+    if [[ -n ${continuity_live_evidence} ]]; then
+      IFS=',' read -r -a continuity_evidence_values <<<"${continuity_live_evidence}"
+      for value in "${continuity_evidence_values[@]}"; do
+        [[ -n ${value} ]] || fail "continuity-live-evidence contains an empty value"
+        command+=("--continuity-live-evidence" "${value}")
+      done
+    fi
+    if [[ -n ${continuity_parallel_heads} ]]; then
+      IFS=',' read -r -a continuity_parallel_values <<<"${continuity_parallel_heads}"
+      for value in "${continuity_parallel_values[@]}"; do
+        [[ ${value} =~ ^[0-9a-f]{40}$ ]] ||
+          fail "continuity-parallel-heads must contain full lowercase Git SHAs"
+        command+=("--continuity-parallel-head" "${value}")
+      done
+    fi
   fi
-fi
-if [[ -n ${repository_intelligence} ]]; then
-  command+=("--repository-intelligence" "${repository_intelligence}")
-fi
-if [[ -n ${repository_presentation} ]]; then
-  command+=("--repository-presentation" "${repository_presentation}")
-fi
-if [[ -n ${release_adoption_state} ]]; then
-  command+=("--release-adoption-state" "${release_adoption_state}")
-fi
-[[ -z ${repository_intelligence} && -z ${repository_presentation} ]] ||
-  command+=("--represented-commit" "${represented_commit}")
-if [[ -n ${suppression} ]]; then
-  command+=("--suppression" "${suppression}")
+  if [[ -n ${repository_intelligence} ]]; then
+    command+=("--repository-intelligence" "${repository_intelligence}")
+  fi
+  if [[ -n ${repository_presentation} ]]; then
+    command+=("--repository-presentation" "${repository_presentation}")
+  fi
+  if [[ -n ${release_adoption_state} ]]; then
+    command+=("--release-adoption-state" "${release_adoption_state}")
+  fi
+  [[ -z ${repository_intelligence} && -z ${repository_presentation} ]] ||
+    command+=("--represented-commit" "${represented_commit}")
+  if [[ -n ${suppression} ]]; then
+    command+=("--suppression" "${suppression}")
+  fi
 fi
 
 runtime_environment=("env" "-i" "CI=true" "HOME=${HOME}" "PATH=${PATH}")
@@ -351,4 +398,7 @@ set +o errexit
 status=$?
 set -o errexit
 printf "exit-code=%s\n" "${status}" >>"${GITHUB_OUTPUT}"
+if [[ ${governed} == true && ${status} == 0 && -f ${workspace}/${REPORT_ROOT}/governed-${check_command}.json && ! -L ${workspace}/${REPORT_ROOT}/governed-${check_command}.json ]]; then
+  printf "governed-report=%s/governed-%s.json\n" "${report_prefix}" "${check_command}" >>"${GITHUB_OUTPUT}"
+fi
 exit "${status}"

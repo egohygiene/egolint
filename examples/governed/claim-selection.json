@@ -1,0 +1,22 @@
+{
+  "schema": "egolint.claim-selection/v1",
+  "claims": [
+    "examples/governed/compatibility-claim.json"
+  ],
+  "projections": [
+    {
+      "claim": "compatibility.fixture-linux",
+      "path": "examples/governed/README.md",
+      "section": "compatibility",
+      "state": "verified",
+      "sha256": "5d13a04de90f09dc1cc65c272667bfa8b5d07360ddaa9975c365321b53289f5b"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "compatibility.fixture-linux",
+      "evidence": "raw-fixture",
+      "path": "examples/governed/evidence-copy.txt"
+    }
+  ]
+}

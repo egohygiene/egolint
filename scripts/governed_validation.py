@@ -12,6 +12,7 @@ the inspected repository, and structural validity is never a truth verdict.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 import hashlib
 import importlib.util
 import json
@@ -75,10 +76,12 @@ def strict_json(data):
 
 def parts(relative):
     require(
-        isinstance(relative, str) and 0 < len(relative) <= MAX_PATH_BYTES, "BOUNDED_PATH_REQUIRED"
+        isinstance(relative, str) and 0 < len(relative.encode("utf-8")) <= MAX_PATH_BYTES,
+        "BOUNDED_PATH_REQUIRED",
     )
     require(
         not any(c in relative for c in "\\:%*?[]#\x00")
+        and not re.search(r"[\x00-\x1f\x7f]", relative)
         and not relative.startswith("/")
         and all(p not in ("", ".", "..") and p.casefold() != ".git" for p in relative.split("/")),
         "UNSAFE_PATH",
@@ -193,11 +196,16 @@ def schema(data, relative):
     )
 
     document = strict_json((ROOT / relative).read_bytes())
+    checker = FormatChecker()
 
     def local(value):
         if isinstance(value, dict):
             require(
                 "$ref" not in value or value["$ref"].startswith("#"), "NONLOCAL_SCHEMA_REFERENCE"
+            )
+            require(
+                "format" not in value or value["format"] in checker.checkers,
+                "FORMAT_CHECKER_UNAVAILABLE",
             )
             for item in value.values():
                 local(item)
@@ -208,7 +216,7 @@ def schema(data, relative):
     local(document)
     # Do not serialize ValidationError: it can include protected instance values.
     require(
-        not any(Draft202012Validator(document, format_checker=FormatChecker()).iter_errors(data)),
+        not any(Draft202012Validator(document, format_checker=checker).iter_errors(data)),
         "SCHEMA_INVALID",
     )
 
@@ -307,11 +315,13 @@ def record(raw):
     return data
 
 
-def finding(code, path=None):
+def finding(code, path=None, *, input_kind="declaration", input_index=None):
     return {
         "rule_id": "EGO-GOV-" + code,
         "severity": "warning",
         "path": path,
+        "input_kind": input_kind,
+        "input_index": input_index,
         "message": "Review the selected input against its pinned owner contract.",
         "remediation": "Repair the declared source or retain unavailable evidence; no substantive truth is inferred.",
     }
@@ -344,7 +354,7 @@ def diagnosis(files, declaration, clock, source_revision, index_path):
     paths = files.records(value["records_path"], ".md")
     records, inventory = {}, []
     protected = False
-    for path in paths:
+    for position, path in enumerate(paths):
         raw = files.read(path)
         try:
             selected = record(raw)
@@ -359,7 +369,7 @@ def diagnosis(files, declaration, clock, source_revision, index_path):
         except (RefusalError, ValueError, TypeError, KeyError) as error:
             code = str(error) if isinstance(error, RefusalError) else "RECORD_INVALID"
             # Record paths and IDs may themselves be sensitive.
-            report["findings"].append(finding(code))
+            report["findings"].append(finding(code, input_kind="record", input_index=position))
     edges = {key: set(value["superseded_by"]) for key, value in records.items()}
     for key, item in records.items():
         for target in item["supersedes"]:
@@ -420,48 +430,128 @@ def diagnosis(files, declaration, clock, source_revision, index_path):
     return report
 
 
+def projection_bytes(files, projection):
+    """Bind a complete file or an explicitly marked byte range, without interpreting prose."""
+    require(
+        set(projection)
+        in (
+            {"claim", "path", "state", "sha256"},
+            {"claim", "path", "state", "sha256", "section"},
+        )
+        and isinstance(projection["sha256"], str)
+        and re.fullmatch(r"[a-f0-9]{64}", projection["sha256"]),
+        "PROJECTION_INVALID",
+    )
+    raw = files.read(projection["path"])
+    if "section" not in projection:
+        return raw
+    marker = projection["section"]
+    require(
+        isinstance(marker, str) and re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,63}", marker),
+        "PROJECTION_SECTION_INVALID",
+    )
+    begin = ("<!-- egolint:claim:" + marker + ":start -->").encode()
+    end = ("<!-- egolint:claim:" + marker + ":end -->").encode()
+    require(raw.count(begin) == 1 and raw.count(end) == 1, "PROJECTION_MARKERS_INVALID")
+    start, stop = raw.index(begin), raw.index(end)
+    require(
+        start + len(begin) < stop
+        and (start == 0 or raw[start - 1 : start] == b"\n")
+        and raw[start + len(begin) : start + len(begin) + 1] == b"\n"
+        and raw[stop - 1 : stop] == b"\n"
+        and (stop + len(end) == len(raw) or raw[stop + len(end) : stop + len(end) + 1] == b"\n"),
+        "PROJECTION_MARKERS_INVALID",
+    )
+    # Exact bytes between the marker strings, including their adjacent line breaks.
+    return raw[start + len(begin) : stop]
+
+
+def local_evidence(files, bindings, sources):
+    require(isinstance(bindings, list) and len(bindings) <= MAX_RECORDS, "EVIDENCE_BINDING_LIMIT")
+    findings, seen = [], set()
+    for position, binding in enumerate(bindings):
+        require(set(binding) == {"claim", "evidence", "path"}, "EVIDENCE_BINDING_INVALID")
+        require(binding["claim"] in sources, "EVIDENCE_CLAIM_MISSING")
+        identity = (binding["claim"], binding["evidence"])
+        require(identity not in seen, "DUPLICATE_EVIDENCE_BINDING")
+        seen.add(identity)
+        matches = [
+            item
+            for item in sources[binding["claim"]]["evidence"]
+            if item["id"] == binding["evidence"]
+        ]
+        require(len(matches) == 1, "EVIDENCE_REFERENCE_MISSING")
+        selected = matches[0]
+        # A caller cannot turn an opaque restricted handle into a local/public read.
+        require(selected["reference"]["access"] == "public", "PROTECTED_EVIDENCE_BINDING_REFUSED")
+        if digest(files.read(binding["path"])) != selected["sha256"]:
+            findings.append(
+                finding(
+                    "LOCAL_EVIDENCE_DIGEST_MISMATCH",
+                    binding["path"],
+                    input_kind="evidence",
+                    input_index=position,
+                )
+            )
+    return findings
+
+
 def claims(files, declaration, clock, source_revision, _index_path):
     owner = reference("claims")
     value = strict_json(files.read(declaration))
     require(
-        set(value) == {"schema", "claims", "projections"}
+        {"schema", "claims", "projections"}
+        <= set(value)
+        <= {"schema", "claims", "projections", "evidence"}
         and value["schema"] == "egolint.claim-selection/v1"
         and isinstance(value["claims"], list)
         and len(value["claims"]) <= MAX_RECORDS,
         "CLAIM_SELECTION_INVALID",
     )
-    records, findings = {}, []
-    for path in value["claims"]:
+    records, sources, findings = {}, {}, []
+    for position, path in enumerate(value["claims"]):
         raw = files.read(path)
         item = owner.parse(raw)
         schema(item, "vendor/hygiene/governed/schemas/claim-provenance.v1.schema.json")
         selected = owner.assess(item, as_of=clock)
         require(item["id"] not in records, "DUPLICATE_CLAIM_ID")
         records[item["id"]] = selected
+        sources[item["id"]] = item
         if source_revision and item["subject"]["revision"] != source_revision:
-            findings.append(finding("CLAIM_REVISION_MISMATCH"))
-        findings.extend(finding(code) for code in selected["diagnostics"])
-        for evidence in item["evidence"]:
-            evidence_ref = evidence["reference"]
-            locator = evidence_ref.get("locator", "")
-            if (
-                evidence_ref["access"] == "public"
-                and locator.startswith("repo:")
-                and evidence["sha256"] != digest(files.read(locator[5:]))
-            ):
-                findings.append(finding("LOCAL_EVIDENCE_DIGEST_MISMATCH"))
+            findings.append(
+                finding("CLAIM_REVISION_MISMATCH", input_kind="claim", input_index=position)
+            )
+        findings.extend(
+            finding(code, input_kind="claim", input_index=position)
+            for code in selected["diagnostics"]
+        )
+    findings.extend(local_evidence(files, value.get("evidence", []), sources))
     require(
         isinstance(value["projections"], list) and len(value["projections"]) <= MAX_RECORDS,
         "PROJECTION_LIMIT",
     )
-    for projection in value["projections"]:
-        require(set(projection) == {"claim", "path", "state", "sha256"}, "PROJECTION_INVALID")
+    for position, projection in enumerate(value["projections"]):
         require(projection["claim"] in records, "PROJECTION_CLAIM_MISSING")
         selected = records[projection["claim"]]
-        if projection["sha256"] != digest(files.read(projection["path"])):
-            findings.append(finding("GENERATED_PROJECTION_DRIFT", projection["path"]))
+        raw = projection_bytes(files, projection)
+        if projection["sha256"] != digest(raw):
+            findings.append(
+                finding(
+                    "GENERATED_PROJECTION_DRIFT",
+                    projection["path"],
+                    input_kind="projection",
+                    input_index=position,
+                )
+            )
         if projection["state"] != selected["effective_state"]:
-            findings.append(finding("CLAIM_STATE_DRIFT", projection["path"]))
+            findings.append(
+                finding(
+                    "CLAIM_STATE_DRIFT",
+                    projection["path"],
+                    input_kind="projection",
+                    input_index=position,
+                )
+            )
     return {
         "status": "non-conformant" if findings else "valid" if records else "no-records",
         "findings": findings,
@@ -484,6 +574,28 @@ def run(family, workspace, declaration, clock, source_revision=None, index_path=
     try:
         selection = owner_inputs()
         report["owner_inputs"] = selection["owners"]
+        require(
+            isinstance(clock, str)
+            and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", clock),
+            "EVALUATION_CLOCK_INVALID",
+        )
+        try:
+            datetime.strptime(clock, "%Y-%m-%dT%H:%M:%S%z")
+        except ValueError:
+            raise RefusalError("EVALUATION_CLOCK_INVALID") from None
+        require(
+            source_revision is None
+            or (
+                isinstance(source_revision, str) and re.fullmatch(r"[a-f0-9]{40}", source_revision)
+            ),
+            "SOURCE_REVISION_INVALID",
+        )
+        require(
+            family in ("diagnosis", "claims")
+            and not (family == "claims" and index_path is not None),
+            "SELECTION_UNSUPPORTED",
+        )
+        report["evaluation"] = {"as_of": clock, "source_revision": source_revision}
         report.update(
             {"diagnosis": diagnosis, "claims": claims}[family](
                 Files(workspace), declaration, clock, source_revision, index_path

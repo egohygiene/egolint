@@ -24,6 +24,28 @@ includes:
     flatten: false
 
 tasks:
+  governed:check:
+    desc:
+      "Observe explicitly declared diagnosis/claim inputs with a trusted optional Python runtime"
+    env:
+      EGOLINT_GOVERNED_FAMILY: '{{default "" .FAMILY}}'
+      EGOLINT_GOVERNED_DECLARATION: '{{default "" .DECLARATION}}'
+      EGOLINT_GOVERNED_AS_OF: '{{default "" .AS_OF}}'
+      EGOLINT_GOVERNED_WORKSPACE: '{{default "." .WORKSPACE}}'
+      EGOLINT_GOVERNED_PYTHON: '{{default "python3" .PYTHON}}'
+      EGOLINT_GOVERNED_REVISION: '{{default "" .SOURCE_REVISION}}'
+      EGOLINT_GOVERNED_INDEX: '{{default "" .INDEX}}'
+    cmds:
+      - |
+        set -eu
+        case "$EGOLINT_GOVERNED_FAMILY" in diagnosis|claims) ;; *) exit 2 ;; esac
+        test -n "$EGOLINT_GOVERNED_DECLARATION" && test -n "$EGOLINT_GOVERNED_AS_OF"
+        set -- --workspace "$EGOLINT_GOVERNED_WORKSPACE" governed "$EGOLINT_GOVERNED_FAMILY" \
+          --declaration "$EGOLINT_GOVERNED_DECLARATION" --as-of "$EGOLINT_GOVERNED_AS_OF" \
+          --python "$EGOLINT_GOVERNED_PYTHON" --write-report
+        if test -n "$EGOLINT_GOVERNED_REVISION"; then set -- "$@" --source-revision "$EGOLINT_GOVERNED_REVISION"; fi
+        if test -n "$EGOLINT_GOVERNED_INDEX"; then set -- "$@" --index "$EGOLINT_GOVERNED_INDEX"; fi
+        cargo run --locked -- "$@"
   cargo:machete:install:
     desc: "Explicitly provision the reviewed host analyzer before native dogfood"
     env:
